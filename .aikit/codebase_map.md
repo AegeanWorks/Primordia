@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `67`
-- **Total Top-Level Functions**: `99`
-- **Total Class Methods**: `291`
-- **Total Source Lines**: `5480`
+- **Total Classes**: `68`
+- **Total Top-Level Functions**: `100`
+- **Total Class Methods**: `293`
+- **Total Source Lines**: `5519`
 
 ---
 
@@ -231,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1006` lines (`46630` bytes)
+**Size**: `1024` lines (`47480` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -246,6 +246,7 @@
 - `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
 - `def _map_html(engine, payload)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
 - `def _number_field(name, value, low, high, step)` - *One labelled number input: the visible name also names the request field.*
+- `def _closest_lineage_line(engine, payload)` - *The living lineage nearest its speciation threshold, matching the CLI report.*
 - `def _god_forms(cx, cy, width, height)` - *The intervention forms, pre-filled with the world's centre.*
 - `def make_handler(engine, lock, quiet, history)` - *The HTTP handler bound to one session; every engine touch happens under `lock`.*
 - `def make_server(engine, host, port, quiet, history)` - *A server for `engine` on `(host, port)`; port 0 picks a free one.*
@@ -570,7 +571,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `936` lines (`41748` bytes)
+**Size**: `957` lines (`42712` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -599,6 +600,9 @@
   - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
 - `class GodModeLabelTests`
   - Method `.test_every_god_input_has_a_visible_label()`
+- `class ClosestLineageTests`
+  - Method `.test_dashboard_reports_the_closest_lineage()`
+  - Method `.test_dashboard_uses_a_zero_threshold_fallback()`
 - `class LineageColorTests`
   - Method `.test_the_species_table_matches_the_map_hues()`
 - `class MapStackTests`

@@ -213,6 +213,12 @@ main {
   font-size: 12px;
 }
 
+.closest {
+  margin: -8px 0 14px;
+  color: #9fd0a8;
+  font-size: 12px;
+}
+
 .notice {
   margin: 0 0 12px;
   background: #1c2a1e;

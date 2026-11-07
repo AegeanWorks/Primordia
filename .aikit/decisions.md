@@ -601,6 +601,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   moves from y=517 to y=543 but still shows 357 px in a 1440x900 viewport, above the fold. 1 new
   test (215 to 216). No payload, save or engine change.
 
+### ADR-032: The dashboard names the lineage closest to speciation
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The CLI has reported `closest to speciation: species ... at drift ... of ...` for
+  several versions, but the observatory only showed each row's raw drift and near count. An
+  operator had to scan the species table and divide by the threshold to learn which lineage was
+  about to split, even though speciation is the sandbox's headline mechanic.
+- **Decision**: Add `_closest_lineage_line(engine, payload)` under the mean-traits line. It picks
+  the row with the CLI's `(mean_drift, -id)` tie-break, formats the share with the same `.0%`
+  rule, reports the near count, and falls back to `no positive threshold` when the registry
+  distance is zero or negative. The line reads only the already-rounded payload rows; no data,
+  save or engine change.
+- **Consequences**: Version 1.2.13. At seed 7/tick 500 the dashboard reads `closest to
+  speciation: species 1 at drift 0.111 of 0.18 (62%), 10 near the threshold`, matching the CLI.
+  The line adds 24 px, leaving the trends panel at y=567 with 333 px still in a 1440x900
+  viewport. 2 new tests (216 to 218) cover the populated line and the zero-threshold fallback.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

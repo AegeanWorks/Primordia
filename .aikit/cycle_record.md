@@ -487,3 +487,40 @@ hover hint. Suite: 215 -> 216, all pass.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_map.py 8807/8808 ...` -> before/after map-panel captures.
 - `python play_cycle12.py` -> played-run outcome above.
+
+## Cycle 13 - 2026-11-08 - Name the lineage closest to speciation
+
+**Area**: UI readability / speciation observability.
+
+**Opportunity**: The CLI has long printed a closest-to-speciation line, but the observatory only
+showed each species row's raw drift and near count. At seed-7/tick-500 the dashboard had three
+species rows and no summary naming the one nearest its split; an operator had to scan the table
+and divide drift by the threshold by hand.
+
+**Fix**: Added `_closest_lineage_line(engine, payload)` under the mean-traits line. It uses the
+same `(mean_drift, -id)` tie-break as the CLI, the same `.0%` share formatting, the near count,
+and a `no positive threshold` fallback when the registry distance is zero. It reads only the
+already-rounded payload rows; no payload key, save format or engine state changed. ADR-032.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: `cycle13-closest-before-2026-11-08.png` (no line)
+and `cycle13-closest-after-2026-11-08.png` (line above the map). The after line reads
+`closest to speciation: species 1 at drift 0.111 of 0.18 (62%), 10 near the threshold`,
+matching the CLI.
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, recorded the line, played
+1.5 s and stepped +100. Before: tick 500, line `... 0.111 of 0.18 (62%), 10 near ...`. After:
+tick 612, population 130, line `... 0.112 of 0.18 (62%), 12 near ...`; 7 chart polylines, zero
+console errors. Screenshot: `assets/screenshots/cycle13-closest-played-2026-11-08.png`.
+
+**Tests**: `test_dashboard_reports_the_closest_lineage` and
+`test_dashboard_uses_a_zero_threshold_fallback`. Suite: 216 -> 218, all pass.
+
+**Gates**: `python -m unittest discover` -> 218 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 218 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_layout.py 8811/8812 ...` -> before/after viewport captures; trends top
+  543 -> 567, 333 px still visible.
+- `python play_cycle13.py` -> played-run outcome above.

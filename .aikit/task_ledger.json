@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-12-legend",
+    "task_id": "task-primordia-cycle-13-closest",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794087191.0371456,
+    "updated_at": 1794087866.8435595,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794087193.9195647
+    "completed_at": 1794087867.6107812
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-6-step-queue",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-6-step-queue' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794083003.9738379,
-      "timestamp_str": "2026-11-07 23:23:23",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-7-open-save",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: open saves in the observatory. /save is one-way; add save.loads(text), a validated JSON POST /load with an 8 MiB cap, an Open save button + file input that swaps the session in place, tests for round-trip/refusal/oversize, the topbar pair, and a played run that downloads tick 500 and reopens it in a fresh session.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794083259.080933,
-      "timestamp_str": "2026-11-07 23:27:39",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The observatory can download a save but cannot continue one: a player who saves has to leave the browser and run python -m primordia web PATH to resume. That makes the Save button a dead end in the primary UI.",
-        "benefits": "A saved world can be reopened from the browser, the CLI save-path reference still sees the swapped world, and every upload passes the same version/shape verification as a file load.",
-        "risks": "contract: save format and existing routes unchanged, /load is additive and validated; dependency: stdlib only; concurrency: the swap and history reset happen under the existing lock; state: an oversized or invalid upload must leave the current world untouched.",
-        "mitigation": "Add save.loads around the existing verified decoder, cap /load at 8 MiB, reject bad JSON and bad shapes with Why/Fix, swap in place only after a successful decode, and test round-trip, refusal and oversize."
-      },
-      "plan_digest": "68a615fe6b97953a7dacf88d4fd4b10d641037aa537be8a3e56d3a5bcf5c6ac0"
-    },
-    {
-      "task_id": "task-primordia-cycle-7-open-save",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 7 done: save.loads + 8 MiB JSON POST /load + Open save button/file input; 7 failing-first tests added, suite 204 OK; topbar before/after pair; played round trip downloaded tick-500/108-pop save and reopened it in a fresh tick-0 session at tick 500/108/3 lineages, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794084039.8330398,
-      "timestamp_str": "2026-11-07 23:40:39",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-7-open-save",
       "phase": "completed",
@@ -264,6 +225,45 @@
       "status": "completed",
       "timestamp": 1794087193.9195678,
       "timestamp_str": "2026-11-08 00:33:13",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-13-closest",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: closest-to-speciation line. The CLI reports the lineage nearest its split, but the observatory table only shows raw drift/near; add a dashboard line using the same max(mean_drift, -id) rule and threshold share, test the populated and zero-threshold cases, capture the viewport pair and play it.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794087476.1255922,
+      "timestamp_str": "2026-11-08 00:37:56",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Speciation is the sandbox's headline mechanic, yet the web view never names the lineage closest to splitting; an operator must scan the table and divide drift by the threshold by hand.",
+        "benefits": "The first screen names the closest lineage, its drift/threshold share and how many creatures are near the split; it matches the CLI reading.",
+        "risks": "contract: payload keys and table columns unchanged; dependency: none; concurrency: rendering only; state: HTML+CSS only.",
+        "mitigation": "Compute the line from the already-rounded payload rows, mirror the CLI tie-break and percent formatting, fall back on a zero threshold, and test both cases."
+      },
+      "plan_digest": "af2aba4358fac3b8345af3753482ab7b54f4abd25c7e0c922d38556975a927f2"
+    },
+    {
+      "task_id": "task-primordia-cycle-13-closest",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 13 done: closest-to-speciation line matches the CLI tie-break/share and a zero-threshold fallback; 2 new tests, suite 218 OK; before/after viewport pair (line absent -> species 1 at 0.111/0.18, 62%, 10 near); played line 0.111/10 -> 0.112/12 at tick 612, 7 polylines, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794087866.8435595,
+      "timestamp_str": "2026-11-08 00:44:26",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-13-closest",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-13-closest' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794087867.6107838,
+      "timestamp_str": "2026-11-08 00:44:27",
       "agent": "opencode:game-improve"
     }
   ]

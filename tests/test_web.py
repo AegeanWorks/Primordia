@@ -248,6 +248,27 @@ class GodModeLabelTests(unittest.TestCase):
                           "share", "count", "count", "share", "share"])
 
 
+class ClosestLineageTests(unittest.TestCase):
+    def test_dashboard_reports_the_closest_lineage(self):
+        engine = small_engine(seed=7, founders=30)
+        for _ in range(120):
+            engine.step()
+        payload = state_payload(engine)
+        closest = max(payload["species"], key=lambda row: (row["drift"], -row["id"]))
+        page = render_dashboard(engine)
+        share = f'{closest["drift"] / engine.registry.distance:.0%}'
+        self.assertIn(f"closest to speciation: species {closest['id']} at drift", page)
+        self.assertIn(f"({share})", page)
+        self.assertIn(f"{closest['near_speciation']} near the threshold", page)
+
+    def test_dashboard_uses_a_zero_threshold_fallback(self):
+        engine = small_engine(seed=7, founders=10)
+        engine.registry.distance = 0.0
+        page = render_dashboard(engine)
+        self.assertIn("closest to speciation: species", page)
+        self.assertIn("no positive threshold", page)
+
+
 class LineageColorTests(unittest.TestCase):
     def test_the_species_table_matches_the_map_hues(self):
         engine = small_engine(seed=3, founders=0, water_ratio=0.0)

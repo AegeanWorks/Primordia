@@ -55,6 +55,7 @@ a { color: #7fc7ff; text-decoration: none; margin-right: 12px; }
 a:hover { text-decoration: underline; }
 .stats { margin: 2px 0; }
 .traits { margin: 2px 0; color: #93a5b8; }
+.closest { margin: 2px 0; color: #9fd0a8; }
 .notice { background: #1c2a1e; border: 1px solid #2f6b3a; padding: 6px 10px; border-radius: 6px; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
@@ -324,6 +325,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
   <div class="stat tick"><span class="value">{payload['tick']}</span><span class="label">tick</span></div>
 </div>
 <p class="traits">mean traits: {traits}</p>
+{_closest_lineage_line(engine, payload)}
 <div class="layout">
 <div class="main-column">
 <section class="map-panel" aria-label="World map">
@@ -603,6 +605,22 @@ def _number_field(name: str, value: object, low: object, high: object,
     extra = f' step="{step}"' if step else ""
     return (f'<label>{name} <input name="{name}" type="number" value="{value}"'
             f' min="{low}" max="{high}"{extra}></label>')
+
+
+def _closest_lineage_line(engine: Engine, payload: Dict[str, Any]) -> str:
+    """The living lineage nearest its speciation threshold, matching the CLI report."""
+    rows = payload["species"]
+    if not rows:
+        return ""
+    closest = max(rows, key=lambda row: (row["drift"], -row["id"]))
+    distance = engine.registry.distance
+    if distance <= 0.0:
+        return (f'<p class="closest">closest to speciation: species {closest["id"]} '
+                f"(no positive threshold)</p>")
+    return (f'<p class="closest">closest to speciation: species {closest["id"]} at drift '
+            f'{closest["drift"]:.3f} of {distance:.2f} '
+            f'({closest["drift"] / distance:.0%}), '
+            f'{closest["near_speciation"]} near the threshold</p>')
 
 
 def _god_forms(cx: int, cy: int, width: int, height: int) -> str:
