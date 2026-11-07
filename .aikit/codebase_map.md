@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `69`
-- **Total Top-Level Functions**: `100`
-- **Total Class Methods**: `297`
-- **Total Source Lines**: `5567`
+- **Total Top-Level Functions**: `101`
+- **Total Class Methods**: `299`
+- **Total Source Lines**: `5602`
 
 ---
 
@@ -231,11 +231,12 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1028` lines (`47784` bytes)
+**Size**: `1035` lines (`48234` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
 - `def record_history_point(engine)` - *Capture one snapshot of population and trait trends for time-series charts.*
+- `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
 - `def _dashboard_fragment(engine, notice, history)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
@@ -571,7 +572,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1001` lines (`44631` bytes)
+**Size**: `1029` lines (`45827` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -616,6 +617,8 @@
   - Method `.test_empty_lineage_renders_fallback_svg()`
   - Method `.test_populated_lineage_renders_cladogram_nodes_and_branches()`
 - `class TimeSeriesTests`
+  - Method `.test_a_loaded_single_point_names_the_tick()`
+  - Method `.test_a_fresh_single_point_keeps_the_prompt()`
   - Method `.test_population_svg_renders_polylines()`
   - Method `.test_traits_svg_renders_trait_polylines()`
 - `class MeteorTests`

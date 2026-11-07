@@ -147,6 +147,13 @@ def record_history_point(engine: Engine) -> Dict[str, Any]:
     }
 
 
+def _history_note(history: List[Dict[str, Any]], fresh: str, loaded: str) -> str:
+    """The empty-history chart note: name a loaded tick, keep the fresh prompt at zero."""
+    if history and history[0]["tick"] > 0:
+        return f"history starts at tick {history[0]['tick']}; {loaded}"
+    return fresh
+
+
 def build_population_svg(history: List[Dict[str, Any]]) -> str:
     """Render population and living species count over time as an SVG chart."""
     if not history:
@@ -194,7 +201,7 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
         elements = [
             f'<circle cx="{x0 + pw/2:.1f}" cy="{y_pop(pt["population"]):.1f}" r="5" fill="#48bb78"/>',
             f'<circle cx="{x0 + pw/2:.1f}" cy="{y_sp(pt["species_alive"]):.1f}" r="5" fill="#38b2ac"/>',
-            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">Step the world to watch population trends unfold</text>',
+            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">{_history_note(history, "Step the world to watch population trends unfold", "step the world to record population trends")}</text>',
         ]
     else:
         pop_pts = " ".join(f"{x_pos(p['tick']):.1f},{y_pop(p['population']):.1f}" for p in history)
@@ -264,7 +271,7 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     if len(history) == 1:
         pt = history[0]
         elements.append(
-            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">Step the world to watch trait evolution unfold</text>'
+            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">{_history_note(history, "Step the world to watch trait evolution unfold", "step the world to record trait trends")}</text>'
         )
         for trait, color in trait_colors.items():
             val = pt["traits"].get(trait, 0.5)

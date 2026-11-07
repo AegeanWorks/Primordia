@@ -650,6 +650,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   seed-3 tick-0/60 session now reports the exact identity, tick and population; 1 new test
   (221 to 222).
 
+### ADR-035: Loaded-save charts name the tick where their history starts
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A save opened at tick 500 starts a fresh session history with one point, so both
+  chart builders took their single-point branch and rendered "Step the world to watch population
+  trends unfold" / "Step the world to watch trait evolution unfold" - the fresh-world prompt - at
+  tick 500. The screenshot of the loaded world showed the contradiction.
+- **Decision**: Add `_history_note(history, fresh, loaded)` and use it in both chart builders.
+  When the first point's tick is greater than zero the note reads
+  `history starts at tick N; step the world to record population trends` (or trait trends);
+  at tick 0 the original fresh-world prompt is unchanged. SVG geometry, data and history remain
+  untouched.
+- **Consequences**: Version 1.2.16. A seed-7 tick-500 save opened in a fresh session now explains
+  that history starts at tick 500, while a fresh tick-0 world keeps the old prompt. 2 new tests
+  (222 to 224) cover the loaded and fresh single-point cases.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.15 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.16 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -25,9 +25,9 @@ keeps the story of what happened.
 > the trends open above the fold, a map legend explains food, water and lineage dots, a
 > closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
 > marked red and blocked before a request, the open-save notice names the loaded seed and
-> dimensions, malformed saves are refused with a readable reason, opt-in audio cues mark the
-> controls and notable events, and `start.bat`, `start.sh` and `start.command` open it in one
-> click.
+> dimensions, charts opened from a save name the tick where history starts, malformed saves are
+> refused with a readable reason, opt-in audio cues mark the controls and notable events, and
+> `start.bat`, `start.sh` and `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -236,7 +236,9 @@ quick burst of `+100` never loses a press.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
 clock before rendering, and `?step=N&auto=S` adds a meta refresh so a tab can watch a world
 live. A `--ticks` pre-roll samples the trend history from tick 0, so the charts open with the
-whole run instead of one point. `/state.json` serves the same facts as data, `/history.json`
+whole run instead of one point. A save opened at a later tick starts a fresh history there, and
+the single-point charts say so (`history starts at tick N; step the world to record ...`) rather
+than prompting as if the world were new. `/state.json` serves the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the standard save file, and
 `/new` resets the session from the start form. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
@@ -272,7 +274,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-222 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+224 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -290,7 +292,7 @@ geometry for god-mode shocks, request body
 validation, bind failures, predator-morph genes and a staged predator kill, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
-sampling and history-ring
+sampling, loaded-history chart copy and history-ring
 capping, map species dots, stack badges and the map legend, the closest-lineage line,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form

@@ -353,6 +353,34 @@ class PhylogenyTests(unittest.TestCase):
 
 
 class TimeSeriesTests(unittest.TestCase):
+    def test_a_loaded_single_point_names_the_tick(self):
+        history = [{
+            "tick": 500,
+            "population": 108,
+            "species_alive": 3,
+            "traits": {"diet": 0.2, "size": 0.5, "speed": 0.1,
+                       "metabolism": 0.6, "thermophily": 0.4},
+        }]
+        population = build_population_svg(history)
+        traits = build_traits_svg(history)
+        self.assertIn("history starts at tick 500", population)
+        self.assertIn("history starts at tick 500", traits)
+        self.assertNotIn("Step the world to watch", population)
+        self.assertNotIn("Step the world to watch", traits)
+
+    def test_a_fresh_single_point_keeps_the_prompt(self):
+        history = [{
+            "tick": 0,
+            "population": 60,
+            "species_alive": 1,
+            "traits": {"diet": 0.2, "size": 0.5, "speed": 0.1,
+                       "metabolism": 0.6, "thermophily": 0.4},
+        }]
+        self.assertIn("Step the world to watch population trends unfold",
+                      build_population_svg(history))
+        self.assertIn("Step the world to watch trait evolution unfold",
+                      build_traits_svg(history))
+
     def test_population_svg_renders_polylines(self):
         history = [
             {"tick": 0, "population": 30, "species_alive": 1, "traits": {"diet": 0.2, "size": 0.3}},

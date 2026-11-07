@@ -597,3 +597,38 @@ asserts the notice/payload names seed 9, 20x12 and tick 15. Suite: 221 -> 222, a
 - `python -m unittest discover` -> `Ran 222 tests ... OK`
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle15.py <before-worktree/main> 8816-8819 ...` -> download/open notices above.
+
+## Cycle 16 - 2026-11-08 - Loaded-save charts name their history start
+
+**Area**: UI readability / progression and saves.
+
+**Defect**: Opening the seed-7 tick-500 save left one history point at tick 500, but both charts
+still rendered the fresh-world prompt `Step the world to watch population trends unfold` (and
+the trait equivalent). The loaded screenshot showed a tick-500 world being told to start
+watching trends, as if it had never run.
+
+**Fix**: Added `_history_note(history, fresh, loaded)` and used it in both chart builders. A
+single point with tick > 0 now reads `history starts at tick N; step the world to record
+population trends` (or trait trends); a tick-0 world keeps the original prompt. SVG geometry,
+history data and the save format are unchanged. ADR-035.
+
+**Evidence (same downloaded save, fresh session, 1440x900)**:
+`cycle16-history-before-2026-11-08.png` (old prompt at tick 500) and
+`cycle16-history-after-2026-11-08.png` (`history starts at tick 500; step the world to record
+population trends`).
+
+**Played run**: Playwright/Edge downloaded the seed-7 tick-500 save (78,019 bytes, 36x18,
+population 108), opened it in a fresh seed-3 tick-0/60 session, and waited for the notice. The
+reopened state reported tick 500, population 108 and 36x18; the chart named tick 500; zero
+console errors.
+
+**Tests**: `test_a_loaded_single_point_names_the_tick` and
+`test_a_fresh_single_point_keeps_the_prompt`. Suite: 222 -> 224, all pass.
+
+**Gates**: `python -m unittest discover` -> 224 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 224 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle15.py <before-worktree/main> 8820-8823 ...` -> loaded-history pair above.
