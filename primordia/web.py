@@ -386,6 +386,8 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
       <output id="speed-value" for="speed">8&times;</output>
     </label>
     <span id="status" class="status" data-state="paused">paused</span>
+    <button type="button" id="sound-toggle" class="ghost" aria-pressed="false"
+            title="toggle audio cues">Sound off</button>
     <a class="button ghost" href="/save">save</a>
   </div>
 </header>

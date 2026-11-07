@@ -12,12 +12,26 @@
   const speedValue = document.getElementById("speed-value");
   const dialog = document.getElementById("new-world-dialog");
   const toast = document.getElementById("toast");
+  const soundButton = document.getElementById("sound-toggle");
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
   let timer = null;
   let busy = false;
   let toastTimer = null;
+  let soundOn = false;
+  let audioContext = null;
+
+  const CUES = {
+    toggle: [{ freq: 587.33, ms: 60 }],
+    play: [{ freq: 523.25, ms: 70 }, { freq: 783.99, ms: 90 }],
+    pause: [{ freq: 392.0, ms: 80 }],
+    step: [{ freq: 659.25, ms: 35 }],
+    shock: [{ freq: 196.0, ms: 160, type: "sawtooth" }, { freq: 98.0, ms: 220 }],
+    error: [{ freq: 146.83, ms: 180, type: "square" }],
+    speciation: [{ freq: 880.0, ms: 90 }, { freq: 1174.66, ms: 140 }],
+    extinction: [{ freq: 220.0, ms: 160 }, { freq: 164.81, ms: 220 }],
+  };
 
   function showToast(message, isError = false) {
     if (!toast || !message) {
@@ -28,6 +42,71 @@
     toast.classList.add("show");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove("show"), 4500);
+  }
+
+  function ensureAudio() {
+    if (audioContext) {
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) {
+      return null;
+    }
+    audioContext = new Context();
+    return audioContext;
+  }
+
+  function cue(kind) {
+    if (!soundOn) {
+      return;
+    }
+    const tones = CUES[kind];
+    const context = ensureAudio();
+    if (!context || !tones) {
+      return;
+    }
+    let at = context.currentTime + 0.01;
+    for (const tone of tones) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const end = at + tone.ms / 1000;
+      oscillator.type = tone.type || "sine";
+      oscillator.frequency.setValueAtTime(tone.freq, at);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.06, at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(at);
+      oscillator.stop(end + 0.02);
+      at = end;
+    }
+  }
+
+  function describeSound() {
+    if (!soundButton) {
+      return;
+    }
+    soundButton.textContent = soundOn ? "Sound on" : "Sound off";
+    soundButton.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+
+  function setSound(value) {
+    soundOn = Boolean(value);
+    describeSound();
+    if (soundOn) {
+      cue("toggle");
+    }
+  }
+
+  function eventCounters() {
+    const values = live ? live.querySelectorAll(".meter .stat .value") : [];
+    return {
+      speciations: Number(values[3] ? values[3].textContent : 0),
+      extinctions: Number(values[4] ? values[4].textContent : 0),
+    };
   }
 
   function ticksPerPulse() {
@@ -84,7 +163,14 @@
         }
         throw new Error(message);
       }
+      const before = eventCounters();
       live.innerHTML = await response.text();
+      const after = eventCounters();
+      if (after.speciations > before.speciations) {
+        cue("speciation");
+      } else if (after.extinctions > before.extinctions) {
+        cue("extinction");
+      }
       return true;
     } catch (error) {
       showToast(error.message || "the observatory did not answer", true);
@@ -157,12 +243,14 @@
         body: formBody(form),
         headers: { "X-Primordia-UI": "1" },
       });
+      cue("shock");
       const notice = (data && data.notice) || "";
       await load(0, notice);
       if (notice) {
         showToast(notice);
       }
     } catch (error) {
+      cue("error");
       showToast(error.message || "the intervention was refused", true);
     } finally {
       if (submit) {
@@ -201,6 +289,11 @@
     }
     if (target.id === "play-toggle") {
       setPlaying(!playing);
+      cue(playing ? "play" : "pause");
+      return;
+    }
+    if (target.id === "sound-toggle") {
+      setSound(!soundOn);
       return;
     }
     if (target.id === "new-world-button") {
@@ -214,6 +307,7 @@
     const step = target.getAttribute("data-step");
     if (step) {
       setPlaying(false);
+      cue("step");
       load(Number(step));
     }
   });
@@ -247,13 +341,18 @@
     if (event.code === "Space") {
       event.preventDefault();
       setPlaying(!playing);
+      cue(playing ? "play" : "pause");
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
       setPlaying(false);
+      cue("step");
       load(1);
     } else if (event.key.toLowerCase() === "n") {
       event.preventDefault();
       openStartDialog();
+    } else if (event.key.toLowerCase() === "s") {
+      event.preventDefault();
+      setSound(!soundOn);
     }
   });
 
@@ -278,6 +377,7 @@
     });
   }
 
+  describeSound();
   if (document.body.dataset.autoplay === "1") {
     setPlaying(true);
   } else {

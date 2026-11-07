@@ -163,10 +163,19 @@ class DashboardTests(unittest.TestCase):
         engine = small_engine()
         page = render_dashboard(engine)
         for token in ('id="play-toggle"', 'id="new-world-button"', 'id="new-world-form"',
-                      'id="speed"', 'data-step="1"', "/static/app.js", "/static/app.css"):
+                      'id="speed"', 'id="sound-toggle"', 'Sound off',
+                      'data-step="1"', "/static/app.js", "/static/app.css"):
             self.assertIn(token, page)
         self.assertIn('data-autoplay="0"', page)
         self.assertIn('data-autoplay="1"', render_dashboard(engine, autoplay=True))
+
+
+class AudioCueTests(unittest.TestCase):
+    def test_the_ui_has_an_opt_in_audio_cue_layer(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("sound-toggle", "AudioContext", "createOscillator",
+                      "cue(\"shock\")", "speciation", "extinction"):
+            self.assertIn(token, source)
 
 
 class UiFormTests(unittest.TestCase):

@@ -177,3 +177,44 @@ width 24, height 12, population 30, 1 species and autoplay at tick 4. Screenshot
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_god.py 8777/8778 ...` -> before/after panel captures and label report.
 - `python play_cycle4.py` -> meteor + new-world played-run outcome above.
+
+## Cycle 5 - 2026-11-07 - Opt-in audio cues
+
+**Area**: Audio cues.
+
+**Defect**: The observatory was silent. A play/pause, a step, a god-mode shock and a speciation
+or extinction had no feedback beyond the page text, so an operator watching the charts could
+miss the exact moment something happened. There was no audio code or toggle anywhere in the
+project.
+
+**Fix**: Added a top-bar **Sound off/on** button (default off) and a small synthesized WebAudio
+layer in `app.js`: toggle, play, pause, step, shock, error, speciation and extinction cues, each
+a short low-gain oscillator envelope. The AudioContext is created only after the toggle click;
+live fragment loads compare the speciation/extinction counters and cue the first change; `s`
+toggles sound. No assets, routes, payload keys, save format or determinism changed. ADR-024.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: control-bar pair
+`cycle5-sound-before-2026-11-07.png` (no sound control) and
+`cycle5-sound-after-2026-11-07.png` (`Sound off` between status and save).
+
+**Played run**: Playwright (Edge, 1440x900) instrumented `AudioContext.prototype.createOscillator`.
+With sound off: 0 oscillators. After clicking **Sound on**: 1; after 1.5 s of play: 3; after
+**+100** (paused first): 5; after **meteor**: 7. The world moved tick 500 -> 612 and population
+108 -> 129; the meteor toast read `meteor: radius 2 at (18, 9) (11 tiles, 1 creatures)`; zero
+console errors. Screenshot: `assets/screenshots/cycle5-sound-played-2026-11-07.png`.
+
+**Tests**: `test_the_ui_has_an_opt_in_audio_cue_layer` added and the dashboard token test now
+requires `id="sound-toggle"` and `Sound off`. Suite: 195 -> 196, all pass.
+
+**Gates**: `python -m unittest discover` -> 196 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Found in passing (next candidate)**: a `+N` step clicked while a `/live` fetch is in flight is
+silently dropped (`load()` returns early on `busy`); the played run hit this once and paused
+before stepping to work around it. Not fixed in this cycle.
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 196 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_topbar.py 8783/8784 ...` -> before/after control-bar captures.
+- `python play_cycle5.py` -> oscillator counts and played-run outcome above.

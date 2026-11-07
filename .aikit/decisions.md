@@ -464,6 +464,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   entered values; the played run reports `meteor: radius 2 at (18, 9) (11 tiles, 0 creatures)`
   and starts the submitted 24x12 world with 30 founders. 1 new test.
 
+### ADR-024: Opt-in synthesized audio cues for controls and ecological events
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: The observatory was completely silent, so a play/pause, a step, a shock and a
+  speciation or extinction were easy to miss while watching the tables and charts. Shipping
+  audio files would add binary assets and package-data plumbing for a feature that can be
+  synthesized.
+- **Decision**: Add a `#sound-toggle` button to the top bar, default **Sound off**, and a small
+  WebAudio cue layer in `app.js`: short low-gain oscillator tones for toggling, play/pause,
+  steps, a successful shock, a refused shock, speciation and extinction. The AudioContext is
+  created only after the toggle click (a user gesture), every cue is guarded by the toggle, and
+  live fragment loads compare the speciation/extinction counters to cue the first change. The
+  `s` key toggles sound. No routes, payloads, save format, assets or determinism change.
+- **Consequences**: Version 1.2.5. The feature is session-only and off by default, so it cannot
+  surprise a silent observer. 1 new static-source test plus the existing dashboard tokens cover
+  the toggle and cue layer; the played run counts 0 oscillators while off and 7 after
+  toggle/play/step/shock with zero console errors.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

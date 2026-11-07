@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `61`
+- **Total Classes**: `62`
 - **Total Top-Level Functions**: `95`
-- **Total Class Methods**: `268`
-- **Total Source Lines**: `5136`
+- **Total Class Methods**: `269`
+- **Total Source Lines**: `5147`
 
 ---
 
@@ -229,7 +229,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `941` lines (`43292` bytes)
+**Size**: `943` lines (`43428` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -561,7 +561,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `765` lines (`33751` bytes)
+**Size**: `774` lines (`34159` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -580,6 +580,8 @@
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
+- `class AudioCueTests`
+  - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
 - `class UiFormTests`
   - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
 - `class GodModeLabelTests`

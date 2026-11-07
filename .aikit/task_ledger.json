@@ -1,51 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-4-god-labels",
+    "task_id": "task-primordia-cycle-5-audio",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794081562.5746846,
+    "updated_at": 1794082342.2254677,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794081563.4102302
+    "completed_at": 1794082342.8306816
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[2/4] Wave 0 survey oldest 10 (scaffold through save crash-window): genome/engine/species/save/web core surveyed; candidate spawn-ancestor and post-action death noted",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793723339.6391098,
-      "timestamp_str": "2026-11-03 19:28:59",
-      "agent": "kilo:audit",
-      "continued_from": "unidentified"
-    },
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/4] Wave 10 verify commits 10-19 (disc through snapshot integrity): disc Euclidean verified, neighbour-hash live verified, folder/quarantine refusals verified; spawn ancestor=0 reproduced, hunter lingering reproduced; others dropped as unverifiable",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793723346.3257508,
-      "timestamp_str": "2026-11-03 19:29:06",
-      "agent": "kilo:audit"
-    },
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 3",
-      "phase_num": 3,
-      "description": "[3/4] Wave 20 analyze commits 20-29 (full-state hash through audit-v4 close): blocked-step on-axis verified, energy-type and threshold-carry verified, shock-input and snapshot-date refusals verified; two findings confirmed in-scope, no save-schema change needed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793723350.5781755,
-      "timestamp_str": "2026-11-03 19:29:10",
-      "agent": "kilo:audit"
-    },
     {
       "task_id": "task-primordia-audit-waves",
       "phase": "phase 4",
@@ -255,6 +221,45 @@
       "status": "completed",
       "timestamp": 1794081563.4102342,
       "timestamp_str": "2026-11-07 22:59:23",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-5-audio",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: opt-in audio cues. The observatory is silent; add a Sound off/on toggle, synthesized WebAudio cues for play/pause, steps, shocks, speciation and extinction, test the toggle and cue layer, capture the topbar pair, and prove oscillators are scheduled in a played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794081688.0515463,
+      "timestamp_str": "2026-11-07 23:01:28",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The observatory is a watch-only simulation whose key moments (a shock, a speciation, an extinction) are easy to miss; a short opt-in cue gives immediate feedback without adding assets or dependencies.",
+        "benefits": "Players hear the result of a control or a notable ecological event, the toggle is explicit and defaults off, and no runtime dependency or network request is added.",
+        "risks": "contract: all routes, payloads, save format and determinism unchanged; dependency: browser WebAudio only, no assets; concurrency: cues are fire-and-forget oscillators; state: sound preference is session-only and defaults off.",
+        "mitigation": "Create the AudioContext only after the toggle click, keep gain low and cues short, guard every cue behind the toggle, and verify oscillator scheduling in a real browser run."
+      },
+      "plan_digest": "55cf1f528f5944398468f61dc9485271e18057a6b7c9ab5887b0343cc7210551"
+    },
+    {
+      "task_id": "task-primordia-cycle-5-audio",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 5 done: opt-in Sound on/off with synthesized cues for play/pause, steps, shocks, speciation/extinction; 1 new test, suite 196 OK; topbar before/after pair; played run 0 oscillators off -> 7 after toggle/play/step/shock, tick 500->612, pop 108->129, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794082342.2254677,
+      "timestamp_str": "2026-11-07 23:12:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-5-audio",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-5-audio' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794082342.830684,
+      "timestamp_str": "2026-11-07 23:12:22",
       "agent": "opencode:game-improve"
     }
   ]
