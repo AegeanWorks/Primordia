@@ -666,6 +666,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   that history starts at tick 500, while a fresh tick-0 world keeps the old prompt. 2 new tests
   (222 to 224) cover the loaded and fresh single-point cases.
 
+### ADR-036: Single-point chart notes sit beside the data markers
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Both single-point chart branches placed the empty-history note and the population,
+  species or trait markers at the same `x0 + pw/2` column. Once the loaded-history copy grew to
+  `history starts at tick 500; step the world to record population trends`, it crossed the
+  species dot, as visible in the Cycle 16 loaded-save screenshot.
+- **Decision**: In both chart builders, left-align the single-point note at `x0 + 10` and place
+  the single-point markers at `x0 + pw * 0.92`. The note and markers no longer share a column;
+  the fresh-world prompt and loaded-history copy keep their existing wording, and the SVG
+  geometry/data are otherwise unchanged.
+- **Consequences**: Version 1.2.17. The loaded save at tick 500 now shows the caption on the
+  left and the population/species dots at the right edge with no crossing; the trait chart uses
+  the same layout. 1 new test (224 to 225) asserts the note is start-anchored and the markers
+  no longer use `cx="340.0"`.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

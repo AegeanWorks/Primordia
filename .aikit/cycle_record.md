@@ -632,3 +632,35 @@ console errors.
 - `python -m unittest discover` -> `Ran 224 tests ... OK`
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle15.py <before-worktree/main> 8820-8823 ...` -> loaded-history pair above.
+
+## Cycle 17 - 2026-11-08 - Single-point chart note clear of the markers
+
+**Area**: UI readability / graphics.
+
+**Defect**: Both single-point chart branches placed the empty-history note and the data markers
+at the same `x0 + pw/2` column. The loaded-history copy
+`history starts at tick 500; step the world to record population trends` crossed the species
+dot, visible in `cycle16-history-after-2026-11-08.png`.
+
+**Fix**: Left-align the single-point note at `x0 + 10` and place the single-point markers at
+`x0 + pw * 0.92` in both chart builders. The wording, SVG geometry/data and save format are
+otherwise unchanged. ADR-036.
+
+**Evidence (same downloaded save, fresh session, 1440x900)**:
+`cycle17-note-before-2026-11-08.png` (note centered over the cyan species dot) and
+`cycle17-note-after-2026-11-08.png` (note left, population/species dots at the right edge).
+
+**Played run**: Playwright/Edge downloaded the seed-7 tick-500 save, opened it in a fresh
+seed-3 tick-0/60 session, and waited for the notice. The reopened state stayed tick 500,
+population 108, 36x18; the chart caption and markers were separated; zero console errors.
+
+**Tests**: `test_a_single_point_note_does_not_share_the_dot_column` asserts the note is
+start-anchored and the markers use the new column. Suite: 224 -> 225, all pass.
+
+**Gates**: `python -m unittest discover` -> 225 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 225 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle15.py <before-worktree/main> 8824-8827 ...` -> note-separation pair above.

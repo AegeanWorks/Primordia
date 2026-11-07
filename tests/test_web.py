@@ -368,6 +368,20 @@ class TimeSeriesTests(unittest.TestCase):
         self.assertNotIn("Step the world to watch", population)
         self.assertNotIn("Step the world to watch", traits)
 
+    def test_a_single_point_note_does_not_share_the_dot_column(self):
+        history = [{
+            "tick": 500,
+            "population": 108,
+            "species_alive": 3,
+            "traits": {"diet": 0.2, "size": 0.5, "speed": 0.1,
+                       "metabolism": 0.6, "thermophily": 0.4},
+        }]
+        for svg in (build_population_svg(history), build_traits_svg(history)):
+            self.assertIn("history starts at tick 500", svg)
+            self.assertIn('text-anchor="start">history starts at tick 500', svg)
+            self.assertNotIn('cx="340.0"', svg)
+            self.assertIn('cx="583.6"', svg)
+
     def test_a_fresh_single_point_keeps_the_prompt(self):
         history = [{
             "tick": 0,

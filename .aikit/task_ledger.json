@@ -1,48 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-16-history-copy",
+    "task_id": "task-primordia-cycle-17-chart-note",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794089943.8395236,
+    "updated_at": 1794090574.9971247,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794089944.1379592
+    "completed_at": 1794090575.9030273
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-10-load-robustness",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-10-load-robustness' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794086195.3268375,
-      "timestamp_str": "2026-11-08 00:16:35",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-11-layout",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 11 done: map+trends moved into a main column; trends top 754->517, visible 146->383 at 1440x900, no 390px overflow; 1 structural test, suite 215 OK; before/after viewport pair + played run tick 500->612, 7 polylines, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794086823.251902,
-      "timestamp_str": "2026-11-08 00:27:03",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-11-layout",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-11-layout' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794086823.877659,
-      "timestamp_str": "2026-11-08 00:27:03",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-11-layout",
       "phase": "in_progress",
@@ -264,6 +233,45 @@
       "status": "completed",
       "timestamp": 1794089944.137962,
       "timestamp_str": "2026-11-08 01:19:04",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-17-chart-note",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: single-point chart note overlap. Both chart builders put the empty-history note and the single-point dots at x0+pw/2, so the loaded-history copy crosses the species dot; move the note to the left edge and the dots to the right, test the positions, capture the same-save pair and play the open flow.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794090078.2678595,
+      "timestamp_str": "2026-11-08 01:21:18",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The loaded-save chart note is long enough to cross the species marker, making the message and the data point harder to read; the overlap is visible at tick 500 in cycle16-history-after.",
+        "benefits": "The note reads as a caption with clear space, the single-point markers stay visible on the right, and both fresh/loaded single-point charts share the layout.",
+        "risks": "contract: chart SVG geometry/data unchanged apart from x positions; dependency: none; concurrency: rendering only; state: copy and layout only.",
+        "mitigation": "Use a left-aligned note at x0+10 and center the dots at x0+pw*0.92, assert the old center column is gone, and compare the loaded screenshot pair."
+      },
+      "plan_digest": "7fc1a25b159ce34cb2ca91477f93c84442fc2af2c13f776de0b1cb38ba395db4"
+    },
+    {
+      "task_id": "task-primordia-cycle-17-chart-note",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 17 done: single-point note left at x0+10 and markers at x0+pw*0.92 in both charts; 1 new test, suite 225 OK; same-save pair shows the note/dot crossing -> separated; played open tick 500/108/36x18, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794090574.9971247,
+      "timestamp_str": "2026-11-08 01:29:34",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-17-chart-note",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-17-chart-note' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794090575.9030292,
+      "timestamp_str": "2026-11-08 01:29:35",
       "agent": "opencode:game-improve"
     }
   ]

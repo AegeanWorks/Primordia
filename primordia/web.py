@@ -198,10 +198,12 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
 
     if len(history) == 1:
         pt = history[0]
+        note_x = x0 + 10
+        dot_x = x0 + pw * 0.92
         elements = [
-            f'<circle cx="{x0 + pw/2:.1f}" cy="{y_pop(pt["population"]):.1f}" r="5" fill="#48bb78"/>',
-            f'<circle cx="{x0 + pw/2:.1f}" cy="{y_sp(pt["species_alive"]):.1f}" r="5" fill="#38b2ac"/>',
-            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">{_history_note(history, "Step the world to watch population trends unfold", "step the world to record population trends")}</text>',
+            f'<circle cx="{dot_x:.1f}" cy="{y_pop(pt["population"]):.1f}" r="5" fill="#48bb78"/>',
+            f'<circle cx="{dot_x:.1f}" cy="{y_sp(pt["species_alive"]):.1f}" r="5" fill="#38b2ac"/>',
+            f'<text x="{note_x:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="start">{_history_note(history, "Step the world to watch population trends unfold", "step the world to record population trends")}</text>',
         ]
     else:
         pop_pts = " ".join(f"{x_pos(p['tick']):.1f},{y_pop(p['population']):.1f}" for p in history)
@@ -270,12 +272,14 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     elements = []
     if len(history) == 1:
         pt = history[0]
+        note_x = x0 + 10
+        dot_x = x0 + pw * 0.92
         elements.append(
-            f'<text x="{x0 + pw/2:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">{_history_note(history, "Step the world to watch trait evolution unfold", "step the world to record trait trends")}</text>'
+            f'<text x="{note_x:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="start">{_history_note(history, "Step the world to watch trait evolution unfold", "step the world to record trait trends")}</text>'
         )
         for trait, color in trait_colors.items():
             val = pt["traits"].get(trait, 0.5)
-            elements.append(f'<circle cx="{x0 + pw/2:.1f}" cy="{y_pos(val):.1f}" r="4" fill="{color}"/>')
+            elements.append(f'<circle cx="{dot_x:.1f}" cy="{y_pos(val):.1f}" r="4" fill="{color}"/>')
     else:
         for trait, color in trait_colors.items():
             pts = " ".join(f"{x_pos(p['tick']):.1f},{y_pos(p['traits'].get(trait, 0.5)):.1f}" for p in history)
