@@ -524,3 +524,43 @@ console errors. Screenshot: `assets/screenshots/cycle13-closest-played-2026-11-0
 - `python capture_layout.py 8811/8812 ...` -> before/after viewport captures; trends top
   543 -> 567, 333 px still visible.
 - `python play_cycle13.py` -> played-run outcome above.
+
+## Cycle 14 - 2026-11-08 - Cull share bound matches the server
+
+**Area**: UI controls / form validation.
+
+**Defect**: The cull form rendered `share` with `min="0"`, while `shocks._check_share` refuses
+zero. Submitting 0 from the browser produced a server 400 with the toast
+`share must be greater than 0 and at most 1`; the ice-age and radiation fields already used
+0.05, so the cull field was the odd one out.
+
+**Fix**: Set the cull minimum to 0.05 and add an `input:invalid` rule (red border, dark-red
+background) in `app.css` and the inline fallback style, so an out-of-range number is visibly
+marked and the browser blocks submission with its native validation message. The server check
+remains the authoritative boundary. ADR-033.
+
+**Evidence (same seed 7/tick 500, 1440x900, same zero-share action)**:
+- `cycle14-cull-before-2026-11-08.png` — normal field, server error toast.
+- `cycle14-cull-after-2026-11-08.png` — red field, native validation popup, no toast/request.
+- Valid follow-up: `cycle14-cull-after-valid-2026-11-08.png` — `cull: share 0.25 (0 tiles,
+  27 creatures)`, population 108 -> 81.
+
+**Played run**: Playwright/Edge opened seed-7/tick-500 and filled the cull share with 0.
+Before: `rangeUnderflow=false`, border `rgb(42, 58, 74)`, toast `share must be greater than 0 and
+at most 1`, console 400, world unchanged. After: `rangeUnderflow=true`, native message
+`Value must be greater than or equal to 0.05` (localized), border `rgb(155, 44, 44)`, no toast,
+no request, world unchanged; setting 0.25 then culled 27 creatures with zero console errors.
+
+**Tests**: `test_every_share_field_excludes_zero`,
+`test_invalid_form_fields_are_visibly_marked`,
+`test_a_zero_cull_share_is_refused_by_the_server`, plus a zero-share case in the shock
+validation test. Suite: 218 -> 221, all pass.
+
+**Gates**: `python -m unittest discover` -> 221 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 221 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle14.py <before-worktree/main> 8814/8815 ...` -> zero-share and valid-cull
+  outcomes above.

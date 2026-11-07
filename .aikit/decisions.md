@@ -618,6 +618,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   The line adds 24 px, leaving the trends panel at y=567 with 333 px still in a 1440x900
   viewport. 2 new tests (216 to 218) cover the populated line and the zero-threshold fallback.
 
+### ADR-033: The cull share excludes zero and invalid fields are visibly marked
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The cull form accepted `share=0` (`min="0"`), but `shocks._check_share` requires
+  `0 < share <= 1`, so a browser submit reached the server and returned 400 `share must be
+  greater than 0 and at most 1`. The ice-age and radiation fields already used `min="0.05"`;
+  the cull field was the odd one out, and no input showed an invalid state before submission.
+- **Decision**: Set the cull minimum to 0.05 and add an `input:invalid` rule (red border,
+  dark-red background) in both the static stylesheet and the inline fallback style, so an
+  out-of-range number is visibly marked and the browser blocks submission with its native
+  validation message. The server check stays as the authoritative boundary. Tests assert every
+  rendered `share` field has a positive minimum, the invalid styling exists, and a zero-share
+  HTTP post is still refused.
+- **Consequences**: Version 1.2.14. Before: a zero share submitted and produced a 400 toast plus
+  a console 400. After: `rangeUnderflow` is true, the native message asks for at least 0.05, the
+  border is `rgb(155, 44, 44)`, no request leaves the page, and the world stays at tick 500/108.
+  A valid 0.25 cull still runs (27 creatures, population 108 to 81). 3 new tests (218 to 221).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

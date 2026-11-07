@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-13-closest",
+    "task_id": "task-primordia-cycle-14-cull-bound",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794087866.8435595,
+    "updated_at": 1794088609.5354283,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794087867.6107812
+    "completed_at": 1794088610.758539
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-7-open-save",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-7-open-save' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794084040.3466134,
-      "timestamp_str": "2026-11-07 23:40:40",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-8-predators",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: introduce-predators shock. Core 3000-tick runs have 0-1.5% carnivores, so the hunt mechanic is nearly invisible; add a seventh shock that releases hunter-morph near-clones, test morph genes/refusals/hunts and the web route, capture the seven-form panel pair, and play a predator run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794084224.6476574,
-      "timestamp_str": "2026-11-07 23:43:44",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Predation now pursues and strikes spatially, but evolution almost never reaches the hunt thresholds (founder diet stays low), so an operator may never see a hunt in a normal run. A directed predator introduction makes the existing combat mechanic playable.",
-        "benefits": "One click injects a viable hunter morph, the species table shows carnivores immediately, and players can watch pursuit, strikes and carcasses without waiting thousands of ticks.",
-        "risks": "contract: seven shocks replace six in docs, while existing shock behavior, save format and determinism are unchanged; dependency: stdlib; concurrency: the shock runs under the existing server lock; state: spawns reuse engine.spawn and the fossil record.",
-        "mitigation": "Build the morph from the ancestral genome with bounded jitter, validate count/land/lineage before spawning, reuse the existing shock report and form patterns, and test genes, refusals, a staged kill and the HTTP route."
-      },
-      "plan_digest": "712ee3483e48d1dbcc7148f5218c9fb50f4de296ab746fd6ea2d1ba0498014c1"
-    },
-    {
-      "task_id": "task-primordia-cycle-8-predators",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 8 done: seventh shock releases hunter-morph near-clones (diet/aggression/size 0.85) via engine.spawn; 5 failing-first tests added, suite 209 OK; seven-form panel pair; played run 0->10 carnivores, new 0H/10C lineage, tick 500->524, 10 survivors, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794084837.7365468,
-      "timestamp_str": "2026-11-07 23:53:57",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-8-predators",
       "phase": "completed",
@@ -264,6 +225,45 @@
       "status": "completed",
       "timestamp": 1794087867.6107838,
       "timestamp_str": "2026-11-08 00:44:27",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-14-cull-bound",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: cull share bound. The cull form allows share=0 while shocks._check_share refuses zero, so a browser submit reaches a 400; set the cull minimum to 0.05, mark invalid inputs visibly, add a form-bound test plus the server zero-share contract, capture the zero-share before/after form state and play a valid cull.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794088053.4027333,
+      "timestamp_str": "2026-11-08 00:47:33",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The form offers a value the server rejects: a player can type 0, press cull, and get a server error instead of browser-side guidance. The ice-age and radiation fields already use min 0.05, so the cull field is the odd one out.",
+        "benefits": "The browser blocks zero before any request, the invalid field is visibly marked, and all three share fields share the same valid range; a valid cull still works.",
+        "risks": "contract: server validation and routes unchanged; dependency: none; concurrency: none; state: HTML min and one CSS rule only.",
+        "mitigation": "Set the cull min to 0.05, add input:invalid styling, assert every rendered share field excludes zero, keep the server zero-share refusal test, and prove the block and a valid cull in a real browser."
+      },
+      "plan_digest": "2bff1c3dfcd313e15608bcea8ab4c3e215eed6a490e9afe3b5e83fc75d548f1c"
+    },
+    {
+      "task_id": "task-primordia-cycle-14-cull-bound",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 14 done: cull share min 0.05 + input:invalid red styling; 3 new tests (all share fields >0, invalid styling present, server zero-share refusal), suite 221 OK; zero-share before/after pair (normal + 400 toast -> red field + native validation, no request); valid 0.25 cull 108->81; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794088609.5354283,
+      "timestamp_str": "2026-11-08 00:56:49",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-14-cull-bound",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-14-cull-bound' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794088610.7585418,
+      "timestamp_str": "2026-11-08 00:56:50",
       "agent": "opencode:game-improve"
     }
   ]

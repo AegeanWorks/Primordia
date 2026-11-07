@@ -72,6 +72,7 @@ form { margin: 4px 0 10px; }
 input, button { background: #121a23; color: #d7e0ea; border: 1px solid #2a3a4a;
                 border-radius: 4px; padding: 3px 6px; font: inherit; }
 input { width: 64px; }
+input:invalid { border-color: #9b2c2c; background: #2a1618; }
 button { cursor: pointer; }
 button:hover { background: #1d2a38; }
 ol { padding-left: 20px; margin: 4px 0; }
@@ -630,7 +631,7 @@ def _god_forms(cx: int, cy: int, width: int, height: int) -> str:
     return f"""<h2>God mode</h2>
 <form method="post" action="/god/meteor">{spot}{_number_field("radius", 2, 1, radius_max)}<button>meteor</button></form>
 <form method="post" action="/god/bloom">{spot}{_number_field("radius", 1, 1, radius_max)}<button>bloom</button></form>
-<form method="post" action="/god/cull">{_number_field("share", "0.25", 0, 1, "0.05")}<button>cull the weakest</button></form>
+<form method="post" action="/god/cull">{_number_field("share", "0.25", "0.05", 1, "0.05")}<button>cull the weakest</button></form>
 <form method="post" action="/god/introduce">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce near-clones</button></form>
 <form method="post" action="/god/predators">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce predators</button></form>
 <form method="post" action="/god/ice_age">{_number_field("share", "0.5", "0.05", 1, "0.05")}<button>ice age</button></form>

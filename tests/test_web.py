@@ -1,6 +1,7 @@
 """Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server."""
 
 import json
+import re
 import socket
 import threading
 import unittest
@@ -234,6 +235,21 @@ class UiFormTests(unittest.TestCase):
         self.assertIn("new URLSearchParams(new FormData(form))", source)
         self.assertNotIn("body: new FormData(form)", source)
         self.assertEqual(source.count("body: formBody(form)"), 2)
+
+
+class GodModeBoundTests(unittest.TestCase):
+    def test_every_share_field_excludes_zero(self):
+        page = render_dashboard(small_engine())
+        mins = re.findall(
+            r'<label>share <input name="share" type="number" value="[^"]+" min="([^"]+)"',
+            page)
+        self.assertEqual(len(mins), 3)
+        for minimum in mins:
+            self.assertGreater(float(minimum), 0.0)
+
+    def test_invalid_form_fields_are_visibly_marked(self):
+        css = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn("input:invalid", css)
 
 
 class GodModeLabelTests(unittest.TestCase):
@@ -520,6 +536,8 @@ class ValidationTests(unittest.TestCase):
             shocks.meteor(engine, 0, 0, radius=0)
         with self.assertRaises(ValueError):
             shocks.bloom(engine, -1, 0, radius=1)
+        with self.assertRaises(ValueError):
+            shocks.cull(engine, 0.0)
         with self.assertRaises(ValueError):
             shocks.cull(engine, 1.5)
         with self.assertRaises(ValueError):
@@ -955,3 +973,15 @@ class JsonShockTests(ObservatoryServerCase):
         self.assertEqual(payload["action"], "predators")
         after = sum(row["carnivores"] for row in state_payload(self.engine)["species"])
         self.assertGreaterEqual(after, before + 5)
+
+    def test_a_zero_cull_share_is_refused_by_the_server(self):
+        request = urllib.request.Request(
+            self.base + "/god/cull",
+            data=urllib.parse.urlencode({"share": "0"}).encode("utf-8"),
+            headers={"X-Primordia-UI": "1"})
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            urllib.request.urlopen(request, timeout=5)
+        self.assertEqual(caught.exception.code, 400)
+        body = json.loads(caught.exception.read().decode("utf-8"))
+        caught.exception.close()
+        self.assertIn("greater than 0", body["why"])

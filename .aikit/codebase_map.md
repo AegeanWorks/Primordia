@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `68`
+- **Total Classes**: `69`
 - **Total Top-Level Functions**: `100`
-- **Total Class Methods**: `293`
-- **Total Source Lines**: `5519`
+- **Total Class Methods**: `296`
+- **Total Source Lines**: `5550`
 
 ---
 
@@ -231,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1024` lines (`47480` bytes)
+**Size**: `1025` lines (`47547` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -571,7 +571,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `957` lines (`42712` bytes)
+**Size**: `987` lines (`43964` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -598,6 +598,9 @@
   - Method `.test_the_ui_queues_steps_requested_during_a_load()`
 - `class UiFormTests`
   - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
+- `class GodModeBoundTests`
+  - Method `.test_every_share_field_excludes_zero()`
+  - Method `.test_invalid_form_fields_are_visibly_marked()`
 - `class GodModeLabelTests`
   - Method `.test_every_god_input_has_a_visible_label()`
 - `class ClosestLineageTests`
@@ -687,6 +690,7 @@
   - Method `.test_a_ui_shock_returns_a_json_notice_and_mutates_the_world()`
   - Method `.test_a_refused_ui_shock_is_json_with_a_reason()`
   - Method `.test_the_predator_shock_route_adds_carnivores()`
+  - Method `.test_a_zero_cull_share_is_refused_by_the_server()`
 
 **Functions:**
 - `def small_engine(seed, founders, **overrides)`
