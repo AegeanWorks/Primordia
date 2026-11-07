@@ -453,3 +453,37 @@ sit inside the main column before the side column. Suite: 214 -> 215, all pass.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_layout.py 8804/8805 ...` -> before/after viewport captures and measurements.
 - `python play_cycle11.py` -> played-run outcome above.
+
+## Cycle 12 - 2026-11-08 - Explain the map with a legend
+
+**Area**: UI readability / map graphics.
+
+**Defect**: The map encodes food as a green gradient, water as dark blue and creatures as
+lineage-coloured dots, but the page never explained the encoding; the only key was in the
+README. A first-time viewer had to infer what the colours meant.
+
+**Fix**: Added a legend under the map inside the map panel: a green gradient for food, a
+dark-blue swatch for water, a round lineage dot, and a hint that hovering a tile shows its stock
+and species mix. The species table and map keep the shared `lineage_hue` colours; one CSS block
+sizes the legend. ADR-031.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: map-panel pair
+`cycle12-legend-before-2026-11-08.png` (no legend) and
+`cycle12-legend-after-2026-11-08.png` (food / water / lineage dot / hover hint).
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, played 1.5 s and stepped
++100. The legend stayed visible, the trends panel moved from y=517 to y=543 with 357 px still in
+the viewport, the chart kept 7 polylines, and the world reached tick 612/population 130 with
+zero console errors. Screenshot: `assets/screenshots/cycle12-legend-played-2026-11-08.png`.
+
+**Tests**: `test_the_map_carries_a_legend` checks the legend class, the three labels and the
+hover hint. Suite: 215 -> 216, all pass.
+
+**Gates**: `python -m unittest discover` -> 216 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 216 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_map.py 8807/8808 ...` -> before/after map-panel captures.
+- `python play_cycle12.py` -> played-run outcome above.

@@ -587,6 +587,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   page-level horizontal overflow. 1 structural guard test (214 to 215). No payload, save or
   engine change.
 
+### ADR-031: The map carries a legend for food, water and lineage dots
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map used a green food gradient, dark-blue water and lineage-coloured dots,
+  but the page never explained them. A first-time viewer had to infer the encoding, while the
+  README carried the only key.
+- **Decision**: Add a small legend under the map inside the map panel: a green gradient swatch
+  for food, a dark-blue swatch for water, a round lineage dot, and a hint that hovering a tile
+  shows its stock and species mix. The species table and map hues stay the existing
+  `lineage_hue` values; one CSS block sizes the legend swatches.
+- **Consequences**: Version 1.2.12. The legend adds 26 px to the map panel; the trends panel
+  moves from y=517 to y=543 but still shows 357 px in a 1440x900 viewport, above the fold. 1 new
+  test (215 to 216). No payload, save or engine change.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

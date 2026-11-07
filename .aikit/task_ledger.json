@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-11-layout",
+    "task_id": "task-primordia-cycle-12-legend",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794086844.3795118,
+    "updated_at": 1794087191.0371456,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "impact_assessment": {
-      "why": "The headline ecology charts are cut off beside 251px of dead space in the default viewport; the first screen should show the map and its trends together.",
-      "benefits": "The population chart opens fully visible under the map, the layout reads left-to-right map -> trends / controls -> species -> fossils, and the mobile breakpoint still collapses cleanly.",
-      "risks": "contract: payloads, routes and save format unchanged; dependency: none; concurrency: rendering only; state: HTML structure and CSS only.",
-      "mitigation": "Wrap map+trends in a flex main column, keep max-content map width and max-width caps, verify 1440x900 and 390x844, and add a structural test."
-    },
-    "completed_at": 1794086844.9440234
+    "completed_at": 1794087193.9195647
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-5-audio",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-5-audio' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794082342.830684,
-      "timestamp_str": "2026-11-07 23:12:22",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-6-step-queue",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: queue rapid step clicks. Three synchronous +100 clicks moved the clock only 100 ticks because load() returns when busy; accumulate pendingStep/pendingNotice and drain after the in-flight load, guard with a source test, then replay the same three-click run and capture the meter pair.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794082511.9498856,
-      "timestamp_str": "2026-11-07 23:15:11",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Controls silently lose intent during the 500 ms live loop: a player pressing +100 twice in quick succession sees only one request applied, which makes the primary manual control feel unreliable.",
-        "benefits": "Every step click is honored in order, shock notices queued during a live fetch are not lost, and the manual clock is deterministic under rapid input.",
-        "risks": "contract: routes, payloads, save format and engine determinism unchanged; dependency: none; concurrency: the queue stays in the browser event loop; state: only two client-side counters, drained after each load.",
-        "mitigation": "Accumulate steps and the last notice while busy, drain them in the load finally block, keep autoplay pulse guarded by busy, and prove it with three synchronous clicks in a real browser."
-      },
-      "plan_digest": "fd3efd447a6e3a6c811b9448782e2ef1148ee847960d2032bf7b8a8cf83bb916"
-    },
-    {
-      "task_id": "task-primordia-cycle-6-step-queue",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 6 done: pendingStep/pendingNotice queue drains after the in-flight load; 3 synchronous +100 clicks now move +300 (was +100); 1 source test added, suite 197 OK; meter before/after pair + autoplay played run tick 508->708 exactly +200, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794083003.4334593,
-      "timestamp_str": "2026-11-07 23:23:23",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-6-step-queue",
       "phase": "completed",
@@ -270,6 +225,45 @@
       "status": "completed",
       "timestamp": 1794086844.9440255,
       "timestamp_str": "2026-11-08 00:27:24",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-12-legend",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: map legend. The map encodes food, water and lineage dots with no on-page key; add a legend under the map (food gradient, water, lineage dot, hover hint), test the labels, capture the map-panel pair and play it.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794087143.405485,
+      "timestamp_str": "2026-11-08 00:32:23",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A first-time viewer sees a green grid and coloured dots with no explanation; the encoding is only documented in the README, not on the primary view.",
+        "benefits": "Food, water and lineage dots become self-explanatory at a glance, and the legend teaches the hover title.",
+        "risks": "contract: payloads, routes and save format unchanged; dependency: none; concurrency: rendering only; state: HTML+CSS only, 26px taller map panel.",
+        "mitigation": "Keep the legend inside the map panel, use existing swatch/hue conventions, verify the trends remain above the fold and the 390px layout, and test the labels."
+      },
+      "plan_digest": "7542fad465f40a32587fc79e493559f6325321a5229c7aaa56762c0ed4d33833"
+    },
+    {
+      "task_id": "task-primordia-cycle-12-legend",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 12 done: map legend for food/water/lineage dots + hover hint; 1 failing-first test, suite 216 OK; map-panel before/after pair; played run tick 500->612, trends still 357px above the fold, 7 polylines, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794087191.0371456,
+      "timestamp_str": "2026-11-08 00:33:11",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-12-legend",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-12-legend' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794087193.9195678,
+      "timestamp_str": "2026-11-08 00:33:13",
       "agent": "opencode:game-improve"
     }
   ]

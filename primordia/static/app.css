@@ -296,6 +296,42 @@ main {
   vertical-align: middle;
 }
 
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 9px;
+  color: #93a5b8;
+  font-size: 11px;
+}
+
+.legend .swatch {
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.legend .swatch.land {
+  background: linear-gradient(90deg, #14301e, #75b04a);
+}
+
+.legend .swatch.water {
+  background: #102036;
+}
+
+.legend .swatch.creature {
+  border-radius: 50%;
+  background: hsl(137, 80%, 60%);
+}
+
+.legend-hint {
+  margin-left: auto;
+  color: #6f8296;
+}
+
 .stack {
   position: absolute;
   right: 0;

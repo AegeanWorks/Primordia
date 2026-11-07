@@ -186,6 +186,12 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("phylogen", page.lower())
         self.assertIn("<svg", page)
 
+    def test_the_map_carries_a_legend(self):
+        page = render_dashboard(small_engine())
+        for token in ('class="legend"', "food", "water", "lineage dot",
+                      "hover a tile for its stock and species mix"):
+            self.assertIn(token, page)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')
