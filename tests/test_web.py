@@ -15,6 +15,7 @@ from primordia.genome import GENES, Genome, genetic_distance
 from primordia.save import SAVE_VERSION, SaveError
 from primordia.species import SPECIATION_DISTANCE
 from primordia.web import (
+    MAX_HISTORY,
     build_phylogeny_svg,
     build_population_svg,
     build_traits_svg,
@@ -499,12 +500,21 @@ class ServeTests(unittest.TestCase):
         opener.assert_called_once_with("http://127.0.0.1:8000/?play=1")
         self.assertIn("http://127.0.0.1:8000/?play=1", "\n".join(lines))
 
+    def test_serve_passes_a_pre_rolled_history_to_the_server(self):
+        points = [{"tick": 0, "population": 0, "species_alive": 0, "traits": {}}]
+        fake_server = mock.Mock()
+        fake_server.server_address = ("127.0.0.1", 8000)
+        with mock.patch("primordia.web.make_server", return_value=fake_server) as make:
+            serve(small_engine(founders=0), port=8000, out=lambda line: None,
+                  history=points)
+        self.assertIs(make.call_args.kwargs["history"], points)
+
 
 class ObservatoryServerCase(unittest.TestCase):
     """A real socket on a free port, torn down with the test."""
 
-    def start_observatory(self, engine: Engine) -> str:
-        server = make_server(engine, host="127.0.0.1", port=0, quiet=True)
+    def start_observatory(self, engine: Engine, history=None) -> str:
+        server = make_server(engine, host="127.0.0.1", port=0, quiet=True, history=history)
         thread = threading.Thread(
             target=lambda: server.serve_forever(poll_interval=0.05), daemon=True)
         thread.start()
@@ -551,6 +561,21 @@ class LiveFragmentTests(ObservatoryServerCase):
             urllib.request.urlopen(self.base + "/static/missing.js", timeout=5)
         self.assertEqual(caught.exception.code, 404)
         caught.exception.close()
+
+
+class HistoryTests(ObservatoryServerCase):
+    def test_a_supplied_history_is_served_and_capped_to_the_ring(self):
+        engine = small_engine(founders=5)
+        points = [
+            {"tick": tick, "population": tick % 7, "species_alive": 1, "traits": {}}
+            for tick in range(MAX_HISTORY + 100)
+        ]
+        base = self.start_observatory(engine, history=points)
+        with urllib.request.urlopen(base + "/history.json", timeout=5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(len(payload), MAX_HISTORY)
+        self.assertEqual(payload[0]["tick"], 100)
+        self.assertEqual(payload[-1]["tick"], MAX_HISTORY + 99)
 
 
 class NewWorldTests(ObservatoryServerCase):

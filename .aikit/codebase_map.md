@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `56`
-- **Total Top-Level Functions**: `91`
-- **Total Class Methods**: `252`
-- **Total Source Lines**: `4911`
+- **Total Classes**: `57`
+- **Total Top-Level Functions**: `92`
+- **Total Class Methods**: `256`
+- **Total Source Lines**: `4974`
 
 ---
 
@@ -48,7 +48,7 @@
 ### [`primordia/cli.py`](primordia/cli.py)
 > *The command line: run a biosphere, resume one, report on it, or step it interactively.*
 
-**Size**: `311` lines (`12996` bytes)
+**Size**: `327` lines (`13626` bytes)
 
 **Functions:**
 - `def main(argv, out, err, stdin)` - *Run one command; returns the exit code: 0 success, 1 failure, 2 usage.*
@@ -60,6 +60,7 @@
 - `def _persist_session(engine, path, start_hash, out)` - *Save an observatory session back to its file when the world changed while observed.*
 - `def _repl(args, out, stdin)`
 - `def _advance(engine, ticks)`
+- `def _pre_roll(engine, ticks)` - *Step an observatory pre-roll while sampling the trend history its charts draw.*
 - `def _report(engine, out)`
 - `def _summary_line(engine)`
 - `def _lineage_line(engine)`
@@ -228,7 +229,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `898` lines (`41760` bytes)
+**Size**: `900` lines (`41872` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -242,7 +243,7 @@
 - `def _god_forms(cx, cy, width, height)` - *The intervention forms, pre-filled with the world's centre.*
 - `def make_handler(engine, lock, quiet, history)` - *The HTTP handler bound to one session; every engine touch happens under `lock`.*
 - `def make_server(engine, host, port, quiet, history)` - *A server for `engine` on `(host, port)`; port 0 picks a free one.*
-- `def serve(engine, host, port, out, open_browser)` - *Run the observatory until interrupted; returns the exit code 0.*
+- `def serve(engine, host, port, out, open_browser, history)` - *Run the observatory until interrupted; returns the exit code 0.*
 - `def _apply_god(engine, path, fields)` - *Map one god-mode POST path onto a shock; bad input raises ValueError.*
 - `def _content_length(header)` - *Validate the declared body size before reading; a bad header is a 400, never a wait.*
 - `def _query_int(query, name, default, low, high)`
@@ -329,7 +330,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for the command line: run, resume, stats and the interactive shell.*
 
-**Size**: `189` lines (`8633` bytes)
+**Size**: `209` lines (`9698` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -357,6 +358,8 @@
   - Method `.test_a_web_pre_roll_is_persisted_when_the_observatory_exits()`
   - Method `.test_a_bare_web_view_leaves_the_save_untouched()`
   - Method `.test_web_open_flag_reaches_the_observatory()`
+  - Method `.test_web_pre_roll_records_history_for_the_charts()`
+  - Method `.test_a_bare_web_view_starts_history_at_the_current_tick()`
   - Method `.test_repl_save_error_stays_in_the_shell()`
 
 ---
@@ -552,7 +555,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `661` lines (`29345` bytes)
+**Size**: `686` lines (`30599` bytes)
 
 **Classes:**
 - `class PayloadTests`
@@ -607,13 +610,16 @@
   - Method `.test_a_public_bind_warns_that_there_is_no_authentication()`
   - Method `.test_a_loopback_bind_stays_quiet()`
   - Method `.test_open_browser_opens_the_playing_page()`
+  - Method `.test_serve_passes_a_pre_rolled_history_to_the_server()`
 - `class ObservatoryServerCase` - *A real socket on a free port, torn down with the test.*
-  - Method `.start_observatory(engine)`
+  - Method `.start_observatory(engine, history)`
 - `class LiveFragmentTests`
   - Method `.setUp()`
   - Method `.test_live_fragment_steps_the_world_without_a_page_shell()`
   - Method `.test_live_refuses_a_negative_step()`
   - Method `.test_static_assets_are_served_and_unknown_ones_are_not()`
+- `class HistoryTests`
+  - Method `.test_a_supplied_history_is_served_and_capped_to_the_ring()`
 - `class NewWorldTests`
   - Method `.setUp()`
   - Method `._post(fields, as_ui)`

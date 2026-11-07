@@ -383,6 +383,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Decision**: Swap the fresh world in place (`__dict__` clear/update, history slice) so the save-path reference still sees `/new`; validate `0 <= ancestor < new_id` (rejecting bools) in `classify`; return `near_speciation 0` when the threshold is non-positive; validate `0 <= port <= 65535` in `_web` before serving; harden `_require_non_negative` to whole ints and drop the dead `max(0, ticks)` clamp; catch `SaveError` inside the REPL `save` command and stay in the shell. Also reverted an `aikit.py fix` UI rewrite to `has_ui:false/cli`; ADR-015 (`true/web`) stands.
 - **Consequences**: 6 new tests bring the suite from 173 to 179; save format version 1 and determinism for valid states are unchanged, `/new` worlds now persist via the existing exit-time save, and all CLI usage errors exit 2 with `Fix:`.
 
+### ADR-019: Pre-rolled observatory worlds carry their trend history into the charts
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: The documented `python -m primordia web --seed 7 --ticks 500` advanced the world
+  before serving but recorded no history, so `make_handler` opened the session with exactly one
+  point and both ecology charts rendered "Step the world to watch population trends unfold" on
+  a tick-500 world. The baseline screenshot showed the headline panel idle on the project's own
+  cold-start command.
+- **Decision**: `cli._pre_roll` advances the pre-roll while sampling `web.record_history_point`
+  at a fixed cadence (`PRE_ROLL_POINTS = 60`) plus the tick-0 point, and passes the list through
+  the new optional `serve(..., history=...)` argument into the existing session. `make_handler`
+  trims any supplied history to `MAX_HISTORY` (500) before serving. Stepping, shocking, saving,
+  the payload keys and the save format are untouched; a bare `web` or a save file still starts
+  with the one current point.
+- **Consequences**: Version 1.2.1. A 500-tick pre-roll opens with 64 history points from tick 0
+  to 500; `/history.json` serves the same series. 4 new tests (183 to 187) cover the CLI sampling
+  cadence, the bare view, `serve` forwarding, and history-ring capping.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

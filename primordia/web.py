@@ -561,7 +561,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
     """The HTTP handler bound to one session; every engine touch happens under `lock`."""
     session: Dict[str, Any] = {
         "engine": engine,
-        "history": history if history is not None else [record_history_point(engine)],
+        "history": (history[-MAX_HISTORY:] if history is not None
+                    else [record_history_point(engine)]),
     }
 
     class Observatory(http.server.BaseHTTPRequestHandler):
@@ -772,11 +773,12 @@ def make_server(engine: Engine, host: str = "127.0.0.1", port: int = 8000,
 
 def serve(engine: Engine, host: str = "127.0.0.1", port: int = 8000,
           out: Optional[Callable[[str], None]] = None,
-          open_browser: bool = False) -> int:
+          open_browser: bool = False,
+          history: Optional[List[Dict[str, Any]]] = None) -> int:
     """Run the observatory until interrupted; returns the exit code 0."""
     emit = print if out is None else out
     try:
-        server = make_server(engine, host, port)
+        server = make_server(engine, host, port, history=history)
     except (OSError, OverflowError) as error:
         raise SaveError(
             f"could not open the observatory on {host}:{port}",

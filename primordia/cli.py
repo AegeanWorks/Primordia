@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import sys
-from typing import List, Optional, Sequence, TextIO
+from typing import Any, Dict, List, Optional, Sequence, TextIO
 
 from primordia import __version__
 from primordia.analytics import species_counts, species_metrics, trait_means
@@ -22,6 +22,7 @@ from primordia.world import WorldConfig
 
 _REPL_HELP = ("commands: step [N], stats, species [N], fossil [N], hash, save PATH,"
               " help, quit")
+PRE_ROLL_POINTS = 60
 
 
 def main(argv: Optional[Sequence[str]] = None, out: Optional[TextIO] = None,
@@ -137,10 +138,10 @@ def _web(args: argparse.Namespace, out: TextIO) -> int:
         raise ValueError(f"port must be between 0 and 65535, got {args.port!r}")
     engine = load_from(args.path) if args.path else Engine(seed=args.seed)
     start_hash = engine.snapshot_hash()
-    _advance(engine, args.ticks)
+    history = _pre_roll(engine, args.ticks)
     code = serve(engine, args.host, args.port,
                  out=lambda line: print(line, file=out, flush=True),
-                 open_browser=args.open)
+                 open_browser=args.open, history=history)
     _persist_session(engine, args.path, start_hash, out)
     return code
 
@@ -209,6 +210,21 @@ def _advance(engine: Engine, ticks: int) -> None:
     _require_non_negative("ticks", ticks)
     for _ in range(ticks):
         engine.step()
+
+
+def _pre_roll(engine: Engine, ticks: int) -> List[Dict[str, Any]]:
+    """Step an observatory pre-roll while sampling the trend history its charts draw."""
+    from primordia.web import MAX_HISTORY, record_history_point
+
+    history = [record_history_point(engine)]
+    if ticks <= 0:
+        return history
+    cadence = max(1, ticks // (PRE_ROLL_POINTS - 1))
+    for index in range(ticks):
+        engine.step()
+        if (index + 1) % cadence == 0 or (index + 1) == ticks:
+            history.append(record_history_point(engine))
+    return history[-MAX_HISTORY:]
 
 
 def _report(engine: Engine, out: TextIO) -> None:

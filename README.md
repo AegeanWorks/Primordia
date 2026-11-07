@@ -10,14 +10,15 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.0 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.1 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and six god-mode shocks; post-release audits hardened configs, saves,
 > the filesystem edges, the observatory's request handling, the simulation's neighbour
 > bookkeeping and blocked steps, and the round-trip, intervention-input and snapshot-date
-> contracts. The observatory now has a start screen and live controls, and `start.bat`,
-> `start.sh` and `start.command` open it in one click.
+> contracts. The observatory now has a start screen and live controls, a `--ticks` pre-roll
+> opens with its sampled trend history already drawn, and `start.bat`, `start.sh` and
+> `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -211,9 +212,10 @@ world** (seed, founders, width and height), and a save link. Play pulls a fresh 
 page reload; the god-mode forms post over the same channel and report their result as a toast.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
 clock before rendering, and `?step=N&auto=S` adds a meta refresh so a tab can watch a world
-live. `/state.json` serves the same facts as data, `/history.json` serves the recorded
-time-series trend history, `/save` downloads the standard save file, and `/new` resets the
-session from the start form.
+live. A `--ticks` pre-roll samples the trend history from tick 0, so the charts open with the
+whole run instead of one point. `/state.json` serves the same facts as data, `/history.json`
+serves the recorded time-series trend history, `/save` downloads the standard save file, and
+`/new` resets the session from the start form.
 
 Below the map, the observatory renders two rich vector views:
 1. **Ecology Trends & Population History**: inline SVG charts tracking total population, living
@@ -243,7 +245,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-183 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+187 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -257,7 +259,8 @@ threshold, refused negative ticks and founders, refused out-of-range ports and n
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body
 validation, bind failures, real-socket smoke, full lineage payloads, phylogenetic cladograms,
-and time-series trend SVG charts for the observatory, live fragments, session resets, JSON
+and time-series trend SVG charts for the observatory, pre-roll history sampling and history-ring
+capping, live fragments, session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate

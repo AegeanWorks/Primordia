@@ -181,6 +181,26 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertTrue(serve_mock.call_args.kwargs["open_browser"])
 
+    def test_web_pre_roll_records_history_for_the_charts(self):
+        with mock.patch("primordia.web.serve", return_value=0) as serve_mock:
+            code, out, err = self.run_cli(["web", "--seed", "5", "--ticks", "40"])
+        self.assertEqual(code, 0, err)
+        history = serve_mock.call_args.kwargs["history"]
+        self.assertGreater(len(history), 2)
+        self.assertEqual(history[0]["tick"], 0)
+        self.assertEqual(history[-1]["tick"], 40)
+        ticks = [point["tick"] for point in history]
+        self.assertEqual(ticks, sorted(ticks))
+        engine = serve_mock.call_args.args[0]
+        self.assertEqual(history[-1]["population"], len(engine.creatures))
+
+    def test_a_bare_web_view_starts_history_at_the_current_tick(self):
+        with mock.patch("primordia.web.serve", return_value=0) as serve_mock:
+            code, out, err = self.run_cli(["web", "--seed", "5"])
+        self.assertEqual(code, 0, err)
+        history = serve_mock.call_args.kwargs["history"]
+        self.assertEqual([point["tick"] for point in history], [0])
+
     def test_repl_save_error_stays_in_the_shell(self):
         code, out, err = self.run_cli(["repl", "--seed", "5"],
                                       stdin="save {}\nstats\nquit\n".format(self.temp.name))
