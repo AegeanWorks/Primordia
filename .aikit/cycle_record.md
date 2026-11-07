@@ -299,3 +299,43 @@ reported tick 500, population 108, 3 lineages, width 36, height 18; the page not
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_topbar.py 8789/8790 ...` -> before/after control-bar captures.
 - `python play_cycle7.py` -> download/open round-trip outcome above.
+
+## Cycle 8 - 2026-11-07 - Introduce predators to expose the hunt
+
+**Area**: Enemies/combat accessibility (god mode).
+
+**Opportunity**: Hunting became spatial in Cycle 3, but evolution almost never reaches it:
+3,000-tick runs on seeds 3, 7 and 11 ended with 0, 2 and 1 carnivores (0.0%, 1.5% and 0.6%).
+An operator could watch a normal session without ever seeing a pursuit or a strike, so the
+combat mechanic was invisible in practice.
+
+**Fix**: Added a seventh shock, `predators`, releasing 1-60 hunter-morph near-clones built from
+the ancestral founder genome (diet 0.85, aggression 0.85, size 0.85, sense 0.85, speed 0.50,
+metabolism 0.70, plus bounded jitter). It reuses `engine.spawn` so the registry, fossil record
+and classification behave like every other introduction; count, land and lineage are validated
+before spawning. The god panel gains a labelled `count` row and `/god/predators`. ADR-027.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: god-panel pair
+`cycle8-predators-before-2026-11-07.png` (six interventions) and
+`cycle8-predators-after-2026-11-07.png` (seven, with `introduce predators`).
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, filled the predators count
+with 10 and clicked **introduce predators**. Before: 0 carnivores. After the shock: population
+108 -> 118, 4 species alive, 10 carnivores; species 4 appeared as `0H/10C` with the fossil
+event `speciation of species 4 (ancestor 3) introduced`. After 3 s of play: tick 524, population
+123, 10 carnivores still alive. Toast: `predators: 10 hunter morphs (0 tiles, 10 creatures)`;
+zero console errors. Screenshot: `assets/screenshots/cycle8-predators-played-2026-11-07.png`.
+
+**Tests**: `test_predators_release_hunter_morphs`,
+`test_a_released_predator_kills_a_smaller_neighbour`, `test_predators_refuse_bad_counts`,
+`test_predators_need_an_ancestral_lineage`,
+`test_the_predator_shock_route_adds_carnivores`. Suite: 204 -> 209, all pass.
+
+**Gates**: `python -m unittest discover` -> 209 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 209 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_god.py 8793/8794 ...` -> before/after god-panel captures.
+- `python play_cycle8.py` -> predator played-run outcome above.

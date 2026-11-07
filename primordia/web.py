@@ -598,6 +598,7 @@ def _god_forms(cx: int, cy: int, width: int, height: int) -> str:
 <form method="post" action="/god/bloom">{spot}{_number_field("radius", 1, 1, radius_max)}<button>bloom</button></form>
 <form method="post" action="/god/cull">{_number_field("share", "0.25", 0, 1, "0.05")}<button>cull the weakest</button></form>
 <form method="post" action="/god/introduce">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce near-clones</button></form>
+<form method="post" action="/god/predators">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce predators</button></form>
 <form method="post" action="/god/ice_age">{_number_field("share", "0.5", "0.05", 1, "0.05")}<button>ice age</button></form>
 <form method="post" action="/god/radiation_burst">{_number_field("share", "0.3", "0.05", 1, "0.05")}<button>radiation burst</button></form>"""
 
@@ -910,6 +911,8 @@ def _apply_god(engine: Engine, path: str, fields: Dict[str, List[str]]) -> shock
         return shocks.cull(engine, _field_float(fields, "share"))
     if path == "/god/introduce":
         return shocks.introduce(engine, _field_int(fields, "count"))
+    if path == "/god/predators":
+        return shocks.predators(engine, _field_int(fields, "count"))
     if path == "/god/ice_age":
         return shocks.ice_age(engine, _field_float(fields, "share", default=0.5))
     if path == "/god/radiation_burst":

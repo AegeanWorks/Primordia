@@ -10,18 +10,19 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.7 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.8 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
-> lineage drift readings, and six god-mode shocks; post-release audits hardened configs, saves,
+> lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
 > the filesystem edges, the observatory's request handling, the simulation's neighbour
 > bookkeeping and blocked steps, and the round-trip, intervention-input and snapshot-date
 > contracts. The observatory now has a start screen and live controls, a `--ticks` pre-roll
 > opens with its sampled trend history already drawn, the map badges stacked creatures instead
 > of hiding them, hunters chase prey until adjacent, every god-mode field is labelled and
 > submits what you type, rapid step clicks queue instead of vanishing, a downloaded save can be
-> reopened with **Open save**, opt-in audio cues mark the controls and notable events, and
-> `start.bat`, `start.sh` and `start.command` open it in one click.
+> reopened with **Open save**, an introduce-predators shock makes the hunt playable, opt-in audio
+> cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
+> it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -77,7 +78,7 @@ primordia/
 │   ├── fossil.py             <- the fossil record: sightings, peaks and events per species
 │   ├── genome.py             <- bounded genes and variation operators
 │   ├── save.py               <- versioned atomic saves and corrupt-file recovery
-│   ├── shocks.py             <- god-mode interventions: meteor, bloom, cull, introduce, ice_age, radiation_burst
+│   ├── shocks.py             <- god-mode interventions: meteor, bloom, cull, introduce, predators, ice_age, radiation_burst
 │   ├── species.py            <- phenetic species: genomes cluster by genetic distance
 │   ├── web.py                <- the observatory: live controls, cladogram, trends charts
 │   ├── static/               <- the browser layer served by the observatory
@@ -238,10 +239,11 @@ Below the map, the observatory renders two rich vector views:
    tree of all lineages ever founded, color-coded by lineage hue, with visual distinctions
    between living and extinct species, birth ticks, and rich tooltip metadata.
 
-God mode provides six interventions - `meteor` (burn a disc of food and everyone in it), `bloom`
+God mode provides seven interventions - `meteor` (burn a disc of food and everyone in it), `bloom`
 (feed a disc), `cull` (thin the weakest share), `introduce` (release near-clones of the
-ancestral lineage), `ice_age` (chills land food across the grid and imposes thermophily stress),
-and `radiation_burst` (irradiates a share of living creatures, inducing mutations and speciation).
+ancestral lineage), `predators` (release hunter-morph near-clones with high diet, aggression and
+size), `ice_age` (chills land food across the grid and imposes thermophily stress), and
+`radiation_burst` (irradiates a share of living creatures, inducing mutations and speciation).
 Each one mutates only state the engine already carries, so a shocked world still saves, loads and
 resumes exactly. When given a save file, the observatory writes the operator-driven changes -
 a `--ticks` pre-roll, session steps and shocks - back to it when the server exits, and leaves an
@@ -258,7 +260,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-204 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+209 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -272,8 +274,10 @@ resume, stats, the version flag, session persistence including in-place new-worl
 threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, repl save-error survival,
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body
-validation, bind failures, real-socket smoke, full lineage payloads, phylogenetic cladograms,
-and time-series trend SVG charts for the observatory, pre-roll history sampling and history-ring
+validation, bind failures, predator-morph genes and a staged predator kill, real-socket smoke,
+full lineage payloads, phylogenetic cladograms,
+and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
+sampling and history-ring
 capping, map species dots and stack badges, labelled god-mode inputs and urlencoded browser form
 posts, opt-in WebAudio cue synthesis and the sound toggle, the rapid-step queue, live fragments,
 session resets, JSON

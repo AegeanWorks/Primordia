@@ -517,6 +517,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   oversized refusals, and the UI wiring; save format, determinism and every existing route are
   unchanged, and `/load` is additive.
 
+### ADR-027: An introduce-predators shock exposes the hunt
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: Hunting became spatial in ADR-021, but evolution rarely reaches it: 3,000-tick
+  runs on seeds 3, 7 and 11 ended with 0, 2 and 1 carnivores (0.0%, 1.5% and 0.6%). An operator
+  could watch a whole session without seeing a pursuit or a strike, so the game's combat
+  mechanic was effectively invisible.
+- **Decision**: Add a seventh shock, `predators`, that releases 1-60 near-clones of a hunter
+  morph built from the ancestral founder genome: high diet (0.85), aggression, size and sense,
+  moderate speed and metabolism, with the usual `FOUNDER_JITTER` around each value. It reuses
+  `engine.spawn`, so the registry, fossil record and species classification behave like every
+  other introduction; count, land and lineage are validated before anything spawns. The god
+  panel gains a labelled `count` row and `/god/predators` maps onto the shock.
+- **Consequences**: Version 1.2.8. The seed-7 tick-500 run had 0 carnivores; introducing 10
+  produced a 10-member 0H/10C lineage (species 4) that still had 10 carnivores 24 ticks later.
+  The core simulation and the six existing shocks are unchanged; 5 new tests (204 to 209) cover
+  morph genes, a staged kill, refusals, the missing-lineage case and the HTTP route.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

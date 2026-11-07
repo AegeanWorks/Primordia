@@ -11,11 +11,23 @@ import math
 from dataclasses import dataclass
 
 from primordia.engine import FOUNDER_JITTER, Engine
-from primordia.genome import Genome, mutate
+from primordia.genome import GENES, Genome, mutate
 from primordia.world import LAND
 
 MAX_RADIUS = 12
 MAX_INTRODUCTION = 60
+HUNTER_TRAITS = {
+    "size": 0.85,
+    "speed": 0.50,
+    "metabolism": 0.70,
+    "diet": 0.85,
+    "sense": 0.85,
+    "aggression": 0.85,
+    "social": 0.40,
+    "fecundity": 0.30,
+    "lifespan": 0.60,
+    "curiosity": 0.50,
+}
 
 
 @dataclass(frozen=True)
@@ -92,6 +104,30 @@ def introduce(engine: Engine, count: int) -> ShockReport:
         x, y = engine.world.xy(tile)
         engine.spawn(Genome(genes=genes), x, y)
     return ShockReport("introduce", f"{count} near-clones of species 1", creatures=count)
+
+
+def predators(engine: Engine, count: int) -> ShockReport:
+    """Release near-clones of a hunter morph built from the ancestral lineage."""
+    _check_whole("count", count)
+    if not 1 <= count <= MAX_INTRODUCTION:
+        raise ValueError(f"count must be between 1 and {MAX_INTRODUCTION}")
+    if len(engine.registry) == 0:
+        raise ValueError("the world has no ancestral lineage to clone")
+    if not any(terrain == LAND for terrain in engine.world.terrain):
+        raise ValueError("the world holds no land to live on")
+    founder = engine.registry.get(1).founder_genome
+    land_tiles = [tile for tile in range(engine.world.length)
+                  if engine.world.terrain[tile] == LAND]
+    for _ in range(count):
+        tile = engine.rng.choice(land_tiles)
+        genes = tuple(
+            min(1.0, max(0.0, HUNTER_TRAITS.get(gene.name, value)
+                          + engine.rng.uniform(-FOUNDER_JITTER, FOUNDER_JITTER)))
+            for gene, value in zip(GENES, founder.genes)
+        )
+        x, y = engine.world.xy(tile)
+        engine.spawn(Genome(genes=genes), x, y)
+    return ShockReport("predators", f"{count} hunter morphs", creatures=count)
 
 
 def ice_age(engine: Engine, share: float = 0.5) -> ShockReport:

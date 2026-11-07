@@ -160,7 +160,7 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("population", page)
         self.assertIn("step=100", page)
         for action in ("/god/meteor", "/god/bloom", "/god/cull", "/god/introduce",
-                       "/god/ice_age", "/god/radiation_burst", "/save"):
+                       "/god/predators", "/god/ice_age", "/god/radiation_burst", "/save"):
             self.assertIn(action, page)
         self.assertEqual(page.count('class="tile"'), engine.world.length)
 
@@ -226,12 +226,12 @@ class GodModeLabelTests(unittest.TestCase):
     def test_every_god_input_has_a_visible_label(self):
         parser = _FormLabelParser()
         parser.feed(_god_forms(9, 4, 36, 18))
-        self.assertEqual(len(parser.inputs), 10)
+        self.assertEqual(len(parser.inputs), 11)
         for name, label in parser.inputs:
             self.assertEqual(label, name)
         self.assertEqual([name for name, _ in parser.inputs],
                          ["x", "y", "radius", "x", "y", "radius",
-                          "share", "count", "share", "share"])
+                          "share", "count", "count", "share", "share"])
 
 
 class MapStackTests(unittest.TestCase):
@@ -369,6 +369,42 @@ class IntroduceTests(unittest.TestCase):
         for creature in engine.creatures[before:]:
             self.assertEqual(creature.species, 1)
             self.assertLessEqual(genetic_distance(creature.genome, founder), SPECIATION_DISTANCE)
+
+
+class PredatorTests(unittest.TestCase):
+    def test_predators_release_hunter_morphs(self):
+        engine = small_engine(seed=4)
+        before = len(engine.creatures)
+        report = shocks.predators(engine, 4)
+        self.assertEqual(report.action, "predators")
+        self.assertEqual(report.creatures, 4)
+        self.assertEqual(len(engine.creatures), before + 4)
+        for creature in engine.creatures[before:]:
+            self.assertGreater(creature.genome.trait("diet"), 0.55)
+            self.assertGreater(creature.genome.trait("aggression"), 0.35)
+            self.assertGreater(creature.genome.trait("size"), 0.5)
+
+    def test_a_released_predator_kills_a_smaller_neighbour(self):
+        engine = small_engine(seed=4, founders=5, water_ratio=0.0,
+                              initial_food_share=0.0)
+        shocks.predators(engine, 1)
+        hunter = engine.creatures[-1]
+        engine.creatures = [hunter]
+        prey = engine.spawn(flat_genome(), hunter.x, hunter.y, energy=3.0)
+        engine.step()
+        self.assertFalse(prey.alive)
+
+    def test_predators_refuse_bad_counts(self):
+        engine = small_engine(seed=4)
+        for bad in (0, shocks.MAX_INTRODUCTION + 1, 1.5, True):
+            with self.subTest(count=bad):
+                with self.assertRaises(ValueError):
+                    shocks.predators(engine, bad)
+
+    def test_predators_need_an_ancestral_lineage(self):
+        engine = small_engine(founders=0)
+        with self.assertRaises(ValueError):
+            shocks.predators(engine, 3)
 
 
 class IceAgeTests(unittest.TestCase):
@@ -842,3 +878,15 @@ class JsonShockTests(ObservatoryServerCase):
         body = json.loads(caught.exception.read().decode("utf-8"))
         caught.exception.close()
         self.assertIn("share", body["why"])
+
+    def test_the_predator_shock_route_adds_carnivores(self):
+        before = sum(row["carnivores"] for row in state_payload(self.engine)["species"])
+        request = urllib.request.Request(
+            self.base + "/god/predators",
+            data=urllib.parse.urlencode({"count": "5"}).encode("utf-8"),
+            headers={"X-Primordia-UI": "1"})
+        with urllib.request.urlopen(request, timeout=5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(payload["action"], "predators")
+        after = sum(row["carnivores"] for row in state_payload(self.engine)["species"])
+        self.assertGreaterEqual(after, before + 5)

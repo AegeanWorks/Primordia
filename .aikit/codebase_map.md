@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `65`
-- **Total Top-Level Functions**: `97`
-- **Total Class Methods**: `279`
-- **Total Source Lines**: `5301`
+- **Total Classes**: `66`
+- **Total Top-Level Functions**: `98`
+- **Total Class Methods**: `284`
+- **Total Source Lines**: `5388`
 
 ---
 
@@ -190,7 +190,7 @@
 ### [`primordia/shocks.py`](primordia/shocks.py)
 > *God-mode interventions: meteors, blooms, culls, introductions, ice ages and radiation bursts.*
 
-**Size**: `178` lines (`7688` bytes)
+**Size**: `214` lines (`9102` bytes)
 
 **Classes:**
 - `class ShockReport` - *What one intervention did, for the operator and the tests.*
@@ -200,6 +200,7 @@
 - `def bloom(engine, x, y, radius, share)` - *Feed a disc: its land tiles rise toward the food cap without ever passing it.*
 - `def cull(engine, share)` - *Thin the population: the weakest share (lowest energy, then lowest cid) is removed.*
 - `def introduce(engine, count)` - *Release near-clones of the ancestral lineage onto random land tiles.*
+- `def predators(engine, count)` - *Release near-clones of a hunter morph built from the ancestral lineage.*
 - `def ice_age(engine, share)` - *Climatic chill: land tiles lose a share of food and creatures suffer thermophily stress.*
 - `def radiation_burst(engine, share)` - *Mutagenic pulse: irradiates a share of living creatures, causing mutations and speciation.*
 - `def _disc(engine, x, y, radius)` - *Every land tile within `radius` Euclidean steps of `(x, y)`, boundary included.*
@@ -230,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `987` lines (`45643` bytes)
+**Size**: `990` lines (`45889` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -565,7 +566,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `844` lines (`37430` bytes)
+**Size**: `892` lines (`39686` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -610,6 +611,11 @@
   - Method `.test_cull_removes_the_weakest_share_deterministically()`
 - `class IntroduceTests`
   - Method `.test_introduce_releases_near_clones_of_the_founder_lineage()`
+- `class PredatorTests`
+  - Method `.test_predators_release_hunter_morphs()`
+  - Method `.test_a_released_predator_kills_a_smaller_neighbour()`
+  - Method `.test_predators_refuse_bad_counts()`
+  - Method `.test_predators_need_an_ancestral_lineage()`
 - `class IceAgeTests`
   - Method `.test_ice_age_reduces_food_and_stresses_population()`
 - `class RadiationBurstTests`
@@ -667,6 +673,7 @@
   - Method `.setUp()`
   - Method `.test_a_ui_shock_returns_a_json_notice_and_mutates_the_world()`
   - Method `.test_a_refused_ui_shock_is_json_with_a_reason()`
+  - Method `.test_the_predator_shock_route_adds_carnivores()`
 
 **Functions:**
 - `def small_engine(seed, founders, **overrides)`

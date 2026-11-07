@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-7-open-save",
+    "task_id": "task-primordia-cycle-8-predators",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794084039.8330398,
+    "updated_at": 1794084837.7365468,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794084040.3466113
+    "completed_at": 1794084838.174617
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-1-trends",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-1-trends' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794077842.229603,
-      "timestamp_str": "2026-11-07 21:57:22",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-2-map-stacks",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: map stack fidelity. At seed-7 tick-500, 108 creatures occupy 77 tiles (max stack 8, 18 stacked tiles, 31 invisible); render one dot per species plus a count badge and a hover breakdown, test the counts, then capture the same-state pair and play it.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794078446.1289957,
-      "timestamp_str": "2026-11-07 22:07:26",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The map is the observatory's primary view, but identical overlapping dots make stacked creatures invisible: the population meter says 108 while the map shows 77 marks, and a crowded tile looks exactly like a single creature.",
-        "benefits": "Every creature is accounted for on the map, crowded tiles are legible at a glance, and the hover title names the species mix behind each stack.",
-        "risks": "contract: tile count, payload keys, save format and determinism unchanged; dependency: stdlib only; concurrency: rendering stays a pure read under the lock; state: only the HTML fragment and CSS change.",
-        "mitigation": "Keep the one-creature dot unchanged, fan up to four species dots inside a tile, add a count badge and a title breakdown, and test both single-species and mixed-species stacks."
-      },
-      "plan_digest": "af7a70e738fe36db94cdc618e2015ac5f89b74be91c9da31280e541328009825"
-    },
-    {
-      "task_id": "task-primordia-cycle-2-map-stacks",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 2 done: per-species map dots + stack badges + hover breakdown; 3 failing-first tests added, suite 190 OK; before/after pair at seed 7 tick 500; played run tick 500->620, pop 108->127, 122 dots + 4 badges (9) = 127 accounted, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794079321.3332877,
-      "timestamp_str": "2026-11-07 22:22:01",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-2-map-stacks",
       "phase": "completed",
@@ -265,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794084040.3466134,
       "timestamp_str": "2026-11-07 23:40:40",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-8-predators",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: introduce-predators shock. Core 3000-tick runs have 0-1.5% carnivores, so the hunt mechanic is nearly invisible; add a seventh shock that releases hunter-morph near-clones, test morph genes/refusals/hunts and the web route, capture the seven-form panel pair, and play a predator run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794084224.6476574,
+      "timestamp_str": "2026-11-07 23:43:44",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Predation now pursues and strikes spatially, but evolution almost never reaches the hunt thresholds (founder diet stays low), so an operator may never see a hunt in a normal run. A directed predator introduction makes the existing combat mechanic playable.",
+        "benefits": "One click injects a viable hunter morph, the species table shows carnivores immediately, and players can watch pursuit, strikes and carcasses without waiting thousands of ticks.",
+        "risks": "contract: seven shocks replace six in docs, while existing shock behavior, save format and determinism are unchanged; dependency: stdlib; concurrency: the shock runs under the existing server lock; state: spawns reuse engine.spawn and the fossil record.",
+        "mitigation": "Build the morph from the ancestral genome with bounded jitter, validate count/land/lineage before spawning, reuse the existing shock report and form patterns, and test genes, refusals, a staged kill and the HTTP route."
+      },
+      "plan_digest": "712ee3483e48d1dbcc7148f5218c9fb50f4de296ab746fd6ea2d1ba0498014c1"
+    },
+    {
+      "task_id": "task-primordia-cycle-8-predators",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 8 done: seventh shock releases hunter-morph near-clones (diet/aggression/size 0.85) via engine.spawn; 5 failing-first tests added, suite 209 OK; seven-form panel pair; played run 0->10 carnivores, new 0H/10C lineage, tick 500->524, 10 survivors, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794084837.7365468,
+      "timestamp_str": "2026-11-07 23:53:57",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-8-predators",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-8-predators' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794084838.174619,
+      "timestamp_str": "2026-11-07 23:53:58",
       "agent": "opencode:game-improve"
     }
   ]
