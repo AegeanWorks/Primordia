@@ -731,6 +731,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   land tiles and the outline persists through 8 ticks of play. 2 new tests (229 to 231) cover
   the disc tiles and the clear-on-next-shock behaviour.
 
+### ADR-040: The map legend keys the meteor/bloom outline
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: ADR-039 added red and green inset rings for the latest meteor or bloom, but the
+  map legend still listed only food, water and lineage dots. A player seeing the rings had no
+  on-page key for what they meant.
+- **Decision**: Add one legend entry with a split red/green swatch and the label
+  `last meteor / bloom` (CSS `.legend .swatch.shock`). The existing food, water and lineage
+  entries and the hover hint keep their places; no map markup, payload or save change.
+- **Consequences**: Version 1.2.21. The same post-meteor map at seed-7/tick-500 now shows the
+  red disc and a legend that explains it; the legend still fits on one line at 1440 px. 1 new
+  test (231 to 232).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

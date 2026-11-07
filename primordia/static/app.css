@@ -341,6 +341,10 @@ main {
   background: hsl(137, 80%, 60%);
 }
 
+.legend .swatch.shock {
+  background: linear-gradient(90deg, #f56565 50%, #68d391 50%);
+}
+
 .legend-hint {
   margin-left: auto;
   color: #6f8296;

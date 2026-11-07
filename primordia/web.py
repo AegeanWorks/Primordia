@@ -351,6 +351,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch land"></i>food</span>
     <span><i class="swatch water"></i>water</span>
     <span><i class="swatch creature"></i>lineage dot</span>
+    <span><i class="swatch shock"></i>last meteor / bloom</span>
     <span class="legend-hint">hover a tile for its stock and species mix</span>
   </div>
 </section>

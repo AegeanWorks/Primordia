@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-20-shock-highlight",
+    "task_id": "task-primordia-cycle-21-shock-legend",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794093357.1237743,
+    "updated_at": 1794093854.6384635,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "impact_assessment": {
-      "why": "After a meteor or bloom the map shows changed food but no durable indication of the affected disc; the toast disappears and stepping makes the cause harder to relate to the map.",
-      "benefits": "The affected disc stays visible while the world plays on, and the tile title names the event.",
-      "risks": "contract: save format, engine state and payloads unchanged, marker is session-only; dependency: none; concurrency: set under the existing handler lock; state: last_shock cleared on new/load/other shocks.",
-      "mitigation": "Store action/x/y/radius only for meteor and bloom, use the same Euclidean disc, add CSS classes, clear on non-spatial shocks and world replacement, and test both the disc count and the HTTP clear."
-    },
-    "completed_at": 1794093357.476752
+    "completed_at": 1794093855.080302
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-14-cull-bound",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-14-cull-bound' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794088610.7585418,
-      "timestamp_str": "2026-11-08 00:56:50",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-15-load-notice",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: load notice world identity. /load reports tick, creatures and lineages but not the loaded seed or dimensions; add seed/width/height to the notice and JSON, test the 20x12 seed-9 round trip, capture the same-save open notice pair, and play the download/reopen flow.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794088938.937359,
-      "timestamp_str": "2026-11-08 01:02:18",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "After opening a save the operator cannot tell which world was loaded; the seed and size are the identity of a Primordia world and are already in the save.",
-        "benefits": "The load toast/notice and JSON response name seed, dimensions, tick, population and lineages, so a reopened save is unambiguous.",
-        "risks": "contract: additive JSON keys and notice text only; save format/routes unchanged; dependency: none; concurrency: the swap stays under the lock; state: no new state.",
-        "mitigation": "Read the values from the already-loaded engine, add them to the notice and response, keep the existing keys, and test a 20x12 seed-9 source opened into a 16x10 session."
-      },
-      "plan_digest": "b12d20d33bd3b784e51cda76c3e6c8b29b7386ffec17b066b1db51c1a5733530"
-    },
-    {
-      "task_id": "task-primordia-cycle-15-load-notice",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 15 done: /load notice and JSON now name seed/width/height; 1 new test opens a 20x12 seed-9 save and asserts seed 9/20x12/tick 15, suite 222 OK; same-save before/after pair; played download 500/108/36x18 reopened in a fresh 0/60 session with notice 'seed 7, 36x18, tick 500' and 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794089392.2277215,
-      "timestamp_str": "2026-11-08 01:09:52",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-15-load-notice",
       "phase": "completed",
@@ -270,6 +225,45 @@
       "status": "completed",
       "timestamp": 1794093357.4767544,
       "timestamp_str": "2026-11-08 02:15:57",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-21-shock-legend",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: explain the meteor/bloom outline in the map legend. Cycle 20 added red/green tile rings but the legend lists only food, water and lineage dots; add a split red/green 'last meteor / bloom' swatch, test the legend key, capture the same post-meteor map pair and play the meteor run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794093469.1473432,
+      "timestamp_str": "2026-11-08 02:17:49",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A player seeing the new red or green tile rings has no on-page key for them; the legend is the map's decoder and is now incomplete.",
+        "benefits": "The legend explains both shock colours in one compact entry, so the persistent outline is self-explanatory.",
+        "risks": "contract: payloads, save format and map markup unchanged apart from one legend item; dependency: none; concurrency: rendering only; state: none.",
+        "mitigation": "Add one split-colour swatch and label, assert it in the dashboard, and capture the same seed-7 tick-500 meteor map before/after."
+      },
+      "plan_digest": "1004909607631c896bba907b7b19405feef07924ba3b41e6fc9f184704d89c4a"
+    },
+    {
+      "task_id": "task-primordia-cycle-21-shock-legend",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 21 done: split red/green 'last meteor / bloom' legend key; 1 new test, suite 232 OK; same post-meteor map pair; played tick 500->508, 11 outlined tiles, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794093854.6384635,
+      "timestamp_str": "2026-11-08 02:24:14",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-21-shock-legend",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-21-shock-legend' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794093855.0803041,
+      "timestamp_str": "2026-11-08 02:24:15",
       "agent": "opencode:game-improve"
     }
   ]

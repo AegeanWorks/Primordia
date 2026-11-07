@@ -193,6 +193,11 @@ class DashboardTests(unittest.TestCase):
                       "hover a tile for its stock and species mix"):
             self.assertIn(token, page)
 
+    def test_the_legend_explains_the_shock_outline(self):
+        page = render_dashboard(small_engine())
+        self.assertIn('class="swatch shock"', page)
+        self.assertIn("last meteor / bloom", page)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

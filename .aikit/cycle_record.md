@@ -776,3 +776,36 @@ tiles; zero console errors. Screenshot:
 - `python -m unittest discover` -> `Ran 231 tests ... OK`
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle20.py <before-worktree/main> 8840/8841 ...` -> map pair and played run above.
+
+## Cycle 21 - 2026-11-08 - The legend explains the shock outline
+
+**Area**: Graphics and effects / map legend.
+
+**Opportunity**: Cycle 20 added red and green inset rings for the latest meteor or bloom, but
+the map legend still listed only food, water and lineage dots. The new encoding had no on-page
+key.
+
+**Fix**: Added one legend entry with a split red/green swatch and the label
+`last meteor / bloom` (CSS `.legend .swatch.shock`). The existing entries and hover hint keep
+their places; no map markup, payload or save change. ADR-040.
+
+**Evidence (same seed 7/tick 500, meteor at (18,9) radius 2, 1440x900)**:
+- `cycle21-legend-before-2026-11-08.png` — red 11-tile disc, legend without a shock key.
+- `cycle21-legend-after-2026-11-08.png` — same disc, legend adds the split red/green
+  `last meteor / bloom` key.
+
+**Played run**: Playwright/Edge fired the meteor, then played 1.2 s. Before the shock: tick 500,
+population 108. After: tick 500, population 108, 11 highlighted tiles. After play: tick 508,
+population 120, 11 highlighted tiles and the legend key visible; zero console errors. Screenshot:
+`assets/screenshots/cycle21-legend-after-played-2026-11-08.png`.
+
+**Tests**: `test_the_legend_explains_the_shock_outline`. Suite: 231 -> 232, all pass.
+
+**Gates**: `python -m unittest discover` -> 232 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 232 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle20.py <9e0fc59-worktree/main> 8842/8843 ...` -> legend pair and played run
+  above.
