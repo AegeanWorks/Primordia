@@ -61,7 +61,7 @@ def loads(text: str) -> Engine:
         return _engine_from_data(data)
     except SaveError:
         raise
-    except (KeyError, TypeError, ValueError) as error:
+    except (AttributeError, IndexError, KeyError, OverflowError, TypeError, ValueError) as error:
         raise SaveError(
             "could not read the uploaded save",
             why=f"the JSON is not a valid Primordia save ({error})",
@@ -116,7 +116,8 @@ def load_from(path: Union[str, Path]) -> Engine:
         if backup.exists():
             try:
                 engine = _engine_from_data(_read_json(backup))
-            except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError, SaveError):
+            except (json.JSONDecodeError, AttributeError, IndexError, KeyError, OverflowError,
+                    TypeError, ValueError, OSError, SaveError):
                 engine = None
             if engine is not None:
                 save_to(engine, path)
@@ -145,7 +146,8 @@ def load_from(path: Union[str, Path]) -> Engine:
             why=f"the file could not be opened or read ({error})",
             fix="check the path and its permissions, then try again",
         ) from error
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+    except (json.JSONDecodeError, AttributeError, IndexError, KeyError, OverflowError,
+            TypeError, ValueError) as error:
         try:
             wreck = _quarantine(path)
         except OSError as move_error:
@@ -158,7 +160,8 @@ def load_from(path: Union[str, Path]) -> Engine:
         if backup.exists():
             try:
                 engine = _engine_from_data(_read_json(backup))
-            except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError, SaveError):
+            except (json.JSONDecodeError, AttributeError, IndexError, KeyError, OverflowError,
+                    TypeError, ValueError, OSError, SaveError):
                 engine = None
             if engine is not None:
                 save_to(engine, path)
@@ -401,6 +404,12 @@ def _species_from(row: Dict[str, Any]) -> Species:
 
 
 def _fossil_from(data: Dict[str, Any]) -> FossilRecord:
+    traces = data["traces"]
+    events = data["events"]
+    if not isinstance(traces, dict):
+        raise ValueError("fossil traces must be an object")
+    if not isinstance(events, list):
+        raise ValueError("fossil events must be a list")
     record = FossilRecord(event_cap=int(data["event_cap"]))
     record.speciations = int(data["speciations"])
     record.extinctions = int(data["extinctions"])
@@ -412,12 +421,12 @@ def _fossil_from(data: Dict[str, Any]) -> FossilRecord:
             peak_population=int(row["peak_population"]),
             extinct_tick=(None if row["extinct_tick"] is None else int(row["extinct_tick"])),
         )
-        for species_id, row in data["traces"].items()
+        for species_id, row in traces.items()
     }
     record.events = [
         FossilEvent(tick=int(row["tick"]), kind=str(row["kind"]),
                     species_id=int(row["species"]), ancestor=int(row["ancestor"]),
                     detail=str(row["detail"]))
-        for row in data["events"]
+        for row in events
     ]
     return record

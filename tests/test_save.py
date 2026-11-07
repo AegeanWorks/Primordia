@@ -157,6 +157,24 @@ class RoundTripTests(unittest.TestCase):
             loads('{"hello": "there"}')
         self.assertIn("not a primordia save", str(caught.exception))
 
+    def test_loads_refuses_a_malformed_fossil_with_why_and_fix(self):
+        engine = Engine(config=small_config(), seed=5, founders=5)
+        data = json.loads(dump_text(engine))
+        data["fossil"]["traces"] = 1.5
+        with self.assertRaises(SaveError) as caught:
+            loads(json.dumps(data))
+        self.assertIn("Why:", str(caught.exception))
+        self.assertIn("Fix:", str(caught.exception))
+        self.assertIn("fossil traces must be an object", str(caught.exception))
+
+    def test_loads_refuses_a_non_finite_tick(self):
+        engine = Engine(config=small_config(), seed=5, founders=5)
+        data = json.loads(dump_text(engine))
+        data["tick"] = float("inf")
+        with self.assertRaises(SaveError) as caught:
+            loads(json.dumps(data, allow_nan=True))
+        self.assertIn("Why:", str(caught.exception))
+
 
 class SnapshotValidationTests(unittest.TestCase):
     def setUp(self):
@@ -180,6 +198,11 @@ class SnapshotValidationTests(unittest.TestCase):
         self.assertIn("Why:", message)
         self.assertIn("Fix:", message)
         return message
+
+    def test_a_non_object_fossil_trace_layer_is_refused(self):
+        data = self.saved_data()
+        data["fossil"]["traces"] = 1.5
+        self.assert_refused(data)
 
     def test_a_short_terrain_layer_is_refused_before_the_tick_loop(self):
         data = self.saved_data()

@@ -852,6 +852,23 @@ class OpenSaveTests(ObservatoryServerCase):
         self.assertIn("400", response.splitlines()[0])
         self.assertIn("why", response)
 
+    def test_a_malformed_snapshot_is_refused_as_json(self):
+        source = small_engine(seed=5, founders=5)
+        data = json.loads(dump_text(source))
+        data["fossil"]["traces"] = 1.5
+        before = self.engine.snapshot_hash()
+        request = urllib.request.Request(
+            self.base + "/load", data=json.dumps(data).encode("utf-8"),
+            headers={"Content-Type": "application/json"})
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            urllib.request.urlopen(request, timeout=5)
+        self.assertEqual(caught.exception.code, 400)
+        body = json.loads(caught.exception.read().decode("utf-8"))
+        self.assertIn("why", body)
+        self.assertIn("fix", body)
+        caught.exception.close()
+        self.assertEqual(self.engine.snapshot_hash(), before)
+
 
 class OpenSaveUiTests(unittest.TestCase):
     def test_the_ui_uploads_a_save_to_the_load_endpoint(self):

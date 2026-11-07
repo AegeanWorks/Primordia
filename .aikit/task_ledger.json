@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-9-lineage-colors",
+    "task_id": "task-primordia-cycle-10-load-robustness",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794085491.4233422,
+    "updated_at": 1794086194.860921,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794085492.6615875
+    "completed_at": 1794086195.3268352
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-3-pursuit",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-3-pursuit' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794080630.4635851,
-      "timestamp_str": "2026-11-07 22:43:50",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-4-god-labels",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: god-mode input labels. The 10 inputs in the God mode panel have empty label, aria-label and title, so '18 9 2 meteor' is cryptic; wrap each input in a visible label, test the accessible names, capture the same-state panel pair and play it.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794080766.1585767,
-      "timestamp_str": "2026-11-07 22:46:06",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The intervention panel is the operator's only direct control surface, but its coordinates, radius, share and count are bare numbers; a first-time player cannot tell which field is which, and screen readers announce unnamed spin buttons.",
-        "benefits": "Every god-mode field is self-describing on screen and to assistive technology, with no change to the request names or shock behavior.",
-        "risks": "contract: form field names, routes, payloads and layouts stay unchanged; dependency: stdlib only; concurrency: none; state: HTML and CSS only.",
-        "mitigation": "Wrap each existing input in a label with the same name, add one small CSS rule for inline labels, and parse the generated form in a test to prove all ten inputs are named."
-      },
-      "plan_digest": "5ce1dd09d74bae6687936aeae599c9c7c866c86c9d7686e184a0a73f9d8f9a5b"
-    },
-    {
-      "task_id": "task-primordia-cycle-4-god-labels",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[2/4] Played run found a blocking defect in the same control panel: app.js posts multipart FormData while the server parses urlencoded pairs, so meteor returned 400 'the form needs x' and /new silently used defaults. Expanded scope: fix both UI form paths with URLSearchParams, add a static-source regression test, then replay meteor and new-world end to end.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794081190.3867,
-      "timestamp_str": "2026-11-07 22:53:10",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-4-god-labels",
       "phase": "in_progress",
@@ -265,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794085492.6615891,
       "timestamp_str": "2026-11-08 00:04:52",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-10-load-robustness",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: harden save decoding. Fuzz of 3000 mutated saves found one escaped AttributeError from a non-object fossil.traces; make loads and load_from wrap AttributeError/IndexError/OverflowError as SaveError with Why/Fix, add malformed-fossil and non-finite-tick tests for text/file/HTTP paths, rerun the fuzz to zero escapes, and play a malformed upload through Open save.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794085719.5675695,
+      "timestamp_str": "2026-11-08 00:08:39",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A malformed save upload currently 500s the request thread instead of returning the documented readable refusal; the same gap exists in the file loader, so a corrupt file with a non-object fossil layer can crash stats/resume instead of quarantining or explaining.",
+        "benefits": "Every malformed save ends in SaveError with Why/Fix; /load answers 400 JSON and leaves the world running; the file loader quarantines cleanly; fuzzing becomes a repeatable hardening check.",
+        "risks": "contract: valid saves and the save format are unchanged; dependency: stdlib; concurrency: none; state: stricter refusals only.",
+        "mitigation": "Wrap the decode exceptions in both entry points, add tests for malformed fossil traces and non-finite ticks across text/file/HTTP, rerun the mutation fuzz, and play a corrupted upload in the browser."
+      },
+      "plan_digest": "a113471f900dc5c7e6d9f8770c4e96aca7040a7c85504850f127d8d9d7c4f590"
+    },
+    {
+      "task_id": "task-primordia-cycle-10-load-robustness",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 10 done: loads/load_from wrap AttributeError/IndexError/OverflowError and fossil traces/events shapes are validated; 4 failing-first tests added, suite 214 OK; fuzz 3000 mutations now 0 escapes (was 1 AttributeError); before/after malformed-upload toast pair, world stays tick 500/108; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794086194.860921,
+      "timestamp_str": "2026-11-08 00:16:34",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-10-load-robustness",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-10-load-robustness' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794086195.3268375,
+      "timestamp_str": "2026-11-08 00:16:35",
       "agent": "opencode:game-improve"
     }
   ]

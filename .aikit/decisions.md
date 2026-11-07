@@ -551,6 +551,26 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   helper, so a future palette change cannot drift between them. 1 new test (209 to 210). No
   payload, save-format or determinism change.
 
+### ADR-029: Malformed saves are refused as SaveError, not escaped exceptions
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `loads` and `load_from` wrapped `KeyError`, `TypeError` and `ValueError` from the
+  verified decoder, but a malformed shape can raise other exceptions. A 3,000-case mutation fuzz
+  against a valid save found one: a float `fossil.traces` raised `AttributeError: 'float' object
+  has no attribute 'items'`. Through `/load` this closed the handler connection
+  (`net::ERR_EMPTY_RESPONSE`, toast `Failed to fetch`) instead of returning the documented 400
+  with Why/Fix; a non-finite `tick` had the same class of gap via `OverflowError`.
+- **Decision**: Add `AttributeError`, `IndexError` and `OverflowError` to the decode catches in
+  `save.loads` and in both the primary and backup paths of `load_from`, and validate the fossil
+  layer shapes up front so a non-object `traces` or non-list `events` reports
+  `fossil traces must be an object` / `fossil events must be a list`. Valid saves, the save
+  format and determinism are unchanged.
+- **Consequences**: Version 1.2.10. The 3,000-case fuzz now escapes zero exceptions; the same
+  malformed upload answers 400 JSON and leaves the world at tick 500/108 creatures, with the
+  toast `the JSON is not a valid Primordia save (fossil traces must be an object)` instead of
+  `Failed to fetch`. 4 new tests (210 to 214) cover text loads, file loads with quarantine and
+  the HTTP refusal.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

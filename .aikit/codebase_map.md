@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `67`
 - **Total Top-Level Functions**: `99`
-- **Total Class Methods**: `285`
-- **Total Source Lines**: `5409`
+- **Total Class Methods**: `289`
+- **Total Source Lines**: `5458`
 
 ---
 
@@ -19,7 +19,7 @@
 ### [`primordia/__init__.py`](primordia/__init__.py)
 > *Primordia: a zero-dependency evolution sandbox - genomes, selection, speciation and a fossil record.*
 
-**Size**: `3` lines (`130` bytes)
+**Size**: `3` lines (`131` bytes)
 
 ---
 
@@ -162,7 +162,7 @@
 ### [`primordia/save.py`](primordia/save.py)
 > *Persistence: one versioned JSON snapshot carries a whole run across processes.*
 
-**Size**: `423` lines (`18865` bytes)
+**Size**: `432` lines (`19320` bytes)
 
 **Classes:**
 - `class SaveError` - *A save could not be read or written; the message carries Why and Fix lines.*
@@ -492,7 +492,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `376` lines (`16415` bytes)
+**Size**: `399` lines (`17441` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -509,11 +509,14 @@
   - Method `.test_save_text_round_trips_through_loads()`
   - Method `.test_loads_refuses_bad_json_with_why_and_fix()`
   - Method `.test_loads_refuses_a_json_object_that_is_not_a_save()`
+  - Method `.test_loads_refuses_a_malformed_fossil_with_why_and_fix()`
+  - Method `.test_loads_refuses_a_non_finite_tick()`
 - `class SnapshotValidationTests`
   - Method `.setUp()`
   - Method `.saved_data()`
   - Method `.load_tampered(data)`
   - Method `.assert_refused(data)`
+  - Method `.test_a_non_object_fossil_trace_layer_is_refused()`
   - Method `.test_a_short_terrain_layer_is_refused_before_the_tick_loop()`
   - Method `.test_a_short_food_layer_is_refused()`
   - Method `.test_an_out_of_bounds_creature_is_refused()`
@@ -567,7 +570,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `905` lines (`40293` bytes)
+**Size**: `922` lines (`41111` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -670,6 +673,7 @@
   - Method `.test_an_uploaded_save_replaces_the_session()`
   - Method `.test_a_bad_upload_is_refused_and_leaves_the_world()`
   - Method `.test_an_oversized_upload_is_refused_before_reading()`
+  - Method `.test_a_malformed_snapshot_is_refused_as_json()`
 - `class OpenSaveUiTests`
   - Method `.test_the_ui_uploads_a_save_to_the_load_endpoint()`
 - `class JsonShockTests`

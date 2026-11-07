@@ -379,3 +379,41 @@ ADR-028 record the correction.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_species.py 8797/8798 ...` -> before/after species-panel captures.
 - `python play_cycle9.py` -> swatch/dot colour match and played-run outcome above.
+
+## Cycle 10 - 2026-11-08 - Malformed saves are refused, never crash the handler
+
+**Area**: Progression and saves / robustness.
+
+**Defect**: The save decoder wrapped KeyError/TypeError/ValueError, but a 3,000-case mutation
+fuzz of a valid save found one escaped exception: a float `fossil.traces` raised
+`AttributeError: 'float' object has no attribute 'items'`. Through the new `/load` endpoint the
+handler thread closed the connection, the UI toast read `Failed to fetch`, and the browser
+logged `net::ERR_EMPTY_RESPONSE` instead of the documented 400 Why/Fix. A non-finite `tick`
+had the same class of gap (`OverflowError`).
+
+**Fix**: Added `AttributeError`, `IndexError` and `OverflowError` to the decode catches in
+`save.loads` and both `load_from` paths (primary and backup), and validated the fossil layer
+shapes so a non-object `traces` or non-list `events` reports a precise reason. Valid saves, the
+format and determinism are unchanged. ADR-029.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: malformed-upload toast pair
+`cycle10-load-before-2026-11-08.png` (`Failed to fetch`, pre-fix worktree at `5c03150`) and
+`cycle10-load-after-2026-11-08.png` (`the JSON is not a valid Primordia save (fossil traces must
+be an object)`). Both runs kept the world at tick 500, population 108.
+
+**Fuzz**: `python fuzz_load.py` mutated a valid save 3,000 times; before the fix it reported
+`{'AttributeError': 1}`, after the fix `{}` (zero escapes).
+
+**Tests**: `test_loads_refuses_a_malformed_fossil_with_why_and_fix`,
+`test_loads_refuses_a_non_finite_tick`,
+`test_a_non_object_fossil_trace_layer_is_refused`,
+`test_a_malformed_snapshot_is_refused_as_json`. Suite: 210 -> 214, all pass.
+
+**Gates**: `python -m unittest discover` -> 214 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 214 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python fuzz_load.py` -> before `{'AttributeError': 1}`, after `{}`.
+- `python play_cycle10.py <before-worktree/main> 8801/8803 ...` -> toast pair above.
