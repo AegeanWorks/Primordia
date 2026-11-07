@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `62`
+- **Total Classes**: `63`
 - **Total Top-Level Functions**: `95`
-- **Total Class Methods**: `269`
-- **Total Source Lines**: `5147`
+- **Total Class Methods**: `270`
+- **Total Source Lines**: `5155`
 
 ---
 
@@ -561,7 +561,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `774` lines (`34159` bytes)
+**Size**: `782` lines (`34542` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -582,6 +582,8 @@
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
+- `class StepQueueTests`
+  - Method `.test_the_ui_queues_steps_requested_during_a_load()`
 - `class UiFormTests`
   - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
 - `class GodModeLabelTests`

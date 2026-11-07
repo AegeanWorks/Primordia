@@ -18,6 +18,8 @@
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
   let timer = null;
   let busy = false;
+  let pendingStep = 0;
+  let pendingNotice = "";
   let toastTimer = null;
   let soundOn = false;
   let audioContext = null;
@@ -140,7 +142,14 @@
   }
 
   async function load(step, notice = "") {
-    if (busy || !live) {
+    if (!live) {
+      return null;
+    }
+    if (busy) {
+      pendingStep += Number(step) || 0;
+      if (notice) {
+        pendingNotice = notice;
+      }
       return null;
     }
     busy = true;
@@ -177,6 +186,13 @@
       return false;
     } finally {
       busy = false;
+      if (pendingStep > 0 || pendingNotice) {
+        const nextStep = pendingStep;
+        const nextNotice = pendingNotice;
+        pendingStep = 0;
+        pendingNotice = "";
+        return await load(nextStep, nextNotice);
+      }
     }
   }
 

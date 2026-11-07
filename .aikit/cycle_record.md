@@ -218,3 +218,40 @@ before stepping to work around it. Not fixed in this cycle.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_topbar.py 8783/8784 ...` -> before/after control-bar captures.
 - `python play_cycle5.py` -> oscillator counts and played-run outcome above.
+
+## Cycle 6 - 2026-11-07 - Rapid step clicks are queued, not dropped
+
+**Area**: UI mechanics / input reliability.
+
+**Defect**: `load()` returned early whenever `busy` was true, so step clicks made during a
+`/live` fetch were silently discarded. Reproduced deterministically by dispatching three
+synchronous +100 clicks on a paused seed-7/tick-500 world: the clock advanced only to tick 600
+(delta 100) instead of 800 (delta 300). The same window could also drop the refresh that follows
+a shock. This was found in the Cycle 5 played run and recorded there as the next candidate.
+
+**Fix**: Added `pendingStep` and `pendingNotice`; while a load is in flight, requested steps
+accumulate and the latest notice is kept. After `busy` clears, the load `finally` block drains
+one queued `load(nextStep, nextNotice)`, which can drain again. Autoplay `pulse()` still skips
+while busy, so the live loop does not accumulate ticks. ADR-025.
+
+**Evidence (same seed 7/tick 500, 1440x900, same three synchronous clicks)**:
+`cycle6-steps-before-2026-11-07.png` (tick 600) and `cycle6-steps-after-2026-11-07.png` (tick
+800); the before/after state logs report deltas 100 and 300.
+
+**Played run**: Playwright (Edge, 1440x900) clicked **Play**, let the world reach tick 508, then
+dispatched two +100 clicks while the live loop was active. The clock finished at tick 708
+(manual delta exactly 200), status paused, 140 history points, zero console errors. Screenshot:
+`assets/screenshots/cycle6-played-2026-11-07.png`.
+
+**Tests**: `test_the_ui_queues_steps_requested_during_a_load` added. Suite: 196 -> 197, all
+pass.
+
+**Gates**: `python -m unittest discover` -> 197 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 197 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python rapid_steps.py 8786 ...` -> before: 3 clicks, delta 100; `... 8787 ...` -> after:
+  delta 300.
+- `python play_cycle6.py` -> played-run outcome above.

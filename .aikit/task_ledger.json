@@ -1,51 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-5-audio",
+    "task_id": "task-primordia-cycle-6-step-queue",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794082342.2254677,
+    "updated_at": 1794083003.4334593,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794082342.8306816
+    "completed_at": 1794083003.9738355
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/4] Wave 30 implement: classify default ancestor to nearest, spawn fossil ancestor fix, suicidal-hunter immediate removal plus post-action death checks; 3 failing-first tests added; ADR-016 appended; README 171; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793723565.2257764,
-      "timestamp_str": "2026-11-03 19:32:45",
-      "agent": "kilo:audit"
-    },
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[4/4] Verify-last-3 wave: web /new in-place swap, ancestor validation, zero-threshold near=0, port range exit 2, whole-int hardening, REPL save-error survival; 6 failing-first tests added (173->179); ADR-018 appended; README 179; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793915604.5268922,
-      "timestamp_str": "2026-11-06 00:53:24",
-      "agent": "kilo:audit"
-    },
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Close-out: pending headless run launchers verified (run.py/run.bat/run.sh/run.command, 4 launcher tests) alongside the audit fixes; 183/183 tests pass; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794076149.541747,
-      "timestamp_str": "2026-11-07 21:29:09",
-      "agent": "opencode:game-improve",
-      "continued_from": "kilo:audit"
-    },
     {
       "task_id": "task-primordia-audit-waves",
       "phase": "completed",
@@ -260,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794082342.830684,
       "timestamp_str": "2026-11-07 23:12:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-6-step-queue",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: queue rapid step clicks. Three synchronous +100 clicks moved the clock only 100 ticks because load() returns when busy; accumulate pendingStep/pendingNotice and drain after the in-flight load, guard with a source test, then replay the same three-click run and capture the meter pair.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794082511.9498856,
+      "timestamp_str": "2026-11-07 23:15:11",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Controls silently lose intent during the 500 ms live loop: a player pressing +100 twice in quick succession sees only one request applied, which makes the primary manual control feel unreliable.",
+        "benefits": "Every step click is honored in order, shock notices queued during a live fetch are not lost, and the manual clock is deterministic under rapid input.",
+        "risks": "contract: routes, payloads, save format and engine determinism unchanged; dependency: none; concurrency: the queue stays in the browser event loop; state: only two client-side counters, drained after each load.",
+        "mitigation": "Accumulate steps and the last notice while busy, drain them in the load finally block, keep autoplay pulse guarded by busy, and prove it with three synchronous clicks in a real browser."
+      },
+      "plan_digest": "fd3efd447a6e3a6c811b9448782e2ef1148ee847960d2032bf7b8a8cf83bb916"
+    },
+    {
+      "task_id": "task-primordia-cycle-6-step-queue",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 6 done: pendingStep/pendingNotice queue drains after the in-flight load; 3 synchronous +100 clicks now move +300 (was +100); 1 source test added, suite 197 OK; meter before/after pair + autoplay played run tick 508->708 exactly +200, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794083003.4334593,
+      "timestamp_str": "2026-11-07 23:23:23",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-6-step-queue",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-6-step-queue' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794083003.9738379,
+      "timestamp_str": "2026-11-07 23:23:23",
       "agent": "opencode:game-improve"
     }
   ]

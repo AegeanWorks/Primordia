@@ -178,6 +178,14 @@ class AudioCueTests(unittest.TestCase):
             self.assertIn(token, source)
 
 
+class StepQueueTests(unittest.TestCase):
+    def test_the_ui_queues_steps_requested_during_a_load(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("let pendingStep = 0", "pendingStep += Number(step) || 0",
+                      "const nextStep = pendingStep", "return await load(nextStep"):
+            self.assertIn(token, source)
+
+
 class UiFormTests(unittest.TestCase):
     def test_the_ui_posts_forms_as_urlencoded_pairs(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")

@@ -482,6 +482,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   the toggle and cue layer; the played run counts 0 oscillators while off and 7 after
   toggle/play/step/shock with zero console errors.
 
+### ADR-025: Queue step requests made while a live fragment is loading
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `load()` returned immediately when `busy` was true, so a step click made during a
+  `/live` fetch was silently discarded. Three synchronous +100 clicks advanced the clock only 100
+  ticks (500 -> 600), and the same window could swallow the refresh that follows a shock. The
+  live loop makes this easy to hit at the default 500 ms cadence.
+- **Decision**: Keep `pendingStep` and `pendingNotice` while a load is in flight, accumulating
+  every requested step and the latest notice. The `finally` block clears `busy` and, if anything
+  is pending, drains it with one `load(nextStep, nextNotice)` call (which may drain again). The
+  autoplay `pulse()` still skips while busy, so the live loop does not queue ticks on its own.
+- **Consequences**: Version 1.2.6. Three synchronous +100 clicks now move 500 -> 800, and two
+  +100 clicks during autoplay move the paused clock exactly +200. 1 new source test (196 to 197);
+  routes, payloads, save format and engine determinism are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
