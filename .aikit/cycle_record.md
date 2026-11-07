@@ -564,3 +564,36 @@ validation test. Suite: 218 -> 221, all pass.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle14.py <before-worktree/main> 8814/8815 ...` -> zero-share and valid-cull
   outcomes above.
+
+## Cycle 15 - 2026-11-08 - Load notice names the world's seed and dimensions
+
+**Area**: Progression and saves.
+
+**Defect**: `/load` answered `save opened: tick 500, 108 creatures, 3 lineages`, omitting the
+loaded world's seed and grid size. Those values are the identity of a Primordia world and are
+already in the save, but an operator could not tell which world had been opened.
+
+**Fix**: Added `seed`, `width` and `height` to the `/load` JSON response and put them at the
+front of the notice: `save opened: seed 7, 36x18, tick 500, ...`. Existing keys, routes and the
+save format are unchanged. ADR-034.
+
+**Evidence (same save, fresh session, 1440x900)**: `cycle15-notice-before-2026-11-08.png`
+(`save opened: tick 500, 108 creatures, 3 lineages`) and
+`cycle15-notice-after-2026-11-08.png` (`save opened: seed 7, 36x18, tick 500, 108 creatures,
+3 lineages`).
+
+**Played run**: Playwright/Edge downloaded the seed-7 tick-500 save (78,019 bytes, 36x18,
+population 108), started a fresh seed-3 tick-0/60 session, uploaded the file through **Open
+save** and waited for the notice. The reopened state reported tick 500, population 108, 36x18;
+the notice carried seed 7 and 36x18; zero console errors.
+
+**Tests**: `test_the_load_notice_names_the_world_shape_and_seed` opens a 20x12 seed-9 save and
+asserts the notice/payload names seed 9, 20x12 and tick 15. Suite: 221 -> 222, all pass.
+
+**Gates**: `python -m unittest discover` -> 222 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 222 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle15.py <before-worktree/main> 8816-8819 ...` -> download/open notices above.

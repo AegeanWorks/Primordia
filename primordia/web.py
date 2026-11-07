@@ -775,9 +775,12 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 current.__dict__.clear()
                 current.__dict__.update(fresh.__dict__)
                 session["history"][:] = [record_history_point(current)]
-            notice = (f"save opened: tick {fresh.tick}, {len(fresh.creatures)} creatures,"
-                      f" {len(fresh.registry)} lineages")
+            notice = (f"save opened: seed {fresh.seed},"
+                      f" {fresh.config.width}x{fresh.config.height}, tick {fresh.tick},"
+                      f" {len(fresh.creatures)} creatures, {len(fresh.registry)} lineages")
             self._send_json(200, {"notice": notice, "tick": fresh.tick,
+                                  "seed": fresh.seed, "width": fresh.config.width,
+                                  "height": fresh.config.height,
                                   "population": len(fresh.creatures),
                                   "species_total": len(fresh.registry)})
 

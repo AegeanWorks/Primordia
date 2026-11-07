@@ -886,6 +886,20 @@ class OpenSaveTests(ObservatoryServerCase):
             history = json.loads(response.read().decode("utf-8"))
         self.assertEqual([point["tick"] for point in history], [15])
 
+    def test_the_load_notice_names_the_world_shape_and_seed(self):
+        source = Engine(config=WorldConfig(width=20, height=12, day_length=60),
+                        seed=9, founders=12)
+        for _ in range(15):
+            source.step()
+        with self._post(json.loads(dump_text(source))) as response:
+            notice = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(notice["seed"], 9)
+        self.assertEqual(notice["width"], 20)
+        self.assertEqual(notice["height"], 12)
+        self.assertIn("seed 9", notice["notice"])
+        self.assertIn("20x12", notice["notice"])
+        self.assertIn("tick 15", notice["notice"])
+
     def test_a_bad_upload_is_refused_and_leaves_the_world(self):
         before = self.engine.snapshot_hash()
         request = urllib.request.Request(

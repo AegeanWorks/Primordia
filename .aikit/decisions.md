@@ -636,6 +636,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   border is `rgb(155, 44, 44)`, no request leaves the page, and the world stays at tick 500/108.
   A valid 0.25 cull still runs (27 creatures, population 108 to 81). 3 new tests (218 to 221).
 
+### ADR-034: The load notice names the loaded world's seed and dimensions
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `/load` replaced the session with a verified save and answered
+  `save opened: tick ..., N creatures, M lineages`, but the seed and grid size - the identity of
+  a Primordia world - were missing. After opening a save the operator could not tell which world
+  had been loaded without reading the file.
+- **Decision**: Add `seed`, `width` and `height` to the `/load` JSON response and put them at the
+  front of the notice (`save opened: seed 7, 36x18, tick 500, ...`). The values come from the
+  freshly loaded engine; all existing keys and the save format are unchanged.
+- **Consequences**: Version 1.2.15. A seed-7 36x18 tick-500/108-creature save opened in a fresh
+  seed-3 tick-0/60 session now reports the exact identity, tick and population; 1 new test
+  (221 to 222).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
