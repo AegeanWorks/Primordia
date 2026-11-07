@@ -303,10 +303,10 @@ def _print_species(engine: Engine, limit: int, out: TextIO) -> None:
 
 def _print_fossil(engine: Engine, limit: int, out: TextIO) -> None:
     for event in engine.fossil.events[-limit:]:
-        ancestor = event.ancestor if event.ancestor else "-"
+        ancestor = event.ancestor or engine.registry.ancestor_of(event.species_id)
         detail = f" {event.detail}" if event.detail else ""
         print(f"tick {event.tick}: {event.kind} of species {event.species_id}"
-              f" (ancestor {ancestor}){detail}", file=out)
+              f" (ancestor {ancestor or '-'}){detail}", file=out)
 
 
 def _count(words: List[str], default: int) -> Optional[int]:

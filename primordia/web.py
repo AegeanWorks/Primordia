@@ -131,7 +131,8 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
         "lineage": lineage,
         "events": [
             {"tick": event.tick, "kind": event.kind, "species": event.species_id,
-             "ancestor": event.ancestor, "detail": event.detail}
+             "ancestor": event.ancestor or engine.registry.ancestor_of(event.species_id),
+             "detail": event.detail}
             for event in engine.fossil.events[-100:]
         ],
     }

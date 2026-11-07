@@ -702,3 +702,41 @@ pass.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_traits.py <115439a-worktree/main> 8828-8835 ...` -> confirmation and fanned
   trait panels plus the circle geometry above.
+
+## Cycle 19 - 2026-11-08 - Extinction events name their ancestor
+
+**Area**: Progression and saves / fossil record observability.
+
+**Defect**: Extinction events were written with `ancestor=0` even though the registry knew the
+extinct lineage's ancestor. At seed-7 tick-3000 the fossil panel showed `extinction of species
+31 (ancestor -)`, `species 20 (ancestor -)`, `species 7 (ancestor -)`, while the registry knows
+31 -> 25, 20 -> 8 and 7 -> 1. `/state.json` and the shell's `fossil` listing repeated the raw
+zero.
+
+**Fix**: Added `SpeciesRegistry.ancestor_of`; `state_payload` resolves an event ancestor through
+the registry when the stored value is zero, the dashboard renders the resolved payload, and
+`cli._print_fossil` resolves the same way. The raw fossil event and save format are unchanged.
+ADR-038.
+
+**Evidence (same seed 7/tick 3000, 1440x900)**:
+- `cycle19-fossil-before-2026-11-08.png` — extinction rows all `(ancestor -)`.
+- `cycle19-fossil-after-2026-11-08.png` — sp 31 -> 25, sp 20 -> 8, sp 7 -> 1; founder sp 1
+  correctly remains `-`.
+
+**Played run**: Playwright/Edge opened the seed-7 tick-3000 world (132 creatures, 17
+extinctions), played 1.2 s, and read tick 3008 with population 130. The fossil panel showed the
+resolved ancestors and zero console errors. Screenshot:
+`assets/screenshots/cycle19-fossil-played-2026-11-08.png`.
+
+**Tests**: `test_extinction_events_name_the_registry_ancestor` (dashboard and payload),
+`test_ancestor_of_returns_the_recorded_ancestor_and_zero_for_unknown`,
+`test_repl_fossil_names_extinction_ancestors`. Suite: 226 -> 229, all pass.
+
+**Gates**: `python -m unittest discover` -> 229 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 229 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_fossil.py <before-worktree/main> 8836/8837/8839 ...` -> fossil pair above.
+- `python play_cycle19.py` -> played-run outcome above.

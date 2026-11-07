@@ -40,6 +40,12 @@ class SpeciesRegistry:
         """The species record for `species_id`, ids being 1-based in founding order."""
         return self._members[species_id - 1]
 
+    def ancestor_of(self, species_id: int) -> int:
+        """The recorded ancestor of a lineage, or 0 for the founder and unknown ids."""
+        if 1 <= species_id <= len(self._members):
+            return self._members[species_id - 1].ancestor
+        return 0
+
     @classmethod
     def from_species(cls, species: Sequence[Species],
                      distance: float = SPECIATION_DISTANCE) -> "SpeciesRegistry":

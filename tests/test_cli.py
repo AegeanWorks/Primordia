@@ -8,7 +8,10 @@ from unittest import mock
 
 from primordia import __version__
 from primordia.cli import _persist_session, main
+from primordia.engine import Engine
+from primordia.genome import GENES, Genome
 from primordia.save import load_from, save_to
+from primordia.world import WorldConfig
 
 
 class CliTests(unittest.TestCase):
@@ -200,6 +203,20 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0, err)
         history = serve_mock.call_args.kwargs["history"]
         self.assertEqual([point["tick"] for point in history], [0])
+
+    def test_repl_fossil_names_extinction_ancestors(self):
+        engine = Engine(config=WorldConfig(width=16, height=10, water_ratio=0.0),
+                        seed=3, founders=0)
+        engine.spawn(Genome(genes=tuple(0.5 for _ in GENES)), 1, 1, energy=20.0)
+        engine.spawn(Genome(genes=tuple(0.9 for _ in GENES)), 1, 2, energy=20.0)
+        engine.step()
+        engine.creatures = [creature for creature in engine.creatures
+                            if creature.species == 1]
+        engine.step()
+        save_to(engine, self.path)
+        code, out, err = self.run_cli(["repl", self.path], stdin="fossil 5\nquit\n")
+        self.assertEqual(code, 0, err)
+        self.assertIn("extinction of species 2 (ancestor 1)", out)
 
     def test_repl_save_error_stays_in_the_shell(self):
         code, out, err = self.run_cli(["repl", "--seed", "5"],

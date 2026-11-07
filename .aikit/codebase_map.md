@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `69`
+- **Total Classes**: `70`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `301`
-- **Total Source Lines**: `5634`
+- **Total Class Methods**: `305`
+- **Total Source Lines**: `5684`
 
 ---
 
@@ -48,7 +48,7 @@
 ### [`primordia/cli.py`](primordia/cli.py)
 > *The command line: run a biosphere, resume one, report on it, or step it interactively.*
 
-**Size**: `327` lines (`13626` bytes)
+**Size**: `327` lines (`13655` bytes)
 
 **Functions:**
 - `def main(argv, out, err, stdin)` - *Run one command; returns the exit code: 0 success, 1 failure, 2 usage.*
@@ -215,7 +215,7 @@
 ### [`primordia/species.py`](primordia/species.py)
 > *Phenetic species: genomes cluster by distance to a founding representative.*
 
-**Size**: `68` lines (`2735` bytes)
+**Size**: `74` lines (`3000` bytes)
 
 **Classes:**
 - `class Species` - *A named lineage: who founded it, when, and from which species it split.*
@@ -223,6 +223,7 @@
   - Method `.__init__(distance)`
   - Method `.__len__()`
   - Method `.get(species_id)` - *The species record for `species_id`, ids being 1-based in founding order.*
+  - Method `.ancestor_of(species_id)` - *The recorded ancestor of a lineage, or 0 for the founder and unknown ids.*
   - Method `.from_species(species, distance)` - *Rebuild a registry from stored records, for example when a save resumes.*
   - Method `.classify(genome, tick, ancestor)` - *The (species_id, is_new) of `genome`; a new species records `ancestor` and `tick`.*
 
@@ -231,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1040` lines (`48397` bytes)
+**Size**: `1041` lines (`48459` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -338,7 +339,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for the command line: run, resume, stats and the interactive shell.*
 
-**Size**: `209` lines (`9698` bytes)
+**Size**: `226` lines (`10559` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -368,6 +369,7 @@
   - Method `.test_web_open_flag_reaches_the_observatory()`
   - Method `.test_web_pre_roll_records_history_for_the_charts()`
   - Method `.test_a_bare_web_view_starts_history_at_the_current_tick()`
+  - Method `.test_repl_fossil_names_extinction_ancestors()`
   - Method `.test_repl_save_error_stays_in_the_shell()`
 
 ---
@@ -552,13 +554,14 @@
 ### [`tests/test_species.py`](tests/test_species.py)
 > *Unit tests for the species registry: phenetic clustering around founding genomes.*
 
-**Size**: `68` lines (`2902` bytes)
+**Size**: `77` lines (`3359` bytes)
 
 **Classes:**
 - `class RegistryTests`
   - Method `.test_first_genome_founds_species_one()`
   - Method `.test_near_clones_join_the_same_species()`
   - Method `.test_far_drift_founds_a_new_species_with_its_ancestor()`
+  - Method `.test_ancestor_of_returns_the_recorded_ancestor_and_zero_for_unknown()`
   - Method `.test_representative_is_the_founding_genome()`
   - Method `.test_ids_are_monotonic_and_unique()`
   - Method `.test_default_ancestor_resolves_to_the_nearest_species()`
@@ -572,7 +575,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1056` lines (`46962` bytes)
+**Size**: `1073` lines (`47799` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -607,6 +610,8 @@
 - `class ClosestLineageTests`
   - Method `.test_dashboard_reports_the_closest_lineage()`
   - Method `.test_dashboard_uses_a_zero_threshold_fallback()`
+- `class FossilAncestorTests`
+  - Method `.test_extinction_events_name_the_registry_ancestor()`
 - `class LineageColorTests`
   - Method `.test_the_species_table_matches_the_map_hues()`
 - `class MapStackTests`

@@ -285,6 +285,23 @@ class ClosestLineageTests(unittest.TestCase):
         self.assertIn("no positive threshold", page)
 
 
+class FossilAncestorTests(unittest.TestCase):
+    def test_extinction_events_name_the_registry_ancestor(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        x, y = land_tile(engine)
+        engine.spawn(flat_genome(), x, y, energy=20.0)
+        engine.spawn(Genome(genes=tuple(0.9 for _ in GENES)), x, y + 1, energy=20.0)
+        engine.step()
+        engine.creatures = [creature for creature in engine.creatures if creature.species == 1]
+        engine.step()
+        page = render_dashboard(engine)
+        self.assertIn("extinction of species 2 (ancestor 1)", page)
+        payload = state_payload(engine)
+        extinction = [event for event in payload["events"]
+                      if event["kind"] == "extinction" and event["species"] == 2][0]
+        self.assertEqual(extinction["ancestor"], 1)
+
+
 class LineageColorTests(unittest.TestCase):
     def test_the_species_table_matches_the_map_hues(self):
         engine = small_engine(seed=3, founders=0, water_ratio=0.0)

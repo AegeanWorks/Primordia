@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.18 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.19 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -27,9 +27,9 @@ keeps the story of what happened.
 > marked red and blocked before a request, the open-save notice names the loaded seed and
 > dimensions, charts opened from a save name the tick where history starts, single-point chart
 > notes sit clear of the data markers, single-point trait markers fan apart so close values stay
-> visible, malformed saves are refused with a readable reason, opt-in audio cues mark the
-> controls and notable events, and `start.bat`, `start.sh` and `start.command` open it in one
-> click.
+> visible, extinction events name their ancestor lineage, malformed saves are refused with a
+> readable reason, opt-in audio cues mark the controls and notable events, and `start.bat`,
+> `start.sh` and `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -175,7 +175,9 @@ species (first and last seen, peak population, extinction tick) plus a bounded e
 speciations and extinction episodes; the counters stay monotone even when the window forgets an
 old event, so a long run costs bounded memory and still tells its whole story. An extinction
 episode is one census miss, and a species that reappears clears its date and can end again -
-the counter counts moments, not gravestones.
+the counter counts moments, not gravestones. Extinction rows resolve the lineage's recorded
+ancestor from the registry (in the dashboard, `/state.json` and the shell's `fossil` listing),
+so an extinct branch stays traceable even when the raw event was written without an ancestor.
 
 ## 💾 Saves & The Command Line
 
@@ -279,12 +281,12 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-226 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+229 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
 monotone ids for the species registry; censuses, extinction and the bounded event log for the
-fossil record; population statistics and lineage drift metrics (mean and worst distance to the
+fossil record, including extinction ancestor resolution; population statistics and lineage drift metrics (mean and worst distance to the
 founder, near-threshold counts with zero-threshold silence, diet split, mean age); exact save round trips, atomic writes, backup recovery,
 version-drift refusal, crash-window recovery, folder/quarantine edges, snapshot-shape
 verification, save-text loads, uploaded-save round trips, load-notice world identity,

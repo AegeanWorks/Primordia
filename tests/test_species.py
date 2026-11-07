@@ -34,6 +34,15 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.get(2).ancestor, 1)
         self.assertEqual(registry.get(2).birth_tick, 7)
 
+    def test_ancestor_of_returns_the_recorded_ancestor_and_zero_for_unknown(self):
+        registry = SpeciesRegistry()
+        registry.classify(centered(), tick=0)
+        far = Genome(genes=tuple(0.9 for _ in GENES))
+        species_id, _ = registry.classify(far, tick=1, ancestor=1)
+        self.assertEqual(registry.ancestor_of(1), 0)
+        self.assertEqual(registry.ancestor_of(species_id), 1)
+        self.assertEqual(registry.ancestor_of(99), 0)
+
     def test_representative_is_the_founding_genome(self):
         registry = SpeciesRegistry()
         founder = centered()

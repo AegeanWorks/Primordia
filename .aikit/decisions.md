@@ -698,6 +698,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   test (225 to 226) asserts five distinct `cx` values. The trait panel pair also confirms the
   Cycle 17 note separation on the same save.
 
+### ADR-038: Extinction rows resolve the lineage's recorded ancestor
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `FossilRecord.census` writes extinction events with `ancestor=0` because it only
+  receives counts, while the registry still knows the extinct lineage's ancestor. The dashboard,
+  `/state.json` and the shell's `fossil` listing all showed `ancestor -` for extinctions; at
+  seed-7 tick-3000 the registry knows sp 31 -> 25, sp 20 -> 8 and sp 7 -> 1, but every extinction
+  row read `-`.
+- **Decision**: Add `SpeciesRegistry.ancestor_of(species_id)` (0 for the founder or an unknown
+  id). `state_payload` keeps the event's own ancestor when present and otherwise resolves it
+  through the registry; the dashboard renders the resolved payload, and `cli._print_fossil`
+  does the same resolution. The raw fossil event and save format are unchanged.
+- **Consequences**: Version 1.2.19. The seed-7 tick-3000 fossil panel now shows sp 31 -> 25,
+  sp 20 -> 8 and sp 7 -> 1 instead of `-`; a founder extinction (sp 1) correctly stays `-`.
+  `/state.json` and the shell agree with the dashboard. 3 new tests (226 to 229) cover the
+  registry helper, the payload/dashboard resolution and the CLI listing.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
