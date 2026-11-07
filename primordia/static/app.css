@@ -263,6 +263,27 @@ main {
   box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
 }
 
+.dot.mini {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+
+.stack {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 9px;
+  height: 9px;
+  padding: 0 1px;
+  background: rgba(6, 12, 18, 0.92);
+  color: #e6edf5;
+  font: 700 7px/9px ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
 .side {
   display: flex;
   flex-direction: column;

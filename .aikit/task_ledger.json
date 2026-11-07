@@ -1,52 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-1-trends",
+    "task_id": "task-primordia-cycle-2-map-stacks",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794077834.041951,
+    "updated_at": 1794079321.3332877,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794077842.2296
+    "completed_at": 1794079321.6875508
   },
   "checkpoints": [
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 5",
-      "phase_num": 3,
-      "description": "Reforge stage 5: window 43, 10 commit(s), 17 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793293107.206366,
-      "timestamp_str": "2026-10-29 19:58:27",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 6",
-      "phase_num": 3,
-      "description": "Reforge stage 6: window 53, 10 commit(s), 19 file(s) reviewed (unreviewed), 1 finding(s), 0 repaired (regression=1)",
-      "files_affected": [
-        "primordia/web.py"
-      ],
-      "status": "in_progress",
-      "timestamp": 1793293247.6145275,
-      "timestamp_str": "2026-10-29 20:00:47",
-      "agent": "opencode"
-    },
-    {
-      "task_id": "reforge:run-1",
-      "phase": "reforge stage 7",
-      "phase_num": 3,
-      "description": "Reforge stage 7: window 57, 4 commit(s), 22 file(s) reviewed (unreviewed), 0 finding(s), 0 repaired",
-      "files_affected": [],
-      "status": "completed",
-      "timestamp": 1793293404.2279513,
-      "timestamp_str": "2026-10-29 20:03:24",
-      "agent": "opencode"
-    },
     {
       "task_id": "task-primordia-interactive-ui-v1",
       "phase": "in_progress",
@@ -251,6 +216,45 @@
       "status": "completed",
       "timestamp": 1794077842.229603,
       "timestamp_str": "2026-11-07 21:57:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-2-map-stacks",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: map stack fidelity. At seed-7 tick-500, 108 creatures occupy 77 tiles (max stack 8, 18 stacked tiles, 31 invisible); render one dot per species plus a count badge and a hover breakdown, test the counts, then capture the same-state pair and play it.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794078446.1289957,
+      "timestamp_str": "2026-11-07 22:07:26",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The map is the observatory's primary view, but identical overlapping dots make stacked creatures invisible: the population meter says 108 while the map shows 77 marks, and a crowded tile looks exactly like a single creature.",
+        "benefits": "Every creature is accounted for on the map, crowded tiles are legible at a glance, and the hover title names the species mix behind each stack.",
+        "risks": "contract: tile count, payload keys, save format and determinism unchanged; dependency: stdlib only; concurrency: rendering stays a pure read under the lock; state: only the HTML fragment and CSS change.",
+        "mitigation": "Keep the one-creature dot unchanged, fan up to four species dots inside a tile, add a count badge and a title breakdown, and test both single-species and mixed-species stacks."
+      },
+      "plan_digest": "af7a70e738fe36db94cdc618e2015ac5f89b74be91c9da31280e541328009825"
+    },
+    {
+      "task_id": "task-primordia-cycle-2-map-stacks",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 2 done: per-species map dots + stack badges + hover breakdown; 3 failing-first tests added, suite 190 OK; before/after pair at seed 7 tick 500; played run tick 500->620, pop 108->127, 122 dots + 4 badges (9) = 127 accounted, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794079321.3332877,
+      "timestamp_str": "2026-11-07 22:22:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-2-map-stacks",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-2-map-stacks' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794079321.687553,
+      "timestamp_str": "2026-11-07 22:22:01",
       "agent": "opencode:game-improve"
     }
   ]

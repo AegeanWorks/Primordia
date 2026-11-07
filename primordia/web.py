@@ -518,12 +518,44 @@ def build_phylogeny_svg(payload: Dict[str, Any]) -> str:
     )
 
 
+_DOT_QUADRANTS = ((2, 2), (8, 2), (2, 8), (8, 8))
+
+
+def _creature_dots(species_counts: Dict[int, int]) -> str:
+    """One dot per species: the plain dot for a lone species, fanned quadrants for a mix."""
+    ordered = sorted(species_counts)
+    if not ordered:
+        return ""
+    if len(ordered) == 1:
+        species_id = ordered[0]
+        return (f'<span class="dot" style="background:hsl({(species_id * 137) % 360}, 80%, 60%)">'
+                f"</span>")
+    dots = []
+    for species_id, (left, top) in zip(ordered[:4], _DOT_QUADRANTS):
+        dots.append(
+            f'<span class="dot mini" style="background:hsl({(species_id * 137) % 360}, 80%, 60%);'
+            f'left:{left}px;top:{top}px"></span>')
+    return "".join(dots)
+
+
+def _stack_title(species_counts: Dict[int, int]) -> str:
+    """The hover breakdown behind a tile's stack, empty for an empty tile."""
+    total = sum(species_counts.values())
+    if not total:
+        return ""
+    label = "creature" if total == 1 else "creatures"
+    mix = ", ".join(f"{count} of species {species_id}"
+                    for species_id, count in sorted(species_counts.items()))
+    return f" · {total} {label}: {mix}"
+
+
 def _map_html(engine: Engine, payload: Dict[str, Any]) -> str:
     """The tile grid: food shaded green, water blue, creatures dotted by lineage colour."""
     cap = max(engine.world.config.food_cap, 1e-9)
-    occupied: Dict[int, List[int]] = {}
+    occupied: Dict[int, Dict[int, int]] = {}
     for x, y, species_id in payload["creatures"]:
-        occupied.setdefault(y * payload["width"] + x, []).append(species_id)
+        mix = occupied.setdefault(y * payload["width"] + x, {})
+        mix[species_id] = mix.get(species_id, 0) + 1
     tiles = []
     for index, terrain in enumerate(payload["terrain"]):
         x, y = engine.world.xy(index)
@@ -534,12 +566,13 @@ def _map_html(engine: Engine, payload: Dict[str, Any]) -> str:
         else:
             background = "rgb(16,32,54)"
             title = f"({x}, {y}) water"
-        dots = "".join(
-            f'<span class="dot" style="background:hsl({(species_id * 137) % 360}, 80%, 60%)">'
-            f"</span>"
-            for species_id in occupied.get(index, ()))
+        mix = occupied.get(index, {})
+        total = sum(mix.values())
+        dots = _creature_dots(mix)
+        stack = f'<span class="stack">{total}</span>' if total > 1 else ""
+        title += _stack_title(mix)
         tiles.append(f'<div class="tile" style="background:{background}" title="{title}">{dots}'
-                     f"</div>")
+                     f"{stack}</div>")
     return "".join(tiles)
 
 

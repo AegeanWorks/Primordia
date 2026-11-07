@@ -16,6 +16,7 @@ from primordia.save import SAVE_VERSION, SaveError
 from primordia.species import SPECIATION_DISTANCE
 from primordia.web import (
     MAX_HISTORY,
+    _map_html,
     build_phylogeny_svg,
     build_population_svg,
     build_traits_svg,
@@ -140,6 +141,38 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(token, page)
         self.assertIn('data-autoplay="0"', page)
         self.assertIn('data-autoplay="1"', render_dashboard(engine, autoplay=True))
+
+
+class MapStackTests(unittest.TestCase):
+    def test_a_stacked_tile_reports_every_creature(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        x, y = land_tile(engine)
+        engine.world.food[engine.world.index(x, y)] = 5.0
+        for _ in range(3):
+            engine.spawn(flat_genome(), x, y, energy=10.0)
+        html = _map_html(engine, state_payload(engine))
+        self.assertIn('class="stack"', html)
+        self.assertIn("3 creatures: 3 of species 1", html)
+        self.assertEqual(html.count('class="dot"'), 1)
+
+    def test_a_mixed_tile_draws_one_dot_per_species(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        x, y = land_tile(engine)
+        engine.world.food[engine.world.index(x, y)] = 5.0
+        engine.spawn(flat_genome(), x, y, energy=10.0)
+        engine.spawn(Genome(genes=tuple(0.9 for _ in GENES)), x, y, energy=10.0)
+        html = _map_html(engine, state_payload(engine))
+        self.assertEqual(html.count('class="dot mini"'), 2)
+        self.assertIn('class="stack"', html)
+        self.assertIn("2 creatures: 1 of species 1, 1 of species 2", html)
+
+    def test_a_single_creature_tile_keeps_the_plain_dot(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        x, y = land_tile(engine)
+        engine.spawn(flat_genome(), x, y, energy=10.0)
+        html = _map_html(engine, state_payload(engine))
+        self.assertEqual(html.count('class="dot"'), 1)
+        self.assertNotIn('class="stack"', html)
 
 
 class PhylogenyTests(unittest.TestCase):

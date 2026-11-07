@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `57`
-- **Total Top-Level Functions**: `92`
-- **Total Class Methods**: `256`
-- **Total Source Lines**: `4974`
+- **Total Classes**: `58`
+- **Total Top-Level Functions**: `94`
+- **Total Class Methods**: `259`
+- **Total Source Lines**: `5040`
 
 ---
 
@@ -229,7 +229,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `900` lines (`41872` bytes)
+**Size**: `933` lines (`43130` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -239,6 +239,8 @@
 - `def _dashboard_fragment(engine, notice, history)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
 - `def render_dashboard(engine, auto, notice, history, autoplay)` - *The whole dashboard as one HTML page.*
 - `def build_phylogeny_svg(payload)` - *Render a phylogenetic tree as an SVG cladogram from lineage data.*
+- `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
+- `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
 - `def _map_html(engine, payload)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
 - `def _god_forms(cx, cy, width, height)` - *The intervention forms, pre-filled with the world's centre.*
 - `def make_handler(engine, lock, quiet, history)` - *The HTTP handler bound to one session; every engine touch happens under `lock`.*
@@ -555,7 +557,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `686` lines (`30599` bytes)
+**Size**: `719` lines (`32141` bytes)
 
 **Classes:**
 - `class PayloadTests`
@@ -569,6 +571,10 @@
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
+- `class MapStackTests`
+  - Method `.test_a_stacked_tile_reports_every_creature()`
+  - Method `.test_a_mixed_tile_draws_one_dot_per_species()`
+  - Method `.test_a_single_creature_tile_keeps_the_plain_dot()`
 - `class PhylogenyTests`
   - Method `.test_empty_lineage_renders_fallback_svg()`
   - Method `.test_populated_lineage_renders_cladogram_nodes_and_branches()`

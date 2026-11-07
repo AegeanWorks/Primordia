@@ -10,15 +10,15 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.1 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.2 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and six god-mode shocks; post-release audits hardened configs, saves,
 > the filesystem edges, the observatory's request handling, the simulation's neighbour
 > bookkeeping and blocked steps, and the round-trip, intervention-input and snapshot-date
 > contracts. The observatory now has a start screen and live controls, a `--ticks` pre-roll
-> opens with its sampled trend history already drawn, and `start.bat`, `start.sh` and
-> `start.command` open it in one click.
+> opens with its sampled trend history already drawn, the map badges stacked creatures instead
+> of hiding them, and `start.bat`, `start.sh` and `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -204,7 +204,8 @@ python -m primordia web --seed 7 --ticks 500   # serve without opening a browser
 ```
 
 The observatory is a standard-library-only server rendering one world: a food-shaded map with
-every creature dotted in its lineage's colour, the population and fossil counters, the species
+every creature dotted in its lineage's colour (a crowded tile fans its species dots and carries
+a count badge, with the exact mix in the hover title), the population and fossil counters, the species
 table with each lineage's drift, near-threshold count and diet split, and the recent fossil
 events. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
 world** (seed, founders, width and height), and a save link. Play pulls a fresh fragment from
@@ -245,7 +246,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-187 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+190 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -260,7 +261,7 @@ and the interactive shell for the command line; payload, dashboard rendering, di
 geometry for god-mode shocks, request body
 validation, bind failures, real-socket smoke, full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, pre-roll history sampling and history-ring
-capping, live fragments, session resets, JSON
+capping, map species dots and stack badges, live fragments, session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate

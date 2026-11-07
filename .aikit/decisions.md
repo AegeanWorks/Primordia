@@ -401,6 +401,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   to 500; `/history.json` serves the same series. 4 new tests (183 to 187) cover the CLI sampling
   cadence, the bare view, `serve` forwarding, and history-ring capping.
 
+### ADR-020: Stacked creatures are drawn as a species fan plus a count badge
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `_map_html` drew one identically positioned 10px dot per creature, so creatures
+  sharing a tile completely overlapped. At seed 7, tick 500 the population meter read 108 while
+  the map showed 77 marks: 31 creatures were invisible, and one tile held 8 creatures that looked
+  like a single dot.
+- **Decision**: Group the payload's creatures per tile by species. A lone species keeps the
+  existing 10px centered dot; a mixed tile fans up to four 6px dots into the tile quadrants with
+  the same lineage hues. Any tile holding more than one creature carries a small count badge, and
+  its hover title spells out the total and the per-species mix. No payload key, tile count, save
+  format or engine state changes; the CSS adds `.dot.mini` and `.stack`.
+- **Consequences**: Version 1.2.2. Every map is now auditable: single dots plus badge sums equal
+  the population (seed 7 tick 500: 77 occupied marks + 31 in 18 badges = 108). 3 new tests
+  (187 to 190) cover a single-species stack, a mixed-species fan, and the unchanged lone dot.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
