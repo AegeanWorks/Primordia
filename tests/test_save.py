@@ -9,7 +9,7 @@ from unittest import mock
 from primordia import shocks
 from primordia.engine import Engine
 from primordia.genome import GENES, Genome
-from primordia.save import SAVE_VERSION, SaveError, load_from, save_to
+from primordia.save import SAVE_VERSION, SaveError, dump_text, load_from, loads, save_to
 from primordia.species import SPECIATION_DISTANCE, SpeciesRegistry
 from primordia.world import WorldConfig
 
@@ -138,6 +138,24 @@ class RoundTripTests(unittest.TestCase):
             resumed.step()
             original.step()
         self.assertEqual(resumed.snapshot_hash(), original.snapshot_hash())
+
+    def test_save_text_round_trips_through_loads(self):
+        engine = Engine(config=small_config(), seed=5, founders=10)
+        for _ in range(20):
+            engine.step()
+        loaded = loads(dump_text(engine))
+        self.assertEqual(loaded.snapshot_hash(), engine.snapshot_hash())
+
+    def test_loads_refuses_bad_json_with_why_and_fix(self):
+        with self.assertRaises(SaveError) as caught:
+            loads("{not json")
+        self.assertIn("Why:", str(caught.exception))
+        self.assertIn("Fix:", str(caught.exception))
+
+    def test_loads_refuses_a_json_object_that_is_not_a_save(self):
+        with self.assertRaises(SaveError) as caught:
+            loads('{"hello": "there"}')
+        self.assertIn("not a primordia save", str(caught.exception))
 
 
 class SnapshotValidationTests(unittest.TestCase):

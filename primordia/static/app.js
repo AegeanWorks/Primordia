@@ -13,6 +13,7 @@
   const dialog = document.getElementById("new-world-dialog");
   const toast = document.getElementById("toast");
   const soundButton = document.getElementById("sound-toggle");
+  const openSaveInput = document.getElementById("open-save");
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
@@ -225,6 +226,20 @@
     return new URLSearchParams(new FormData(form));
   }
 
+  async function openSave(file) {
+    try {
+      const data = await fetchJson("/load", {
+        method: "POST",
+        body: await file.text(),
+        headers: { "Content-Type": "application/json", "X-Primordia-UI": "1" },
+      });
+      const notice = (data && data.notice) || "save opened";
+      window.location.assign("/?play=1&notice=" + encodeURIComponent(notice));
+    } catch (error) {
+      showToast(error.message || "the save could not be opened", true);
+    }
+  }
+
   async function createWorld(form) {
     const submit = form.querySelector('button[type="submit"]');
     if (submit) {
@@ -312,6 +327,12 @@
       setSound(!soundOn);
       return;
     }
+    if (target.id === "open-save-button") {
+      if (openSaveInput) {
+        openSaveInput.click();
+      }
+      return;
+    }
     if (target.id === "new-world-button") {
       openStartDialog();
       return;
@@ -390,6 +411,16 @@
       if (playing && event.target.matches("input, select, textarea")) {
         setPlaying(false);
       }
+    });
+  }
+
+  if (openSaveInput) {
+    openSaveInput.addEventListener("change", () => {
+      const file = openSaveInput.files && openSaveInput.files[0];
+      if (file) {
+        openSave(file);
+      }
+      openSaveInput.value = "";
     });
   }
 

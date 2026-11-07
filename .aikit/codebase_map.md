@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `63`
-- **Total Top-Level Functions**: `95`
-- **Total Class Methods**: `270`
-- **Total Source Lines**: `5155`
+- **Total Classes**: `65`
+- **Total Top-Level Functions**: `97`
+- **Total Class Methods**: `279`
+- **Total Source Lines**: `5301`
 
 ---
 
@@ -162,7 +162,7 @@
 ### [`primordia/save.py`](primordia/save.py)
 > *Persistence: one versioned JSON snapshot carries a whole run across processes.*
 
-**Size**: `401` lines (`18042` bytes)
+**Size**: `423` lines (`18865` bytes)
 
 **Classes:**
 - `class SaveError` - *A save could not be read or written; the message carries Why and Fix lines.*
@@ -170,6 +170,7 @@
 
 **Functions:**
 - `def dump_text(engine)` - *The engine's full state as the compact JSON text `save_to` writes.*
+- `def loads(text)` - *Read one save from JSON text with the same verification as `load_from`.*
 - `def save_to(engine, path)` - *Write the engine's full state to `path` atomically, rotating the old file to `.bak`.*
 - `def load_from(path)` - *Read a saved engine back; quarantine a corrupt file and fall back to its `.bak`.*
 - `def _replace(source, target)` - *`os.replace` with a few immediate retries; a busy indexer or scanner is transient.*
@@ -229,7 +230,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `943` lines (`43428` bytes)
+**Size**: `987` lines (`45643` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -248,7 +249,7 @@
 - `def make_server(engine, host, port, quiet, history)` - *A server for `engine` on `(host, port)`; port 0 picks a free one.*
 - `def serve(engine, host, port, out, open_browser, history)` - *Run the observatory until interrupted; returns the exit code 0.*
 - `def _apply_god(engine, path, fields)` - *Map one god-mode POST path onto a shock; bad input raises ValueError.*
-- `def _content_length(header)` - *Validate the declared body size before reading; a bad header is a 400, never a wait.*
+- `def _content_length(header, limit)` - *Validate the declared body size before reading; a bad header is a 400, never a wait.*
 - `def _query_int(query, name, default, low, high)`
 - `def _field_int(fields, name, default)`
 - `def _bounded(name, value, low, high)` - *Refuse a value outside the world's safe creation bounds.*
@@ -489,7 +490,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `358` lines (`15622` bytes)
+**Size**: `376` lines (`16415` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -503,6 +504,9 @@
   - Method `.test_a_newer_save_version_is_refused_without_quarantine()`
   - Method `.test_a_json_file_without_a_version_is_not_taken_for_a_save()`
   - Method `.test_a_shocked_world_round_trips_exactly()`
+  - Method `.test_save_text_round_trips_through_loads()`
+  - Method `.test_loads_refuses_bad_json_with_why_and_fix()`
+  - Method `.test_loads_refuses_a_json_object_that_is_not_a_save()`
 - `class SnapshotValidationTests`
   - Method `.setUp()`
   - Method `.saved_data()`
@@ -561,7 +565,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `782` lines (`34542` bytes)
+**Size**: `844` lines (`37430` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -651,6 +655,14 @@
   - Method `.test_new_world_refuses_out_of_bounds_fields_as_json()`
   - Method `.test_a_plain_form_new_world_redirects_to_the_playing_page()`
   - Method `.test_new_world_swaps_in_place_so_a_save_path_still_sees_it()`
+- `class OpenSaveTests`
+  - Method `.setUp()`
+  - Method `._post(payload)`
+  - Method `.test_an_uploaded_save_replaces_the_session()`
+  - Method `.test_a_bad_upload_is_refused_and_leaves_the_world()`
+  - Method `.test_an_oversized_upload_is_refused_before_reading()`
+- `class OpenSaveUiTests`
+  - Method `.test_the_ui_uploads_a_save_to_the_load_endpoint()`
 - `class JsonShockTests`
   - Method `.setUp()`
   - Method `.test_a_ui_shock_returns_a_json_notice_and_mutates_the_world()`
@@ -660,6 +672,7 @@
 - `def small_engine(seed, founders, **overrides)`
 - `def flat_genome()`
 - `def land_tile(engine, skip)`
+- `def raw_post(base, path, header)` - *One raw POST with the given header lines; reads the full declared response body.*
 
 ---
 

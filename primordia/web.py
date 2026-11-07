@@ -23,11 +23,12 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from primordia import shocks
 from primordia.analytics import species_counts, species_metrics, trait_means
 from primordia.engine import Engine
-from primordia.save import SaveError, dump_text
+from primordia.save import SaveError, dump_text, loads
 from primordia.world import LAND, WorldConfig
 
 MAX_STEP_PER_REQUEST = 2000
 MAX_POST_BYTES = 4096
+MAX_SAVE_BYTES = 8 * 1024 * 1024
 MAX_HISTORY = 500
 RECENT_EVENTS = 20
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
@@ -388,6 +389,8 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
     <span id="status" class="status" data-state="paused">paused</span>
     <button type="button" id="sound-toggle" class="ghost" aria-pressed="false"
             title="toggle audio cues">Sound off</button>
+    <button type="button" id="open-save-button" class="ghost">Open save</button>
+    <input id="open-save" type="file" accept=".json,application/json" hidden>
     <a class="button ghost" href="/save">save</a>
   </div>
 </header>
@@ -669,6 +672,9 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
 
         def do_POST(self) -> None:
             parsed = urllib.parse.urlparse(self.path)
+            if parsed.path == "/load":
+                self._open_save()
+                return
             try:
                 length = _content_length(self.headers.get("Content-Length"))
                 fields = urllib.parse.parse_qs(self.rfile.read(length).decode("utf-8"))
@@ -700,6 +706,44 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", "0")
             self.end_headers()
+
+        def _open_save(self) -> None:
+            """Replace the session with a save uploaded as JSON text."""
+            try:
+                length = _content_length(self.headers.get("Content-Length"), MAX_SAVE_BYTES)
+                if length <= 0:
+                    raise ValueError("the save upload is empty")
+                text = self.rfile.read(length).decode("utf-8")
+                fresh = loads(text)
+            except UnicodeDecodeError as error:
+                self._send_json(400, {
+                    "error": "the save must be UTF-8 JSON",
+                    "why": f"the upload was not UTF-8 ({error})",
+                    "fix": "choose a save file downloaded from /save or written by the CLI",
+                })
+                return
+            except SaveError as error:
+                self._send_json(400, {"error": error.summary, "why": error.why,
+                                      "fix": error.fix})
+                return
+            except (OSError, ValueError) as error:
+                self.close_connection = True
+                self._send_json(400, {
+                    "error": "the save was refused",
+                    "why": str(error),
+                    "fix": "choose a whole Primordia save under 8 MiB",
+                })
+                return
+            with lock:
+                current = session["engine"]
+                current.__dict__.clear()
+                current.__dict__.update(fresh.__dict__)
+                session["history"][:] = [record_history_point(current)]
+            notice = (f"save opened: tick {fresh.tick}, {len(fresh.creatures)} creatures,"
+                      f" {len(fresh.registry)} lineages")
+            self._send_json(200, {"notice": notice, "tick": fresh.tick,
+                                  "population": len(fresh.creatures),
+                                  "species_total": len(fresh.registry)})
 
         def _new_world(self, fields: Dict[str, List[str]]) -> None:
             """Replace the observed session with a fresh world from the start form."""
@@ -873,7 +917,7 @@ def _apply_god(engine: Engine, path: str, fields: Dict[str, List[str]]) -> shock
     raise ValueError(f"unknown intervention: {path}")
 
 
-def _content_length(header: Optional[str]) -> int:
+def _content_length(header: Optional[str], limit: int = MAX_POST_BYTES) -> int:
     """Validate the declared body size before reading; a bad header is a 400, never a wait."""
     if not header:
         return 0
@@ -883,8 +927,8 @@ def _content_length(header: Optional[str]) -> int:
         raise ValueError("Content-Length must be a whole number") from None
     if length < 0:
         raise ValueError("Content-Length cannot be negative")
-    if length > MAX_POST_BYTES:
-        raise ValueError(f"the form body must be at most {MAX_POST_BYTES} bytes")
+    if length > limit:
+        raise ValueError(f"the request body must be at most {limit} bytes")
     return length
 
 

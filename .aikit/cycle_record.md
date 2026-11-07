@@ -255,3 +255,47 @@ pass.
 - `python rapid_steps.py 8786 ...` -> before: 3 clicks, delta 100; `... 8787 ...` -> after:
   delta 300.
 - `python play_cycle6.py` -> played-run outcome above.
+
+## Cycle 7 - 2026-11-07 - Open a downloaded save in the observatory
+
+**Area**: Progression and saves.
+
+**Defect**: `/save` was one-way. The observatory could download the standard save file, but a
+player who wanted to continue it had to leave the browser and run
+`python -m primordia web PATH`; the primary UI had no way back into a saved world. The control
+bar had no open/load control (`Open save` absent).
+
+**Fix**: Added `save.loads(text)` around the existing verified decoder and an additive
+`POST /load` JSON endpoint capped at 8 MiB. A valid upload swaps the session engine in place
+(the `/new` pattern), resets history to one point and returns a notice; bad JSON, a non-save
+object, a version mismatch and an oversized body answer 400 with Why/Fix without touching the
+running world. The top bar gains **Open save** plus a hidden file input; `app.js` posts the file
+text and resumes at `/?play=1&notice=...`. ADR-026.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: control-bar pair
+`cycle7-open-before-2026-11-07.png` (no open control) and
+`cycle7-open-after-2026-11-07.png` (`Open save` between Sound off and save).
+
+**Played run**: Playwright (Edge, 1440x900) downloaded the seed-7 tick-500 save (78,019 bytes,
+tick 500, population 108) from one observatory, started a fresh seed-3 tick-0 session (36x18,
+population 60), set the file on the hidden input, and waited for the load. The reopened world
+reported tick 500, population 108, 3 lineages, width 36, height 18; the page notice read
+`save opened: tick 500, 108 creatures, 3 lineages`; zero console errors. Screenshot:
+`assets/screenshots/cycle7-open-played-2026-11-07.png`.
+
+**Tests**: `test_save_text_round_trips_through_loads`,
+`test_loads_refuses_bad_json_with_why_and_fix`,
+`test_loads_refuses_a_json_object_that_is_not_a_save`,
+`test_an_uploaded_save_replaces_the_session`,
+`test_a_bad_upload_is_refused_and_leaves_the_world`,
+`test_an_oversized_upload_is_refused_before_reading`,
+`test_the_ui_uploads_a_save_to_the_load_endpoint`. Suite: 197 -> 204, all pass.
+
+**Gates**: `python -m unittest discover` -> 204 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 204 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_topbar.py 8789/8790 ...` -> before/after control-bar captures.
+- `python play_cycle7.py` -> download/open round-trip outcome above.

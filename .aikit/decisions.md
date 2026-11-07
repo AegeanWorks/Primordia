@@ -497,6 +497,26 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   +100 clicks during autoplay move the paused clock exactly +200. 1 new source test (196 to 197);
   routes, payloads, save format and engine determinism are unchanged.
 
+### ADR-026: The observatory opens downloaded saves through a verified /load endpoint
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `/save` was one-way. A player could download the standard save, but resuming it
+  meant leaving the browser and running `python -m primordia web PATH`; the primary UI had no
+  way back into a saved world.
+- **Decision**: Add `save.loads(text)` around the existing `_engine_from_data` verification and a
+  `POST /load` JSON endpoint capped at `MAX_SAVE_BYTES` (8 MiB). A valid upload swaps the
+  session engine in place (`__dict__` clear/update, the same pattern as `/new`), resets the
+  history to one point and answers a notice with tick, population and lineage count. Bad JSON,
+  a non-save object, a version mismatch and an oversized body answer 400 with Why/Fix and leave
+  the running world untouched. The top bar gains **Open save** (a button that opens a hidden
+  file input); `app.js` posts the file text as `application/json` and navigates to
+  `/?play=1&notice=...`.
+- **Consequences**: Version 1.2.7. A tick-500/108-creature save downloaded from one session was
+  reopened in a fresh tick-0/60-creature session and reported tick 500, population 108, 3
+  lineages. 7 new tests (197 to 204) cover save-text round trips, upload round trips, bad and
+  oversized refusals, and the UI wiring; save format, determinism and every existing route are
+  unchanged, and `/load` is additive.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

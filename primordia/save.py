@@ -47,6 +47,28 @@ def dump_text(engine: Engine) -> str:
     return json.dumps(_engine_to_data(engine), separators=(",", ":"), allow_nan=False)
 
 
+def loads(text: str) -> Engine:
+    """Read one save from JSON text with the same verification as `load_from`."""
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise SaveError(
+            "could not read the uploaded save",
+            why=f"the text is not valid JSON ({error})",
+            fix="choose a Primordia save file downloaded from /save or written by the CLI",
+        ) from error
+    try:
+        return _engine_from_data(data)
+    except SaveError:
+        raise
+    except (KeyError, TypeError, ValueError) as error:
+        raise SaveError(
+            "could not read the uploaded save",
+            why=f"the JSON is not a valid Primordia save ({error})",
+            fix="choose a save with the version and layers that /save writes",
+        ) from error
+
+
 def save_to(engine: Engine, path: Union[str, Path]) -> Path:
     """Write the engine's full state to `path` atomically, rotating the old file to `.bak`."""
     path = Path(path)

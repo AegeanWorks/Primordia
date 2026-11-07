@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-6-step-queue",
+    "task_id": "task-primordia-cycle-7-open-save",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794083003.4334593,
+    "updated_at": 1794084039.8330398,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794083003.9738355
+    "completed_at": 1794084040.3466113
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-audit-waves' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794076181.26319,
-      "timestamp_str": "2026-11-07 21:29:41",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-1-trends",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: pre-rolled observatory history. Reproduce blank trends for web --seed 7 --ticks 500; add sampled pre-roll history at the CLI/web boundary, cap it, test it, then capture the before/after pair and a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794076369.4747956,
-      "timestamp_str": "2026-11-07 21:32:49",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The documented python -m primordia web --seed 7 --ticks 500 shows an empty trends panel because the pre-roll steps the engine without recording history; the headline chart only fills after the operator presses Play.",
-        "benefits": "The observatory tells the pre-rolled world's whole story immediately: population, species and trait curves span tick 0 to the pre-roll tick, and /history.json carries the same points.",
-        "risks": "contract: existing routes, payload keys, save format and determinism stay unchanged; dependency: stdlib only; concurrency: history is built before the server starts and then owned under the existing lock; state: unbounded pre-roll history must be capped at MAX_HISTORY.",
-        "mitigation": "Sample at a fixed cadence with a tick-0 point, pass the list through serve/make_server into the existing session, trim to MAX_HISTORY, and cover the CLI-to-history path plus the live endpoint with tests."
-      },
-      "plan_digest": "73574241abf5ebd7f8afe3d8a9f71439f99affd0fd02936ae1bed892562784d9"
-    },
-    {
-      "task_id": "task-primordia-cycle-1-trends",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 1 done: sampled pre-roll history (CLI _pre_roll -> serve(history=) -> handler MAX_HISTORY cap); 4 failing-first tests added, suite 187 OK; before/after pair at seed 7 tick 500 1440x900; played run tick 500->524, population 108->133, 88 history points, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794077834.041951,
-      "timestamp_str": "2026-11-07 21:57:14",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-1-trends",
       "phase": "completed",
@@ -265,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794083003.9738379,
       "timestamp_str": "2026-11-07 23:23:23",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-7-open-save",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: open saves in the observatory. /save is one-way; add save.loads(text), a validated JSON POST /load with an 8 MiB cap, an Open save button + file input that swaps the session in place, tests for round-trip/refusal/oversize, the topbar pair, and a played run that downloads tick 500 and reopens it in a fresh session.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794083259.080933,
+      "timestamp_str": "2026-11-07 23:27:39",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The observatory can download a save but cannot continue one: a player who saves has to leave the browser and run python -m primordia web PATH to resume. That makes the Save button a dead end in the primary UI.",
+        "benefits": "A saved world can be reopened from the browser, the CLI save-path reference still sees the swapped world, and every upload passes the same version/shape verification as a file load.",
+        "risks": "contract: save format and existing routes unchanged, /load is additive and validated; dependency: stdlib only; concurrency: the swap and history reset happen under the existing lock; state: an oversized or invalid upload must leave the current world untouched.",
+        "mitigation": "Add save.loads around the existing verified decoder, cap /load at 8 MiB, reject bad JSON and bad shapes with Why/Fix, swap in place only after a successful decode, and test round-trip, refusal and oversize."
+      },
+      "plan_digest": "68a615fe6b97953a7dacf88d4fd4b10d641037aa537be8a3e56d3a5bcf5c6ac0"
+    },
+    {
+      "task_id": "task-primordia-cycle-7-open-save",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 7 done: save.loads + 8 MiB JSON POST /load + Open save button/file input; 7 failing-first tests added, suite 204 OK; topbar before/after pair; played round trip downloaded tick-500/108-pop save and reopened it in a fresh tick-0 session at tick 500/108/3 lineages, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794084039.8330398,
+      "timestamp_str": "2026-11-07 23:40:39",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-7-open-save",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-7-open-save' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794084040.3466134,
+      "timestamp_str": "2026-11-07 23:40:40",
       "agent": "opencode:game-improve"
     }
   ]

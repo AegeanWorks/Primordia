@@ -13,7 +13,7 @@ from unittest import mock
 from primordia import shocks
 from primordia.engine import Engine
 from primordia.genome import GENES, Genome, genetic_distance
-from primordia.save import SAVE_VERSION, SaveError
+from primordia.save import SAVE_VERSION, SaveError, dump_text
 from primordia.species import SPECIATION_DISTANCE
 from primordia.web import (
     MAX_HISTORY,
@@ -46,6 +46,33 @@ def land_tile(engine: Engine, skip=lambda x, y: False) -> tuple[int, int]:
             if engine.world.is_land(x, y) and not skip(x, y):
                 return x, y
     raise AssertionError("no matching land tile")
+
+
+def raw_post(base: str, path: str, header: bytes) -> str:
+    """One raw POST with the given header lines; reads the full declared response body."""
+    parts = urllib.parse.urlsplit(base)
+    request = (f"POST {path} HTTP/1.1\r\nHost: observatory\r\n".encode("ascii")
+               + header + b"\r\n\r\n")
+    with socket.create_connection((parts.hostname, parts.port), timeout=5) as connection:
+        connection.sendall(request)
+        reply = b""
+        while b"\r\n\r\n" not in reply:
+            chunk = connection.recv(8192)
+            if not chunk:
+                break
+            reply += chunk
+        head, _, body = reply.partition(b"\r\n\r\n")
+        length = 0
+        for line in head.split(b"\r\n"):
+            name, _, value = line.partition(b":")
+            if name.strip().lower() == b"content-length":
+                length = int(value.strip())
+        while len(body) < length:
+            chunk = connection.recv(8192)
+            if not chunk:
+                break
+            body += chunk
+        return (head + b"\r\n\r\n" + body).decode("utf-8", errors="replace")
 
 
 class _FormLabelParser(HTMLParser):
@@ -164,6 +191,7 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         for token in ('id="play-toggle"', 'id="new-world-button"', 'id="new-world-form"',
                       'id="speed"', 'id="sound-toggle"', 'Sound off',
+                      'id="open-save-button"', 'id="open-save"', 'Open save',
                       'data-step="1"', "/static/app.js", "/static/app.css"):
             self.assertIn(token, page)
         self.assertIn('data-autoplay="0"', page)
@@ -503,29 +531,7 @@ class HttpSmokeTests(unittest.TestCase):
         self.assertIn("Fix:", response)
 
     def _raw_post(self, header: bytes) -> str:
-        host, port = self.server.server_address[:2]
-        request = (b"POST /god/cull HTTP/1.1\r\nHost: observatory\r\n"
-                   + header + b"\r\n\r\n")
-        with socket.create_connection((host, port), timeout=5) as connection:
-            connection.sendall(request)
-            reply = b""
-            while b"\r\n\r\n" not in reply:
-                chunk = connection.recv(8192)
-                if not chunk:
-                    break
-                reply += chunk
-            head, _, body = reply.partition(b"\r\n\r\n")
-            length = 0
-            for line in head.split(b"\r\n"):
-                name, _, value = line.partition(b":")
-                if name.strip().lower() == b"content-length":
-                    length = int(value.strip())
-            while len(body) < length:
-                chunk = connection.recv(8192)
-                if not chunk:
-                    break
-                body += chunk
-            return (head + b"\r\n\r\n" + body).decode("utf-8", errors="replace")
+        return raw_post(self.base, "/god/cull", header)
 
     def test_god_mode_form_mutates_the_world(self):
         before = len(self.engine.creatures)
@@ -747,6 +753,62 @@ class NewWorldTests(ObservatoryServerCase):
             self.assertEqual(self.engine.config.width, 20)
             self.assertTrue(_persist_session(self.engine, path, before_hash, io.StringIO()))
             self.assertEqual(load_from(path).config.width, 20)
+
+
+class OpenSaveTests(ObservatoryServerCase):
+    def setUp(self):
+        self.engine = small_engine(seed=3, founders=8)
+        self.base = self.start_observatory(self.engine)
+
+    def _post(self, payload):
+        data = json.dumps(payload).encode("utf-8")
+        request = urllib.request.Request(
+            self.base + "/load", data=data,
+            headers={"Content-Type": "application/json"})
+        return urllib.request.urlopen(request, timeout=5)
+
+    def test_an_uploaded_save_replaces_the_session(self):
+        source = Engine(config=WorldConfig(width=20, height=12, day_length=60),
+                        seed=9, founders=12)
+        for _ in range(15):
+            source.step()
+        with self._post(json.loads(dump_text(source))) as response:
+            self.assertEqual(response.status, 200)
+            notice = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(notice["tick"], 15)
+        with urllib.request.urlopen(self.base + "/state.json", timeout=5) as response:
+            state = json.loads(response.read().decode("utf-8"))
+        self.assertEqual((state["tick"], state["width"], state["height"]), (15, 20, 12))
+        self.assertEqual(state["population"], len(source.creatures))
+        with urllib.request.urlopen(self.base + "/history.json", timeout=5) as response:
+            history = json.loads(response.read().decode("utf-8"))
+        self.assertEqual([point["tick"] for point in history], [15])
+
+    def test_a_bad_upload_is_refused_and_leaves_the_world(self):
+        before = self.engine.snapshot_hash()
+        request = urllib.request.Request(
+            self.base + "/load", data=b"{not json",
+            headers={"Content-Type": "application/json"})
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            urllib.request.urlopen(request, timeout=5)
+        self.assertEqual(caught.exception.code, 400)
+        body = json.loads(caught.exception.read().decode("utf-8"))
+        self.assertIn("why", body)
+        self.assertIn("fix", body)
+        caught.exception.close()
+        self.assertEqual(self.engine.snapshot_hash(), before)
+
+    def test_an_oversized_upload_is_refused_before_reading(self):
+        response = raw_post(self.base, "/load", b"Content-Length: 9000000")
+        self.assertIn("400", response.splitlines()[0])
+        self.assertIn("why", response)
+
+
+class OpenSaveUiTests(unittest.TestCase):
+    def test_the_ui_uploads_a_save_to_the_load_endpoint(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("open-save", '"/load"', "file.text()", "Content-Type"):
+            self.assertIn(token, source)
 
 
 class JsonShockTests(ObservatoryServerCase):
