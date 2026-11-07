@@ -417,3 +417,39 @@ be an object)`). Both runs kept the world at tick 500, population 108.
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python fuzz_load.py` -> before `{'AttributeError': 1}`, after `{}`.
 - `python play_cycle10.py <before-worktree/main> 8801/8803 ...` -> toast pair above.
+
+## Cycle 11 - 2026-11-08 - Put the ecology charts beside the map
+
+**Area**: UI readability / dashboard layout.
+
+**Defect**: At 1440x900 the map panel ended at y=503 while the right-side god/species/fossil
+column ran to y=754, leaving 251 px of unused left-column space. The ecology trends panel began
+at y=754, so only 146 px of the headline charts was visible in the first viewport beside empty
+space.
+
+**Fix**: Wrapped the map and trends panels in a `.main-column` flex column inside the existing
+layout grid; the side column and the phylogeny section keep their places. The map keeps its
+max-content width, the trends panel is capped at 100%, and the responsive breakpoints still
+collapse to one column. ADR-030.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: `cycle11-layout-before-2026-11-08.png` (trends
+top 754, 146 px visible) and `cycle11-layout-after-2026-11-08.png` (trends top 517, 383 px
+visible).
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, played 1.5 s and stepped
++100. Before and after the interaction the trends panel stayed at y=517 with 383 px visible;
+the chart held 7 polylines; the world reached tick 612 and population 130; zero console errors.
+Screenshot: `assets/screenshots/cycle11-layout-played-2026-11-08.png`. A 390x844 probe reports
+`overflowX: false`.
+
+**Tests**: `test_the_map_and_trends_share_the_main_column` asserts the map and trends sections
+sit inside the main column before the side column. Suite: 214 -> 215, all pass.
+
+**Gates**: `python -m unittest discover` -> 215 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 215 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_layout.py 8804/8805 ...` -> before/after viewport captures and measurements.
+- `python play_cycle11.py` -> played-run outcome above.

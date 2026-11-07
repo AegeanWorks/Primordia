@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.10 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.11 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -21,8 +21,9 @@ keeps the story of what happened.
 > of hiding them, hunters chase prey until adjacent, every god-mode field is labelled and
 > submits what you type, rapid step clicks queue instead of vanishing, a downloaded save can be
 > reopened with **Open save**, an introduce-predators shock makes the hunt playable, the species
-> table carries the map's lineage colours, malformed saves are refused with a readable reason,
-> opt-in audio cues mark the controls and notable events, and `start.bat`, `start.sh` and
+> table carries the map's lineage colours, the map and ecology charts share the left column so
+> the trends open above the fold, malformed saves are refused with a readable reason, opt-in
+> audio cues mark the controls and notable events, and `start.bat`, `start.sh` and
 > `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
@@ -213,8 +214,9 @@ The observatory is a standard-library-only server rendering one world: a food-sh
 every creature dotted in its lineage's colour (a crowded tile fans its species dots and carries
 a count badge, with the exact mix in the hover title), the population and fossil counters, the
 species table with each lineage's drift, near-threshold count, diet split and a colour swatch
-matching its map dots, and the recent fossil
-events. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
+matching its map dots, and the recent fossil events. The map and the two ecology charts share
+the left column, so the trends sit above the fold beside the god-mode, species and fossil
+panels. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
 world** (seed, founders, width and height), and a save link. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
 page reload; the god-mode forms carry visible `x`, `y`, `radius`, `share` and `count` labels,
@@ -262,7 +264,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-214 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+215 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -281,8 +283,8 @@ validation, bind failures, predator-morph genes and a staged predator kill, real
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
 sampling and history-ring
-capping, map species dots and stack badges, table-to-map lineage hue consistency, labelled
-god-mode inputs and urlencoded browser form
+capping, map species dots and stack badges, table-to-map lineage hue consistency, the
+main-column map/chart layout, labelled god-mode inputs and urlencoded browser form
 posts, opt-in WebAudio cue synthesis and the sound toggle, the rapid-step queue, live fragments,
 session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with

@@ -186,6 +186,14 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("phylogen", page.lower())
         self.assertIn("<svg", page)
 
+    def test_the_map_and_trends_share_the_main_column(self):
+        page = render_dashboard(small_engine())
+        start = page.index('<div class="main-column">')
+        end = page.index('<aside class="side">', start)
+        block = page[start:end]
+        self.assertIn('class="map-panel"', block)
+        self.assertIn('class="panel trends-panel"', block)
+
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()
         page = render_dashboard(engine)

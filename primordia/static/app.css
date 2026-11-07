@@ -229,6 +229,23 @@ main {
   align-items: start;
 }
 
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.main-column .map-panel {
+  width: max-content;
+  max-width: 100%;
+}
+
+.main-column .trends-panel {
+  max-width: 100%;
+}
+
 .map-panel {
   max-width: 100%;
   overflow: auto;

@@ -571,6 +571,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `Failed to fetch`. 4 new tests (210 to 214) cover text loads, file loads with quarantine and
   the HTTP refusal.
 
+### ADR-030: The map and ecology charts share the left column
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: At 1440x900 the map panel ended at y=503 while the right-hand god/species/fossil
+  column ran to y=754, leaving 251 px of unused left-column space; the ecology trends panel
+  began at y=754 and only 146 px of it was visible in the first viewport, so the headline charts
+  were cut off beside empty space.
+- **Decision**: Wrap the map panel and the trends panel in a `.main-column` flex column inside
+  the existing `.layout` grid; the god/species/fossil side column stays where it was and the
+  phylogeny panel follows the layout. The map keeps its max-content width, the trends panel is
+  capped at 100%, and the responsive breakpoints still collapse the grid to one column.
+- **Consequences**: Version 1.2.11. The trends panel moves from y=754 to y=517 and its visible
+  height in a 1440x900 viewport grows from 146 px to 383 px; a 390x844 check still reports no
+  page-level horizontal overflow. 1 structural guard test (214 to 215). No payload, save or
+  engine change.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

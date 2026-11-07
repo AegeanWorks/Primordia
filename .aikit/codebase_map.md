@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `67`
 - **Total Top-Level Functions**: `99`
-- **Total Class Methods**: `289`
-- **Total Source Lines**: `5458`
+- **Total Class Methods**: `290`
+- **Total Source Lines**: `5468`
 
 ---
 
@@ -231,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `998` lines (`46325` bytes)
+**Size**: `1000` lines (`46358` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -570,7 +570,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `922` lines (`41111` bytes)
+**Size**: `930` lines (`41474` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -588,6 +588,7 @@
   - Method `.test_dashboard_species_table_shows_drift_near_and_diet()`
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
+  - Method `.test_the_map_and_trends_share_the_main_column()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`

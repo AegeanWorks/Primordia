@@ -325,9 +325,18 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 </div>
 <p class="traits">mean traits: {traits}</p>
 <div class="layout">
+<div class="main-column">
 <section class="map-panel" aria-label="World map">
   <div class="map" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload)}</div>
 </section>
+<section class="panel trends-panel">
+<h2>Ecology trends &amp; population history</h2>
+<div class="charts">
+  <div class="chart-scroll">{build_population_svg(history)}</div>
+  <div class="chart-scroll">{build_traits_svg(history)}</div>
+</div>
+</section>
+</div>
 <aside class="side">
   <section class="panel">{god_html}</section>
   <section class="panel">
@@ -342,13 +351,6 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
   </section>
 </aside>
 </div>
-<section class="panel trends-panel">
-<h2>Ecology trends &amp; population history</h2>
-<div class="charts">
-  <div class="chart-scroll">{build_population_svg(history)}</div>
-  <div class="chart-scroll">{build_traits_svg(history)}</div>
-</div>
-</section>
 <section class="panel phylogeny-panel">
 <h2>Phylogenetic tree</h2>
 <div class="tree-container">{build_phylogeny_svg(payload)}</div>
