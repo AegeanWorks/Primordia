@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-2-map-stacks",
+    "task_id": "task-primordia-cycle-3-pursuit",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794079321.3332877,
+    "updated_at": 1794080629.7915618,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794079321.6875508
+    "completed_at": 1794080630.463583
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/5] Plan the interactive observatory UI and one-click launchers: a live control bar (new world, play/pause, step, speed), /live and /step.json endpoints over one session, static app.css/app.js, start.py + start.bat/start.sh/start.command with browser auto-open, docs, ADR and tests.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793320115.566048,
-      "timestamp_str": "2026-10-30 03:28:35",
-      "agent": "opencode:primordia-ui",
-      "impact_assessment": {
-        "why": "The user asked for a UI and a one-click start; the observatory is only reachable through CLI flags and reloads the whole page to advance.",
-        "benefits": "Operators can create a world, play it, pause, step it and fire shocks from one page after double-clicking a launcher.",
-        "risks": "contract: existing HTML tokens, JSON payloads, save format and determinism must survive; dependency: none beyond the stdlib; concurrency: session resets and steps stay under the handler lock; state: a /new reset must not mutate a caller's save unexpectedly.",
-        "mitigation": "Keep the server-rendered dashboard as the single source, add fragment and JSON endpoints beside it, guard every engine touch with the existing lock, preserve all current routes and tokens, and cover resets, refusals and launchers with tests."
-      }
-    },
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[2/5] Interactive observatory: session-backed /live fragment, JSON god-mode replies, /new world reset with bounded inputs, static app.css/app.js, live control bar and start dialog; 168 tests pass.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793344036.395941,
-      "timestamp_str": "2026-10-30 10:07:16",
-      "agent": "opencode:primordia-ui"
-    },
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[3/5] One-click start: start.py, start.bat/start.sh/start.command, .gitattributes line-ending policy, web --open browser hand-off and package data; launcher tests pass.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793344036.5178137,
-      "timestamp_str": "2026-10-30 10:07:16",
-      "agent": "opencode:primordia-ui"
-    },
     {
       "task_id": "task-primordia-interactive-ui-v1",
       "phase": "in_progress",
@@ -255,6 +216,45 @@
       "status": "completed",
       "timestamp": 1794079321.687553,
       "timestamp_str": "2026-11-07 22:22:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-3-pursuit",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: spatial predation. A hunter 3 tiles away kills a staged victim in 2 ticks without moving (chase log). Make hunters pursue prey until adjacent, fall back to forage when blocked, keep adjacent strikes, test all three, then replay the staged scene and play the observatory.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794079992.279117,
+      "timestamp_str": "2026-11-07 22:33:12",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Predation is the sandbox's combat mechanic, but a strike ignores distance: the staged hunter at (1,2) kills the victim at (4,2) while both stay put, so the map shows no chase and sense radius is meaningless for attacks.",
+        "benefits": "Hunts become spatial and legible: hunters close the gap, prey get escape ticks, and a blocked hunter forages instead of freezing; the map now explains the kill.",
+        "risks": "contract: fixed-seed histories change intentionally, while save format, payload keys and determinism for a given build survive; dependency: stdlib only; concurrency: none; state: no new state.",
+        "mitigation": "Attack only at Chebyshev distance <= 1, otherwise move toward the prey and return only when the position changed; fall through to the existing forage path when blocked; cover chase, adjacent strike and blocked fallback with tests."
+      },
+      "plan_digest": "3242edaa60bbe1b59b1ddbc6717b9a40351d32b3fd2916dade89698aa15cf88c"
+    },
+    {
+      "task_id": "task-primordia-cycle-3-pursuit",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 3 done: hunters pursue to adjacency and strike only there, blocked hunters forage; 3 failing-first tests added, suite 193 OK; staged same-save before/after pair shows hunter (1,2)->(2,2); played run tick 500->624, pop 108->125, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794080629.7915618,
+      "timestamp_str": "2026-11-07 22:43:49",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-3-pursuit",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-3-pursuit' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794080630.4635851,
+      "timestamp_str": "2026-11-07 22:43:50",
       "agent": "opencode:game-improve"
     }
   ]

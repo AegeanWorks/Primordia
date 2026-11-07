@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `58`
 - **Total Top-Level Functions**: `94`
-- **Total Class Methods**: `259`
-- **Total Source Lines**: `5040`
+- **Total Class Methods**: `262`
+- **Total Source Lines**: `5082`
 
 ---
 
@@ -87,7 +87,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `454` lines (`21999` bytes)
+**Size**: `459` lines (`22296` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -369,7 +369,7 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for the engine: determinism, invariants and the behavioural mechanics.*
 
-**Size**: `309` lines (`13892` bytes)
+**Size**: `346` lines (`15835` bytes)
 
 **Classes:**
 - `class DeterminismTests`
@@ -393,6 +393,9 @@
   - Method `.test_spawn_refuses_non_finite_or_negative_energy()`
   - Method `.test_grazer_grazes_where_it_stands_instead_of_marching_to_equal_stock()`
   - Method `.test_attack_kills_a_weaker_neighbour_and_feeds_the_hunter()`
+  - Method `.test_a_distant_hunter_pursues_instead_of_striking()`
+  - Method `.test_an_adjacent_hunter_strikes_without_moving()`
+  - Method `.test_a_blocked_hunter_forages_instead_of_freezing()`
   - Method `.test_suicidal_hunter_leaves_the_neighbour_buckets_at_once()`
   - Method `.test_spawned_speciation_names_the_nearest_lineage()`
   - Method `.test_armored_victim_takes_less_damage()`

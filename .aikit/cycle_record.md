@@ -83,3 +83,56 @@ zero console errors. Screenshot: `assets/screenshots/cycle2-map-played-2026-11-0
 - `python capture_map.py 8771 ...` -> before capture (108 pop, 77 occupied, 31 hidden)
 - `python capture_map.py 8772 ...` -> after capture (same state, 18 badges)
 - `python play_map.py` -> played-run outcome above.
+
+## Cycle 3 - 2026-11-07 - Spatial predation
+
+**Area**: Simulation mechanics / combat feel (hunting).
+
+**Defect**: `_seek_energy` attacked the weakest prey anywhere inside the sense radius without
+moving. In a staged 10x6 world (hunter size 0.9 at (1,2), victim size 0.1 at (4,2), no standing
+food), the before-fix replay was:
+
+```text
+tick 0: hunter (1,2) e=20.00; victim (4,2) e=20.00
+tick 1: hunter (1,2) e=18.78; victim (4,2) e=8.88 alive
+tick 2: hunter (1,2) e=21.56; victim (4,2) e=0.00 dead
+```
+
+The victim died 3 tiles away while the hunter never left its tile: no chase, and a blocked
+hunter could strike across water.
+
+**Fix**: hunters attack only when the victim is within Chebyshev distance 1; otherwise they move
+a stride toward it, and when the move is blocked they fall through to the existing forage/wander
+path. Damage, armor, target selection and action order are unchanged. ADR-021.
+
+**Evidence (same staged save, tick 1, 1440x900)**: `cycle3-hunt-before-2026-11-07.png` and
+`cycle3-hunt-after-2026-11-07.png`; the 8x crops `cycle3-hunt-before-zoom-2026-11-07.png` and
+`cycle3-hunt-after-zoom-2026-11-07.png` show the green hunter at x=1 before and x=2 after, with
+the purple victim fixed at x=4. After-fix replay:
+
+```text
+tick 0: hunter (1,2) e=20.00; victim (4,2) e=20.00
+tick 1: hunter (2,2) e=19.54; victim (4,2) e=19.98 alive
+tick 2: hunter (3,2) e=19.03; victim (4,2) e=19.90 alive
+tick 3: hunter (3,2) e=17.85; victim (3,2) e=9.03 alive
+tick 4: hunter (3,2) e=20.73; victim (3,2) e=0.00 dead
+```
+
+**Tests**: failing-first additions: `test_a_distant_hunter_pursues_instead_of_striking`,
+`test_an_adjacent_hunter_strikes_without_moving`,
+`test_a_blocked_hunter_forages_instead_of_freezing`. Suite: 190 -> 193, all pass.
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, played 3 s, then stepped +100
+and waited for tick >= 600. Before: tick 500, population 108, 3 species. After: tick 624,
+population 125, 3 species; 122 history points (tick 0 to 624); 7 chart polylines; zero console
+errors. Screenshot: `assets/screenshots/cycle3-played-2026-11-07.png`.
+
+**Gates**: `python -m unittest discover` -> 193 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 193 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python chase_log.py` -> before/after chase logs above.
+- `python capture_hunt.py 8774/8775 ...` -> before/after screenshots and state.
+- `python play_cycle3.py` -> played-run outcome above.

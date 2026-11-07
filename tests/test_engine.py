@@ -220,6 +220,43 @@ class BehaviourTests(unittest.TestCase):
         self.assertFalse(any(creature.cid == victim.cid for creature in engine.creatures))
         self.assertGreater(hunter.energy, 21.0)
 
+    def test_a_distant_hunter_pursues_instead_of_striking(self):
+        engine = small_engine(3, founders=0, water_ratio=0.0)
+        hunter = engine.spawn(
+            staged_genome(size=0.9, diet=0.9, aggression=0.9, sense=1.0, speed=0.0),
+            1, 2, energy=20.0)
+        victim = engine.spawn(staged_genome(size=0.2, diet=0.0, aggression=0.0),
+                              5, 2, energy=20.0)
+        engine._seek_energy(hunter, engine._neighbour_hash())
+        self.assertEqual(victim.energy, 20.0)
+        self.assertEqual((hunter.x, hunter.y), (2, 2))
+
+    def test_an_adjacent_hunter_strikes_without_moving(self):
+        engine = small_engine(3, founders=0, water_ratio=0.0)
+        hunter = engine.spawn(
+            staged_genome(size=0.9, diet=0.9, aggression=0.9, sense=1.0, speed=0.0),
+            1, 2, energy=20.0)
+        victim = engine.spawn(staged_genome(size=0.2, diet=0.0, aggression=0.0),
+                              2, 2, energy=20.0)
+        engine._seek_energy(hunter, engine._neighbour_hash())
+        self.assertEqual((hunter.x, hunter.y), (1, 2))
+        self.assertLess(victim.energy, 20.0)
+
+    def test_a_blocked_hunter_forages_instead_of_freezing(self):
+        engine = small_engine(3, founders=0, water_ratio=0.0)
+        engine.world.terrain[engine.world.index(2, 2)] = WATER
+        engine.world.food[engine.world.index(1, 2)] = 5.0
+        hunter = engine.spawn(
+            staged_genome(size=0.9, diet=0.9, aggression=0.9, sense=1.0, speed=0.0),
+            1, 2, energy=20.0)
+        victim = engine.spawn(staged_genome(size=0.2, diet=0.0, aggression=0.0),
+                              4, 2, energy=20.0)
+        engine._seek_energy(hunter, engine._neighbour_hash())
+        self.assertEqual((hunter.x, hunter.y), (1, 2))
+        self.assertEqual(victim.energy, 20.0)
+        self.assertLess(engine.world.food[engine.world.index(1, 2)], 5.0)
+        self.assertGreater(hunter.energy, 20.0)
+
     def test_suicidal_hunter_leaves_the_neighbour_buckets_at_once(self):
         engine = small_engine(3, founders=0, water_ratio=0.0)
         hunter = engine.spawn(

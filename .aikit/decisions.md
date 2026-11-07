@@ -417,6 +417,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   the population (seed 7 tick 500: 77 occupied marks + 31 in 18 badges = 108). 3 new tests
   (187 to 190) cover a single-species stack, a mixed-species fan, and the unchanged lone dot.
 
+### ADR-021: Hunters pursue prey and strike only when adjacent
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `_seek_energy` handed any prey inside the sense radius straight to `_attack`, so a
+  strike ignored distance. A staged hunter at (1,2) killed a victim at (4,2) in two ticks while
+  both stayed put; the map showed a kill with no chase, and a hunter blocked by water still hit
+  across it.
+- **Decision**: A hunter attacks only when the victim is at Chebyshev distance 1 or less.
+  Otherwise it moves one stride toward the victim and returns; if the move changed nothing (a
+  blocked axis), it falls through to the existing richest-tile/graze/wander path instead of
+  freezing. Target selection, armor arithmetic, damage, carcass food and the action order stay
+  unchanged. The extra movement can draw a second-stride RNG roll, so fixed-seed histories where
+  a hunt used to resolve at range intentionally diverge.
+- **Consequences**: Version 1.2.3. The staged scene now shows hunter (1,2) -> (2,2) -> (3,2),
+  then an adjacent strike and a kill on the following tick, with the victim untouched at range.
+  3 new tests (190 to 193) cover the chase, the adjacent strike and the blocked-hunter fallback;
+  save format and payload keys are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

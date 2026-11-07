@@ -252,8 +252,13 @@ class Engine:
                 and creature.genome.trait("aggression") > HUNT_AGGRESSION_MIN):
             victim = self._weakest_prey(creature, self._nearby(creature, radius, buckets))
             if victim is not None:
-                self._attack(creature, victim, buckets)
-                return
+                if max(abs(victim.x - creature.x), abs(victim.y - creature.y)) <= 1:
+                    self._attack(creature, victim, buckets)
+                    return
+                start = (creature.x, creature.y)
+                self._move_towards(creature, victim.x, victim.y, buckets)
+                if (creature.x, creature.y) != start:
+                    return
         tile = self._richest_tile(creature, radius)
         if tile is not None:
             if tile != (creature.x, creature.y):

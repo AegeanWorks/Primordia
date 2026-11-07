@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.2 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.3 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and six god-mode shocks; post-release audits hardened configs, saves,
@@ -18,7 +18,8 @@ keeps the story of what happened.
 > bookkeeping and blocked steps, and the round-trip, intervention-input and snapshot-date
 > contracts. The observatory now has a start screen and live controls, a `--ticks` pre-roll
 > opens with its sampled trend history already drawn, the map badges stacked creatures instead
-> of hiding them, and `start.bat`, `start.sh` and `start.command` open it in one click.
+> of hiding them, hunters chase prey until adjacent, and `start.bat`, `start.sh` and
+> `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -125,8 +126,9 @@ the seasonal sine.
 
 One engine tick is one fixed sequence: the world updates first, then every creature acts in
 ascending cid order. A creature pays upkeep (size, speed, metabolism, temperature mismatch),
-ages, and either forages while it is below breeding condition - hunting the weakest reachable
-weaker neighbour when its genes allow, otherwise grazing the best tile it can sense, its stock
+ages, and either forages while it is below breeding condition - pursuing the weakest weaker
+neighbour it can sense until adjacent and striking only there when its genes allow, otherwise
+grazing the best tile it can sense, its stock
 discounted by the walk, so it grazes where it stands when local food is good instead of herding
 onto one maximum - or reproduces when a compatible mate is near, or wanders. Attacks are
 softened by a comparable body (armor), movement is one tile per stride with a second stride
@@ -246,7 +248,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-190 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+193 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -265,7 +267,8 @@ capping, map species dots and stack badges, live fragments, session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate
-suicidal-hunter removal, armored-defense arithmetic, spawned-speciation ancestry,
+suicidal-hunter removal, spatial pursuit with adjacent-only strikes and a blocked-hunter
+forage fallback, armored-defense arithmetic, spawned-speciation ancestry,
 a drift-to-speciation run, a blocked direct step that never sidesteps, integer-energy and
 custom-threshold round trips, typed shock inputs, refused snapshot dates and a performance smoke test.
 
