@@ -61,6 +61,8 @@ a:hover { text-decoration: underline; }
 .tile { width: 16px; height: 16px; position: relative; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
        box-shadow: 0 0 4px rgba(255, 255, 255, 0.35); }
+.swatch { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%;
+          box-shadow: 0 0 4px rgba(255, 255, 255, 0.25); vertical-align: middle; }
 aside { min-width: 360px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: right; padding: 2px 8px; border-bottom: 1px solid #1a2430; }
@@ -299,10 +301,11 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     notice_html = f'<p class="notice">{html.escape(notice)}</p>' if notice else ""
     traits = " ".join(f"{name} {value:.2f}" for name, value in payload["traits"].items())
     rows_html = "".join(
-        f"<tr><td>{row['id']}</td><td>{row['alive']}</td><td>{row['peak']}</td>"
-        f"<td>{row['drift']:.3f}</td><td>{row['near_speciation']}</td>"
-        f"<td>{row['herbivores']}H/{row['carnivores']}C</td>"
-        f"<td>{row['birth_tick']}</td><td>{row['ancestor'] or '-'}</td></tr>"
+        f'<tr><td><span class="swatch" style="background:hsl({lineage_hue(row["id"])}, 80%, 60%)">'
+        f'</span>{row["id"]}</td><td>{row["alive"]}</td><td>{row["peak"]}</td>'
+        f'<td>{row["drift"]:.3f}</td><td>{row["near_speciation"]}</td>'
+        f'<td>{row["herbivores"]}H/{row["carnivores"]}C</td>'
+        f'<td>{row["birth_tick"]}</td><td>{row["ancestor"] or "-"}</td></tr>'
         for row in sorted(payload["species"], key=lambda row: (-row["alive"], row["id"])))
     events_html = "".join(
         f"<li>tick {event['tick']}: {html.escape(str(event['kind']))} of species"
@@ -419,6 +422,11 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 """
 
 
+def lineage_hue(species_id: int) -> int:
+    """The stable hue shared by the species table, the map and the phylogeny."""
+    return (species_id * 137) % 360
+
+
 def build_phylogeny_svg(payload: Dict[str, Any]) -> str:
     """Render a phylogenetic tree as an SVG cladogram from lineage data."""
     lineage = payload.get("lineage", [])
@@ -483,7 +491,7 @@ def build_phylogeny_svg(payload: Dict[str, Any]) -> str:
         nx, ny = coords[nid]
         info = nodes[nid]
         is_alive = info["alive"] > 0
-        hue = (nid * 137) % 360
+        hue = lineage_hue(nid)
         circle_color = f"hsl({hue}, 80%, 60%)" if is_alive else "#4a5568"
         radius = 6 if is_alive else 4
         stroke = "#ffffff" if is_alive else "#2d3748"
@@ -533,12 +541,12 @@ def _creature_dots(species_counts: Dict[int, int]) -> str:
         return ""
     if len(ordered) == 1:
         species_id = ordered[0]
-        return (f'<span class="dot" style="background:hsl({(species_id * 137) % 360}, 80%, 60%)">'
+        return (f'<span class="dot" style="background:hsl({lineage_hue(species_id)}, 80%, 60%)">'
                 f"</span>")
     dots = []
     for species_id, (left, top) in zip(ordered[:4], _DOT_QUADRANTS):
         dots.append(
-            f'<span class="dot mini" style="background:hsl({(species_id * 137) % 360}, 80%, 60%);'
+            f'<span class="dot mini" style="background:hsl({lineage_hue(species_id)}, 80%, 60%);'
             f'left:{left}px;top:{top}px"></span>')
     return "".join(dots)
 

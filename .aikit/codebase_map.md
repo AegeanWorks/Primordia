@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `66`
-- **Total Top-Level Functions**: `98`
-- **Total Class Methods**: `284`
-- **Total Source Lines**: `5388`
+- **Total Classes**: `67`
+- **Total Top-Level Functions**: `99`
+- **Total Class Methods**: `285`
+- **Total Source Lines**: `5409`
 
 ---
 
@@ -231,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `990` lines (`45889` bytes)
+**Size**: `998` lines (`46325` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -240,6 +240,7 @@
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
 - `def _dashboard_fragment(engine, notice, history)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
 - `def render_dashboard(engine, auto, notice, history, autoplay)` - *The whole dashboard as one HTML page.*
+- `def lineage_hue(species_id)` - *The stable hue shared by the species table, the map and the phylogeny.*
 - `def build_phylogeny_svg(payload)` - *Render a phylogenetic tree as an SVG cladogram from lineage data.*
 - `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
 - `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
@@ -566,7 +567,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `892` lines (`39686` bytes)
+**Size**: `905` lines (`40293` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -593,6 +594,8 @@
   - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
 - `class GodModeLabelTests`
   - Method `.test_every_god_input_has_a_visible_label()`
+- `class LineageColorTests`
+  - Method `.test_the_species_table_matches_the_map_hues()`
 - `class MapStackTests`
   - Method `.test_a_stacked_tile_reports_every_creature()`
   - Method `.test_a_mixed_tile_draws_one_dot_per_species()`

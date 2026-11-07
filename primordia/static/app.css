@@ -269,6 +269,16 @@ main {
   box-shadow: none;
 }
 
+.swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.25);
+  vertical-align: middle;
+}
+
 .stack {
   position: absolute;
   right: 0;

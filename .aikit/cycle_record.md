@@ -339,3 +339,43 @@ zero console errors. Screenshot: `assets/screenshots/cycle8-predators-played-202
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_god.py 8793/8794 ...` -> before/after god-panel captures.
 - `python play_cycle8.py` -> predator played-run outcome above.
+
+## Cycle 9 - 2026-11-08 - Lineage colour key in the species table
+
+**Area**: UI readability / graphics.
+
+**Defect**: The map dots and phylogeny nodes coloured every lineage with `(id * 137) % 360`, but
+the species table had no colour key: at seed-7/tick-500 the table showed three living species and
+0 swatches, while the map showed 105 green dots for species 1. Matching a table row to its rocks
+on the map required doing the arithmetic by hand.
+
+**Fix**: Extracted `lineage_hue(species_id)` and used it in the phylogeny, both map dot paths
+(full and mini) and a new `.swatch` at the start of each species row. The table columns, ids and
+payload are unchanged; one CSS rule sizes the swatch. ADR-028.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: species-panel pair
+`cycle9-lineage-before-2026-11-07.png` (0 swatches) and
+`cycle9-lineage-after-2026-11-07.png` (green species 1, yellow species 3, purple species 2).
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, fired **introduce predators**
+(count 10), then played 1.5 s. The table listed species 1, 4, 3 and 2 with swatch colours
+`rgb(71,235,118)`, `rgb(71,213,235)`, `rgb(235,210,71)` and `rgb(164,71,235)`; the set of map dot
+colours was exactly those four RGB values, and the world reached tick 512 with 4 species alive
+and 3 speciations. Zero console errors. Screenshot:
+`assets/screenshots/cycle9-lineage-played-2026-11-07.png`.
+
+**Tests**: `test_the_species_table_matches_the_map_hues` staged species 1 and 2 and asserted
+both swatches use the map formula. Suite: 209 -> 210, all pass.
+
+**Gates**: `python -m unittest discover` -> 210 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Correction**: Cycle 8's commit described version 1.2.8 but did not stage the `__init__.py`
+bump; this cycle sets `__version__` to 1.2.9 and the version flag now reports it. The README and
+ADR-028 record the correction.
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 210 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_species.py 8797/8798 ...` -> before/after species-panel captures.
+- `python play_cycle9.py` -> swatch/dot colour match and played-run outcome above.

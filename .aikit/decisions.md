@@ -535,6 +535,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   The core simulation and the six existing shocks are unchanged; 5 new tests (204 to 209) cover
   morph genes, a staged kill, refusals, the missing-lineage case and the HTTP route.
 
+### ADR-028: The species table carries the map's lineage colours
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map dots, the stack fans and the phylogeny nodes all used the hue
+  `(species_id * 137) % 360`, but the species table had no colour at all. With 105 green dots
+  for species 1, a viewer could not tell which table row owned which marks on the map without
+  doing the arithmetic.
+- **Decision**: Extract `lineage_hue(species_id)` and use it in the phylogeny, both map dot
+  paths and a new `.swatch` at the start of each species row. The table keeps its columns and
+  ids; the swatch is the only markup change, and one CSS rule sizes it like a small dot. A test
+  stages two species and asserts the table carries exactly the hues the map formula produces.
+- **Consequences**: Version 1.2.9 (this also records the version bump that ADR-027 described but
+  the commit missed; `--version` now reports 1.2.9). The table, map and phylogeny read from one
+  helper, so a future palette change cannot drift between them. 1 new test (209 to 210). No
+  payload, save-format or determinism change.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

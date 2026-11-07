@@ -234,6 +234,19 @@ class GodModeLabelTests(unittest.TestCase):
                           "share", "count", "count", "share", "share"])
 
 
+class LineageColorTests(unittest.TestCase):
+    def test_the_species_table_matches_the_map_hues(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        x, y = land_tile(engine)
+        engine.spawn(flat_genome(), x, y, energy=10.0)
+        engine.spawn(Genome(genes=tuple(0.9 for _ in GENES)), x, y, energy=10.0)
+        page = render_dashboard(engine)
+        for species_id in (1, 2):
+            hue = (species_id * 137) % 360
+            self.assertIn(f'class="swatch" style="background:hsl({hue}, 80%, 60%)"', page)
+        self.assertEqual(page.count('class="swatch"'), 2)
+
+
 class MapStackTests(unittest.TestCase):
     def test_a_stacked_tile_reports_every_creature(self):
         engine = small_engine(seed=3, founders=0, water_ratio=0.0)

@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-8-predators",
+    "task_id": "task-primordia-cycle-9-lineage-colors",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794084837.7365468,
+    "updated_at": 1794085491.4233422,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794084838.174617
+    "completed_at": 1794085492.6615875
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-2-map-stacks",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-2-map-stacks' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794079321.687553,
-      "timestamp_str": "2026-11-07 22:22:01",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-3-pursuit",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: spatial predation. A hunter 3 tiles away kills a staged victim in 2 ticks without moving (chase log). Make hunters pursue prey until adjacent, fall back to forage when blocked, keep adjacent strikes, test all three, then replay the staged scene and play the observatory.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794079992.279117,
-      "timestamp_str": "2026-11-07 22:33:12",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Predation is the sandbox's combat mechanic, but a strike ignores distance: the staged hunter at (1,2) kills the victim at (4,2) while both stay put, so the map shows no chase and sense radius is meaningless for attacks.",
-        "benefits": "Hunts become spatial and legible: hunters close the gap, prey get escape ticks, and a blocked hunter forages instead of freezing; the map now explains the kill.",
-        "risks": "contract: fixed-seed histories change intentionally, while save format, payload keys and determinism for a given build survive; dependency: stdlib only; concurrency: none; state: no new state.",
-        "mitigation": "Attack only at Chebyshev distance <= 1, otherwise move toward the prey and return only when the position changed; fall through to the existing forage path when blocked; cover chase, adjacent strike and blocked fallback with tests."
-      },
-      "plan_digest": "3242edaa60bbe1b59b1ddbc6717b9a40351d32b3fd2916dade89698aa15cf88c"
-    },
-    {
-      "task_id": "task-primordia-cycle-3-pursuit",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 3 done: hunters pursue to adjacency and strike only there, blocked hunters forage; 3 failing-first tests added, suite 193 OK; staged same-save before/after pair shows hunter (1,2)->(2,2); played run tick 500->624, pop 108->125, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794080629.7915618,
-      "timestamp_str": "2026-11-07 22:43:49",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-3-pursuit",
       "phase": "completed",
@@ -265,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794084838.174619,
       "timestamp_str": "2026-11-07 23:53:58",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-9-lineage-colors",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: lineage color key. The map dots and phylogeny nodes use hue (id*137)%360, but the species table has 0 swatches for 3 living species, so the table cannot be matched to the map; add a shared lineage_hue, a swatch in each row, a hue-consistency test, the table pair, and a predator play run with a new species 4.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794085109.431103,
+      "timestamp_str": "2026-11-07 23:58:29",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The species table and the map are the observatory's two primary views, but no shared visual key links a table row to its dots; a player must guess which of 105 green dots belongs to species 1.",
+        "benefits": "Every lineage row carries the exact map hue, the table, map and phylogeny share one helper, and a newly introduced predator lineage is identifiable at a glance.",
+        "risks": "contract: table columns, ids, payload keys and save format unchanged; dependency: none; concurrency: rendering only; state: no new state.",
+        "mitigation": "Extract lineage_hue, use it in the phylogeny, both map dot paths and the table swatch, add one CSS rule, and assert the table hue matches the formula for staged species."
+      },
+      "plan_digest": "659bc1d227b65fde89f8255d1c424468145a13dfc2c726e73c1d07a45dd2ceda"
+    },
+    {
+      "task_id": "task-primordia-cycle-9-lineage-colors",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 9 done: lineage_hue shared by table, map and phylogeny; one swatch per species row; 1 failing-first test, suite 210 OK; species-panel before/after pair; predator played run matched 4 swatch colours to the 4 map dot colours, 0 console errors; corrected the missing 1.2.8 bump (now 1.2.9); checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794085491.4233422,
+      "timestamp_str": "2026-11-08 00:04:51",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-9-lineage-colors",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-9-lineage-colors' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794085492.6615891,
+      "timestamp_str": "2026-11-08 00:04:52",
       "agent": "opencode:game-improve"
     }
   ]
