@@ -6,11 +6,11 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `25`
+- **Total Python Modules**: `26`
 - **Total Classes**: `56`
-- **Total Top-Level Functions**: `90`
-- **Total Class Methods**: `248`
-- **Total Source Lines**: `4857`
+- **Total Top-Level Functions**: `91`
+- **Total Class Methods**: `252`
+- **Total Source Lines**: `4911`
 
 ---
 
@@ -277,6 +277,16 @@
 
 ---
 
+### [`run.py`](run.py)
+> *One-click headless run: step a fresh biosphere and print its report.*
+
+**Size**: `28` lines (`890` bytes)
+
+**Functions:**
+- `def start(argv)` - *Run one headless biosphere; returns the CLI exit code.*
+
+---
+
 ### [`start.py`](start.py)
 > *One-click entry point: start the observatory and open it in the browser.*
 
@@ -448,9 +458,9 @@
 ---
 
 ### [`tests/test_launchers.py`](tests/test_launchers.py)
-> *One-click launchers: present, CRLF-safe on Windows and pointed at start.py.*
+> *One-click launchers: present, CRLF-safe on Windows and pointed at start/run.*
 
-**Size**: `53` lines (`2025` bytes)
+**Size**: `79` lines (`3305` bytes)
 
 **Classes:**
 - `class LauncherTests`
@@ -460,6 +470,10 @@
   - Method `.test_a_batch_failure_stays_visible()`
   - Method `.test_gitattributes_pins_launcher_line_endings()`
   - Method `.test_start_forwards_flags_to_the_web_command()`
+  - Method `.test_the_run_launchers_point_at_run_py()`
+  - Method `.test_a_run_batch_failure_stays_visible()`
+  - Method `.test_run_forwards_flags_to_the_run_command()`
+  - Method `.test_run_with_no_flags_uses_the_cli_defaults()`
 
 ---
 

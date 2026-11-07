@@ -25,6 +25,9 @@ keeps the story of what happened.
 - **Start it (one click)**: double-click `start.bat` on Windows or `start.command` on macOS, or
   run `./start.sh`; the browser opens on a live world. `python start.py` does the same from a
   terminal, and `python -m primordia web` serves the observatory without opening a browser.
+- **Run it headless (one click)**: double-click `run.bat` on Windows or `run.command` on macOS, or
+  run `./run.sh`; a fresh biosphere steps and prints its report with no browser.
+  `python run.py --seed 7 --ticks 500 --save world.json` does the same with flags.
 - **Canonical Regression Shield Gate**:
   ```bash
   python aikit.py check primordia
@@ -55,6 +58,10 @@ primordia/
 ├── start.bat                 <- Windows double-click launcher
 ├── start.sh                  <- POSIX launcher
 ├── start.command             <- macOS double-click launcher
+├── run.py                    <- one-click entry point: headless run with no browser
+├── run.bat                   <- Windows double-click headless run
+├── run.sh                    <- POSIX headless run
+├── run.command               <- macOS double-click headless run
 ├── pyproject.toml            <- build, package configuration and the `primordia` script
 ├── primordia/                <- core package
 │   ├── __init__.py           <- package metadata
@@ -236,7 +243,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-179 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+183 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -251,7 +258,7 @@ and the interactive shell for the command line; payload, dashboard rendering, di
 geometry for god-mode shocks, request body
 validation, bind failures, real-socket smoke, full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, live fragments, session resets, JSON
-shock responses and static assets for the interactive page, and the one-click launchers with
+shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate
 suicidal-hunter removal, armored-defense arithmetic, spawned-speciation ancestry,
