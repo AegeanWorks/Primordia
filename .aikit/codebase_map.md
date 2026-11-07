@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `58`
-- **Total Top-Level Functions**: `94`
-- **Total Class Methods**: `262`
-- **Total Source Lines**: `5082`
+- **Total Classes**: `61`
+- **Total Top-Level Functions**: `95`
+- **Total Class Methods**: `268`
+- **Total Source Lines**: `5136`
 
 ---
 
@@ -229,7 +229,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `933` lines (`43130` bytes)
+**Size**: `941` lines (`43292` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -242,6 +242,7 @@
 - `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
 - `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
 - `def _map_html(engine, payload)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
+- `def _number_field(name, value, low, high, step)` - *One labelled number input: the visible name also names the request field.*
 - `def _god_forms(cx, cy, width, height)` - *The intervention forms, pre-filled with the world's centre.*
 - `def make_handler(engine, lock, quiet, history)` - *The HTTP handler bound to one session; every engine touch happens under `lock`.*
 - `def make_server(engine, host, port, quiet, history)` - *A server for `engine` on `(host, port)`; port 0 picks a free one.*
@@ -560,9 +561,14 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `719` lines (`32141` bytes)
+**Size**: `765` lines (`33751` bytes)
 
 **Classes:**
+- `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
+  - Method `.__init__()`
+  - Method `.handle_starttag(tag, attrs)`
+  - Method `.handle_data(data)`
+  - Method `.handle_endtag(tag)`
 - `class PayloadTests`
   - Method `.test_state_payload_reports_the_living_world()`
   - Method `.test_state_payload_is_json_ready()`
@@ -574,6 +580,10 @@
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
+- `class UiFormTests`
+  - Method `.test_the_ui_posts_forms_as_urlencoded_pairs()`
+- `class GodModeLabelTests`
+  - Method `.test_every_god_input_has_a_visible_label()`
 - `class MapStackTests`
   - Method `.test_a_stacked_tile_reports_every_creature()`
   - Method `.test_a_mixed_tile_draws_one_dot_per_species()`

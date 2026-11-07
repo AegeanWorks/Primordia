@@ -1,67 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-3-pursuit",
+    "task_id": "task-primordia-cycle-4-god-labels",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794080629.7915618,
+    "updated_at": 1794081562.5746846,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794080630.463583
+    "completed_at": 1794081563.4102302
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/5] Docs and memory: README quick start/tree/observatory sections, ADR-014, version 1.2.0, project.json ui web, .aikit/ui.json and regenerated codebase map.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793344042.727503,
-      "timestamp_str": "2026-10-30 10:07:22",
-      "agent": "opencode:primordia-ui"
-    },
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[5/5] Phase 4: 168/168 tests pass; 4/4 gates (test, hygiene, guidelines, secrets); checklists: passed.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793344042.850825,
-      "timestamp_str": "2026-10-30 10:07:22",
-      "agent": "opencode:primordia-ui"
-    },
-    {
-      "task_id": "task-primordia-interactive-ui-v1",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-interactive-ui-v1' completed successfully.",
-      "status": "completed",
-      "timestamp": 1793344062.7343037,
-      "timestamp_str": "2026-10-30 10:07:42",
-      "agent": "opencode:primordia-ui"
-    },
-    {
-      "task_id": "task-primordia-audit-waves",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/4] Plan audit waves 0,10,20,30 over first 30 commits (63 total): survey oldest 10, verify next 10, analyze next 10, implement minimal failing-first fixes",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1793723261.3644483,
-      "timestamp_str": "2026-11-03 19:27:41",
-      "agent": "unidentified",
-      "impact_assessment": {
-        "why": "sequential audit of first 30 commits to find evidence-backed defects without touching other projects",
-        "benefits": "verifiable findings with repro, minimal fixes, full gates, clean commit",
-        "risks": "contract: read-only until wave 30; dependency: stdlib only; concurrency: single session under lock; state: no save-schema change unless ADR",
-        "mitigation": "drop unverifiable claims; failing-first tests; run aikit check; explicit staging; do not push"
-      },
-      "plan_digest": "55dc0edbd2144b41eea515a546b2047986120760c20e5f0a6669bc9075de2db9"
-    },
     {
       "task_id": "task-primordia-audit-waves",
       "phase": "phase 3",
@@ -255,6 +205,56 @@
       "status": "completed",
       "timestamp": 1794080630.4635851,
       "timestamp_str": "2026-11-07 22:43:50",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-4-god-labels",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: god-mode input labels. The 10 inputs in the God mode panel have empty label, aria-label and title, so '18 9 2 meteor' is cryptic; wrap each input in a visible label, test the accessible names, capture the same-state panel pair and play it.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794080766.1585767,
+      "timestamp_str": "2026-11-07 22:46:06",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The intervention panel is the operator's only direct control surface, but its coordinates, radius, share and count are bare numbers; a first-time player cannot tell which field is which, and screen readers announce unnamed spin buttons.",
+        "benefits": "Every god-mode field is self-describing on screen and to assistive technology, with no change to the request names or shock behavior.",
+        "risks": "contract: form field names, routes, payloads and layouts stay unchanged; dependency: stdlib only; concurrency: none; state: HTML and CSS only.",
+        "mitigation": "Wrap each existing input in a label with the same name, add one small CSS rule for inline labels, and parse the generated form in a test to prove all ten inputs are named."
+      },
+      "plan_digest": "5ce1dd09d74bae6687936aeae599c9c7c866c86c9d7686e184a0a73f9d8f9a5b"
+    },
+    {
+      "task_id": "task-primordia-cycle-4-god-labels",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[2/4] Played run found a blocking defect in the same control panel: app.js posts multipart FormData while the server parses urlencoded pairs, so meteor returned 400 'the form needs x' and /new silently used defaults. Expanded scope: fix both UI form paths with URLSearchParams, add a static-source regression test, then replay meteor and new-world end to end.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794081190.3867,
+      "timestamp_str": "2026-11-07 22:53:10",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-4-god-labels",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 4 done: 10 god inputs labelled x/y/radius/share/count; UI forms now post urlencoded via URLSearchParams (meteor 400 fixed, /new honours fields); 2 failing-first tests added, suite 195 OK; same-state panel pair captured; played run meteor toast success + 24x12/30-founder new world, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794081562.5746846,
+      "timestamp_str": "2026-11-07 22:59:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-4-god-labels",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-4-god-labels' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794081563.4102342,
+      "timestamp_str": "2026-11-07 22:59:23",
       "agent": "opencode:game-improve"
     }
   ]

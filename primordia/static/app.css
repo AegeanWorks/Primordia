@@ -319,6 +319,14 @@ main {
   margin-bottom: 0;
 }
 
+.panel form label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #93a5b8;
+  font-size: 11px;
+}
+
 input {
   width: 66px;
   padding: 4px 6px;

@@ -7,6 +7,7 @@ import unittest
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 from unittest import mock
 
 from primordia import shocks
@@ -16,6 +17,8 @@ from primordia.save import SAVE_VERSION, SaveError
 from primordia.species import SPECIATION_DISTANCE
 from primordia.web import (
     MAX_HISTORY,
+    STATIC_DIR,
+    _god_forms,
     _map_html,
     build_phylogeny_svg,
     build_population_svg,
@@ -43,6 +46,29 @@ def land_tile(engine: Engine, skip=lambda x, y: False) -> tuple[int, int]:
             if engine.world.is_land(x, y) and not skip(x, y):
                 return x, y
     raise AssertionError("no matching land tile")
+
+
+class _FormLabelParser(HTMLParser):
+    """Collect (input name, current label text) pairs from the generated forms."""
+
+    def __init__(self):
+        super().__init__()
+        self._labels = []
+        self.inputs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "label":
+            self._labels.append("")
+        elif tag == "input" and self._labels:
+            self.inputs.append((dict(attrs).get("name"), self._labels[-1].strip()))
+
+    def handle_data(self, data):
+        if self._labels:
+            self._labels[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "label" and self._labels:
+            self._labels.pop()
 
 
 class PayloadTests(unittest.TestCase):
@@ -141,6 +167,26 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(token, page)
         self.assertIn('data-autoplay="0"', page)
         self.assertIn('data-autoplay="1"', render_dashboard(engine, autoplay=True))
+
+
+class UiFormTests(unittest.TestCase):
+    def test_the_ui_posts_forms_as_urlencoded_pairs(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn("new URLSearchParams(new FormData(form))", source)
+        self.assertNotIn("body: new FormData(form)", source)
+        self.assertEqual(source.count("body: formBody(form)"), 2)
+
+
+class GodModeLabelTests(unittest.TestCase):
+    def test_every_god_input_has_a_visible_label(self):
+        parser = _FormLabelParser()
+        parser.feed(_god_forms(9, 4, 36, 18))
+        self.assertEqual(len(parser.inputs), 10)
+        for name, label in parser.inputs:
+            self.assertEqual(label, name)
+        self.assertEqual([name for name, _ in parser.inputs],
+                         ["x", "y", "radius", "x", "y", "radius",
+                          "share", "count", "share", "share"])
 
 
 class MapStackTests(unittest.TestCase):

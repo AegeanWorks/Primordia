@@ -136,3 +136,44 @@ errors. Screenshot: `assets/screenshots/cycle3-played-2026-11-07.png`.
 - `python chase_log.py` -> before/after chase logs above.
 - `python capture_hunt.py 8774/8775 ...` -> before/after screenshots and state.
 - `python play_cycle3.py` -> played-run outcome above.
+
+## Cycle 4 - 2026-11-07 - God-mode controls: labelled and actually submitting
+
+**Area**: UI readability / control panel (god mode and new world).
+
+**Defects**: (1) The ten inputs in the God mode panel had empty `label`, `aria-label` and `title`
+values; the panel read "18 9 2 meteor", so a first-time player could not tell x from y or radius
+from share. (2) The cycle's played run exposed a blocking bug in the same panel: `app.js` posted
+`new FormData(form)` (multipart), while the server parses urlencoded pairs. A meteor post
+answered 400 with toast `the form needs x`, and `/new` silently used its defaults. Evidence:
+`assets/screenshots/cycle4-god-before-2026-11-07.png`; the played-run log
+`toast: 'the form needs x'`, `400 /god/meteor`.
+
+**Fixes**: `_number_field` wraps every input in a visible `<label>` named after the field and a
+small CSS rule lays labels inline; `formBody(form)` converts the form to
+`new URLSearchParams(new FormData(form))` in both `createWorld` and `fire`, so fetch sends the
+urlencoded body the server already parses. Request names, routes, bounds and shock behavior are
+unchanged. ADR-022, ADR-023.
+
+**Evidence (same seed 7/tick 500, 1440x900)**: before/after panel pair
+`cycle4-god-before-2026-11-07.png` / `cycle4-god-after-2026-11-07.png`; all ten inputs report
+their names as accessible labels after the fix (`x`, `y`, `radius`, `share`, `count`).
+
+**Tests**: failing-first additions: `test_every_god_input_has_a_visible_label` (parser asserts
+10 labelled inputs) and `test_the_ui_posts_forms_as_urlencoded_pairs` (both POST paths use the
+helper, no raw FormData body). Suite: 193 -> 195, all pass.
+
+**Played run**: Playwright (Edge, 1440x900) opened seed-7/tick-500, filled the labelled fields
+and clicked meteor: toast `meteor: radius 2 at (18, 9) (11 tiles, 0 creatures)`, no 400, zero
+console errors. Then **New world** with seed 7, 30 founders, 24x12: the served state reports
+width 24, height 12, population 30, 1 species and autoplay at tick 4. Screenshots:
+`cycle4-god-played-2026-11-07.png`, `cycle4-newworld-played-2026-11-07.png`.
+
+**Gates**: `python -m unittest discover` -> 195 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 195 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_god.py 8777/8778 ...` -> before/after panel captures and label report.
+- `python play_cycle4.py` -> meteor + new-world played-run outcome above.

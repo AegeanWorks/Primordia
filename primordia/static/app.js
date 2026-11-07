@@ -118,6 +118,11 @@
     return data;
   }
 
+  function formBody(form) {
+    // The server parses urlencoded pairs; FormData alone would post multipart.
+    return new URLSearchParams(new FormData(form));
+  }
+
   async function createWorld(form) {
     const submit = form.querySelector('button[type="submit"]');
     if (submit) {
@@ -126,7 +131,7 @@
     try {
       const data = await fetchJson("/new", {
         method: "POST",
-        body: new FormData(form),
+        body: formBody(form),
         headers: { "X-Primordia-UI": "1" },
       });
       showToast((data && data.notice) || "new world started");
@@ -149,7 +154,7 @@
     try {
       const data = await fetchJson(action, {
         method: "POST",
-        body: new FormData(form),
+        body: formBody(form),
         headers: { "X-Primordia-UI": "1" },
       });
       const notice = (data && data.notice) || "";

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.3 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.4 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and six god-mode shocks; post-release audits hardened configs, saves,
@@ -18,8 +18,8 @@ keeps the story of what happened.
 > bookkeeping and blocked steps, and the round-trip, intervention-input and snapshot-date
 > contracts. The observatory now has a start screen and live controls, a `--ticks` pre-roll
 > opens with its sampled trend history already drawn, the map badges stacked creatures instead
-> of hiding them, hunters chase prey until adjacent, and `start.bat`, `start.sh` and
-> `start.command` open it in one click.
+> of hiding them, hunters chase prey until adjacent, every god-mode field is labelled and
+> submits what you type, and `start.bat`, `start.sh` and `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -212,7 +212,8 @@ table with each lineage's drift, near-threshold count and diet split, and the re
 events. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
 world** (seed, founders, width and height), and a save link. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
-page reload; the god-mode forms post over the same channel and report their result as a toast.
+page reload; the god-mode forms carry visible `x`, `y`, `radius`, `share` and `count` labels,
+post urlencoded pairs over the same channel, and report their result as a toast.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
 clock before rendering, and `?step=N&auto=S` adds a meta refresh so a tab can watch a world
 live. A `--ticks` pre-roll samples the trend history from tick 0, so the charts open with the
@@ -248,7 +249,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-193 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+195 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -263,7 +264,8 @@ and the interactive shell for the command line; payload, dashboard rendering, di
 geometry for god-mode shocks, request body
 validation, bind failures, real-socket smoke, full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, pre-roll history sampling and history-ring
-capping, map species dots and stack badges, live fragments, session resets, JSON
+capping, map species dots and stack badges, labelled god-mode inputs and urlencoded browser form
+posts, live fragments, session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate

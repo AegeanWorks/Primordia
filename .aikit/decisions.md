@@ -435,6 +435,35 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   3 new tests (190 to 193) cover the chase, the adjacent strike and the blocked-hunter fallback;
   save format and payload keys are unchanged.
 
+### ADR-022: Every god-mode input carries a visible label
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `_god_forms` rendered ten bare number inputs with no label, `aria-label` or title.
+  The panel read "18 9 2 meteor" and a screen reader announced unnamed spin buttons, so the
+  operator's only direct control surface was cryptic on first use.
+- **Decision**: `_number_field` wraps each existing input in a `<label>` whose text is the field
+  name (`x`, `y`, `radius`, `share` or `count`); the request names, routes, values and bounds are
+  unchanged, and one CSS rule lays the labels inline. A parser test feeds the generated form and
+  asserts all ten inputs are wrapped with the matching name.
+- **Consequences**: Version 1.2.4. The panel is self-describing on screen and through the
+  accessibility tree, and clicking a label focuses its input; 1 new test.
+
+### ADR-023: The browser posts forms as urlencoded pairs, matching the server parser
+- **Date**: 2026-11-07
+- **Status**: Accepted
+- **Context**: `app.js` sent `new FormData(form)`, which fetch encodes as multipart, while the
+  server reads the body with `urllib.parse.parse_qs` (urlencoded). The played run reproduced the
+  gap: a meteor post answered 400 "the form needs x", and `/new` silently fell back to the
+  default 36x18 world because every field was missing. Unit tests only posted urlencoded bodies,
+  so the browser path was never exercised.
+- **Decision**: Add `formBody(form)` returning `new URLSearchParams(new FormData(form))` and use
+  it in both `createWorld` and `fire`; fetch then sends `application/x-www-form-urlencoded`, the
+  format every existing route and test already uses. A static-source test asserts the helper is
+  used in both POST paths and that raw `FormData` is no longer a body.
+- **Consequences**: Version 1.2.4. God-mode shocks and the new-world dialog now honour the
+  entered values; the played run reports `meteor: radius 2 at (18, 9) (11 tiles, 0 creatures)`
+  and starts the submitted 24x12 world with 30 founders. 1 new test.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

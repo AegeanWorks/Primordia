@@ -576,17 +576,25 @@ def _map_html(engine: Engine, payload: Dict[str, Any]) -> str:
     return "".join(tiles)
 
 
+def _number_field(name: str, value: object, low: object, high: object,
+                  step: Optional[str] = None) -> str:
+    """One labelled number input: the visible name also names the request field."""
+    extra = f' step="{step}"' if step else ""
+    return (f'<label>{name} <input name="{name}" type="number" value="{value}"'
+            f' min="{low}" max="{high}"{extra}></label>')
+
+
 def _god_forms(cx: int, cy: int, width: int, height: int) -> str:
     """The intervention forms, pre-filled with the world's centre."""
-    spot = (f'<input name="x" type="number" value="{cx}" min="0" max="{width - 1}">'
-            f'<input name="y" type="number" value="{cy}" min="0" max="{height - 1}">')
+    spot = _number_field("x", cx, 0, width - 1) + _number_field("y", cy, 0, height - 1)
+    radius_max = shocks.MAX_RADIUS
     return f"""<h2>God mode</h2>
-<form method="post" action="/god/meteor">{spot}<input name="radius" type="number" value="2" min="1" max="{shocks.MAX_RADIUS}"><button>meteor</button></form>
-<form method="post" action="/god/bloom">{spot}<input name="radius" type="number" value="1" min="1" max="{shocks.MAX_RADIUS}"><button>bloom</button></form>
-<form method="post" action="/god/cull"><input name="share" type="number" value="0.25" min="0" max="1" step="0.05"><button>cull the weakest</button></form>
-<form method="post" action="/god/introduce"><input name="count" type="number" value="10" min="1" max="{shocks.MAX_INTRODUCTION}"><button>introduce near-clones</button></form>
-<form method="post" action="/god/ice_age"><input name="share" type="number" value="0.5" min="0.05" max="1" step="0.05"><button>ice age</button></form>
-<form method="post" action="/god/radiation_burst"><input name="share" type="number" value="0.3" min="0.05" max="1" step="0.05"><button>radiation burst</button></form>"""
+<form method="post" action="/god/meteor">{spot}{_number_field("radius", 2, 1, radius_max)}<button>meteor</button></form>
+<form method="post" action="/god/bloom">{spot}{_number_field("radius", 1, 1, radius_max)}<button>bloom</button></form>
+<form method="post" action="/god/cull">{_number_field("share", "0.25", 0, 1, "0.05")}<button>cull the weakest</button></form>
+<form method="post" action="/god/introduce">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce near-clones</button></form>
+<form method="post" action="/god/ice_age">{_number_field("share", "0.5", "0.05", 1, "0.05")}<button>ice age</button></form>
+<form method="post" action="/god/radiation_burst">{_number_field("share", "0.3", "0.05", 1, "0.05")}<button>radiation burst</button></form>"""
 
 
 def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
