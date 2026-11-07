@@ -1,67 +1,23 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-19-extinction-ancestor",
+    "task_id": "task-primordia-cycle-20-shock-highlight",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794092545.5026827,
+    "updated_at": 1794093357.1237743,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794092546.0323966
+    "impact_assessment": {
+      "why": "After a meteor or bloom the map shows changed food but no durable indication of the affected disc; the toast disappears and stepping makes the cause harder to relate to the map.",
+      "benefits": "The affected disc stays visible while the world plays on, and the tile title names the event.",
+      "risks": "contract: save format, engine state and payloads unchanged, marker is session-only; dependency: none; concurrency: set under the existing handler lock; state: last_shock cleared on new/load/other shocks.",
+      "mitigation": "Store action/x/y/radius only for meteor and bloom, use the same Euclidean disc, add CSS classes, clear on non-spatial shocks and world replacement, and test both the disc count and the HTTP clear."
+    },
+    "completed_at": 1794093357.476752
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-13-closest",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 13 done: closest-to-speciation line matches the CLI tie-break/share and a zero-threshold fallback; 2 new tests, suite 218 OK; before/after viewport pair (line absent -> species 1 at 0.111/0.18, 62%, 10 near); played line 0.111/10 -> 0.112/12 at tick 612, 7 polylines, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794087866.8435595,
-      "timestamp_str": "2026-11-08 00:44:26",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-13-closest",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-13-closest' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794087867.6107838,
-      "timestamp_str": "2026-11-08 00:44:27",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-14-cull-bound",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: cull share bound. The cull form allows share=0 while shocks._check_share refuses zero, so a browser submit reaches a 400; set the cull minimum to 0.05, mark invalid inputs visibly, add a form-bound test plus the server zero-share contract, capture the zero-share before/after form state and play a valid cull.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794088053.4027333,
-      "timestamp_str": "2026-11-08 00:47:33",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The form offers a value the server rejects: a player can type 0, press cull, and get a server error instead of browser-side guidance. The ice-age and radiation fields already use min 0.05, so the cull field is the odd one out.",
-        "benefits": "The browser blocks zero before any request, the invalid field is visibly marked, and all three share fields share the same valid range; a valid cull still works.",
-        "risks": "contract: server validation and routes unchanged; dependency: none; concurrency: none; state: HTML min and one CSS rule only.",
-        "mitigation": "Set the cull min to 0.05, add input:invalid styling, assert every rendered share field excludes zero, keep the server zero-share refusal test, and prove the block and a valid cull in a real browser."
-      },
-      "plan_digest": "2bff1c3dfcd313e15608bcea8ab4c3e215eed6a490e9afe3b5e83fc75d548f1c"
-    },
-    {
-      "task_id": "task-primordia-cycle-14-cull-bound",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 14 done: cull share min 0.05 + input:invalid red styling; 3 new tests (all share fields >0, invalid styling present, server zero-share refusal), suite 221 OK; zero-share before/after pair (normal + 400 toast -> red field + native validation, no request); valid 0.25 cull 108->81; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794088609.5354283,
-      "timestamp_str": "2026-11-08 00:56:49",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-14-cull-bound",
       "phase": "completed",
@@ -265,6 +221,55 @@
       "status": "completed",
       "timestamp": 1794092546.0324006,
       "timestamp_str": "2026-11-08 02:02:26",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-20-shock-highlight",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 20 done: session last_shock + shock-meteor/bloom map outlines cleared by other shocks/new/load; 2 new tests, suite 231 OK; same-state meteor pair 0 -> 11 outlined tiles; played persists through tick 508/pop 120, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794093331.9540372,
+      "timestamp_str": "2026-11-08 02:15:31",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-20-shock-highlight",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-20-shock-highlight' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794093332.3727264,
+      "timestamp_str": "2026-11-08 02:15:32",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-20-shock-highlight",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: persistent meteor/bloom map highlight. Spatial shocks only leave a transient toast; keep the latest spatial shock in the session, outline its land tiles on the map, clear it on other shocks/new/load, test the disc and HTTP clearing, and capture the same-state meteor pair plus a played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794093357.1237743,
+      "timestamp_str": "2026-11-08 02:15:57",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "After a meteor or bloom the map shows changed food but no durable indication of the affected disc; the toast disappears and stepping makes the cause harder to relate to the map.",
+        "benefits": "The affected disc stays visible while the world plays on, and the tile title names the event.",
+        "risks": "contract: save format, engine state and payloads unchanged, marker is session-only; dependency: none; concurrency: set under the existing handler lock; state: last_shock cleared on new/load/other shocks.",
+        "mitigation": "Store action/x/y/radius only for meteor and bloom, use the same Euclidean disc, add CSS classes, clear on non-spatial shocks and world replacement, and test both the disc count and the HTTP clear."
+      },
+      "plan_digest": "c93993daca97d0a5b0110f7620b6edc70b0b1365eba010540133c9cb4fa0f3fc"
+    },
+    {
+      "task_id": "task-primordia-cycle-20-shock-highlight",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-20-shock-highlight' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794093357.4767544,
+      "timestamp_str": "2026-11-08 02:15:57",
       "agent": "opencode:game-improve"
     }
   ]

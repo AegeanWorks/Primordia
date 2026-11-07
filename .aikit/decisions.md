@@ -715,6 +715,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `/state.json` and the shell agree with the dashboard. 3 new tests (226 to 229) cover the
   registry helper, the payload/dashboard resolution and the CLI listing.
 
+### ADR-039: The map keeps the latest meteor or bloom outlined
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Meteor and bloom change the food layer and the population, but their only
+  feedback was the transient toast; after it faded the map showed the burned patch but no
+  indication of the disc that caused it. Stepping or playing made the event even harder to
+  relate to the map.
+- **Decision**: The session keeps `last_shock` for spatial shocks (`action`, `x`, `y`,
+  `radius`). `_map_html` adds a `shock-meteor` or `shock-bloom` class to every land tile inside
+  the Euclidean disc and appends `· last meteor/bloom` to the tile title; the outline is a red or
+  green inset ring. Any other shock clears it, and `/new` and `/load` clear it as they replace
+  the world. The marker is session-only; the save format and engine state are unchanged.
+- **Consequences**: Version 1.2.20. A seed-7 tick-500 meteor at (18,9) radius 2 highlights 11
+  land tiles and the outline persists through 8 ticks of play. 2 new tests (229 to 231) cover
+  the disc tiles and the clear-on-next-shock behaviour.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

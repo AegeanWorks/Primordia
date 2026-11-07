@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `70`
+- **Total Classes**: `72`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `305`
-- **Total Source Lines**: `5684`
+- **Total Class Methods**: `310`
+- **Total Source Lines**: `5743`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1041` lines (`48459` bytes)
+**Size**: `1067` lines (`49880` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -240,13 +240,13 @@
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
-- `def _dashboard_fragment(engine, notice, history)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
-- `def render_dashboard(engine, auto, notice, history, autoplay)` - *The whole dashboard as one HTML page.*
+- `def _dashboard_fragment(engine, notice, history, last_shock)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
+- `def render_dashboard(engine, auto, notice, history, autoplay, last_shock)` - *The whole dashboard as one HTML page.*
 - `def lineage_hue(species_id)` - *The stable hue shared by the species table, the map and the phylogeny.*
 - `def build_phylogeny_svg(payload)` - *Render a phylogenetic tree as an SVG cladogram from lineage data.*
 - `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
 - `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
-- `def _map_html(engine, payload)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
+- `def _map_html(engine, payload, last_shock)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
 - `def _number_field(name, value, low, high, step)` - *One labelled number input: the visible name also names the request field.*
 - `def _closest_lineage_line(engine, payload)` - *The living lineage nearest its speciation threshold, matching the CLI report.*
 - `def _god_forms(cx, cy, width, height)` - *The intervention forms, pre-filled with the world's centre.*
@@ -575,7 +575,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1073` lines (`47799` bytes)
+**Size**: `1106` lines (`49176` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -614,6 +614,8 @@
   - Method `.test_extinction_events_name_the_registry_ancestor()`
 - `class LineageColorTests`
   - Method `.test_the_species_table_matches_the_map_hues()`
+- `class ShockHighlightTests`
+  - Method `.test_a_spatial_shock_is_highlighted_on_the_map()`
 - `class MapStackTests`
   - Method `.test_a_stacked_tile_reports_every_creature()`
   - Method `.test_a_mixed_tile_draws_one_dot_per_species()`
@@ -696,6 +698,11 @@
   - Method `.test_a_malformed_snapshot_is_refused_as_json()`
 - `class OpenSaveUiTests`
   - Method `.test_the_ui_uploads_a_save_to_the_load_endpoint()`
+- `class ShockHighlightServerTests`
+  - Method `.setUp()`
+  - Method `._post(path, fields)`
+  - Method `._live()`
+  - Method `.test_a_meteor_stays_highlighted_until_the_next_shock()`
 - `class JsonShockTests`
   - Method `.setUp()`
   - Method `.test_a_ui_shock_returns_a_json_notice_and_mutates_the_world()`

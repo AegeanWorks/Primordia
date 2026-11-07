@@ -740,3 +740,39 @@ resolved ancestors and zero console errors. Screenshot:
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python capture_fossil.py <before-worktree/main> 8836/8837/8839 ...` -> fossil pair above.
 - `python play_cycle19.py` -> played-run outcome above.
+
+## Cycle 20 - 2026-11-08 - Meteor and bloom stay outlined on the map
+
+**Area**: Graphics and effects / god-mode feedback.
+
+**Opportunity**: Meteor and bloom changed the food layer and population, but their only feedback
+was the transient toast. After it faded the map showed the burned patch with no indication of
+the disc that caused it, and stepping or playing made the event harder to relate to the map.
+
+**Fix**: The session keeps `last_shock` for spatial shocks (`action`, `x`, `y`, `radius`).
+`_map_html` adds a `shock-meteor` or `shock-bloom` class to every land tile inside the Euclidean
+disc and appends `· last meteor/bloom` to the tile title; CSS draws a red or green inset ring.
+Any other shock clears it, and `/new` and `/load` clear it; the marker is session-only and the
+save format is unchanged. ADR-039.
+
+**Evidence (same seed 7/tick 500, 1440x900, meteor at (18,9) radius 2)**:
+- `cycle20-shock-before-2026-11-08.png` — no map outline.
+- `cycle20-shock-after-2026-11-08.png` — 11 land tiles outlined in red.
+
+**Played run**: Playwright/Edge opened seed-7/tick-500, fired meteor at (18,9) radius 2, then
+played 1.2 s. Before the shock: tick 500, population 108, 0 highlighted tiles. After: tick 500,
+population 108, 11 highlighted tiles. After play: tick 508, population 120, still 11 highlighted
+tiles; zero console errors. Screenshot:
+`assets/screenshots/cycle20-shock-after-played-2026-11-08.png`.
+
+**Tests**: `test_a_spatial_shock_is_highlighted_on_the_map` (5 disc tiles for radius 1) and
+`test_a_meteor_stays_highlighted_until_the_next_shock` (HTTP `/live` and cull clearing). Suite:
+229 -> 231, all pass.
+
+**Gates**: `python -m unittest discover` -> 231 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 231 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle20.py <before-worktree/main> 8840/8841 ...` -> map pair and played run above.

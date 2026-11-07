@@ -60,6 +60,8 @@ a:hover { text-decoration: underline; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
 .tile { width: 16px; height: 16px; position: relative; }
+.tile.shock-meteor { box-shadow: inset 0 0 0 2px #f56565; }
+.tile.shock-bloom { box-shadow: inset 0 0 0 2px #68d391; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
        box-shadow: 0 0 4px rgba(255, 255, 255, 0.35); }
 .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%;
@@ -306,7 +308,8 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
 
 
 def _dashboard_fragment(engine: Engine, notice: str = "",
-                        history: Optional[List[Dict[str, Any]]] = None) -> str:
+                        history: Optional[List[Dict[str, Any]]] = None,
+                        last_shock: Optional[Dict[str, Any]] = None) -> str:
     """The live part of the page: facts, map, tables and charts, rendered as one fragment."""
     if history is None:
         history = [record_history_point(engine)]
@@ -343,7 +346,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 <div class="layout">
 <div class="main-column">
 <section class="map-panel" aria-label="World map">
-  <div class="map" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload)}</div>
+  <div class="map" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div>
   <div class="legend">
     <span><i class="swatch land"></i>food</span>
     <span><i class="swatch water"></i>water</span>
@@ -382,7 +385,8 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 
 def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
                      history: Optional[List[Dict[str, Any]]] = None,
-                     autoplay: bool = False) -> str:
+                     autoplay: bool = False,
+                     last_shock: Optional[Dict[str, Any]] = None) -> str:
     """The whole dashboard as one HTML page."""
     if history is None:
         history = [record_history_point(engine)]
@@ -437,7 +441,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
     </div>
   </form>
 </dialog>
-<main id="live">{_dashboard_fragment(engine, notice=notice, history=history)}</main>
+<main id="live">{_dashboard_fragment(engine, notice=notice, history=history, last_shock=last_shock)}</main>
 <noscript><nav class="fallback"><a href="/?step=1">step 1</a><a href="/?step=25">step 25</a><a href="/?step=100">step 100</a><a href="/?step=400&amp;auto=2">auto-play</a><a href="/">refresh</a><a href="/state.json">state.json</a><a href="/history.json">history.json</a></nav></noscript>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="/static/app.js" defer></script>
@@ -586,7 +590,8 @@ def _stack_title(species_counts: Dict[int, int]) -> str:
     return f" · {total} {label}: {mix}"
 
 
-def _map_html(engine: Engine, payload: Dict[str, Any]) -> str:
+def _map_html(engine: Engine, payload: Dict[str, Any],
+              last_shock: Optional[Dict[str, Any]] = None) -> str:
     """The tile grid: food shaded green, water blue, creatures dotted by lineage colour."""
     cap = max(engine.world.config.food_cap, 1e-9)
     occupied: Dict[int, Dict[int, int]] = {}
@@ -608,8 +613,15 @@ def _map_html(engine: Engine, payload: Dict[str, Any]) -> str:
         dots = _creature_dots(mix)
         stack = f'<span class="stack">{total}</span>' if total > 1 else ""
         title += _stack_title(mix)
-        tiles.append(f'<div class="tile" style="background:{background}" title="{title}">{dots}'
-                     f"{stack}</div>")
+        shock_class = ""
+        if last_shock is not None and terrain == LAND:
+            dx = x - int(last_shock["x"])
+            dy = y - int(last_shock["y"])
+            if dx * dx + dy * dy <= int(last_shock["radius"]) ** 2:
+                shock_class = f' shock-{last_shock["action"]}'
+                title += f' · last {last_shock["action"]}'
+        tiles.append(f'<div class="tile{shock_class}" style="background:{background}"'
+                     f' title="{title}">{dots}{stack}</div>')
     return "".join(tiles)
 
 
@@ -658,6 +670,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
         "engine": engine,
         "history": (history[-MAX_HISTORY:] if history is not None
                     else [record_history_point(engine)]),
+        "last_shock": None,
     }
 
     class Observatory(http.server.BaseHTTPRequestHandler):
@@ -682,7 +695,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 with lock:
                     self._advance_locked(step)
                     page = render_dashboard(session["engine"], auto=auto, notice=notice,
-                                            history=session["history"], autoplay=bool(play))
+                                            history=session["history"], autoplay=bool(play),
+                                            last_shock=session["last_shock"])
                 self._send_page(200, page)
             elif parsed.path == "/live":
                 try:
@@ -694,7 +708,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 with lock:
                     self._advance_locked(step)
                     page = _dashboard_fragment(session["engine"], notice=notice,
-                                               history=session["history"])
+                                               history=session["history"],
+                                               last_shock=session["last_shock"])
                 self._send_page(200, page)
             elif parsed.path == "/state.json":
                 with lock:
@@ -741,6 +756,15 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     self._fail(400, str(error))
                     return
                 self._record_locked()
+                if report.action in ("meteor", "bloom"):
+                    session["last_shock"] = {
+                        "action": report.action,
+                        "x": _field_int(fields, "x"),
+                        "y": _field_int(fields, "y"),
+                        "radius": _field_int(fields, "radius"),
+                    }
+                else:
+                    session["last_shock"] = None
                 tick = session["engine"].tick
             summary = (f"{report.action}: {report.detail}"
                        f" ({report.tiles} tiles, {report.creatures} creatures)")
@@ -788,6 +812,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 current.__dict__.clear()
                 current.__dict__.update(fresh.__dict__)
                 session["history"][:] = [record_history_point(current)]
+                session["last_shock"] = None
             notice = (f"save opened: seed {fresh.seed},"
                       f" {fresh.config.width}x{fresh.config.height}, tick {fresh.tick},"
                       f" {len(fresh.creatures)} creatures, {len(fresh.registry)} lineages")
@@ -823,6 +848,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 current.__dict__.clear()
                 current.__dict__.update(fresh.__dict__)
                 session["history"][:] = [record_history_point(current)]
+                session["last_shock"] = None
             notice = (f"new world: seed {seed}, {founders} founders,"
                       f" {width}x{height}")
             if self._wants_json():

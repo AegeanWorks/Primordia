@@ -315,6 +315,15 @@ class LineageColorTests(unittest.TestCase):
         self.assertEqual(page.count('class="swatch"'), 2)
 
 
+class ShockHighlightTests(unittest.TestCase):
+    def test_a_spatial_shock_is_highlighted_on_the_map(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.0)
+        html = _map_html(
+            engine, state_payload(engine),
+            last_shock={"action": "meteor", "x": 2, "y": 2, "radius": 1})
+        self.assertEqual(html.count("shock-meteor"), 5)
+
+
 class MapStackTests(unittest.TestCase):
     def test_a_stacked_tile_reports_every_creature(self):
         engine = small_engine(seed=3, founders=0, water_ratio=0.0)
@@ -1014,6 +1023,30 @@ class OpenSaveUiTests(unittest.TestCase):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         for token in ("open-save", '"/load"', "file.text()", "Content-Type"):
             self.assertIn(token, source)
+
+
+class ShockHighlightServerTests(ObservatoryServerCase):
+    def setUp(self):
+        self.engine = small_engine(seed=5, founders=10, water_ratio=0.0)
+        self.base = self.start_observatory(self.engine)
+
+    def _post(self, path, fields):
+        request = urllib.request.Request(
+            self.base + path,
+            data=urllib.parse.urlencode(fields).encode("utf-8"),
+            headers={"X-Primordia-UI": "1"})
+        with urllib.request.urlopen(request, timeout=5) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def _live(self):
+        with urllib.request.urlopen(self.base + "/live", timeout=5) as response:
+            return response.read().decode("utf-8")
+
+    def test_a_meteor_stays_highlighted_until_the_next_shock(self):
+        self._post("/god/meteor", {"x": 8, "y": 5, "radius": 2})
+        self.assertIn("shock-meteor", self._live())
+        self._post("/god/cull", {"share": 0.1})
+        self.assertNotIn("shock-meteor", self._live())
 
 
 class JsonShockTests(ObservatoryServerCase):
