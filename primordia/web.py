@@ -277,9 +277,10 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
         elements.append(
             f'<text x="{note_x:.1f}" y="{y0 + ph/2:.1f}" fill="#6f8296" font-family="ui-monospace, monospace" font-size="11" text-anchor="start">{_history_note(history, "Step the world to watch trait evolution unfold", "step the world to record trait trends")}</text>'
         )
-        for trait, color in trait_colors.items():
+        for index, (trait, color) in enumerate(trait_colors.items()):
             val = pt["traits"].get(trait, 0.5)
-            elements.append(f'<circle cx="{dot_x:.1f}" cy="{y_pos(val):.1f}" r="4" fill="{color}"/>')
+            marker_x = dot_x + (index - 2) * 14
+            elements.append(f'<circle cx="{marker_x:.1f}" cy="{y_pos(val):.1f}" r="4" fill="{color}"/>')
     else:
         for trait, color in trait_colors.items():
             pts = " ".join(f"{x_pos(p['tick']):.1f},{y_pos(p['traits'].get(trait, 0.5)):.1f}" for p in history)

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `69`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `300`
-- **Total Source Lines**: `5620`
+- **Total Class Methods**: `301`
+- **Total Source Lines**: `5634`
 
 ---
 
@@ -231,7 +231,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1039` lines (`48326` bytes)
+**Size**: `1040` lines (`48397` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -572,7 +572,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1043` lines (`46458` bytes)
+**Size**: `1056` lines (`46962` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -619,6 +619,7 @@
 - `class TimeSeriesTests`
   - Method `.test_a_loaded_single_point_names_the_tick()`
   - Method `.test_a_single_point_note_does_not_share_the_dot_column()`
+  - Method `.test_single_point_trait_markers_have_distinct_x_positions()`
   - Method `.test_a_fresh_single_point_keeps_the_prompt()`
   - Method `.test_population_svg_renders_polylines()`
   - Method `.test_traits_svg_renders_trait_polylines()`

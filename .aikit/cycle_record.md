@@ -664,3 +664,41 @@ start-anchored and the markers use the new column. Suite: 224 -> 225, all pass.
 - `python -m unittest discover` -> `Ran 225 tests ... OK`
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle15.py <before-worktree/main> 8824-8827 ...` -> note-separation pair above.
+
+## Cycle 18 - 2026-11-08 - Single-point trait markers fan apart
+
+**Area**: UI readability / graphics.
+
+**Opportunity / defect**: The Cycle 17 trait-chart evidence was missing from its screenshot pair,
+so this cycle captured the same-save trait panel from before and after Cycle 17. That confirmed
+the note moved left, and exposed a new defect: all five single-point trait markers shared
+`cx=583.6`, with diet (`cy=146`) and speed (`cy=152.2`) overlapping at radius 4.
+
+**Confirmation pair (same save, tick 500)**:
+- `cycle18-trait-before-cycle17-2026-11-08.png` (pre-Cycle 17: note centered over the marker
+  column).
+- `cycle18-trait-after-cycle17-2026-11-08.png` (note left, markers right; trait markers still
+  stacked).
+
+**Fix**: Fan the five single-point trait markers by 14 px around the marker column in legend
+order (`dot_x + (index - 2) * 14`), giving `cx` values 555.6..611.6. The note, legend, trait data
+and population/species markers are unchanged. ADR-037.
+
+**Fix pair (same save, tick 500)**: `cycle18-trait-after-cycle17-2026-11-08.png` (stacked) and
+`cycle18-trait-fanned-2026-11-08.png` (five distinct markers).
+
+**Played run**: Playwright/Edge downloaded the seed-7 tick-500 save and opened it in a fresh
+seed-3 tick-0/60 session; after pausing on the plain page, the state was tick 500, population
+108, 36x18, the trait circles were at five distinct x positions, and the console was clean.
+
+**Tests**: `test_single_point_trait_markers_have_distinct_x_positions`. Suite: 225 -> 226, all
+pass.
+
+**Gates**: `python -m unittest discover` -> 226 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 226 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_traits.py <115439a-worktree/main> 8828-8835 ...` -> confirmation and fanned
+  trait panels plus the circle geometry above.

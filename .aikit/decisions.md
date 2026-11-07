@@ -682,6 +682,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   the same layout. 1 new test (224 to 225) asserts the note is start-anchored and the markers
   no longer use `cx="340.0"`.
 
+### ADR-037: Single-point trait markers fan apart
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: ADR-036 moved the single-point markers to the right edge, but the trait chart's
+  five markers all stayed at the same `cx=583.6`. In the seed-7 loaded save, diet (`cy=146`) and
+  speed (`cy=152.2`) were 6.2 px apart with radius 4, so one marker partially hid the other;
+  the same column also made the five trait values harder to read as a group.
+- **Decision**: Fan the single-point trait markers by 14 px around the marker column using their
+  legend order (`dot_x + (index - 2) * 14`), giving the five traits distinct x positions from
+  555.6 to 611.6. The note, legend, trait data, population/species markers and chart geometry
+  are otherwise unchanged.
+- **Consequences**: Version 1.2.18. The loaded save now shows five distinct trait markers, with
+  the note clear on the left; the population/species charts keep their two-marker layout. 1 new
+  test (225 to 226) asserts five distinct `cx` values. The trait panel pair also confirms the
+  Cycle 17 note separation on the same save.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

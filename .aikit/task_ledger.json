@@ -1,63 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-17-chart-note",
+    "task_id": "task-primordia-cycle-18-trait-markers",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794090574.9971247,
+    "updated_at": 1794091296.2509048,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794090575.9030273
+    "completed_at": 1794091296.801504
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-11-layout",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: dashboard layout. At 1440x900 the map panel ends at y=503 while the side column runs to y=754 (251px unused); the trends panel starts at y=754 with only 146px visible. Move the map and trends into a main column, guard the structure, capture the viewport pair and play it.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794086844.3795118,
-      "timestamp_str": "2026-11-08 00:27:24",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The headline ecology charts are cut off beside 251px of dead space in the default viewport; the first screen should show the map and its trends together.",
-        "benefits": "The population chart opens fully visible under the map, the layout reads left-to-right map -> trends / controls -> species -> fossils, and the mobile breakpoint still collapses cleanly.",
-        "risks": "contract: payloads, routes and save format unchanged; dependency: none; concurrency: rendering only; state: HTML structure and CSS only.",
-        "mitigation": "Wrap map+trends in a flex main column, keep max-content map width and max-width caps, verify 1440x900 and 390x844, and add a structural test."
-      },
-      "plan_digest": "6206231e1a4ff901d3d65e68280b6021ae5bdebf5af8f26ead6d9a590f5662b8"
-    },
-    {
-      "task_id": "task-primordia-cycle-11-layout",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-11-layout' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794086844.9440255,
-      "timestamp_str": "2026-11-08 00:27:24",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-12-legend",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: map legend. The map encodes food, water and lineage dots with no on-page key; add a legend under the map (food gradient, water, lineage dot, hover hint), test the labels, capture the map-panel pair and play it.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794087143.405485,
-      "timestamp_str": "2026-11-08 00:32:23",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A first-time viewer sees a green grid and coloured dots with no explanation; the encoding is only documented in the README, not on the primary view.",
-        "benefits": "Food, water and lineage dots become self-explanatory at a glance, and the legend teaches the hover title.",
-        "risks": "contract: payloads, routes and save format unchanged; dependency: none; concurrency: rendering only; state: HTML+CSS only, 26px taller map panel.",
-        "mitigation": "Keep the legend inside the map panel, use existing swatch/hue conventions, verify the trends remain above the fold and the 390px layout, and test the labels."
-      },
-      "plan_digest": "7542fad465f40a32587fc79e493559f6325321a5229c7aaa56762c0ed4d33833"
-    },
     {
       "task_id": "task-primordia-cycle-12-legend",
       "phase": "in_progress",
@@ -272,6 +226,45 @@
       "status": "completed",
       "timestamp": 1794090575.9030292,
       "timestamp_str": "2026-11-08 01:29:35",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-18-trait-markers",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: fan single-point trait markers. The loaded trait chart puts all five markers at cx=583.6; diet (cy 146) and speed (cy 152.2) overlap; fan the five markers across a small x band, test five distinct x values, capture the same-save trait pair and play the open flow.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794090805.968465,
+      "timestamp_str": "2026-11-08 01:33:25",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The single-point trait chart's markers share one x column, so closely-valued traits hide each other; in the seed-7 loaded save diet and speed are 6.2px apart with r=4.",
+        "benefits": "All five trait markers are visible at a glance, while the note stays clear on the left and the trait legend keeps the colour key.",
+        "risks": "contract: trait data, note copy and population/species markers unchanged; dependency: none; concurrency: rendering only; state: circle x positions only.",
+        "mitigation": "Fan the five trait markers by 14px around the marker column, assert five distinct cx values, keep the fan inside the plot, and compare the loaded trait panel."
+      },
+      "plan_digest": "9e8fb250d0604de0733cd36c213eee8ab9c13ef2f68ae9b0106a07db8367fef2"
+    },
+    {
+      "task_id": "task-primordia-cycle-18-trait-markers",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 18 done: trait-panel pair confirms Cycle 17 note separation; five single-point trait markers fanned to distinct cx 555.6-611.6; 1 new test, suite 226 OK; played open tick 500/108/36x18, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794091296.2509048,
+      "timestamp_str": "2026-11-08 01:41:36",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-18-trait-markers",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-18-trait-markers' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794091296.8015065,
+      "timestamp_str": "2026-11-08 01:41:36",
       "agent": "opencode:game-improve"
     }
   ]

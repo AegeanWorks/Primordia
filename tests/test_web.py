@@ -382,6 +382,19 @@ class TimeSeriesTests(unittest.TestCase):
             self.assertNotIn('cx="340.0"', svg)
             self.assertIn('cx="583.6"', svg)
 
+    def test_single_point_trait_markers_have_distinct_x_positions(self):
+        history = [{
+            "tick": 500,
+            "population": 108,
+            "species_alive": 3,
+            "traits": {"diet": 0.14, "size": 0.48, "speed": 0.10,
+                       "metabolism": 0.62, "thermophily": 0.37},
+        }]
+        svg = build_traits_svg(history)
+        xs = re.findall(r'<circle cx="([0-9.]+)" cy=', svg)
+        self.assertEqual(len(xs), 5)
+        self.assertEqual(len(set(xs)), 5)
+
     def test_a_fresh_single_point_keeps_the_prompt(self):
         history = [{
             "tick": 0,
