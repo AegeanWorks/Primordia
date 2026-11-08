@@ -64,9 +64,15 @@ a:hover { text-decoration: underline; }
               padding: 6px 10px; border-radius: 6px; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
+.map:focus-visible { outline: 2px solid #63b3ed; outline-offset: 4px;
+                     box-shadow: 0 0 0 4px rgba(99, 179, 237, 0.15); }
 .tile { width: 16px; height: 16px; position: relative; }
 .tile:hover { outline: 1px solid #d7e0ea; outline-offset: -1px; z-index: 1; }
 .tile:hover .dot { box-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
+.tile.selected { outline: 2px solid #63b3ed; outline-offset: -2px; z-index: 2;
+                 box-shadow: 0 0 10px rgba(99, 179, 237, 0.75); }
+.tile.selected .dot { box-shadow: 0 0 8px rgba(99, 179, 237, 0.95); }
+.map-status { margin: 6px 0 0; color: #93a5b8; font-size: 11px; }
 .tile.shock-meteor { box-shadow: inset 0 0 0 2px #f56565; }
 .tile.shock-bloom { box-shadow: inset 0 0 0 2px #68d391; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
@@ -416,7 +422,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 <div class="layout">
 <div class="main-column">
 <section class="map-panel" aria-label="World map">
-  <div class="map" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div>
+  <div class="map" role="group" tabindex="0" data-width="{width}" data-height="{height}" aria-label="World map; use the arrow keys to inspect tiles" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div>
   <div class="legend">
     <span><i class="swatch land"></i>food</span>
     <span><i class="swatch water"></i>water</span>
@@ -424,6 +430,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch shock"></i>last meteor / bloom</span>
     <span class="legend-hint">hover a tile for its stock and species mix</span>
   </div>
+  <p class="map-status" id="map-status" aria-live="polite">focus the map and use the arrow keys to inspect tiles</p>
 </section>
 <section class="panel trends-panel">
 <h2>Ecology trends &amp; population history</h2>

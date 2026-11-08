@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-43-tree-focus",
-    "last_phase": "in_progress",
+    "task_id": "task-primordia-cycle-44-map-keys",
+    "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794111256.3941045,
+    "updated_at": 1794112507.7695296,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794111273.7903945
+    "completed_at": 1794112522.3920987
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-37-founders",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 37 done: the engine stores founders, saves carry an additive founders key with a 60 default, and New world prefills it; same 10-founder save shows 60 before / 10 after, replays as 'seed 7, 10 founders, 36x18' and plays to tick 16; 4 new tests, suite 258 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794105858.3165529,
-      "timestamp_str": "2026-11-08 05:44:18",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 38 after the Cycle 37 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle37-founders-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-37-founders",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-37-founders' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794105870.0009906,
-      "timestamp_str": "2026-11-08 05:44:30",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-38-save-founders",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the founders in the save action. The save filename and toast omit the founder count that now identifies the world; add fN to the filename, a data-founders attribute to the save link, and N founders in the toast; test the filename/link/toast, capture the same 10-founder save at tick 12 on HEAD vs main, and play save/open. Covered-area rotation: progression and saves / save identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794105992.4632733,
-      "timestamp_str": "2026-11-08 05:46:32",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "After Cycle 37 the founder count identifies a world, but /save still downloads primordia-seed7-36x18-tick12.json and the toast says only save: seed 7 \u00b7 36x18 at tick 12; two same-seed/size worlds with different founders are indistinguishable in the save name and confirmation.",
-        "benefits": "The download name and toast now carry seed, founder count, grid and tick, so saves from different founder worlds cannot be confused; the save JSON and /load contract stay unchanged.",
-        "risks": "contract: filename, save-link attribute and toast text only, the save JSON and /load unchanged; dependency: none; concurrency: none, identity read under the existing lock; state: no new state.",
-        "mitigation": "Update the filename test to the test server's 30 founders, add a save-link data-founders test and a toast source guard, capture the same 10-founder save at tick 12 from a HEAD worktree and main, and reopen the download in a played run."
-      },
-      "plan_digest": "a577f42d2fe1446c89ddfe9da378ec8cd200745f7bc1ea448b877240ba315cd4",
-      "handoff": {
-        "state": "clean HEAD 5c9c95e",
-        "next": "failing filename/link tests then data-founders and toast",
-        "open": "before capture",
-        "evidence": "filename/toast omit founders"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-38-save-founders",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794111273.7903972,
       "timestamp_str": "2026-11-08 07:14:33",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-44-map-keys",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make the map keyboard-inspectable. The map is pointer-only; add a focusable map with data dimensions, arrow-key tile selection, a cyan selected ring and an aria-live status line, reapply the selection after /live fragments, test the markup/JS, capture the seed-7 tick-500 map pair, and play arrows plus a +100 refocus. Covered-area rotation: UI readability / keyboard accessibility.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794111422.1295743,
+      "timestamp_str": "2026-11-08 07:17:02",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The map is the primary visualization, but its tiles are divs with hover titles only; a keyboard user cannot inspect food or species, while the smaller phylogeny tree is now keyboard-focusable.",
+        "benefits": "One tab stop on the map, arrow-key movement across the grid, a visible cyan selected tile and an aria-live status line make every tile's stock and species mix reachable; the selection reapplies after live fragments.",
+        "risks": "contract: map markup, app.js selection and CSS only, payload and save format unchanged; dependency: none; concurrency: none, DOM state only; state: the selected index lives in app.js memory and resets on page reload.",
+        "mitigation": "Add a failing map markup/JS test, keep the pointer hover ring, reapply the selection after each fragment, capture the same seed-7 tick-500 map from a HEAD worktree and main, and play arrows plus a +100 refocus."
+      },
+      "plan_digest": "9fa297c33b1c1055cbaf201f72cd95bca11ef6d9c7a103aed430752471c1dff2",
+      "handoff": {
+        "state": "clean HEAD de30be0",
+        "next": "failing map keyboard test then markup/status/selection",
+        "open": "before capture",
+        "evidence": "map has hover-only tiles"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-44-map-keys",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 44 done: the map is one tab stop with arrow-key tile inspection, a cyan selected ring and an aria-live status; Tab from the save link lands on the map, arrows reach (1,1), and +100 to tick 600 preserves the selection and moves to (2,1); 1 new test, suite 265 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794112507.7695296,
+      "timestamp_str": "2026-11-08 07:35:07",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 45 after the Cycle 44 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle44-map-keys-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-44-map-keys",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-44-map-keys' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794112522.3921006,
+      "timestamp_str": "2026-11-08 07:35:22",
       "agent": "opencode:game-improve"
     }
   ]

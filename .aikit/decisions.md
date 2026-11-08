@@ -1104,6 +1104,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   played two-Tab sequence reaches Species 1 and Species 2. 1 new test (263 to 264) pins the
   markup and CSS. The save format is unchanged.
 
+### ADR-063: The map is keyboard-inspectable
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map is the primary visualization, but its 648 tiles were divs with hover
+  titles only. A keyboard user could not inspect a tile's food and species mix, even after the
+  phylogeny nodes became tab stops. Arrow keys also stepped the world because the map never
+  received focus.
+- **Decision**: Make the map one `role="group"` tab stop with `data-width`/`data-height`, move a
+  cyan `.tile.selected` ring with the arrow keys, and report the selected tile's title in a
+  polite `#map-status` live line. Delegate `focusin`/`keydown` on `#live`, prevent the map's
+  arrow keys from reaching the global step shortcut, and reapply the in-memory selection after
+  every `/live` fragment so steps and play keep it. The payload and save format are unchanged.
+- **Consequences**: Version 1.2.44. On the seed-7 tick-500 world, Tab from the save link lands
+  on an `INPUT` before and on the focused map with tile (0, 0) selected after; a played
+  right/down sequence reports tile (1, 1), and after `+100` to tick 600 Tab returns to the map
+  with tile (2, 1) selected. 1 new test (264 to 265) pins the markup, JS tokens and CSS. The
+  save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

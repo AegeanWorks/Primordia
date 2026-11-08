@@ -230,6 +230,19 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".tile:hover", source)
         self.assertIn("outline:", source)
 
+    def test_the_map_is_keyboard_inspectable(self):
+        page = render_dashboard(small_engine(seed=7))
+        self.assertIn('class="map" role="group" tabindex="0"', page)
+        self.assertIn('data-width="16"', page)
+        self.assertIn('data-height="10"', page)
+        self.assertIn('id="map-status"', page)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "map-status"):
+            self.assertIn(token, source)
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        for token in (".map:focus-visible", ".tile.selected", ".map-status"):
+            self.assertIn(token, styles)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,

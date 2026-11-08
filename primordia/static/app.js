@@ -25,6 +25,8 @@
   let toastTimer = null;
   let soundOn = false;
   let audioContext = null;
+  let mapIndex = 0;
+  let mapSelected = false;
 
   const CUES = {
     toggle: [{ freq: 587.33, ms: 60 }],
@@ -125,6 +127,50 @@
     statusLine.dataset.state = playing ? "playing" : "paused";
   }
 
+  function describeMapTile(text) {
+    const line = document.getElementById("map-status");
+    if (line) {
+      line.textContent = text;
+    }
+  }
+
+  function applyMapSelection() {
+    const map = live ? live.querySelector(".map") : null;
+    if (!map) {
+      return;
+    }
+    const tiles = map.querySelectorAll(".tile");
+    if (!mapSelected || !tiles.length) {
+      tiles.forEach((tile) => tile.classList.remove("selected"));
+      return;
+    }
+    mapIndex = Math.max(0, Math.min(mapIndex, tiles.length - 1));
+    tiles.forEach((tile, index) => {
+      tile.classList.toggle("selected", index === mapIndex);
+    });
+    const tile = tiles[mapIndex];
+    if (tile) {
+      describeMapTile(`inspecting tile ${tile.getAttribute("title") || mapIndex}`);
+    }
+  }
+
+  function moveMapSelection(dx, dy) {
+    const map = live ? live.querySelector(".map") : null;
+    if (!map) {
+      return;
+    }
+    const width = Number(map.dataset.width) || 0;
+    const height = Number(map.dataset.height) || 0;
+    if (!width || !height) {
+      return;
+    }
+    mapSelected = true;
+    const x = Math.max(0, Math.min(width - 1, (mapIndex % width) + dx));
+    const y = Math.max(0, Math.min(height - 1, Math.floor(mapIndex / width) + dy));
+    mapIndex = y * width + x;
+    applyMapSelection();
+  }
+
   function schedule() {
     window.clearInterval(timer);
     timer = null;
@@ -176,6 +222,7 @@
       }
       const before = eventCounters();
       live.innerHTML = await response.text();
+      applyMapSelection();
       const after = eventCounters();
       if (after.speciations > before.speciations) {
         cue("speciation");
@@ -417,9 +464,33 @@
 
   if (live) {
     live.addEventListener("focusin", (event) => {
+      if (event.target.matches(".map")) {
+        if (!mapSelected) {
+          mapSelected = true;
+          mapIndex = 0;
+        }
+        applyMapSelection();
+      }
       if (playing && event.target.matches("input, select, textarea")) {
         setPlaying(false);
       }
+    });
+    live.addEventListener("keydown", (event) => {
+      if (!event.target.matches(".map")) {
+        return;
+      }
+      const moves = {
+        ArrowRight: [1, 0],
+        ArrowLeft: [-1, 0],
+        ArrowDown: [0, 1],
+        ArrowUp: [0, -1],
+      };
+      const move = moves[event.key];
+      if (!move) {
+        return;
+      }
+      event.preventDefault();
+      moveMapSelection(move[0], move[1]);
     });
   }
 

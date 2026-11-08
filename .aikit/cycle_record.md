@@ -1760,3 +1760,48 @@ no tabindex and the CSS has no focus-visible rules); suite 263 -> 264, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 44 - 2026-11-08 - The map is keyboard-inspectable
+
+**Area**: UI readability / keyboard accessibility.
+
+**Defect**: The map's 648 tiles exposed food and species mix only through hover titles. The
+map had no tab stop, no selection style and no live status, so a keyboard user could not inspect
+the primary visualization; arrow keys still stepped the world because the map never held focus.
+
+**Fix**: Render the map as one `role="group"` tab stop carrying `data-width` and `data-height`,
+plus a polite `#map-status` line. `app.js` now selects the first tile on focus, moves a cyan
+`.tile.selected` ring with the arrow keys, prevents those keys from reaching the global step
+shortcut, and reapplies the in-memory selection after every `/live` fragment. The payload and
+save format are unchanged. ADR-063.
+
+**Evidence (same seed-7 tick-500 world, viewport 1440x900, map panel)**:
+- `cycle44-map-keys-before-2026-11-08.png` - Tab from the save link leaves a sort `INPUT`
+  active; the map is not focusable, has no selection and no status line.
+- `cycle44-map-keys-after-2026-11-08.png` - the same Tab lands on the map with the cyan focus
+  ring, tile (0, 0) selected and `inspecting tile (0, 0) food 5.65` in the live line.
+
+**Played run**: Playwright/Edge focused the map from the save link, pressed Right then Down,
+clicked `+100`, and returned to the map with Tab. Before the step the selection reported tile
+(1, 1); after the step to tick 600 the same selection survived and Right moved it to tile (2, 1)
+at food 0.03. Zero console errors. Screenshot:
+`assets/screenshots/cycle44-map-keys-played-2026-11-08.png`.
+
+**Tests**: `test_the_map_is_keyboard_inspectable` (markup, dimensions, JS arrow tokens and
+selected/focus/status CSS) fails on HEAD and passes after the fix. Suite 264 -> 265, all pass.
+
+**Gates**: `python -m unittest discover` -> 265 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_is_keyboard_inspectable -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 265 tests ... OK`
+- `python -m primordia run --seed 7 --ticks 500 --save .../cycle44-world.json` -> tick 500, 108 creatures, 3 species, 648 tiles
+- `git worktree add --detach .../primordia-head44 HEAD` -> pre-fix de30be0
+- `python capture_map_keys.py <worktree> 8920 .../cycle44-map-keys-before-2026-11-08.png .../cycle44-world.json capture` -> active INPUT, map tabindex -1, 0 selected, no status
+- `python capture_map_keys.py <main> 8921 .../cycle44-map-keys-after-2026-11-08.png .../cycle44-world.json capture` -> map focused, tile (0, 0) selected, zero errors
+- `python capture_map_keys.py <main> 8922 .../cycle44-map-keys-played-2026-11-08.png .../cycle44-world.json play` -> (0,0) -> (1,1) -> +100 -> (2,1), zero console errors
+- `git worktree remove .../primordia-head44` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
