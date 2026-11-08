@@ -307,6 +307,16 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertIn('<span class="value">3</span><span class="label">kills</span>', page)
 
+    def test_the_meter_reports_active_hunters(self):
+        engine = small_engine(seed=4, founders=10, water_ratio=0.0)
+        shocks.predators(engine, 1)
+        hunter = engine.creatures[-1]
+        engine.spawn(flat_genome(), hunter.x, hunter.y, energy=20.0)
+        self.assertEqual(len(state_payload(engine)["hunters"]), 1)
+        page = render_dashboard(engine)
+        self.assertIn('data-stat="hunters"', page)
+        self.assertIn('<span class="value">1</span><span class="label">hunters</span>', page)
+
     def test_the_species_table_reports_lineage_kills(self):
         engine = small_engine(seed=4, founders=10)
         engine.kill_counts = {1: 3}

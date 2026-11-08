@@ -2668,3 +2668,40 @@ and the dialog was re-captured; the field is valid.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 66 - 2026-11-08 - The meter reports active hunters
+
+**Area**: Enemies/bosses / predator pressure.
+
+**Defect**: `state_payload` already counted active hunters (13 on the seed-7 tick-700 predator
+save) and the map rings each one, but the meter showed only population, species, lineages,
+speciations, extinctions, kills and tick. Judging predator pressure required scanning the whole
+map, and the existing hunter test checked only the payload, ring and legend.
+
+**Fix**: Add a `data-stat="hunters"` card at the end of the meter, after tick, showing
+`len(payload["hunters"])` with the label `hunters`. Ending the meter after tick preserves the
+JavaScript `eventCounters` indexes 3/4. No server, payload or save change. ADR-085.
+
+**Evidence (same predator save, seed 7, tick 700, viewport 1440x900, meter)**:
+- `cycle66-hunters-meter-before-2026-11-08.png` - seven cards, no hunter count.
+- `cycle66-hunters-meter-after-2026-11-08.png` - eight cards, `13 hunters`.
+
+**Played run**: Playwright/Edge loaded the predator save, introduced 10 predators (hunters
+13 -> 23), stepped `+100` to tick 800 (20 hunters, 129 kills), then culled (21 population,
+14 hunters). Zero console errors. Screenshot:
+`assets/screenshots/cycle66-hunters-meter-played-2026-11-08.png`.
+
+**Tests**: New meter hunter-count test; suite 300 -> 301, all pass.
+
+**Gates**: `python -m unittest discover` -> 301 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_meter_reports_active_hunters -v` -> FAIL on HEAD (`data-stat="hunters"` absent), OK after
+- `python -m unittest discover` -> `Ran 301 tests ... OK`
+- `python capture_hunters_meter.py <main> 9500 .../cycle66-hunters-meter-before-2026-11-08.png .../cycle58-species-kills.json before` -> seven cards, no hunters
+- `python capture_hunters_meter.py <main> 9501 .../cycle66-hunters-meter-after-2026-11-08.png .../cycle58-species-kills.json after` -> 13 hunters
+- `python capture_hunters_meter.py <main> 9502 .../cycle66-hunters-meter-played-2026-11-08.png .../cycle58-species-kills.json play` -> 13 -> 23 -> 20 -> 14, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

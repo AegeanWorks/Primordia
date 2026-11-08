@@ -1450,6 +1450,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   water. LOOK caught the first capture showing the 0.12 default with a red invalid border
   because `step="0.05"` rejected it; `step="any"` fixes it and the form test pins the step.
 
+### ADR-085: The meter reports active hunters
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `state_payload` already counted active hunters (13 on the seed-7 tick-700
+  predator save) and the map rings each one, but the meter showed only population, species,
+  lineages, speciations, extinctions, kills and tick. Judging predator pressure required
+  scanning the whole map; the existing hunter test checked the payload, ring and legend only.
+- **Decision**: Add a `data-stat="hunters"` card at the end of the meter, after tick, showing
+  `len(payload["hunters"])` with the label `hunters`. Ending the meter after tick preserves the
+  JavaScript `eventCounters` indexes 3/4 for speciations and extinctions. No server, payload or
+  save change.
+- **Consequences**: Version 1.2.66. The same predator save shows seven cards with no hunter
+  count before and eight cards with `13 hunters` after. A played run raised the count from 13
+  to 23 with the predator shock, showed 20 after `+100` to tick 800, and 14 after a cull, with
+  zero console errors. 1 new test (300 to 301) pins the card and value. The save format is
+  unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

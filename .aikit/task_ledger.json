@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-65-water-share",
+    "task_id": "task-primordia-cycle-66-hunters",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794125276.561102,
+    "updated_at": 1794125649.9408658,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794125287.6166239
+    "completed_at": 1794125661.7220857
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-59-preset-active",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 59 done: preset buttons expose aria-pressed, a click selects exactly one and fills the fields, input clears the mark, and the active button is green; before/after dialog pair and a three-preset play; 1 new test, suite 290 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794122069.7989204,
-      "timestamp_str": "2026-11-08 10:14:29",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 60",
-        "open": "commit only",
-        "evidence": "cycle59-preset-active-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-59-preset-active",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-59-preset-active' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794122078.6635485,
-      "timestamp_str": "2026-11-08 10:14:38",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-60-sound-persist",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the opt-in sound preference across reloads. The toggle starts hard-coded off and app.js has no storage API, so enabling audio is lost on every reload, including the navigation after New world and Open save; persist the choice in localStorage, restore it on startup, guard blocked storage, test the storage path, capture the topbar after a reload before/after, and play a cue after the reload.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794122482.4735568,
-      "timestamp_str": "2026-11-08 10:21:22",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The audio layer is opt-in, but a player who opts in must re-enable it after every navigation; the next Play emits no cue.",
-        "benefits": "One stored preference keeps the chosen audio state across reloads and new worlds while the no-value default stays off.",
-        "risks": "contract: client-only localStorage preference and JS init, server/save unchanged; dependency: none; concurrency: no shared server state; state: one local key, blocked storage falls back to off.",
-        "mitigation": "Guard reads/writes with try/catch, add a failing source test first, capture the same save/state/viewport after a reload, and play a cue with oscillator instrumentation."
-      },
-      "plan_digest": "bd4be21707c865620cab806c9eee6f20287bea00e1afcc51d129baf8152a9299"
-    },
     {
       "task_id": "task-primordia-cycle-60-sound-persist",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794125287.616626,
       "timestamp_str": "2026-11-08 11:08:07",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-66-hunters",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: show active hunters in the meter. The payload and map already count and ring hunters, but the meter omits the count, so predator pressure requires scanning the map; add a hunters card after tick, test it, capture the same predator save before/after, and play introduce-plus-100-cull.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794125639.2949216,
+      "timestamp_str": "2026-11-08 11:13:59",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Predator pressure is a core enemies signal but the summary meter never reports it, leaving the player to count map rings.",
+        "benefits": "An active-hunter count at a glance, updated by shocks and steps; the stat sits after tick so the JS event-counter indexes stay valid; no server or save change.",
+        "risks": "contract: meter markup only; dependency: none; concurrency: none; state: no new state, the payload already counts hunters.",
+        "mitigation": "Add a failing meter hunter test first, keep the card after tick, capture the same predator save before/after, play introduce-plus-100-cull, and run the full gates."
+      },
+      "plan_digest": "297c461017e723e37872f98867cda0b0f6bb843410e70441805c3a81583a4dee"
+    },
+    {
+      "task_id": "task-primordia-cycle-66-hunters",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 66 done: the meter adds a hunters card after tick showing the payload hunter count; the same predator save shows seven cards with no hunters before and 13 hunters after; a played run took 13 -> 23 with the predator shock, 20 after +100 to tick 800, and 14 after a cull; 1 new test, suite 301 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794125649.9408658,
+      "timestamp_str": "2026-11-08 11:14:09",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 67",
+        "open": "commit only",
+        "evidence": "cycle66-hunters-meter-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-66-hunters",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-66-hunters' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794125661.7220876,
+      "timestamp_str": "2026-11-08 11:14:21",
       "agent": "opencode:game-improve"
     }
   ]
