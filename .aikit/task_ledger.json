@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-27-new-world-prefill",
+    "task_id": "task-primordia-cycle-28-save-identity",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794099829.766658,
+    "updated_at": 1794100564.8261971,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794099841.772539
+    "completed_at": 1794100573.8024619
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-22-trophic-balance",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 22 done: per-strike feeding (45% of damage actually dealt) + HUNT_DIET_MIN=DIET_SPLIT; 3 failing-first tests (all fail on pre-fix engine), suite 235 OK; seed-7 tick-3000 2->11 carnivores, same-seed 1440x1600 pair; played tick 3000->3012, pop 69, 12 species, 11 carnivores, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794096471.3171492,
-      "timestamp_str": "2026-11-08 03:07:51",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-22-trophic-balance",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-22-trophic-balance' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794096471.7751393,
-      "timestamp_str": "2026-11-08 03:07:51",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-22-trophic-balance",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: trophic balance. Normal 3000-tick runs have 0-2 table carnivores and 0 hunters; the trace shows strikes drain prey with no hunter return until a kill, and the kill reward uses the drained remainder, while HUNT_DIET_MIN 0.55 is above the 0.5 table split. Add three failing tests, make each strike feed the hunter a share of the damage dealt, align the hunt threshold with DIET_SPLIT, and prove with a same-seed pair plus a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794096491.5125232,
-      "timestamp_str": "2026-11-08 03:08:11",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Carnivory is the sandbox's other trophic strategy, but it is nearly invisible in normal runs and injected hunter lineages starve because the strike economy never pays for the chase.",
-        "benefits": "Hunting pays as it wounds, a predator lineage can establish and persist, and the hunt threshold matches the carnivore label in the tables.",
-        "risks": "contract: fixed-seed histories diverge by design while the save format stays version 1; dependency: none; concurrency: none; state: no new fields, only energy transfer and a constant alignment.",
-        "mitigation": "Preserve the suicidal-hunter contract (no feed when the strike cost is unpayable), test non-lethal feeding/threshold/seeded persistence, and check 5000-tick and multi-seed stability before committing."
-      },
-      "plan_digest": "8c0d17a4ebe8d1cf4027c4c23393d79416ded1632e8c1889e01325176ea41b91"
-    },
     {
       "task_id": "task-primordia-cycle-22-trophic-balance",
       "phase": "completed",
@@ -306,6 +267,57 @@
       "status": "completed",
       "timestamp": 1794099841.7725413,
       "timestamp_str": "2026-11-08 04:04:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-28-save-identity",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the world in the save action. /save downloads primordia-{tick}.json with no seed or size, and the page gives no confirmation; include seed/size/tick in the filename, show a save toast from the current header and tick, test the header, capture the save pair, and round-trip the download through Open save. Covered-area rotation: progression and saves.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794100079.3567495,
+      "timestamp_str": "2026-11-08 04:07:59",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A save downloaded from a seed-99 / 24x12 world is named only primordia-{tick}.json, so saves from different worlds collide in the downloads folder and cannot be told apart; clicking save also gives no in-page confirmation of which world or tick was captured.",
+        "benefits": "The downloaded file names its seed, grid and tick, and a toast confirms the save while the download proceeds; opening the file still restores the same world.",
+        "risks": "contract: Content-Disposition filename and a client toast only, the save JSON and /load contract stay unchanged; dependency: none; concurrency: identity is read under the existing lock; state: no new state.",
+        "mitigation": "Add a failing filename test, keep dump_text and the body untouched, capture the same seed-99/24x12 tick-12 pair, and download then reopen the save in a played run."
+      },
+      "plan_digest": "315e48eaac89076aa6e3fe8960e10d5c55d30b6562a3567172f3953d03712eff",
+      "handoff": {
+        "state": "clean HEAD 5bad2bd",
+        "next": "failing Content-Disposition test then filename and toast",
+        "open": "before capture",
+        "evidence": "save link has no confirmation and filename has no seed"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-28-save-identity",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 28 done: save downloads named primordia-seed99-24x12-tick12.json with a matching save toast; tick-22 download reopened and restored 81 creatures, then played to 34; 2 new tests, suite 244 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794100564.8261971,
+      "timestamp_str": "2026-11-08 04:16:04",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 29 after the Cycle 28 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle28-save-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-28-save-identity",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-28-save-identity' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794100573.802464,
+      "timestamp_str": "2026-11-08 04:16:13",
       "agent": "opencode:game-improve"
     }
   ]

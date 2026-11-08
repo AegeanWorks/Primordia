@@ -333,6 +333,13 @@
       }
       return;
     }
+    if (target.matches('a[href="/save"]')) {
+      const world = document.querySelector(".world-id");
+      const tick = document.querySelector(".stat.tick .value");
+      showToast(`save: ${world ? world.textContent.trim() : "world"}`
+                + ` at tick ${tick ? tick.textContent.trim() : "?"}`);
+      return;
+    }
     if (target.id === "new-world-button") {
       openStartDialog();
       return;

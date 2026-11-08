@@ -1074,3 +1074,48 @@ the seed input holds `42`); suite 241 -> 242, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 28 - 2026-11-08 - The save action names the world it captures
+
+**Area**: Progression and saves / save action identity.
+
+**Defect**: `/save` downloaded `primordia-{tick}.json`, which names neither the seed nor the
+grid, so saves from different worlds collided in the downloads folder. Clicking save also gave
+no in-page confirmation: at seed 99 / 24x12 tick 12 the download was `primordia-12.json` and
+the toast stayed empty.
+
+**Fix**: The download is now
+`primordia-seed{seed}-{width}x{height}-tick{tick}.json`, with identity read under the existing
+lock. A save-link click shows `save: seed N · WxH at tick T` from the header pill and live tick
+while the browser download proceeds; the save JSON and `/load` contract are unchanged. ADR-047.
+
+**Evidence (same seed 99 / 24x12 tick-12 save, viewport 1440x900)**:
+- `cycle28-save-before-2026-11-08.png` - no toast; scripted download name `primordia-12.json`.
+- `cycle28-save-after-2026-11-08.png` - green toast `save: seed 99 · 24x12 at tick 12`; download
+  name `primordia-seed99-24x12-tick12.json`.
+
+**Played run**: Playwright/Edge opened the tick-12 seed-99 / 24x12 save, stepped +10 to tick 22
+(81 creatures), and clicked save. The download was
+`primordia-seed99-24x12-tick22.json` and the toast read `save: seed 99 · 24x12 at tick 22`.
+Opening that download through **Open save** produced the notice `save opened: seed 99, 24x12,
+tick 22, 81 creatures, 1 lineages`; the world then played to tick 34 with 98 creatures. Zero
+console errors. Screenshot: `assets/screenshots/cycle28-save-played-2026-11-08.png`.
+
+**Tests**: `test_save_filename_names_the_seed_and_size` (fails on HEAD with
+`primordia-40.json`) and `test_the_save_link_confirms_the_world_in_a_toast`; suite 242 -> 244,
+all pass.
+
+**Gates**: `python -m unittest discover` -> 244 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.HttpSmokeTests.test_save_filename_names_the_seed_and_size -v` -> FAIL on HEAD (`primordia-40.json`), OK after the fix
+- `python -m unittest tests.test_web.HttpSmokeTests.test_save_filename_names_the_seed_and_size tests.test_web.SaveFeedbackTests -v` -> 2 tests, OK
+- `python -m unittest discover` -> `Ran 244 tests ... OK`
+- `python make_save_fixture.py <main> .../cycle28-save99.json` -> seed 99, 24x12, tick 12, 63 creatures
+- `python capture_save_identity.py <main> 8861 .../cycle28-save-before-2026-11-08.png .../cycle28-save99.json` -> `primordia-12.json`, no toast
+- `python capture_save_identity.py <main> 8862 .../cycle28-save-after-2026-11-08.png .../cycle28-save99.json` -> `primordia-seed99-24x12-tick12.json`, toast shown
+- `python play_cycle28.py <main> 8863 .../cycle28-save-played-2026-11-08.png .../cycle28-save99.json` -> tick 22 saved, reopened, played to 34, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -850,6 +850,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   tick 12. 1 new test (241 to 242) pins the prefill. The payload, save format and `/new`
   contract are unchanged.
 
+### ADR-047: The save action names the world it captures
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `/save` downloaded `primordia-{tick}.json`, which names neither the seed nor
+  the grid. Saves from different worlds collided in the downloads folder, and clicking save
+  gave no in-page confirmation of which world or tick had been captured. At seed 99 / 24x12
+  tick 12 the download was `primordia-12.json` and no toast appeared.
+- **Decision**: Name the download
+  `primordia-seed{seed}-{width}x{height}-tick{tick}.json`, reading the identity under the
+  existing lock. On a save-link click, show a toast
+  (`save: seed N · WxH at tick T`) built from the header pill and the live tick, while the
+  browser download proceeds. The save JSON and the `/load` contract are unchanged.
+- **Consequences**: Version 1.2.28. The seed-99 / 24x12 tick-12 fixture downloads
+  `primordia-seed99-24x12-tick12.json` and shows the matching toast. At tick 22 the download
+  is `primordia-seed99-24x12-tick22.json`; opening it restores seed 99 / 24x12 / tick 22 with
+  81 creatures, then plays to tick 34. 2 new tests (242 to 244) cover the filename and the
+  save-toast source guard. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

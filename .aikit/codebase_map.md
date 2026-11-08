@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `72`
+- **Total Classes**: `73`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `321`
-- **Total Source Lines**: `5845`
+- **Total Class Methods**: `323`
+- **Total Source Lines**: `5862`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1075` lines (`50547` bytes)
+**Size**: `1078` lines (`50750` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1164` lines (`51778` bytes)
+**Size**: `1178` lines (`52496` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -607,6 +607,8 @@
   - Method `.test_the_fossil_record_shows_events_instead_of_the_empty_note()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
+- `class SaveFeedbackTests`
+  - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
 - `class StepQueueTests`
   - Method `.test_the_ui_queues_steps_requested_during_a_load()`
 - `class UiFormTests`
@@ -667,6 +669,7 @@
   - Method `.setUpClass()`
   - Method `.tearDownClass()`
   - Method `.test_dashboard_state_and_save_are_served()`
+  - Method `.test_save_filename_names_the_seed_and_size()`
   - Method `.test_favicon_is_answered_quietly()`
   - Method `.test_an_oversized_form_body_is_refused()`
   - Method `.test_step_query_advances_the_clock()`

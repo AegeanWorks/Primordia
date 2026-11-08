@@ -732,11 +732,14 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 self._send(204, b"", "image/x-icon")
             elif parsed.path == "/save":
                 with lock:
-                    body = dump_text(session["engine"]).encode("utf-8")
-                    tick = session["engine"].tick
+                    engine_now = session["engine"]
+                    body = dump_text(engine_now).encode("utf-8")
+                    filename = (f"primordia-seed{engine_now.seed}-"
+                                f"{engine_now.config.width}x{engine_now.config.height}-"
+                                f"tick{engine_now.tick}.json")
                 self._send(200, body, "application/json; charset=utf-8",
                            extra={"Content-Disposition":
-                                  f'attachment; filename="primordia-{tick}.json"'})
+                                  f'attachment; filename="{filename}"'})
             elif parsed.path.startswith("/static/"):
                 self._send_static(parsed.path[len("/static/"):])
             else:

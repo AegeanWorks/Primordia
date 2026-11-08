@@ -254,6 +254,13 @@ class AudioCueTests(unittest.TestCase):
             self.assertIn(token, source)
 
 
+class SaveFeedbackTests(unittest.TestCase):
+    def test_the_save_link_confirms_the_world_in_a_toast(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn('a[href="/save"]', source)
+        self.assertIn("at tick", source)
+
+
 class StepQueueTests(unittest.TestCase):
     def test_the_ui_queues_steps_requested_during_a_load(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
@@ -738,6 +745,13 @@ class HttpSmokeTests(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             save_data = json.loads(response.read().decode("utf-8"))
         self.assertEqual(save_data["version"], SAVE_VERSION)
+
+    def test_save_filename_names_the_seed_and_size(self):
+        with urllib.request.urlopen(self.base + "/state.json", timeout=5) as response:
+            tick = json.loads(response.read().decode("utf-8"))["tick"]
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            disposition = response.headers.get("Content-Disposition", "")
+        self.assertIn(f'primordia-seed4-16x10-tick{tick}.json', disposition)
 
     def test_favicon_is_answered_quietly(self):
         with urllib.request.urlopen(self.base + "/favicon.ico", timeout=5) as response:
