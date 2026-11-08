@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-78-sticky-id",
+    "task_id": "task-primordia-cycle-79-reduced-motion",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794135877.724265,
+    "updated_at": 1794136548.3147435,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794135888.7002707
+    "completed_at": 1794136553.4095273
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-72-load-water",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 72 done: the /load notice appends water P% after the grid size; the same dry save shows no water before and water 0% after; a played dry/wet pair shows 0%/60%; 1 new test, suite 309 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794130401.802153,
-      "timestamp_str": "2026-11-08 12:33:21",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 73",
-        "open": "commit only",
-        "evidence": "cycle72 load-notice before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-72-load-water",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-72-load-water' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794130425.55988,
-      "timestamp_str": "2026-11-08 12:33:45",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-73-kill-hue",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: hue the last-kill ring by hunter lineage. The kill ring is red and the title names the species, but the ring does not use the lineage hue that colours the map dots and species swatch; use the hue for the outline when the species is known, keep red for old saves, add a multi-hue legend, test it, capture the same save before/after, and play +100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794131623.6069787,
-      "timestamp_str": "2026-11-08 12:53:43",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The last-kill ring cannot be connected to a lineage without reading the title or table, even though the killer species is known.",
-        "benefits": "The ring hue matches the map dots and species swatch at a glance, with the legend explaining it; old saves keep the red ring; no server or save change.",
-        "risks": "contract: tile class/style and legend text/CSS only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing hue test first, use the full outline hue after LOOK rejected subtler cues, capture the same stable save before/after, play +100, and run the full gates."
-      },
-      "plan_digest": "9a05f4dde8900ff03135f18280c6ddb20012648bb9ff6faef69dc4e60b02815a"
-    },
     {
       "task_id": "task-primordia-cycle-73-kill-hue",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794135888.7002726,
       "timestamp_str": "2026-11-08 14:04:48",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-79-reduced-motion",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: honor prefers-reduced-motion. The playing status dot runs an infinite 1.2s pulse and the toast/button transitions still run when the OS asks for reduced motion; a reduced-motion run shows animationName pulse, 0.16s toast transitions and two status frames 600ms apart that differ. Add a reduced-motion CSS block that stops the pulse and transitions, prove it with the same save and emulation, and play the world.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794136326.9240816,
+      "timestamp_str": "2026-11-08 14:12:06",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Users who set prefers-reduced-motion still get the playing dot blinking forever and animated transitions, so the observatory ignores their accessibility preference.",
+        "benefits": "The observatory respects the OS motion preference while keeping every cue and control visible; no markup, payload or save change.",
+        "risks": "contract: CSS-only, status text and controls unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing CSS assertion first, capture the same seed-7 save under reduced_motion=reduce before/after (computed styles plus two frames), play a step, then run the full gates."
+      },
+      "plan_digest": "d6b6feac8921fc3bda49b1b22118c68d6c9e576f570acbf78140d8ee4adbaa1c"
+    },
+    {
+      "task_id": "task-primordia-cycle-79-reduced-motion",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 79 done: the status dot and button/link/toast transitions stop under prefers-reduced-motion:reduce; an emulated reduced-motion run reports animationName none, transitionDuration 0s and two 600ms frames byte-identical, while a normal-motion control still pulses; a played reduced-motion run advances 512 to 516 with zero console errors; 1 new test, suite 316 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794136548.3147435,
+      "timestamp_str": "2026-11-08 14:15:48",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 80",
+        "open": "commit only",
+        "evidence": "cycle79 motion before/after/played screenshots and computed-style reports"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-79-reduced-motion",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-79-reduced-motion' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794136553.4095297,
+      "timestamp_str": "2026-11-08 14:15:53",
       "agent": "opencode:game-improve"
     }
   ]

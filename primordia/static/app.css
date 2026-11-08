@@ -824,3 +824,15 @@ dialog h2 {
     min-width: 84px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .button,
+  .toast {
+    transition: none;
+  }
+
+  .status[data-state="playing"]::before {
+    animation: none;
+  }
+}

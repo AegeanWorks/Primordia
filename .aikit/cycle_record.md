@@ -3169,3 +3169,44 @@ suite 314 -> 315.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 79 - 2026-11-08 - The observatory honors reduced-motion preferences
+
+**Area**: Accessibility / motion preferences.
+
+**Defect**: Under `prefers-reduced-motion: reduce`, the playing status dot still ran an infinite
+1.2s pulse and the buttons and toast kept 0.16s transitions. In an emulated reduced-motion run
+the dot reported `animationName: pulse`, the toast `transitionDuration: 0.16s, 0.16s`, and two
+status frames 600ms apart had different hashes.
+
+**Fix**: Append a `@media (prefers-reduced-motion: reduce)` block to `app.css`: `transition:
+none` on buttons, `.button` links and the toast, and `animation: none` on the playing status dot.
+Markup, payload, controls and saves are unchanged. ADR-098.
+
+**Evidence (same `cycle45-hunters` save, seed 7, 1440x900 viewport, Playwright/Edge with
+`reduced_motion=reduce`)**:
+- `cycle79-motion-before-2026-11-08.png` - `pulse`, `0.16s` toast transition, frames differ.
+- `cycle79-motion-after-2026-11-08.png` - `animationName: none`, `transitionDuration: 0s`, two
+  600ms frames byte-identical.
+- A normal-motion control run still reports `pulse`, `0.16s` and differing frames, so the block
+  stays scoped to the preference.
+
+**Played run**: Playwright/Edge with reduced motion clicked **Play**; the same save advanced from
+tick 512 to 516 with zero console errors. Screenshot:
+`assets/screenshots/cycle79-motion-played-2026-11-08.png`.
+
+**Tests**: New reduced-motion CSS test; suite 315 -> 316.
+
+**Gates**: `python -m unittest discover` -> 316 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_observatory_honors_reduced_motion -v` -> ERROR on HEAD (no media block), OK after
+- `python audit_reduced_motion.py <main> 10540 .../cycle79-motion-before-2026-11-08.png .../cycle45-hunters.json before` -> pulse, 0.16s, frames_differ true
+- `python audit_reduced_motion.py <main> 10541 .../cycle79-motion-after-2026-11-08.png .../cycle45-hunters.json after` -> none, 0s, frames_differ false
+- `python audit_reduced_motion.py <main> 10542 .../cycle79-motion-played-2026-11-08.png .../cycle45-hunters.json play` -> tick 512 -> 516, zero errors
+- `python audit_reduced_motion.py <main> 10543 .../cycle79-motion-normal.png .../cycle45-hunters.json play no-preference` -> pulse, 0.16s, frames_differ true
+- `python -m unittest discover` -> `Ran 316 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

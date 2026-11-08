@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.78 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.79 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -40,7 +40,8 @@ keeps the story of what happened.
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
 > active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys,
 > phylogeny nodes glow under the cursor and take keyboard focus, malformed saves are refused
-> with a readable reason, opt-in audio
+> with a readable reason, the observatory stops its status pulse and transitions when the
+> operating system asks for reduced motion, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -303,7 +304,9 @@ Below the map, the observatory renders two rich vector views:
    On a narrow screen the charts keep their 680px reading width and pan horizontally inside
    their scroll container, so labels stay legible instead of shrinking with the viewport. The
    topbar keeps one horizontally scrollable control row, hides the brand subtitle and wraps the
-   world/water pills as whole chips, so the sticky header stays compact. The save toast also names the current kill count,
+   world/water pills as whole chips, so the sticky header stays compact. With
+   `prefers-reduced-motion: reduce` the playing dot stops pulsing and the button, link and toast
+   transitions are removed; a normal-motion run keeps both. The save toast also names the current kill count,
 so a downloaded combat run confirms the record it preserves.
 2. **Interactive Phylogenetic Cladogram**: an SVG cladogram rendering the complete branching
    tree of all lineages ever founded, color-coded by lineage hue, with visual distinctions
@@ -336,7 +339,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-315 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+316 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -359,7 +362,7 @@ dead-world notice and revival, single-point chart
 note separation, trait marker fanning, population-chart axis labels
 and history-ring
 capping, map species dots, stack badges, the map legend and hover outlines, each tile's temperature in the hover title, hunter rings on the
-map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring and radiation ring, the map hint's keyboard wording, phylogeny node hover and keyboard focus, the compact narrow-screen topbar, narrow-screen chart
+map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring and radiation ring, the map hint's keyboard wording, phylogeny node hover and keyboard focus, the compact narrow-screen topbar, the reduced-motion CSS, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column, the header's seed/founders/size label and the seed in

@@ -417,6 +417,13 @@ class DashboardTests(unittest.TestCase):
                       "flex-wrap: nowrap", "overflow-x: auto"):
             self.assertIn(token, block)
 
+    def test_the_observatory_honors_reduced_motion(self):
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        block = styles[styles.index("@media (prefers-reduced-motion: reduce)"):]
+        for token in (".status[data-state=\"playing\"]::before", "animation: none",
+                      "button,", ".button,", ".toast", "transition: none"):
+            self.assertIn(token, block)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,

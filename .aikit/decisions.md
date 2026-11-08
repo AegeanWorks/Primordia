@@ -1655,6 +1655,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `+100` to tick 600 keep the pinned column over rows 1, 3 and 4. 1 new test (314 to 315) pins
   the sticky rules and the hover background.
 
+### ADR-098: The observatory honors reduced-motion preferences
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The playing status dot ran an infinite 1.2s pulse, and buttons and the toast kept
+  their 0.16s transitions, even when the operating system reported
+  `prefers-reduced-motion: reduce`. An emulated reduced-motion run confirmed `animationName:
+  pulse`, a `0.16s` toast transition, and two status frames 600ms apart that differed.
+- **Decision**: Append a `@media (prefers-reduced-motion: reduce)` block to `app.css` that sets
+  `transition: none` on buttons, `.button` links and the toast, and `animation: none` on the
+  playing status dot. The status text, controls, markup and payload are unchanged.
+- **Consequences**: Version 1.2.79. Under reduced motion the dot reports `animationName: none`,
+  the toast `transitionDuration: 0s`, and two 600ms frames are byte-identical; a normal-motion
+  run still pulses and transitions. A played reduced-motion run advanced the same save from
+  tick 512 to 516 with zero console errors. 1 new test (315 to 316) pins the media block.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

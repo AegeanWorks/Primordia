@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
 - **Total Top-Level Functions**: `110`
-- **Total Class Methods**: `394`
-- **Total Source Lines**: `6882`
+- **Total Class Methods**: `395`
+- **Total Source Lines**: `6889`
 
 ---
 
@@ -598,7 +598,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1749` lines (`80473` bytes)
+**Size**: `1756` lines (`80883` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -641,6 +641,7 @@
   - Method `.test_an_ice_age_frosts_the_map()`
   - Method `.test_a_radiation_burst_rings_the_map()`
   - Method `.test_the_topbar_stays_compact_on_a_phone()`
+  - Method `.test_the_observatory_honors_reduced_motion()`
   - Method `.test_the_charts_keep_their_reading_width_on_narrow_screens()`
   - Method `.test_the_bloom_form_exposes_its_share()`
   - Method `.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens()`
