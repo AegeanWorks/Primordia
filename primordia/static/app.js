@@ -17,6 +17,7 @@
   const startForm = document.getElementById("new-world-form");
   const sort = document.body.dataset.sort || "alive";
   const SOUND_KEY = "primordia-sound";
+  const SPEED_KEY = "primordia-speed";
   const SCROLL_AREAS = [".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"];
   const NOTICE_HOLD_MS = 4500;
   const pageNotice = live ? live.querySelector(".notice") : null;
@@ -109,6 +110,24 @@
       return window.localStorage.getItem(SOUND_KEY) === "on";
     } catch (error) {
       return false;
+    }
+  }
+
+  function readSpeed() {
+    try {
+      const stored = Number(window.localStorage.getItem(SPEED_KEY));
+      return Number.isInteger(stored) && stored >= 1 && stored <= 30 ? stored : 0;
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  const storedSpeed = readSpeed();
+  if (storedSpeed && speedInput) {
+    speed = storedSpeed;
+    speedInput.value = String(storedSpeed);
+    if (speedValue) {
+      speedValue.textContent = `${storedSpeed}\u00d7`;
     }
   }
 
@@ -597,6 +616,11 @@
       speed = Number(speedInput.value) || 1;
       if (speedValue) {
         speedValue.textContent = `${speed}\u00d7`;
+      }
+      try {
+        window.localStorage.setItem(SPEED_KEY, String(speed));
+      } catch (error) {
+        // Storage can be blocked; the slider still works for this page.
       }
       if (playing) {
         schedule();

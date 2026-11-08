@@ -681,6 +681,17 @@ class AudioCueTests(unittest.TestCase):
             self.assertIn(token, source)
 
 
+class SpeedPreferenceTests(unittest.TestCase):
+    def test_the_speed_preference_survives_a_reload(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("primordia-speed", "SPEED_KEY", "readSpeed",
+                      "localStorage.getItem(SPEED_KEY)",
+                      "localStorage.setItem(SPEED_KEY",
+                      "Number.isInteger(stored)",
+                      "speedInput.value = String(storedSpeed)"):
+            self.assertIn(token, source)
+
+
 class SaveFeedbackTests(unittest.TestCase):
     def test_the_save_link_confirms_the_world_in_a_toast(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")

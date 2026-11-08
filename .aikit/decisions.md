@@ -1784,6 +1784,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   while playing and after pausing, with the cyan halo visible; before the fix the body held
   focus. 1 new test (325 to 326) pins the data attribute and the capture/restore order.
 
+### ADR-106: The speed preference survives a reload
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The speed slider reset to 8x on every reload and new-world navigation, even
+  though the adjacent sound toggle already persisted. Setting the slider to 20x showed 20x but
+  reloaded to 8x and stored nothing.
+- **Decision**: Add a `SPEED_KEY = "primordia-speed"` localStorage entry. `readSpeed()` accepts
+  only an integer from 1 to 30; at load it sets `speed`, the slider value and its output before
+  autoplay or the status line render. The input listener writes the value, and missing, invalid
+  or blocked storage falls back to the server-rendered 8x.
+- **Consequences**: Version 1.2.87. Setting 20x and reloading now shows 20x with `stored: "20"`
+  instead of 8x; a played run reports `playing 20x` and advances the seed-7 save from tick 500
+  to 520 in 1.2s. 1 new test (326 to 327) pins the key, validation and restore.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

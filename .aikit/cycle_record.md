@@ -3490,3 +3490,42 @@ the new `data-species` attribute (it is not weakened); suite 325 -> 326.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 87 - 2026-11-08 - The speed preference survives a reload
+
+**Area**: UI preferences / speed control.
+
+**Defect**: The speed slider reset to 8x on every reload and new-world navigation, even though
+the adjacent sound toggle already persisted. Setting the slider to 20x showed 20x but reloaded
+to 8x and stored nothing under `localStorage`.
+
+**Fix**: Add a validated `primordia-speed` storage key. `readSpeed()` accepts only an integer
+from 1 to 30; at load it sets `speed`, the slider and its output before autoplay or the status
+line render. The slider stores its value on input; missing, invalid or blocked storage falls
+back to the server-rendered 8x. Markup and payload are unchanged. ADR-106.
+
+**Evidence (same `cycle87-base` copy of the seed-7 save, 1440x900 viewport, set 20x then
+reload, `.controls` capture)**:
+- `cycle87-speed-before-2026-11-08.png` - after reload the slider and output read 8x; storage
+  is empty.
+- `cycle87-speed-after-2026-11-08.png` - after reload the slider and output still read 20x;
+  storage holds `"20"`.
+
+**Played run**: The restored 20x page played the save from tick 500 to 520 in 1.2s and reported
+`playing 20x` with zero console errors. Screenshot:
+`assets/screenshots/cycle87-speed-played-2026-11-08.png`.
+
+**Tests**: New speed-preference test; suite 326 -> 327.
+
+**Gates**: `python -m unittest discover` -> 327 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.SpeedPreferenceTests.test_the_speed_preference_survives_a_reload -v` -> FAIL on HEAD (`primordia-speed` missing), OK after
+- `python audit_speed_persist.py <main> 10620 .../cycle87-speed-before-2026-11-08.png .../cycle87-base.json before` -> set 20; reload slider 8, output 8x, stored null
+- `python audit_speed_persist.py <main> 10621 .../cycle87-speed-after-2026-11-08.png .../cycle87-base.json after` -> set 20; reload slider 20, output 20x, stored "20"
+- `python audit_speed_persist.py <main> 10622 .../cycle87-speed-played-2026-11-08.png .../cycle87-base.json play` -> tick 520, playing 20x, zero errors
+- `python -m unittest discover` -> `Ran 327 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

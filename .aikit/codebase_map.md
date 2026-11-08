@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `80`
+- **Total Classes**: `81`
 - **Total Top-Level Functions**: `111`
-- **Total Class Methods**: `405`
-- **Total Source Lines**: `7012`
+- **Total Class Methods**: `406`
+- **Total Source Lines**: `7023`
 
 ---
 
@@ -599,7 +599,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1867` lines (`86870` bytes)
+**Size**: `1878` lines (`87383` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -675,6 +675,8 @@
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
   - Method `.test_each_shock_has_its_own_cue()`
   - Method `.test_the_sound_preference_survives_a_reload()`
+- `class SpeedPreferenceTests`
+  - Method `.test_the_speed_preference_survives_a_reload()`
 - `class SaveFeedbackTests`
   - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
   - Method `.test_the_save_toast_names_the_kill_count()`

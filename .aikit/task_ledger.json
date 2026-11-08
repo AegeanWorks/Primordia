@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-86-phylogeny-focus",
+    "task_id": "task-primordia-cycle-87-speed-persist",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794140841.630031,
+    "updated_at": 1794141526.08636,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794140869.0352151
+    "completed_at": 1794141537.413097
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-80-shock-extinction",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 80 done: meteor, cull and ice age census before and after the strike, so a wiped lineage is recorded extinct at the shock tick; the same seed-7 save culled 100% moves from 0 extinctions/3 events to 4 extinctions/7 events at tick 500, a +100 to tick 600 keeps 4/7 with no duplicates, and a lineage introduced since the last census is counted; 3 new tests, suite 319 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794137342.1906173,
-      "timestamp_str": "2026-11-08 14:29:02",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 81",
-        "open": "commit only",
-        "evidence": "cycle80 extinction before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-80-shock-extinction",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-80-shock-extinction' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794137349.0981693,
-      "timestamp_str": "2026-11-08 14:29:09",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-81-map-focus",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the map keyboard focus through live steps. Focus the seed-7 map, press Space to play, then pause: the live fragment replacement drops focus to the body, so the next ArrowRight steps the world (tick 512 to 513) instead of moving the inspection ring. Capture the focused map before the replacement, restore focus on the new map, test it, prove the same run keeps focus and moves the ring, and play through a live update.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794137856.900112,
-      "timestamp_str": "2026-11-08 14:37:36",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The README promises a keyboard user can inspect the map while the world advances, but the first live step replaces the map node and loses focus, turning the next arrow press into a world step.",
-        "benefits": "Keyboard inspection survives play, pause and manual live steps; the selected tile and the documented arrow behavior keep working without re-tabbing.",
-        "risks": "contract: JS focus management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing focus-preservation test first, restore focus only when the map was the active element, use preventScroll to keep the viewport, play the same save, and run the full gates."
-      },
-      "plan_digest": "cdddc55efe16834c0af9b769356455eb230cd22121063f6ec0df1d285051445a"
-    },
     {
       "task_id": "task-primordia-cycle-81-map-focus",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794140869.0352175,
       "timestamp_str": "2026-11-08 15:27:49",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-87-speed-persist",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: persist the speed preference. The slider set to 20x shows 20x but reloads to 8x and stores nothing, while the sound preference already survives navigation. Read a validated 1-30 speed from localStorage at load, apply it to the slider and output, and write it on input; test the key/read/write, capture the same save and controls before/after a reload, and play at the restored speed.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794141173.2017806,
+      "timestamp_str": "2026-11-08 15:32:53",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The speed slider resets on every reload and new-world navigation, so a player who prefers a faster or slower clock must set it again each time; the adjacent sound toggle already persists.",
+        "benefits": "The chosen speed survives reloads and new worlds, starts autoplay at the preferred rate, and falls back to the server-rendered 8x when storage is blocked or the value is invalid.",
+        "risks": "contract: JS preference storage only, markup and payload unchanged; dependency: none; concurrency: none; state: one localStorage key.",
+        "mitigation": "Add a failing speed-persistence test first, validate and clamp the stored integer, apply it before autoplay and status rendering, capture the same save and controls before/after a reload, play at 20x, and run the full gates."
+      },
+      "plan_digest": "53e432dc431131b516d1451657092130334bd5fc98435e11abbd73bf71ef934a"
+    },
+    {
+      "task_id": "task-primordia-cycle-87-speed-persist",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 87 done: the speed slider reads a validated 1-30 primordia-speed value at load, applies it to the slider and output before autoplay, and writes changes on input; the same save keeps 20x and stored 20 after a reload where it reset to 8x, and a played run reports playing 20x and reaches tick 520; 1 new test, suite 327 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794141526.08636,
+      "timestamp_str": "2026-11-08 15:38:46",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 88",
+        "open": "commit only",
+        "evidence": "cycle87 speed before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-87-speed-persist",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-87-speed-persist' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794141537.413099,
+      "timestamp_str": "2026-11-08 15:38:57",
       "agent": "opencode:game-improve"
     }
   ]
