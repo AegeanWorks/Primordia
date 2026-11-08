@@ -145,6 +145,20 @@ class CliTests(unittest.TestCase):
         self.assertIn("tick 10", out)
         self.assertEqual(load_from(self.path).tick, 10)
 
+    def test_repl_save_accepts_a_path_with_spaces(self):
+        path = Path(self.temp.name) / "my world.json"
+        code, out, err = self.run_cli(["repl", "--seed", "5"],
+                                      stdin=f"save {path}\nquit\n")
+        self.assertEqual(code, 0, err)
+        self.assertTrue(path.exists())
+        self.assertIn(f"saved {path}", out)
+        quoted = Path(self.temp.name) / "quoted world.json"
+        code, out, err = self.run_cli(["repl", "--seed", "5"],
+                                      stdin=f'save "{quoted}"\nquit\n')
+        self.assertEqual(code, 0, err)
+        self.assertTrue(quoted.exists())
+        self.assertIn(f"saved {quoted}", out)
+
     def test_repl_survives_unknown_commands(self):
         code, out, err = self.run_cli(["repl", "--seed", "5"], stdin="frobnicate\nquit\n")
         self.assertEqual(code, 0)

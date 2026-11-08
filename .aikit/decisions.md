@@ -1886,6 +1886,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   stays 500; the played page reaches tick 540 with the notice gone. 1 new test (333 to 334)
   pins the timer and the attached-node guard.
 
+### ADR-113: The REPL save command accepts spaced paths
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The REPL split every input line with `raw.split()`, so
+  `save C:\...\repl space\world.json` took only `C:\...\repl` as the path and saved
+  a file named `repl`, silently ignoring the rest. The CLI `run --save` already handles spaces
+  through shell quoting.
+- **Decision**: `cli._repl_path(raw)` takes the full remainder after `save`, strips outer
+  whitespace, and removes one matching pair of single or double quotes. Only the `save`
+  command uses it; the other REPL commands keep their word parsing, and the save format is
+  unchanged.
+- **Consequences**: Version 1.2.94. The same spaced path now prints
+  `saved C:\...\repl space\world.json` and creates that file while the wrong `repl` file stays
+  absent; the quoted form is covered too. 1 new test (334 to 335).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

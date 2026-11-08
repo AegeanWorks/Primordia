@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `82`
-- **Total Top-Level Functions**: `112`
-- **Total Class Methods**: `414`
-- **Total Source Lines**: `7091`
+- **Total Top-Level Functions**: `113`
+- **Total Class Methods**: `415`
+- **Total Source Lines**: `7116`
 
 ---
 
@@ -48,7 +48,7 @@
 ### [`primordia/cli.py`](primordia/cli.py)
 > *The command line: run a biosphere, resume one, report on it, or step it interactively.*
 
-**Size**: `336` lines (`14037` bytes)
+**Size**: `347` lines (`14396` bytes)
 
 **Functions:**
 - `def main(argv, out, err, stdin)` - *Run one command; returns the exit code: 0 success, 1 failure, 2 usage.*
@@ -71,6 +71,7 @@
 - `def _print_species(engine, limit, out)`
 - `def _print_fossil(engine, limit, out)`
 - `def _count(words, default)`
+- `def _repl_path(raw)` - *The `save` argument, preserving spaces and stripping one matching quote pair.*
 - `def _require_non_negative(name, value)` - *Refuse a negative count before it silently clamps to zero ticks or an empty world.*
 
 ---
@@ -350,7 +351,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for the command line: run, resume, stats and the interactive shell.*
 
-**Size**: `238` lines (`11087` bytes)
+**Size**: `252` lines (`11773` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -372,6 +373,7 @@
   - Method `.test_an_impossible_world_exits_two_with_a_fix()`
   - Method `.test_version_flag_prints_the_version()`
   - Method `.test_repl_steps_stats_hashes_saves_and_quits()`
+  - Method `.test_repl_save_accepts_a_path_with_spaces()`
   - Method `.test_repl_survives_unknown_commands()`
   - Method `.test_repl_refuses_zero_row_listings()`
   - Method `.test_the_observatory_persists_session_changes_back_to_its_save()`

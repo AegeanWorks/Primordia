@@ -3755,3 +3755,38 @@ over the 32,500 limit; the redundant notice and map prose was trimmed, and the r
 - `python -m unittest discover` -> `Ran 334 tests ... OK`
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> README 32,533 -> trimmed -> map updated, checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 94 - 2026-11-08 - The REPL saves to paths with spaces
+
+**Area**: CLI / interactive shell path handling. A historical gap from the early save/CLI
+commits: the REPL split every line with `raw.split()`, so a spaced path was truncated.
+
+**Defect**: `save C:\...\repl space\world.json` printed
+`saved C:\...\repl`, created a file named `repl`, and ignored the rest. The intended file did
+not exist.
+
+**Fix**: `cli._repl_path(raw)` takes the full remainder after `save`, strips outer whitespace
+and removes one matching pair of single or double quotes. Only the `save` command uses it; the
+other REPL commands keep their word parsing and the save format is unchanged. ADR-113.
+
+**Evidence (the transcript screenshots render the exact captured REPL output and path checks)**:
+- `cycle94-repl-space-before-2026-11-08.png` - saved the wrong `repl` file; intended path
+  false.
+- `cycle94-repl-space-after-2026-11-08.png` - saved
+  `...\repl space\world.json`; wrong path false, intended path true. The test also covers a
+  quoted path.
+
+**Tests**: New REPL spaced-path test; suite 334 -> 335.
+
+**Gates**: `python -m unittest discover` -> 335 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_cli.CliTests.test_repl_save_accepts_a_path_with_spaces -v` -> FAIL on HEAD (`path.exists()` false), OK after
+- before: `save C:\...\repl space\world.json` -> `saved C:\...\repl`; wrong path true, intended false
+- after: same input -> `saved C:\...\repl space\world.json`; wrong path false, intended true
+- `python render_repl_transcript.py` -> two transcript screenshots
+- `python -m unittest discover` -> `Ran 335 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

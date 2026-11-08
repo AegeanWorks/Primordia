@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-93-notice-expiry",
+    "task_id": "task-primordia-cycle-94-repl-space-path",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794144535.8118544,
+    "updated_at": 1794145853.093005,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794144544.415807
+    "completed_at": 1794145865.2839057
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-87-speed-persist",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 87 done: the speed slider reads a validated 1-30 primordia-speed value at load, applies it to the slider and output before autoplay, and writes changes on input; the same save keeps 20x and stored 20 after a reload where it reset to 8x, and a played run reports playing 20x and reaches tick 520; 1 new test, suite 327 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794141526.08636,
-      "timestamp_str": "2026-11-08 15:38:46",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 88",
-        "open": "commit only",
-        "evidence": "cycle87 speed before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-87-speed-persist",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-87-speed-persist' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794141537.413099,
-      "timestamp_str": "2026-11-08 15:38:57",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-88-table-edge",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: give the pinned species column an edge. At the ancestor end the pinned ID cells blend into the panel and the partly covered PEAK header looks clipped; add a 1px shadow at the pinned cells' right edge, test it, capture the same scrolled table before/after, and play a step with the edge held.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794141617.5418015,
-      "timestamp_str": "2026-11-08 15:40:17",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The sticky ID column has no visible boundary, so the scrolled table reads as clipped content rather than a pinned pane, especially where the next header peeks out.",
-        "benefits": "A clear edge separates the pinned ID from the scrolling columns at every scroll position, without changing layout or payload.",
-        "risks": "contract: CSS-only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing edge test first, use a 1px shadow that does not widen the cell, capture the same save scrolled to the ancestor end before/after, play a step, and run the full gates."
-      },
-      "plan_digest": "55dfec3bf2cc70a4bbb784c4fc68ae650e9e2bdaba015e715fc747c479693ea8"
-    },
     {
       "task_id": "task-primordia-cycle-88-table-edge",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794144544.4158084,
       "timestamp_str": "2026-11-08 16:29:04",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-94-repl-space-path",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: let the REPL save to a path with spaces. The REPL splits every line with raw.split(), so 'save C:\\...\\repl space\\world.json' writes a file named repl and ignores the rest; the CLI run --save handles spaces. Parse the full remainder after save, strip one matching quote pair, test a spaced temp path, capture the before/after REPL transcript, and run the gates.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794145520.7709785,
+      "timestamp_str": "2026-11-08 16:45:20",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A Windows path with a space is saved to the wrong file from the interactive shell, so the user cannot persist a run to a normal folder.",
+        "benefits": "The REPL save command accepts unquoted and quoted paths with spaces, matching the CLI's --save behavior; no save format or payload change.",
+        "risks": "contract: REPL path parsing only, other commands unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing spaced-path REPL test first, parse only the save remainder, strip one matching quote pair, verify the intended file exists, capture the transcript, and run the full gates."
+      },
+      "plan_digest": "3623ad7e255e3d9d187f7ecf2f635ee72e81f9a740bbe65e01d56b6bf3cb59f9"
+    },
+    {
+      "task_id": "task-primordia-cycle-94-repl-space-path",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 94 done: _repl_path takes the full remainder after save, strips one matching quote pair, and the REPL writes to a path with spaces; the same input that saved ...\\opencode\\repl now saves ...\\opencode\\repl space\\world.json with the wrong path absent, and the quoted form is tested; 1 new test, suite 335 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794145853.093005,
+      "timestamp_str": "2026-11-08 16:50:53",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then continue the 161-commit history checkpoint audit",
+        "open": "commit only",
+        "evidence": "cycle94 REPL spaced-path before/after transcripts"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-94-repl-space-path",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-94-repl-space-path' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794145865.2839088,
+      "timestamp_str": "2026-11-08 16:51:05",
       "agent": "opencode:game-improve"
     }
   ]

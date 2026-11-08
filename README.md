@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.93 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.94 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -229,7 +229,8 @@ before it did load at the default 0.18. Filesystem mistakes are refused before
 anything moves: a path that is a folder is never renamed away, and reading one, a file without
 a save version, or a save whose quarantine cannot move it all end in a readable `SaveError`
 rather than a traceback. The shell answers `step [N]`, `stats`, `species [N]`, `fossil [N]`,
-`hash`, `save PATH`, `help` and `quit`; every report also names the lineage closest to
+`hash`, `save PATH`, `help` and `quit`; a `save` path may contain spaces, quoted or unquoted.
+Every report also names the lineage closest to
 speciation, and each `species` row carries its drift against the threshold, how many of its
 creatures are near it, its herbivore/carnivore split and its mean age. `pip install .` also
 installs the same commands as a `primordia` script.
@@ -360,7 +361,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-334 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+335 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -372,7 +373,7 @@ verification, save-text loads, uploaded-save round trips, load-notice world and 
 malformed fossil/tick shapes and bad/oversized load refusals for persistence; empty-world and
 dead-world resilience for the engine; run,
 resume, stats, the CLI world identity line, the version flag, session persistence including in-place new-world swaps, reports under a zero speciation
-threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, repl save-error survival,
+threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, the REPL spaced save path, repl save-error survival,
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body
 validation, bind failures, predator-morph genes, kill counting and its save round trip, per-lineage kill counts, the last-kill lineage-hue ring, real-socket smoke,

@@ -185,15 +185,16 @@ def _repl(args: argparse.Namespace, out: TextIO, stdin: TextIO) -> int:
         elif command == "hash":
             print(engine.snapshot_hash(), file=out)
         elif command == "save":
-            if not rest:
+            path = _repl_path(raw)
+            if not path:
                 print("usage: save PATH", file=out)
                 continue
             try:
-                save_to(engine, rest[0])
+                save_to(engine, path)
             except SaveError as error:
                 print(error, file=out)
                 continue
-            print(f"saved {rest[0]}", file=out)
+            print(f"saved {path}", file=out)
         elif command == "species" or command == "fossil":
             count = _count(rest, 10)
             if count is None or count == 0:
@@ -326,6 +327,16 @@ def _count(words: List[str], default: int) -> Optional[int]:
     except ValueError:
         return None
     return value if value >= 0 else None
+
+
+def _repl_path(raw: str) -> str:
+    """The `save` argument, preserving spaces and stripping one matching quote pair."""
+    text = raw.strip()
+    if text.startswith("save"):
+        text = text[len("save"):].strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        text = text[1:-1]
+    return text
 
 
 def _require_non_negative(name: str, value: int) -> None:
