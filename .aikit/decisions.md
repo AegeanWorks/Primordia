@@ -1174,6 +1174,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `+100` to tick 600 and cull changes the line to `last shock: cull (share 0.25)`. 2 new tests
   (269 to 271) cover the line and the no-outline path. The save format is unchanged.
 
+### ADR-067: Successful hunts are counted in the meter and saves
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Hunter rings made active predators visible, but a successful attack only reduced
+  the population. Neither the engine, `/state.json`, nor the save kept a kill count, so combat
+  had no aggregate feedback and a predator shock could not be measured.
+- **Decision**: Add `Engine.kills`, incremented only when `_attack` kills its target. Include the
+  counter in the snapshot hash and save data, defaulting old/CLI saves to zero and rejecting
+  negative or non-integer saved values. Expose it as `state_payload["kills"]` and add a `kills`
+  meter stat before `tick`, leaving the existing app.js speciations/extinctions indices intact.
+  The save version and request contract are unchanged.
+- **Consequences**: Version 1.2.48. On the same seed-7 predator save at tick 700, the meter before
+  ends at extinctions/tick while after adds `89 kills`; a played predator shock and `+100` to
+  tick 600 records 43 kills, and save/reopen keeps 43. 4 new tests (271 to 275) cover payload,
+  meter, round trip and old-save default; the staged predator test also checks the increment.
+  The save format gains only the optional counter.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

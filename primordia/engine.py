@@ -98,6 +98,7 @@ class Engine:
         self.fossil = FossilRecord()
         self.tick = 0
         self.next_cid = 1
+        self.kills = 0
         self.creatures: List[Creature] = []
         self._found(founders)
         self.world.update(self.tick)
@@ -143,7 +144,8 @@ class Engine:
         def feed(text: str) -> None:
             digest.update(text.encode("utf-8"))
 
-        feed(f"tick={self.tick};next={self.next_cid};seed={self.seed};config={self.config!r};")
+        feed(f"tick={self.tick};next={self.next_cid};kills={self.kills};"
+             f"seed={self.seed};config={self.config!r};")
         feed(f"rng={self.rng.getstate()!r};")
         for creature in self.creatures:
             feed(f"{creature.cid}|{creature.x}|{creature.y}|{creature.age}"
@@ -294,6 +296,7 @@ class Engine:
             hunter.energy += HUNT_ENERGY_GAIN * taken
         if victim.energy <= 0.0:
             self._die(victim, buckets)
+            self.kills += 1
         if hunter.energy <= 0.0 and hunter.alive:
             self._die(hunter, buckets)
 

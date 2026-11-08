@@ -142,6 +142,7 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
         "species_alive": len(rows),
         "speciations": engine.fossil.speciations,
         "extinctions": engine.fossil.extinctions,
+        "kills": engine.kills,
         "traits": {name: round(value, 3) for name, value in trait_means(engine.creatures).items()},
         "width": engine.config.width,
         "height": engine.config.height,
@@ -490,6 +491,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
   <div class="stat"><span class="value">{payload['species_total']}</span><span class="label">lineages ever</span></div>
   <div class="stat"><span class="value">{payload['speciations']}</span><span class="label">speciations</span></div>
   <div class="stat"><span class="value">{payload['extinctions']}</span><span class="label">extinctions</span></div>
+  <div class="stat"><span class="value">{payload['kills']}</span><span class="label">kills</span></div>
   <div class="stat tick"><span class="value">{payload['tick']}</span><span class="label">tick</span></div>
 </div>
 <p class="traits">mean traits: {traits}</p>

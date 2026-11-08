@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-47-shock-status",
+    "task_id": "task-primordia-cycle-48-kills",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794115400.7988026,
+    "updated_at": 1794115953.321238,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794115418.2860198
+    "completed_at": 1794115975.649667
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-41-tree-hover",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 41 done: phylogeny nodes glow cyan 2.5px with white labels on hover; same seed-1 tick-500 first node goes white 1.5px/#d7e0ea to cyan 2.5px/white; played sweep Species 1/2/3 keeps one hovered node each; 1 new test, suite 261 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794109493.2032506,
-      "timestamp_str": "2026-11-08 06:44:53",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 42 after the Cycle 41 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle41-tree-hover-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-41-tree-hover",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-41-tree-hover' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794109578.735499,
-      "timestamp_str": "2026-11-08 06:46:18",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-42-species-sort",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: sort the species table by its analysis columns. The table is fixed to alive-desc, id, so drift/near/peak/born cannot be sorted; add a validated ?sort= with sortable headers, mark the active column, preserve the sort through /live, test the helper/header/fallback, capture the seed-1 tick-500 table pair (alive vs drift), and play click/sort/step. Covered-area rotation: UI readability / table interaction.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794109751.3807576,
-      "timestamp_str": "2026-11-08 06:49:11",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The species table always orders rows by living count then id; the drift, near, peak and born columns are visible but cannot drive the order, so the operator cannot inspect the speciation distribution without scanning every row or reading the single closest-lineage line.",
-        "benefits": "Every analysis column becomes a sort link, the active sort is marked with aria-sort and an arrow, and the chosen order survives live steps and play.",
-        "risks": "contract: a validated sort query, table header links and the live-fragment URL only; the payload and save format stay unchanged; dependency: none; concurrency: rendering only; state: no new state, the sort lives in the URL and body data attribute.",
-        "mitigation": "Add a failing sort-helper test and a header/aria-sort render test, update the existing header assertion, keep the default alive order, fall back on unknown keys, capture the same seed-1 table from a HEAD worktree and main, and play click-drift, click-near and a +100 step."
-      },
-      "plan_digest": "27fa68e49e4b2d789531c4867258b9b8ee1ec577469233f994de2440bd261b89",
-      "handoff": {
-        "state": "clean HEAD 89f6d41",
-        "next": "failing sort tests then helper/headers/live sort",
-        "open": "before capture",
-        "evidence": "fixed alive order and plain th cells"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-42-species-sort",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794115418.2860224,
       "timestamp_str": "2026-11-08 08:23:38",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-48-kills",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: count successful hunts. Predators and hunter rings are visible but kills only change population; add Engine.kills, a kills payload/meter stat, save round-trip with old-save default 0, failing engine/payload/save tests, a predator-run save captured before/after, and a played predator +100 run. Covered-area rotation: mechanics / combat feedback.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794115521.3042617,
+      "timestamp_str": "2026-11-08 08:25:21",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The engine kills prey in Engine._attack, but neither the engine, /state.json, the save file nor the meter records successful kills, so combat has no aggregate feedback beyond population change.",
+        "benefits": "A kills stat makes hunting legible in the meter, survives save/load, and lets the player measure a predator shock; old saves load with zero.",
+        "risks": "contract: optional kills field in engine snapshots, default 0, SAVE_VERSION unchanged; dependency: none; concurrency: count under the existing engine/session lock; state: one new monotone integer.",
+        "mitigation": "Add failing engine/payload/save tests first, keep app.js meter indices stable by inserting kills before tick, capture the same predator save before/after, and play predator +100 with a save/open."
+      },
+      "plan_digest": "ed31f14330cbfe9273515d60b0d0b9f95f008d3835fe4c0eb3d5cb22c5e826e5",
+      "handoff": {
+        "state": "clean HEAD 6d79313",
+        "next": "failing kill-counter tests then engine/save/meter",
+        "open": "predator fixture and captures",
+        "evidence": "kills absent from state/save/meter"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-48-kills",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 48 done: successful attacks increment Engine.kills; the counter is in the snapshot hash, save data (old saves default 0), state payload and meter; same tick-700 predator save shows no kills before and 89 kills after, and a played predator +100 keeps 43 kills through save/reopen; 4 new tests, suite 275 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794115953.321238,
+      "timestamp_str": "2026-11-08 08:32:33",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 49 after the Cycle 48 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle48-kills-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-48-kills",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-48-kills' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794115975.6496692,
+      "timestamp_str": "2026-11-08 08:32:55",
       "agent": "opencode:game-improve"
     }
   ]

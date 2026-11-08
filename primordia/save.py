@@ -222,6 +222,7 @@ def _engine_to_data(engine: Engine) -> Dict[str, Any]:
         "founders": engine.founders,
         "tick": engine.tick,
         "next_cid": engine.next_cid,
+        "kills": engine.kills,
         "config": asdict(engine.config),
         "species_distance": engine.registry.distance,
         "rng": {"version": state[0], "state": list(state[1]), "gauss_next": state[2]},
@@ -308,6 +309,7 @@ def _engine_from_data(data: Dict[str, Any]) -> Engine:
     engine.fossil = _fossil_from(data["fossil"])
     engine.tick = int(data["tick"])
     engine.next_cid = int(data["next_cid"])
+    engine.kills = data.get("kills", 0)
     state = data["rng"]
     engine.rng.setstate((int(state["version"]), tuple(int(word) for word in state["state"]),
                          state["gauss_next"]))
@@ -336,6 +338,9 @@ def _verify_engine(engine: Engine) -> None:
         raise ValueError("the temperature layer holds a value outside [0, 1]")
     if not 0 <= engine.tick or engine.next_cid < 1:
         raise ValueError("the snapshot has a negative tick or a non-positive next cid")
+    if (isinstance(engine.kills, bool) or not isinstance(engine.kills, int)
+            or engine.kills < 0):
+        raise ValueError("the kill count must be a non-negative whole number")
     if (isinstance(engine.founders, bool) or not isinstance(engine.founders, int)
             or engine.founders < 0):
         raise ValueError("the founder count must be a non-negative whole number")

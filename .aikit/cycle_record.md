@@ -1943,3 +1943,47 @@ Suite 269 -> 271, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 48 - 2026-11-08 - Successful hunts are counted
+
+**Area**: Mechanics / combat feedback.
+
+**Defect**: Hunter rings made predators visible, but successful attacks only reduced the
+population. `Engine`, `/state.json`, the save and the meter had no kill count, so combat had no
+aggregate feedback and a predator shock could not be measured.
+
+**Fix**: Add `Engine.kills`, incremented only when `_attack` kills its target. Carry it in the
+snapshot hash and save data, default old saves to zero and reject negative/non-integer values;
+expose it in `state_payload` and add a `kills` meter stat before `tick`, leaving app.js's
+speciations/extinctions indices intact. The save version and request contract are unchanged.
+ADR-067.
+
+**Evidence (same seed-7 predator save at tick 700, viewport 1440x900, meter bar)**:
+- `cycle48-kills-before-2026-11-08.png` - 60 population / 2 species / 4 lineages / 3
+  speciations / 2 extinctions / tick 700; no kills stat.
+- `cycle48-kills-after-2026-11-08.png` - the same six stats plus `89 kills`.
+
+**Played run**: Playwright/Edge loaded the base seed-7 tick-500 save (kills 0), introduced 10
+predators, stepped `+100`, downloaded `/save`, and reopened it. At tick 600 the meter and
+`/state.json` both showed 43 kills; the reopened download still showed 43; zero console
+errors. Screenshot: `assets/screenshots/cycle48-kills-played-2026-11-08.png`.
+
+**Tests**: New payload, meter, save round-trip and old-save-default tests failed first (KeyError,
+missing meter text, AttributeError); the staged predator test now asserts one kill. Suite
+271 -> 275, all pass.
+
+**Gates**: `python -m unittest discover` -> 275 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <five kill tests> -v` -> 1 failure + 4 errors on HEAD, all OK after
+- `python -m unittest discover` -> `Ran 275 tests ... OK`
+- `python - (predator fixture)` -> loaded cycle44, introduced 10 predators, stepped 200, saved `cycle48-kills.json`; tick 700, 60 creatures, 89 kills
+- `git worktree add --detach .../primordia-head48 6d79313` -> pre-fix worktree
+- `python capture_kills.py <worktree> 8960 .../cycle48-kills-before-2026-11-08.png .../cycle48-kills.json capture` -> six stats, no kills
+- `python capture_kills.py <main> 8961 .../cycle48-kills-after-2026-11-08.png ...` -> 89 kills
+- `python capture_kills.py <main> 8962 .../cycle48-kills-played-2026-11-08.png ... play` -> 43 kills after +100, 43 after reopen, zero errors
+- `git worktree remove .../primordia-head48` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

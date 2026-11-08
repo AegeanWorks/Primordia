@@ -119,6 +119,11 @@ class PayloadTests(unittest.TestCase):
         engine = small_engine(seed=7)
         self.assertEqual(state_payload(engine)["seed"], 7)
 
+    def test_state_payload_reports_hunt_kills(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.kills = 3
+        self.assertEqual(state_payload(engine)["kills"], 3)
+
     def test_state_payload_is_json_ready(self):
         engine = small_engine()
         engine.step()
@@ -258,6 +263,12 @@ class DashboardTests(unittest.TestCase):
         styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
         self.assertIn(".dot[data-hunter]", styles)
         self.assertIn(".legend .swatch.hunter", styles)
+
+    def test_the_meter_reports_hunt_kills(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.kills = 3
+        page = render_dashboard(engine)
+        self.assertIn('<span class="value">3</span><span class="label">kills</span>', page)
 
     def test_the_last_shock_is_named_on_the_map(self):
         engine = small_engine(seed=4, founders=10)
@@ -751,6 +762,7 @@ class PredatorTests(unittest.TestCase):
         prey = engine.spawn(flat_genome(), hunter.x, hunter.y, energy=3.0)
         engine.step()
         self.assertFalse(prey.alive)
+        self.assertEqual(engine.kills, 1)
 
     def test_predators_refuse_bad_counts(self):
         engine = small_engine(seed=4)

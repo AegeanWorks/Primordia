@@ -158,6 +158,20 @@ class RoundTripTests(unittest.TestCase):
         loaded = loads(json.dumps(data))
         self.assertEqual(loaded.founders, 60)
 
+    def test_the_kill_count_survives_the_round_trip(self):
+        engine = Engine(config=small_config(), seed=7, founders=10)
+        engine.kills = 4
+        loaded = loads(dump_text(engine))
+        self.assertEqual(loaded.kills, 4)
+        self.assertEqual(loaded.snapshot_hash(), engine.snapshot_hash())
+
+    def test_an_old_save_without_kills_uses_zero(self):
+        engine = Engine(config=small_config(), seed=7, founders=10)
+        data = json.loads(dump_text(engine))
+        data.pop("kills", None)
+        loaded = loads(json.dumps(data))
+        self.assertEqual(loaded.kills, 0)
+
     def test_loads_refuses_bad_json_with_why_and_fix(self):
         with self.assertRaises(SaveError) as caught:
             loads("{not json")
