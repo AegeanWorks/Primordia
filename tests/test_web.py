@@ -257,6 +257,11 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertIn('name="founders" type="number" value="10"', page)
 
+    def test_the_save_link_carries_the_founder_count(self):
+        engine = Engine(config=WorldConfig(width=24, height=12), seed=99, founders=10)
+        page = render_dashboard(engine)
+        self.assertIn('data-founders="10"', page)
+
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()
         page = render_dashboard(engine)
@@ -319,6 +324,7 @@ class SaveFeedbackTests(unittest.TestCase):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         self.assertIn('a[href="/save"]', source)
         self.assertIn("at tick", source)
+        self.assertIn("founders", source)
 
 
 class NewWorldNoticeTests(unittest.TestCase):
@@ -828,7 +834,7 @@ class HttpSmokeTests(unittest.TestCase):
             tick = json.loads(response.read().decode("utf-8"))["tick"]
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             disposition = response.headers.get("Content-Disposition", "")
-        self.assertIn(f'primordia-seed4-16x10-tick{tick}.json', disposition)
+        self.assertIn(f'primordia-seed4-f30-16x10-tick{tick}.json', disposition)
 
     def test_favicon_is_answered_quietly(self):
         with urllib.request.urlopen(self.base + "/favicon.ico", timeout=5) as response:

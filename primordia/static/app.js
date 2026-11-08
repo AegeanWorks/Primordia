@@ -337,7 +337,9 @@
     if (target.matches('a[href="/save"]')) {
       const world = document.querySelector(".world-id");
       const tick = document.querySelector(".stat.tick .value");
+      const founders = target.dataset.founders;
       showToast(`save: ${world ? world.textContent.trim() : "world"}`
+                + (founders ? ` · ${founders} founders` : "")
                 + ` at tick ${tick ? tick.textContent.trim() : "?"}`);
       return;
     }

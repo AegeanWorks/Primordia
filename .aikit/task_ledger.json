@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-37-founders",
+    "task_id": "task-primordia-cycle-38-save-founders",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794105858.3165529,
+    "updated_at": 1794106553.1409297,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794105870.0009882
+    "completed_at": 1794106569.69953
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-31-dead-world",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 31 done: a dead world shows a red notice naming New world and introduce-near-clones; introducing 3 clears it, restores population 3, and plays to tick 12; 2 new tests, suite 249 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794102190.686809,
-      "timestamp_str": "2026-11-08 04:43:10",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 32 after the Cycle 31 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle31-dead-world-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-31-dead-world",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-31-dead-world' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794102207.8100848,
-      "timestamp_str": "2026-11-08 04:43:27",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-32-tile-hover",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make the map's hover target visible. The legend says hover a tile for its stock and mix, but tiles have no hover highlight and only a delayed browser tooltip; add a 1px inset hover outline and a brighter dot, test the CSS tokens, capture the same seed-7 tick-500 map-panel pair, and play a hover sweep. Covered-area rotation: graphics and effects.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794102319.9120705,
-      "timestamp_str": "2026-11-08 04:45:19",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The map legend tells the operator to hover a tile, but the only feedback is the browser's delayed title tooltip; on a dense 36x18 grid the tile under the cursor is not visually marked, so the tooltip's target is ambiguous.",
-        "benefits": "The hovered tile gets an immediate inset outline and its lineage dot brightens, while shock outlines and the rest of the map stay unchanged.",
-        "risks": "contract: CSS only, map markup, payload and save format unchanged; dependency: none; concurrency: none, hover rendering only; state: no new state.",
-        "mitigation": "Add a failing CSS token test, use outline rather than box-shadow so shock outlines survive, capture the same seed-7 tick-500 map panel before and after, and check the hover title in a played sweep."
-      },
-      "plan_digest": "270d2787228f025c78fd5b78fcd14d3d97887051f3dceb0e34136633ca9bc3e8",
-      "handoff": {
-        "state": "clean HEAD 87d2217",
-        "next": "failing hover CSS test then outline",
-        "open": "before capture",
-        "evidence": "no .tile:hover rule"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-32-tile-hover",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794105870.0009906,
       "timestamp_str": "2026-11-08 05:44:30",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-38-save-founders",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the founders in the save action. The save filename and toast omit the founder count that now identifies the world; add fN to the filename, a data-founders attribute to the save link, and N founders in the toast; test the filename/link/toast, capture the same 10-founder save at tick 12 on HEAD vs main, and play save/open. Covered-area rotation: progression and saves / save identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794105992.4632733,
+      "timestamp_str": "2026-11-08 05:46:32",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "After Cycle 37 the founder count identifies a world, but /save still downloads primordia-seed7-36x18-tick12.json and the toast says only save: seed 7 \u00b7 36x18 at tick 12; two same-seed/size worlds with different founders are indistinguishable in the save name and confirmation.",
+        "benefits": "The download name and toast now carry seed, founder count, grid and tick, so saves from different founder worlds cannot be confused; the save JSON and /load contract stay unchanged.",
+        "risks": "contract: filename, save-link attribute and toast text only, the save JSON and /load unchanged; dependency: none; concurrency: none, identity read under the existing lock; state: no new state.",
+        "mitigation": "Update the filename test to the test server's 30 founders, add a save-link data-founders test and a toast source guard, capture the same 10-founder save at tick 12 from a HEAD worktree and main, and reopen the download in a played run."
+      },
+      "plan_digest": "a577f42d2fe1446c89ddfe9da378ec8cd200745f7bc1ea448b877240ba315cd4",
+      "handoff": {
+        "state": "clean HEAD 5c9c95e",
+        "next": "failing filename/link tests then data-founders and toast",
+        "open": "before capture",
+        "evidence": "filename/toast omit founders"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-38-save-founders",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 38 done: save downloads and the toast carry founders; same 10-founder save at tick 12 shows primordia-seed7-36x18-tick12.json/no founders before and primordia-seed7-f10-36x18-tick12.json/10 founders after; reopening the download still prefills founders 10; 1 new test plus guards, suite 259 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794106553.1409297,
+      "timestamp_str": "2026-11-08 05:55:53",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 39 after the Cycle 38 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle38-save-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-38-save-founders",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-38-save-founders' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794106569.6995325,
+      "timestamp_str": "2026-11-08 05:56:09",
       "agent": "opencode:game-improve"
     }
   ]

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.37 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.38 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -35,7 +35,7 @@ keeps the story of what happened.
 > founds new species, the header names the active world's seed and grid size, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
 > world keeps its confirmation notice, the save
-> file and its toast name the active seed, size
+> file and its toast name the active seed, founder count, size
 > and tick, a cull always removes at least the weakest creature, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
@@ -271,7 +271,7 @@ its markers at the right edge, so the caption never sits under a dot; the trait 
 five single-point markers across a small band so close values stay visible. `/state.json` serves
 the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the standard save file as
-`primordia-seedN-WxH-tickT.json` and confirms the capture in a toast, and
+`primordia-seedN-fF-WxH-tickT.json` and confirms the seed, founders, size and tick in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice through the
 reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
@@ -313,7 +313,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-258 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+259 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -340,7 +340,7 @@ scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, the header's world seed/size label and the seed in
 the JSON payload, the New world form's active-world prefill, the founder count's
 engine/save/dialog round trip, the save filename's
-seed/size/tick identity and the save toast, the New world notice persistence, the one-creature cull floor,
+seed/founders/size/tick identity and the save toast, the New world notice persistence, the one-creature cull floor,
 the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form

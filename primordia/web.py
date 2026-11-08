@@ -449,7 +449,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
             title="toggle audio cues">Sound off</button>
     <button type="button" id="open-save-button" class="ghost">Open save</button>
     <input id="open-save" type="file" accept=".json,application/json" hidden>
-    <a class="button ghost" href="/save">save</a>
+    <a class="button ghost" href="/save" data-founders="{engine.founders}">save</a>
   </div>
 </header>
 <dialog id="new-world-dialog" aria-labelledby="new-world-title">
@@ -753,7 +753,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 with lock:
                     engine_now = session["engine"]
                     body = dump_text(engine_now).encode("utf-8")
-                    filename = (f"primordia-seed{engine_now.seed}-"
+                    filename = (f"primordia-seed{engine_now.seed}-f{engine_now.founders}-"
                                 f"{engine_now.config.width}x{engine_now.config.height}-"
                                 f"tick{engine_now.tick}.json")
                 self._send(200, body, "application/json; charset=utf-8",

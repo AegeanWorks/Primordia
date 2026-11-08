@@ -1496,3 +1496,51 @@ pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 38 - 2026-11-08 - The save name and toast carry the founder count
+
+**Area**: Progression and saves / save identity.
+
+**Defect**: After Cycle 37 the founder count identifies a world, but `/save` still named the
+download `primordia-seed7-36x18-tick12.json` and the toast said only
+`save: seed 7 · 36x18 at tick 12`. Two worlds with the same seed and size but different
+founders were indistinguishable in the save name and confirmation.
+
+**Fix**: Name the download
+`primordia-seed{seed}-f{founders}-{width}x{height}-tick{tick}.json`; add a server-rendered
+`data-founders` attribute to the save link; append ` · N founders` to the save toast. The save
+JSON and `/load` contract are unchanged. ADR-057.
+
+**Evidence (same 10-founder save, tick 12, viewport 1440x900)**:
+- `cycle38-save-before-2026-11-08.png` - toast `save: seed 7 · 36x18 at tick 12`; scripted
+  filename `primordia-seed7-36x18-tick12.json`.
+- `cycle38-save-after-2026-11-08.png` - toast
+  `save: seed 7 · 36x18 · 10 founders at tick 12`; filename
+  `primordia-seed7-f10-36x18-tick12.json`.
+- The pair was captured from a detached HEAD worktree and the main tree with the same save,
+  tick and viewport.
+
+**Played run**: Playwright/Edge saved the tick-12 10-founder world, captured
+`primordia-seed7-f10-36x18-tick12.json`, and reopened that download through **Open save**. The
+notice read `save opened: seed 7, 36x18, tick 12, 10 creatures, 1 lineages`, and the New world
+dialog still prefilled seed 7, founders 10, width 36, height 18. Zero console errors.
+Screenshot: `assets/screenshots/cycle38-save-founders-played-2026-11-08.png`.
+
+**Tests**: `test_the_save_link_carries_the_founder_count` added; the filename test now expects
+`-f30-` for the 30-founder smoke world; the toast source guard now requires `founders`; suite
+258 -> 259, all pass.
+
+**Gates**: `python -m unittest discover` -> 259 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.HttpSmokeTests.test_save_filename_names_the_seed_and_size tests.test_web.SaveFeedbackTests tests.test_web.DashboardTests.test_the_save_link_carries_the_founder_count -v` -> 3 failures on HEAD, 3 OK after
+- `python -m unittest discover` -> `Ran 259 tests ... OK`
+- `git worktree add --detach .../primordia-head38 HEAD` -> pre-fix 5c9c95e
+- `python capture_save_founders.py <worktree> 8895 .../cycle38-save-before-2026-11-08.png .../cycle37-founders10.json capture` -> old filename/toast
+- `python capture_save_founders.py <main> 8896 .../cycle38-save-after-2026-11-08.png .../cycle37-founders10.json capture` -> f10 filename/toast
+- `python capture_save_founders.py <main> 8897 .../cycle38-save-founders-played-2026-11-08.png .../cycle37-founders10.json play` -> reopened notice, dialog founders 10, zero console errors
+- `git worktree remove .../primordia-head38` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

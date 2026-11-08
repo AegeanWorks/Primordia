@@ -1010,6 +1010,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   (254 to 258) cover the engine field, the save round trip, the 60 default for old saves and
   the dialog prefill. Old saves remain readable; new saves carry one extra integer.
 
+### ADR-057: The save name and toast carry the founder count
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: After ADR-056 the founder count identifies a world, but `/save` still named the
+  download `primordia-seed7-36x18-tick12.json` and the toast said only
+  `save: seed 7 · 36x18 at tick 12`. Two worlds with the same seed and size but different
+  founders were indistinguishable in the save name and confirmation.
+- **Decision**: Name the download
+  `primordia-seed{seed}-f{founders}-{width}x{height}-tick{tick}.json`; add a server-rendered
+  `data-founders` attribute to the save link; append ` · N founders` to the save toast. The
+  save JSON and `/load` contract are unchanged.
+- **Consequences**: Version 1.2.38. The same 10-founder save at tick 12 downloads
+  `primordia-seed7-f10-36x18-tick12.json` and toasts
+  `save: seed 7 · 36x18 · 10 founders at tick 12`; reopening that download still pre-fills
+  founders 10. 1 new test plus the filename and toast guards (258 to 259) pin the identity.
+  The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
