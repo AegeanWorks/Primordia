@@ -1366,6 +1366,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   emits 2. The value is a client preference only; the save format, server and requests are
   unchanged. 1 new test (290 to 291) pins the storage key, read/write calls and initialization.
 
+### ADR-080: Tile inspection names the temperature
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map title reported food or water, the creature stack, the last kill and the
+  last meteor/bloom, but never `world.temperature`. That field drives the per-tick
+  `TEMPERATURE_MISMATCH_COST` against `thermophily`, so a player inspecting a tile could not
+  see the environmental cost the creatures were paying.
+- **Decision**: Append ` · temp {temperature:.2f}` to every land and water tile title and name
+  temperature in the legend hint. The title already feeds the keyboard/hover status line, so
+  the server-rendered markup carries the value with no JS, payload, save or request change.
+- **Consequences**: Version 1.2.61. On the same seed-7 tick-500 save, tile (5, 0) reads
+  `food 6.48` before and `food 6.48 · temp 0.29` after; the played `+100` reaches tick 600 and
+  a water tile reads `temp 0.36`. 1 new test (291 to 292) pins both branches and the legend
+  hint. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

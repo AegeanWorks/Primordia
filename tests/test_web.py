@@ -238,12 +238,12 @@ class DashboardTests(unittest.TestCase):
     def test_the_map_carries_a_legend(self):
         page = render_dashboard(small_engine())
         for token in ('class="legend"', "food", "water", "lineage dot",
-                      "hover or focus a tile for its stock and species mix"):
+                      "hover or focus a tile for its stock, temperature and species mix"):
             self.assertIn(token, page)
 
     def test_the_map_legend_mentions_keyboard_focus(self):
         page = render_dashboard(small_engine())
-        self.assertIn("hover or focus a tile for its stock and species mix", page)
+        self.assertIn("hover or focus a tile for its stock, temperature and species mix", page)
 
     def test_the_legend_explains_the_shock_outline(self):
         page = render_dashboard(small_engine())
@@ -639,6 +639,22 @@ class MapStackTests(unittest.TestCase):
         html = _map_html(engine, state_payload(engine))
         self.assertEqual(html.count('class="dot"'), 1)
         self.assertNotIn('class="stack"', html)
+
+
+class MapTemperatureTests(unittest.TestCase):
+    def test_each_tile_reports_its_temperature(self):
+        engine = small_engine(seed=3, founders=0, water_ratio=0.2)
+        land_index = next(index for index, terrain in enumerate(engine.world.terrain)
+                          if terrain == LAND)
+        water_index = next(index for index, terrain in enumerate(engine.world.terrain)
+                           if terrain != LAND)
+        engine.world.temperature[land_index] = 0.42
+        engine.world.temperature[water_index] = 0.17
+        html = _map_html(engine, state_payload(engine))
+        self.assertIn("temp 0.42", html)
+        self.assertIn("temp 0.17", html)
+        page = render_dashboard(engine)
+        self.assertIn("stock, temperature and species mix", page)
 
 
 class PhylogenyTests(unittest.TestCase):

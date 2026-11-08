@@ -2462,3 +2462,42 @@ cue (before the fix: 0 after the same reload), with zero console errors. Screens
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 61 - 2026-11-08 - Tile inspection names the temperature
+
+**Area**: UI readability / map inspection.
+
+**Defect**: The map title reported food or water, the creature stack, the last kill and the last
+meteor/bloom, but never `world.temperature`. That field drives the per-tick temperature-mismatch
+upkeep against `thermophily`, so a player inspecting a tile could not see the environmental cost
+the creatures were paying. The legend promised only "stock and species mix".
+
+**Fix**: Append `· temp {temperature:.2f}` to every land and water tile title and name
+temperature in the legend hint. The title already feeds the hover/keyboard status line, so no JS,
+payload, save or request change. ADR-080.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, map panel after focusing and arrowing
+to tile (5, 0))**:
+- `cycle61-temperature-before-2026-11-08.png` - status `inspecting tile (5, 0) food 6.48`; no temp.
+- `cycle61-temperature-after-2026-11-08.png` - status `food 6.48 · temp 0.29`; legend names temperature.
+
+**Played run**: Playwright/Edge inspected (5, 0) at tick 500 (`food 6.48 · temp 0.29`), clicked
+`+100`, and re-inspected at tick 600: `(10, 0) water · temp 0.36`, with zero console errors.
+Screenshot: `assets/screenshots/cycle61-temperature-played-2026-11-08.png`.
+
+**Tests**: New land/water temperature and legend test; suite 291 -> 292, all pass.
+
+**Gates**: `python -m unittest discover` -> 292 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.MapTemperatureTests -v` -> FAIL on HEAD (`temp 0.42` absent), OK after
+- `python -m unittest discover` -> `Ran 292 tests ... OK`
+- `python -m unittest tests.test_web.MapTemperatureTests tests.test_web.MapLegendTests -v` -> MapTemperatureTests OK; `MapLegendTests` is not a class (invocation typo)
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_carries_a_legend tests.test_web.DashboardTests.test_the_map_legend_mentions_keyboard_focus tests.test_web.MapTemperatureTests -v` -> 3 tests OK
+- `python capture_temperature.py <main> 9090 .../cycle61-temperature-before-2026-11-08.png .../cycle44-world.json before` -> `food 6.48`, no temp
+- `python capture_temperature.py <main> 9091 .../cycle61-temperature-after-2026-11-08.png .../cycle44-world.json after` -> `food 6.48 · temp 0.29`
+- `python capture_temperature.py <main> 9092 .../cycle61-temperature-played-2026-11-08.png .../cycle44-world.json play` -> tick 600, water `temp 0.36`, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

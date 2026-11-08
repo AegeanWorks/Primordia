@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-60-sound-persist",
+    "task_id": "task-primordia-cycle-61-tile-temperature",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794122491.1555202,
+    "updated_at": 1794122976.489161,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794122499.5641687
+    "completed_at": 1794122986.5361762
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-54-world-presets",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 54 done: the New world dialog now offers small pond/standard/frontier preset buttons that fill founders/width/height and leave seed alone; same dialog before has no presets, after offers all three, and a played sequence starts seed 7 100 founders 60x30 at tick 0; 1 new test, suite 283 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794119225.1640458,
-      "timestamp_str": "2026-11-08 09:27:05",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 55 after the Cycle 54 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle54-presets-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-54-world-presets",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-54-world-presets' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794119258.699691,
-      "timestamp_str": "2026-11-08 09:27:38",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-55-shock-tick",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: timestamp the persistent last-shock line. The line names action/detail but not the tick, so it looks current after 100 steps; store the intervention tick in the session and append it, test the line, capture the same ice-age save before/after, and play +100 then cull. Covered-area rotation: UI readability / intervention timing.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794119330.2139797,
-      "timestamp_str": "2026-11-08 09:28:50",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The last-shock line persists across live steps without a timestamp, so a shock from tick 500 is indistinguishable from one just fired.",
-        "benefits": "The map names both what the latest intervention was and when it happened, while the existing outline and toast behavior stay unchanged.",
-        "risks": "contract: session last_shock gains a tick and the line text extends, payload/save unchanged; dependency: none; concurrency: existing lock; state: one integer in session metadata.",
-        "mitigation": "Add a failing line test, keep missing-tick fixtures compatible, capture the same ice-age state before/after, and play +100 then cull."
-      },
-      "plan_digest": "5dbe1410228edf28a2eb3a5688b1b0038ba1f90e8f8cad138587c3e5d4088d3f",
-      "handoff": {
-        "state": "clean HEAD 7e6ddfc",
-        "next": "failing shock-tick test then session/line",
-        "open": "capture and play",
-        "evidence": "line has no timestamp"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-55-shock-tick",
       "phase": "implementation",
@@ -337,6 +286,51 @@
       "status": "completed",
       "timestamp": 1794122499.5641708,
       "timestamp_str": "2026-11-08 10:21:39",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-61-tile-temperature",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the temperature when a tile is inspected. The map title reports food/water, stack, kill and shock but never world.temperature, the field behind the thermophily mismatch upkeep; append temp to every land and water title, name it in the legend hint, test both branches, capture the same tile before/after, and re-inspect after a played +100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794122968.9850736,
+      "timestamp_str": "2026-11-08 10:29:28",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Tile inspection hides the temperature that drives the thermophily mismatch cost, so the environmental pressure on a lineage is invisible.",
+        "benefits": "Any hovered or keyboard-focused tile shows its food/water and temperature, and the legend names the value; no payload or save change.",
+        "risks": "contract: server-rendered tile title string and legend copy only; dependency: none; concurrency: none; state: no new persistent state.",
+        "mitigation": "Add a failing land/water title test first, keep the existing status-line path, capture the same save/tile/viewport, and re-inspect after +100."
+      },
+      "plan_digest": "b391f67762a797d411bd8ff3b8b7154f12a68d3cb8e036ee2d5c5378fe1bc71d"
+    },
+    {
+      "task_id": "task-primordia-cycle-61-tile-temperature",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 61 done: every land and water tile title carries temp {value}, the legend names temperature, and the hover/keyboard status line shows it; before/after map-panel pair at tile (5,0) and a played +100 to tick 600 on a water tile; 1 new test, suite 292 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794122976.489161,
+      "timestamp_str": "2026-11-08 10:29:36",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 62",
+        "open": "commit only",
+        "evidence": "cycle61-temperature-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-61-tile-temperature",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-61-tile-temperature' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794122986.5361779,
+      "timestamp_str": "2026-11-08 10:29:46",
       "agent": "opencode:game-improve"
     }
   ]

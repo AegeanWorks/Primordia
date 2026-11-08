@@ -529,7 +529,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch hunter"></i>hunter ring</span>
     <span><i class="swatch kill"></i>last kill</span>
     <span><i class="swatch shock"></i>last meteor / bloom</span>
-    <span class="legend-hint">hover or focus a tile for its stock and species mix</span>
+    <span class="legend-hint">hover or focus a tile for its stock, temperature and species mix</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">focus the map and use the arrow keys to inspect tiles</p>
   {shock_html}
@@ -807,10 +807,12 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
         if terrain == LAND:
             fraction = min(1.0, payload["food"][index] / cap)
             background = f"rgb(20,{int(45 + 120 * fraction)},{int(30 + 40 * fraction)})"
-            title = f"({x}, {y}) food {payload['food'][index]:.2f}"
+            title = (f"({x}, {y}) food {payload['food'][index]:.2f}"
+                     f" · temp {engine.world.temperature[index]:.2f}")
         else:
             background = "rgb(16,32,54)"
-            title = f"({x}, {y}) water"
+            title = (f"({x}, {y}) water"
+                     f" · temp {engine.world.temperature[index]:.2f}")
         mix = occupied.get(index, {})
         hunters = hunter_mix.get(index, {})
         total = sum(mix.values())

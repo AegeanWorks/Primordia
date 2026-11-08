@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.60 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.61 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -236,7 +236,7 @@ The observatory is a standard-library-only server rendering one world: a food-sh
 every creature dotted in its lineage's colour (a crowded tile fans its species dots and carries
 a count badge, with the exact mix in the hover title) and a legend for food, water, lineage dots,
 active hunters and the last meteor/bloom outline. Hovering or focusing a tile outlines it and brightens its
-lineage dot, so the stock/mix tooltip has a visible target. Active hunters carry an orange ring
+lineage dot, so the stock/temperature/mix tooltip has a visible target. Active hunters carry an orange ring
 around their dot, and the tile title adds the hunter count to the species mix. The last successful
 kill leaves a red ring on its tile, keyed as `last kill` and titled with the kill tick. A
 last-shock line below the legend names the latest intervention and its tick, including non-spatial
@@ -331,7 +331,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-291 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+292 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -353,7 +353,7 @@ sampling, loaded-history chart copy and web-save history round trips, empty, pop
 dead-world notice and revival, single-point chart
 note separation, trait marker fanning, population-chart axis labels
 and history-ring
-capping, map species dots, stack badges, the map legend and hover outlines, hunter rings on the
+capping, map species dots, stack badges, the map legend and hover outlines, each tile's temperature in the hover title, hunter rings on the
 map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring, the map hint's keyboard wording, phylogeny node hover and keyboard focus, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
