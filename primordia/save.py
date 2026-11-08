@@ -223,6 +223,8 @@ def _engine_to_data(engine: Engine) -> Dict[str, Any]:
         "tick": engine.tick,
         "next_cid": engine.next_cid,
         "kills": engine.kills,
+        "kill_counts": {str(species_id): count
+                        for species_id, count in engine.kill_counts.items()},
         "last_kill": list(engine.last_kill) if engine.last_kill is not None else None,
         "config": asdict(engine.config),
         "species_distance": engine.registry.distance,
@@ -311,6 +313,9 @@ def _engine_from_data(data: Dict[str, Any]) -> Engine:
     engine.tick = int(data["tick"])
     engine.next_cid = int(data["next_cid"])
     engine.kills = data.get("kills", 0)
+    raw_counts = data.get("kill_counts", {})
+    engine.kill_counts = {int(species_id): int(count)
+                          for species_id, count in raw_counts.items()}
     last_kill = data.get("last_kill")
     engine.last_kill = tuple(last_kill) if isinstance(last_kill, (list, tuple)) else last_kill
     state = data["rng"]
@@ -344,6 +349,14 @@ def _verify_engine(engine: Engine) -> None:
     if (isinstance(engine.kills, bool) or not isinstance(engine.kills, int)
             or engine.kills < 0):
         raise ValueError("the kill count must be a non-negative whole number")
+    if not isinstance(engine.kill_counts, dict):
+        raise ValueError("the species kill counts must be a mapping")
+    for species_id, count in engine.kill_counts.items():
+        if (isinstance(species_id, bool) or not isinstance(species_id, int)
+                or not 1 <= species_id <= len(engine.registry)):
+            raise ValueError("a species kill count names an unknown lineage")
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            raise ValueError("a species kill count must be a non-negative whole number")
     if engine.last_kill is not None:
         if (not isinstance(engine.last_kill, tuple) or len(engine.last_kill) != 3
                 or any(isinstance(value, bool) or not isinstance(value, int)

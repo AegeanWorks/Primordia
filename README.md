@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.57 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.58 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -248,7 +248,7 @@ so a keyboard user can inspect the map while the world advances. A meteor or blo
 green on the map until the next shock, so the affected disc stays visible while the world plays
 on. The population, fossil and kill
 counters, the species table with each lineage's drift,
-near-threshold count, diet split and a colour swatch matching its map dots, and the recent
+near-threshold count, diet split, kill count and a colour swatch matching its map dots, and the recent
 fossil events. The species-table headers sort by id, living count, peak, drift, near-threshold
 count, carnivore count or birth tick; the active order is marked and survives live steps. A fresh world's fossil panel says that no events have been recorded yet; the
 note gives way to the event list as soon as a speciation or extinction lands. When more than
@@ -330,7 +330,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-286 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+289 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -345,7 +345,7 @@ resume, stats, the version flag, session persistence including in-place new-worl
 threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, repl save-error survival,
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body
-validation, bind failures, predator-morph genes, kill counting and its save round trip, the last-kill map ring, real-socket smoke,
+validation, bind failures, predator-morph genes, kill counting and its save round trip, per-lineage kill counts, the last-kill map ring, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
 sampling, loaded-history chart copy and web-save history round trips, empty, populated and truncated fossil-record states, the

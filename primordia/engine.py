@@ -99,6 +99,7 @@ class Engine:
         self.tick = 0
         self.next_cid = 1
         self.kills = 0
+        self.kill_counts: Dict[int, int] = {}
         self.last_kill: Optional[Tuple[int, int, int]] = None
         self.creatures: List[Creature] = []
         self._found(founders)
@@ -146,6 +147,7 @@ class Engine:
             digest.update(text.encode("utf-8"))
 
         feed(f"tick={self.tick};next={self.next_cid};kills={self.kills};"
+             f"kill_counts={sorted(self.kill_counts.items())!r};"
              f"last_kill={self.last_kill!r};seed={self.seed};config={self.config!r};")
         feed(f"rng={self.rng.getstate()!r};")
         for creature in self.creatures:
@@ -298,6 +300,7 @@ class Engine:
         if victim.energy <= 0.0:
             self._die(victim, buckets)
             self.kills += 1
+            self.kill_counts[hunter.species] = self.kill_counts.get(hunter.species, 0) + 1
             self.last_kill = (victim.x, victim.y, self.tick)
         if hunter.energy <= 0.0 and hunter.alive:
             self._die(hunter, buckets)

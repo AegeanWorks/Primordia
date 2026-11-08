@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-57-ice-frost",
+    "task_id": "task-primordia-cycle-58-species-kills",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794120652.1004112,
+    "updated_at": 1794121374.5073814,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794120676.0799515
+    "completed_at": 1794121413.4880755
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-51-legend-hint",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 51 done: the map legend hint now says hover or focus; same seed-7 map shows the old hint before and new after, and a Tab/arrow/+100 play lands (2,1) at tick 600; 1 new test, suite 278 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794117451.7027767,
-      "timestamp_str": "2026-11-08 08:57:31",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 52 after the Cycle 51 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle51-legend-hint-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-51-legend-hint",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-51-legend-hint' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794117472.1623745,
-      "timestamp_str": "2026-11-08 08:57:52",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-52-last-kill",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: mark the last successful kill on the map. The meter counts kills globally but no state, payload, save or tile records where the last kill happened; add Engine.last_kill (x,y,tick), snapshot/save support with old-save None, payload, red map ring and legend, failing engine/payload/save tests, a predator fixture pair, and a played predator +100 with save/reopen. Covered-area rotation: graphics and effects / combat feedback.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794117561.525613,
-      "timestamp_str": "2026-11-08 08:59:21",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Kills are counted in the meter but disappear from the map; the engine keeps no last-kill tile and the save/payload carry no spatial trace.",
-        "benefits": "A red last-kill ring shows where the latest successful hunt landed and survives save/load, making predation legible in space as well as count.",
-        "risks": "contract: optional last_kill tuple/save field defaulting to None, save version unchanged; dependency: none; concurrency: state updates under the engine tick; state: one optional coordinate/tick tuple.",
-        "mitigation": "Add failing engine/payload/map/save tests first, validate coordinates and tick on load, capture the same predator save before/after, and play a predator +100 plus save/reopen."
-      },
-      "plan_digest": "31527863f36929139b8dc65d126bf1ad0fe680cedb5e1d2338fdb4ac5e196daa",
-      "handoff": {
-        "state": "clean HEAD 84c3896",
-        "next": "failing last-kill tests then engine/save/map",
-        "open": "fixture and captures",
-        "evidence": "kills count has no spatial marker"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-52-last-kill",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794120676.0799534,
       "timestamp_str": "2026-11-08 09:51:16",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-58-species-kills",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: attribute kills to the hunter lineage. Global kills and the last-kill tile exist, but the species table shows no per-lineage kill count; add Engine.kill_counts, snapshot/save support with old-save empty, payload/table kills column, failing tests, a predator fixture pair, and a played predator +100. Covered-area rotation: combat feel / lineage attribution.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794120781.1214452,
+      "timestamp_str": "2026-11-08 09:53:01",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Global kills and the last-kill ring show that hunting works, but not which lineage succeeded; the species table exposes H/C counts without a kill count.",
+        "benefits": "Operators can see which lineage is actually making kills, alongside its diet split, and the count survives saves.",
+        "risks": "contract: optional kill_counts dict in snapshots, old saves default empty, SAVE_VERSION unchanged; dependency: none; concurrency: count under the engine tick; state: one species-keyed counter map.",
+        "mitigation": "Add failing payload/table/save tests first, validate species keys/counts, capture the same predator save before/after, and play predator +100."
+      },
+      "plan_digest": "3777f29f94943a419e64563a3d62443e00d1ec2bd09bac506c47c435a4faaf1e",
+      "handoff": {
+        "state": "clean HEAD 837ff91",
+        "next": "failing species-kill tests then engine/save/table",
+        "open": "fixture and captures",
+        "evidence": "table has no kill column"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-58-species-kills",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 58 done: Engine.kill_counts attributes kills to the hunter species, with snapshot/save support (old saves empty), a payload field and a species-table kills column; same tick-700 predator save shows no column before and species 4 at 89 after, and a fresh predator +100 shows 43 at tick 600; 3 new tests, suite 289 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794121374.5073814,
+      "timestamp_str": "2026-11-08 10:02:54",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 59 after the Cycle 58 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle58-species-kills-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-58-species-kills",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-58-species-kills' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794121413.4880774,
+      "timestamp_str": "2026-11-08 10:03:33",
       "agent": "opencode:game-improve"
     }
   ]

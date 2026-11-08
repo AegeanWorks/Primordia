@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `365`
-- **Total Source Lines**: `6453`
+- **Total Class Methods**: `368`
+- **Total Source Lines**: `6496`
 
 ---
 
@@ -87,7 +87,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `468` lines (`22799` bytes)
+**Size**: `471` lines (`23002` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -162,7 +162,7 @@
 ### [`primordia/save.py`](primordia/save.py)
 > *Persistence: one versioned JSON snapshot carries a whole run across processes.*
 
-**Size**: `458` lines (`20900` bytes)
+**Size**: `471` lines (`21758` bytes)
 
 **Classes:**
 - `class SaveError` - *A save could not be read or written; the message carries Why and Fix lines.*
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1285` lines (`61410` bytes)
+**Size**: `1288` lines (`61554` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -507,7 +507,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `439` lines (`19179` bytes)
+**Size**: `453` lines (`19820` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -528,6 +528,8 @@
   - Method `.test_an_old_save_without_kills_uses_zero()`
   - Method `.test_the_last_kill_survives_the_round_trip()`
   - Method `.test_an_old_save_without_a_last_kill_uses_none()`
+  - Method `.test_species_kill_counts_survive_the_round_trip()`
+  - Method `.test_an_old_save_without_kill_counts_uses_empty()`
   - Method `.test_loads_refuses_bad_json_with_why_and_fix()`
   - Method `.test_loads_refuses_a_json_object_that_is_not_a_save()`
   - Method `.test_loads_refuses_a_malformed_fossil_with_why_and_fix()`
@@ -592,7 +594,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1484` lines (`67286` bytes)
+**Size**: `1494` lines (`67770` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -622,6 +624,7 @@
   - Method `.test_the_map_is_keyboard_inspectable()`
   - Method `.test_the_map_marks_hunters_with_a_ring()`
   - Method `.test_the_meter_reports_hunt_kills()`
+  - Method `.test_the_species_table_reports_lineage_kills()`
   - Method `.test_the_map_marks_the_last_kill()`
   - Method `.test_the_last_shock_is_named_on_the_map()`
   - Method `.test_the_last_shock_line_names_the_tick()`

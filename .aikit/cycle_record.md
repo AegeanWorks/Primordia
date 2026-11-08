@@ -2346,3 +2346,44 @@ all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 58 - 2026-11-08 - Kills are attributed to the hunter lineage
+
+**Area**: Combat feel / lineage attribution.
+
+**Defect**: Global kills and the last-kill ring showed that hunting worked, but the species table
+named each lineage's H/C split without a kill count. A player could identify a hunter lineage but
+not which lineage actually made the kills.
+
+**Fix**: Add `Engine.kill_counts`, keyed by the hunter's species and incremented only on a kill.
+Include it in the snapshot hash and save (old saves default to an empty mapping), validate
+species keys/counts on load, expose the value on each species payload row, and add a `kills`
+table column after diet. The table does not sort by kills; `SAVE_VERSION` and requests are
+unchanged. ADR-077.
+
+**Evidence (same seed-7 tick-700 predator save, viewport 1440x900, species panel)**:
+- `cycle58-species-kills-before-2026-11-08.png` - no kills column.
+- `cycle58-species-kills-after-2026-11-08.png` - `KILLS` column with species 4 at 89.
+
+**Played run**: Playwright/Edge introduced predators and stepped `+100` to tick 600. The species
+table showed species 4 at 43 kills; zero console errors. Screenshot:
+`assets/screenshots/cycle58-species-kills-played-2026-11-08.png`.
+
+**Tests**: New payload/table, save round-trip and old-save-empty tests; the staged predator test
+now checks the per-species increment. Suite 286 -> 289, all pass.
+
+**Gates**: `python -m unittest discover` -> 289 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <four lineage-kill tests> -v` -> 4 errors on HEAD, OK after
+- `python -m unittest discover` -> `Ran 289 tests ... OK`
+- `python - (predator fixture)` -> tick 700, population 60, kill_counts {4: 89}
+- `git worktree add --detach .../primordia-head58 837ff91` -> pre-fix worktree
+- `python capture_species_kills.py <worktree> 9060 .../cycle58-species-kills-before-2026-11-08.png .../cycle58-species-kills.json capture` -> no kills column
+- `python capture_species_kills.py <main> 9061 .../cycle58-species-kills-after-2026-11-08.png ... capture` -> kills column, species 4 89
+- `python capture_species_kills.py <main> 9062 .../cycle58-species-kills-played-2026-11-08.png .../cycle44-world.json play` -> predator +100, species 4 43 kills, zero errors
+- `git worktree remove .../primordia-head58` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -289,6 +289,15 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertIn('<span class="value">3</span><span class="label">kills</span>', page)
 
+    def test_the_species_table_reports_lineage_kills(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.kill_counts = {1: 3}
+        row = next(row for row in state_payload(engine)["species"] if row["id"] == 1)
+        self.assertEqual(row["kills"], 3)
+        page = render_dashboard(engine)
+        self.assertIn("<th>kills</th>", page)
+        self.assertIn('<td class="kills">3</td>', page)
+
     def test_the_map_marks_the_last_kill(self):
         engine = small_engine(seed=4, founders=10)
         engine.last_kill = (2, 3, 7)
@@ -834,6 +843,7 @@ class PredatorTests(unittest.TestCase):
         engine.step()
         self.assertFalse(prey.alive)
         self.assertEqual(engine.kills, 1)
+        self.assertEqual(engine.kill_counts, {hunter.species: 1})
         self.assertEqual(engine.last_kill, (prey.x, prey.y, 0))
 
     def test_predators_refuse_bad_counts(self):

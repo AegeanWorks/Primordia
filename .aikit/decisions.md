@@ -1320,6 +1320,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `+100` keeps the frost, then cull changes the attribute to `cull` and clears the shadow. 1 new
   test (285 to 286) pins the data/CSS path. The save format is unchanged.
 
+### ADR-077: Kills are attributed to the hunter lineage
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Global kills and the last-kill ring showed that hunting worked, but the species
+  table named each lineage's H/C split without a kill count. A player could identify a hunter
+  lineage but not which lineage actually made the kills.
+- **Decision**: Add `Engine.kill_counts`, keyed by the hunter's species and incremented only on a
+  kill. Include it in the snapshot hash and save (old saves default to an empty mapping),
+  validate species keys/counts on load, expose the value on each species payload row, and add a
+  `kills` table column after diet. The table does not sort by kills; `SAVE_VERSION` and requests
+  are unchanged.
+- **Consequences**: Version 1.2.58. On the same seed-7 tick-700 predator save, before has no
+  kills column and after shows species 4 at 89; a fresh predator `+100` run shows species 4 at
+  43 kills at tick 600. 3 new tests (286 to 289) cover payload/table, save round trip and
+  old-save empty. The save format gains only the optional mapping.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -122,6 +122,7 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
             "near_speciation": row.near_speciation,
             "herbivores": row.herbivores,
             "carnivores": row.carnivores,
+            "kills": engine.kill_counts.get(species_id, 0),
         })
     lineage = []
     for species_id in range(1, len(engine.registry) + 1):
@@ -450,6 +451,7 @@ def _species_header(sort: str) -> str:
     arrow = " ▼" if sort == "carn" else ""
     mark = ' aria-sort="descending"' if sort == "carn" else ""
     cells.append(f'<th{mark}><a class="sort-link" href="/?sort=carn">diet{arrow}</a></th>')
+    cells.append("<th>kills</th>")
     arrow = " ▲" if sort == "born" else ""
     mark = ' aria-sort="ascending"' if sort == "born" else ""
     cells.append(f'<th{mark}><a class="sort-link" href="/?sort=born">born{arrow}</a></th>')
@@ -484,6 +486,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
         f'</span>{row["id"]}</td><td>{row["alive"]}</td><td>{row["peak"]}</td>'
         f'<td>{row["drift"]:.3f}</td><td>{row["near_speciation"]}</td>'
         f'<td>{row["herbivores"]}H/{row["carnivores"]}C</td>'
+        f'<td class="kills">{row["kills"]}</td>'
         f'<td>{row["birth_tick"]}</td><td>{row["ancestor"] or "-"}</td></tr>'
         for row in _sort_rows(payload["species"], sort))
     events_html = "".join(

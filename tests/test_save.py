@@ -186,6 +186,20 @@ class RoundTripTests(unittest.TestCase):
         loaded = loads(json.dumps(data))
         self.assertIsNone(loaded.last_kill)
 
+    def test_species_kill_counts_survive_the_round_trip(self):
+        engine = Engine(config=small_config(), seed=7, founders=10)
+        engine.kill_counts = {1: 4}
+        loaded = loads(dump_text(engine))
+        self.assertEqual(loaded.kill_counts, {1: 4})
+        self.assertEqual(loaded.snapshot_hash(), engine.snapshot_hash())
+
+    def test_an_old_save_without_kill_counts_uses_empty(self):
+        engine = Engine(config=small_config(), seed=7, founders=10)
+        data = json.loads(dump_text(engine))
+        data.pop("kill_counts", None)
+        loaded = loads(json.dumps(data))
+        self.assertEqual(loaded.kill_counts, {})
+
     def test_loads_refuses_bad_json_with_why_and_fix(self):
         with self.assertRaises(SaveError) as caught:
             loads("{not json")
