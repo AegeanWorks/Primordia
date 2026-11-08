@@ -1,66 +1,23 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-21-shock-legend",
+    "task_id": "task-primordia-cycle-22-trophic-balance",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794093854.6384635,
+    "updated_at": 1794096491.5125232,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794093855.080302
+    "impact_assessment": {
+      "why": "Carnivory is the sandbox's other trophic strategy, but it is nearly invisible in normal runs and injected hunter lineages starve because the strike economy never pays for the chase.",
+      "benefits": "Hunting pays as it wounds, a predator lineage can establish and persist, and the hunt threshold matches the carnivore label in the tables.",
+      "risks": "contract: fixed-seed histories diverge by design while the save format stays version 1; dependency: none; concurrency: none; state: no new fields, only energy transfer and a constant alignment.",
+      "mitigation": "Preserve the suicidal-hunter contract (no feed when the strike cost is unpayable), test non-lethal feeding/threshold/seeded persistence, and check 5000-tick and multi-seed stability before committing."
+    },
+    "completed_at": 1794096491.983526
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-15-load-notice",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-15-load-notice' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794089393.198897,
-      "timestamp_str": "2026-11-08 01:09:53",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-16-history-copy",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: loaded-history chart copy. Opening a save leaves one history point at its tick, but both charts still say 'Step the world to watch...' as if it were tick 0; name the loaded tick in the empty-history note, test tick 500 vs tick 0, capture the same-save open pair, and play the flow.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794089518.5980918,
-      "timestamp_str": "2026-11-08 01:11:58",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A tick-500 save opens with a chart message that implies the world has never run; the operator cannot tell why there is no trend line and may not realize history begins at the load point.",
-        "benefits": "The chart explains that history starts at the loaded tick and tells the operator to step to record trends; a fresh tick-0 world keeps its original prompt.",
-        "risks": "contract: chart SVG structure and history data unchanged; dependency: none; concurrency: rendering only; state: copy only.",
-        "mitigation": "Choose the copy from the first history point's tick, keep the existing fresh-world strings for tick 0, test both charts, and prove the loaded case with the existing download/open flow."
-      },
-      "plan_digest": "fdc104d7059c7993959d77b5448fe4c5966c6d5d64652f557283eb92263958da"
-    },
-    {
-      "task_id": "task-primordia-cycle-16-history-copy",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 16 done: _history_note names the loaded tick in both charts, tick-0 prompt unchanged; 2 new tests, suite 224 OK; same-save before/after pair; played download/reopen tick 500/108/36x18 with 'history starts at tick 500', 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794089943.8395236,
-      "timestamp_str": "2026-11-08 01:19:03",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-16-history-copy",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-16-history-copy' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794089944.137962,
-      "timestamp_str": "2026-11-08 01:19:04",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-17-chart-note",
       "phase": "in_progress",
@@ -264,6 +221,55 @@
       "status": "completed",
       "timestamp": 1794093855.0803041,
       "timestamp_str": "2026-11-08 02:24:15",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-22-trophic-balance",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 22 done: per-strike feeding (45% of damage actually dealt) + HUNT_DIET_MIN=DIET_SPLIT; 3 failing-first tests (all fail on pre-fix engine), suite 235 OK; seed-7 tick-3000 2->11 carnivores, same-seed 1440x1600 pair; played tick 3000->3012, pop 69, 12 species, 11 carnivores, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794096471.3171492,
+      "timestamp_str": "2026-11-08 03:07:51",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-22-trophic-balance",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-22-trophic-balance' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794096471.7751393,
+      "timestamp_str": "2026-11-08 03:07:51",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-22-trophic-balance",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: trophic balance. Normal 3000-tick runs have 0-2 table carnivores and 0 hunters; the trace shows strikes drain prey with no hunter return until a kill, and the kill reward uses the drained remainder, while HUNT_DIET_MIN 0.55 is above the 0.5 table split. Add three failing tests, make each strike feed the hunter a share of the damage dealt, align the hunt threshold with DIET_SPLIT, and prove with a same-seed pair plus a played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794096491.5125232,
+      "timestamp_str": "2026-11-08 03:08:11",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Carnivory is the sandbox's other trophic strategy, but it is nearly invisible in normal runs and injected hunter lineages starve because the strike economy never pays for the chase.",
+        "benefits": "Hunting pays as it wounds, a predator lineage can establish and persist, and the hunt threshold matches the carnivore label in the tables.",
+        "risks": "contract: fixed-seed histories diverge by design while the save format stays version 1; dependency: none; concurrency: none; state: no new fields, only energy transfer and a constant alignment.",
+        "mitigation": "Preserve the suicidal-hunter contract (no feed when the strike cost is unpayable), test non-lethal feeding/threshold/seeded persistence, and check 5000-tick and multi-seed stability before committing."
+      },
+      "plan_digest": "8c0d17a4ebe8d1cf4027c4c23393d79416ded1632e8c1889e01325176ea41b91"
+    },
+    {
+      "task_id": "task-primordia-cycle-22-trophic-balance",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-22-trophic-balance' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794096491.9835286,
+      "timestamp_str": "2026-11-08 03:08:11",
       "agent": "opencode:game-improve"
     }
   ]

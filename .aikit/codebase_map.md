@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `72`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `311`
-- **Total Source Lines**: `5749`
+- **Total Class Methods**: `314`
+- **Total Source Lines**: `5778`
 
 ---
 
@@ -87,7 +87,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `459` lines (`22296` bytes)
+**Size**: `462` lines (`22527` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -103,7 +103,7 @@
   - Method `._pay_upkeep(creature)`
   - Method `._seek_energy(creature, buckets)`
   - Method `._graze(creature)` - *Eat from the current tile; a pure hunter (diet 1) takes nothing.*
-  - Method `._attack(hunter, victim, buckets)` - *One strike; size shields a comparable victim, and a kill feeds the hunter.*
+  - Method `._attack(hunter, victim, buckets)` - *One strike; size shields the victim, and the hunter feeds on the damage it deals.*
   - Method `._try_reproduce(creature, buckets)` - *A litter when energy allows and a mate shares the genome; asexual births are rarer.*
   - Method `._birth(parent, parents, buckets)` - *Invest energy into a litter; each child mixes or copies the parental genomes, then mutates.*
   - Method `._wander(creature, buckets)` - *Idle motion: a social pull toward a neighbour first, then a curious random stroll.*
@@ -377,7 +377,7 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for the engine: determinism, invariants and the behavioural mechanics.*
 
-**Size**: `346` lines (`15835` bytes)
+**Size**: `372` lines (`17006` bytes)
 
 **Classes:**
 - `class DeterminismTests`
@@ -402,6 +402,9 @@
   - Method `.test_grazer_grazes_where_it_stands_instead_of_marching_to_equal_stock()`
   - Method `.test_attack_kills_a_weaker_neighbour_and_feeds_the_hunter()`
   - Method `.test_a_distant_hunter_pursues_instead_of_striking()`
+  - Method `.test_a_non_lethal_strike_feeds_the_hunter()`
+  - Method `.test_the_hunt_threshold_matches_the_carnivore_split()`
+  - Method `.test_a_normal_seeded_run_sustains_carnivores()`
   - Method `.test_an_adjacent_hunter_strikes_without_moving()`
   - Method `.test_a_blocked_hunter_forages_instead_of_freezing()`
   - Method `.test_suicidal_hunter_leaves_the_neighbour_buckets_at_once()`

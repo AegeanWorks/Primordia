@@ -4,7 +4,8 @@ import time
 import unittest
 from unittest import mock
 
-from primordia.engine import Engine
+from primordia.analytics import DIET_SPLIT
+from primordia.engine import Engine, HUNT_AGGRESSION_MIN, HUNT_DIET_MIN
 from primordia.genome import GENES, GENE_COUNT, Genome, genetic_distance
 from primordia.species import SPECIATION_DISTANCE
 from primordia.world import WATER, WorldConfig
@@ -230,6 +231,31 @@ class BehaviourTests(unittest.TestCase):
         engine._seek_energy(hunter, engine._neighbour_hash())
         self.assertEqual(victim.energy, 20.0)
         self.assertEqual((hunter.x, hunter.y), (2, 2))
+
+    def test_a_non_lethal_strike_feeds_the_hunter(self):
+        engine = small_engine(3, founders=0, water_ratio=0.0)
+        hunter = engine.spawn(
+            staged_genome(size=0.9, diet=0.9, aggression=0.9), 1, 1, energy=20.0)
+        victim = engine.spawn(
+            staged_genome(size=0.9, diet=0.2, aggression=0.1), 2, 1, energy=40.0)
+        engine._attack(hunter, victim, engine._neighbour_hash())
+        self.assertTrue(victim.alive)
+        self.assertGreater(hunter.energy, 20.0)
+        self.assertLess(victim.energy, 40.0)
+
+    def test_the_hunt_threshold_matches_the_carnivore_split(self):
+        self.assertEqual(HUNT_DIET_MIN, DIET_SPLIT)
+
+    def test_a_normal_seeded_run_sustains_carnivores(self):
+        engine = Engine(seed=7, founders=60)
+        for _ in range(3000):
+            engine.step()
+        hunters = [
+            creature for creature in engine.creatures
+            if creature.genome.trait("diet") > HUNT_DIET_MIN
+            and creature.genome.trait("aggression") > HUNT_AGGRESSION_MIN
+        ]
+        self.assertGreaterEqual(len(hunters), 1)
 
     def test_an_adjacent_hunter_strikes_without_moving(self):
         engine = small_engine(3, founders=0, water_ratio=0.0)

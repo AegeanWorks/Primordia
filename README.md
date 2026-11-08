@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.21 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.22 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -28,9 +28,10 @@ keeps the story of what happened.
 > dimensions, charts opened from a save name the tick where history starts, single-point chart
 > notes sit clear of the data markers, single-point trait markers fan apart so close values stay
 > visible, extinction events name their ancestor lineage, the latest meteor or bloom stays
-> outlined on the map and the legend keys that outline, malformed saves are refused with a
-> readable reason, opt-in audio cues mark the controls and notable events, and `start.bat`,
-> `start.sh` and `start.command` open it in one click.
+> outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
+> the hunt threshold matches the carnivore split, malformed saves are refused with a readable
+> reason, opt-in audio cues mark the controls and notable events, and `start.bat`, `start.sh` and
+> `start.command` open it in one click.
 
 ## ⚡ 30-Second Cold-Start Quick Reference
 
@@ -142,9 +143,11 @@ neighbour it can sense until adjacent and striking only there when its genes all
 grazing the best tile it can sense, its stock
 discounted by the walk, so it grazes where it stands when local food is good instead of herding
 onto one maximum - or reproduces when a compatible mate is near, or wanders. Attacks are
-softened by a comparable body (armor), movement is one tile per stride with a second stride
-rolled against speed, and a dead body returns to the soil as food for the next generation. A
-blocked direct step waits or takes the other axis; it never turns into a sidestep.
+softened by a comparable body (armor), and each strike feeds the hunter a share of the damage it
+actually deals, so a chase pays as it wounds; the hunt threshold is the same 0.5 diet split the
+tables call carnivore. Movement is one tile per stride with a second stride rolled against
+speed, and a dead body returns to the soil as food for the next generation. A blocked direct
+step waits or takes the other axis; it never turns into a sidestep.
 
 Determinism is the contract: every random draw comes from one seeded `random.Random` in a fixed
 order, so the same seed replays the same history exactly - a property the suite checks by
@@ -285,7 +288,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-232 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+235 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -315,7 +318,8 @@ shock responses and static assets for the interactive page, and the one-click st
 their line-ending policy; byte-identical replays of the same seed,
 live neighbour bookkeeping, staged grazing and hunting mechanics including immediate
 suicidal-hunter removal, spatial pursuit with adjacent-only strikes and a blocked-hunter
-forage fallback, armored-defense arithmetic, spawned-speciation ancestry,
+forage fallback, per-strike feeding, hunt/carnivore threshold alignment, a 3,000-tick
+carnivore reproducer, armored-defense arithmetic, spawned-speciation ancestry,
 a drift-to-speciation run, a blocked direct step that never sidesteps, integer-energy and
 custom-threshold round trips, typed shock inputs, refused snapshot dates and a performance smoke test.
 

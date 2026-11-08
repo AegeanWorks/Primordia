@@ -17,7 +17,7 @@ import math
 import random
 from typing import Dict, List, Optional, Tuple
 
-from primordia.analytics import species_counts
+from primordia.analytics import DIET_SPLIT, species_counts
 from primordia.creature import Creature
 from primordia.fossil import FossilRecord
 from primordia.genome import GENES, Genome, crossover, genetic_distance, mutate
@@ -59,11 +59,11 @@ FORAGE_DISTANCE_COST = 0.35
 GRAZE_BITE_BASE = 1.10
 GRAZE_BITE_SIZE = 1.90
 HUNT_AGGRESSION_MIN = 0.35
-HUNT_DIET_MIN = 0.55
+HUNT_DIET_MIN = DIET_SPLIT  # every creature the tables count as a carnivore can hunt
 HUNT_DAMAGE_BASE = 3.0
 HUNT_DAMAGE_SIZE = 9.0
 HUNT_COST = 1.0
-HUNT_ENERGY_GAIN = 0.45
+HUNT_ENERGY_GAIN = 0.45  # share of damage actually dealt that feeds the hunter
 PREY_SIZE_MARGIN = 0.95
 DEFENSE_FLOOR = 0.25
 DEFENSE_SHARE = 0.60
@@ -280,16 +280,19 @@ class Engine:
 
     def _attack(self, hunter: Creature, victim: Creature,
                 buckets: Dict[int, List[Creature]]) -> None:
-        """One strike; size shields a comparable victim, and a kill feeds the hunter."""
+        """One strike; size shields the victim, and the hunter feeds on the damage it deals."""
         hunter.energy -= HUNT_COST
         prey_energy = max(0.0, victim.energy)
         hunter_size = hunter.genome.trait("size")
         ratio = victim.genome.trait("size") / (hunter_size + 1e-9)
         armor = DEFENSE_SHARE * max(0.0, min(1.0, (ratio - DEFENSE_FLOOR) / (1.0 - DEFENSE_FLOOR)))
-        victim.energy -= (HUNT_DAMAGE_BASE + HUNT_DAMAGE_SIZE * hunter_size) * (1.0 - armor)
+        damage = (HUNT_DAMAGE_BASE + HUNT_DAMAGE_SIZE * hunter_size) * (1.0 - armor)
+        taken = min(prey_energy, damage)
+        victim.energy -= damage
+        if hunter.energy > 0.0:
+            hunter.energy += HUNT_ENERGY_GAIN * taken
         if victim.energy <= 0.0:
             self._die(victim, buckets)
-            hunter.energy += HUNT_ENERGY_GAIN * prey_energy
         if hunter.energy <= 0.0 and hunter.alive:
             self._die(hunter, buckets)
 

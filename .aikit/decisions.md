@@ -744,6 +744,27 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   red disc and a legend that explains it; the legend still fits on one line at 1440 px. 1 new
   test (231 to 232).
 
+### ADR-041: Strikes feed hunters per wound and the hunt threshold matches the carnivore split
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Normal 3,000-tick runs ended with 0-2 carnivores. A traced 10-predator injection
+  attacked 262 times in 80 ticks, drained its own energy from 45 to zero and produced no
+  predator births: each strike cost 1, the victim's energy was reduced by the damage, but the
+  hunter gained nothing until the kill, and the kill reward was 45% of the victim's already
+  drained remainder. Separately, `HUNT_DIET_MIN` was 0.55 while the tables call diet >= 0.5 a
+  carnivore, so the observed normal maximum diet (~0.51) could never hunt.
+- **Decision**: `_attack` now transfers `HUNT_ENERGY_GAIN` (45%) of the energy actually removed
+  by the strike to the hunter, capped by the victim's remaining energy; a hunter that cannot pay
+  the strike cost still lands the damage but does not feed, preserving the suicidal-hunter
+  contract. `HUNT_DIET_MIN` now equals `analytics.DIET_SPLIT` (0.5), so every creature the
+  tables count as a carnivore can hunt.
+- **Consequences**: Version 1.2.22. Seed-7/tick-3000 changes from 132 population / 23 species /
+  2 table carnivores / 0 hunters to 69 / 12 / 11 / 11, and seed 7 holds 20 hunters at tick
+  5,000; 7 of seeds 1-10 show hunters at 3,000. 3 new tests (232 to 235) cover the per-strike
+  transfer, the threshold alignment and a 3,000-tick carnivore reproducer. The save format is
+  unchanged; fixed-seed histories diverge by design. The predator shock can still overshoot a
+  small prey base, but the normal evolutionary niche now persists.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

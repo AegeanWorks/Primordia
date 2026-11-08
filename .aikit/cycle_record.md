@@ -809,3 +809,48 @@ population 120, 11 highlighted tiles and the legend key visible; zero console er
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
 - `python play_cycle20.py <9e0fc59-worktree/main> 8842/8843 ...` -> legend pair and played run
   above.
+
+## Cycle 22 - 2026-11-08 - The hunt economy supports a predator niche
+
+**Area**: Simulation mechanics / trophic balance.
+
+**Defect**: Normal 3,000-tick runs ended with 0-2 table carnivores; the traced 10-predator
+injection attacked 262 times in 80 ticks, drained its energy from 45 to zero and produced no
+predator births. Each strike cost 1 and the victim's energy fell, but the hunter gained nothing
+until a kill, and the kill reward was 45% of the victim's already drained remainder. The hunt
+threshold was 0.55 while the tables call diet >= 0.5 a carnivore, so the observed normal maximum
+diet (~0.51) could never hunt.
+
+**Fix**: `_attack` transfers `HUNT_ENERGY_GAIN` (45%) of the energy actually removed by the
+strike, capped by the victim's energy; a hunter that cannot pay the strike cost still lands the
+damage but does not feed, preserving the suicidal-hunter contract. `HUNT_DIET_MIN` now equals
+`DIET_SPLIT` (0.5), aligning the hunt threshold with the table split. ADR-041.
+
+**Evidence (same seed 7/tick 3000, viewport 1440x1600)**:
+- `cycle22-trophic-before-2026-11-08.png` — population 132, 23 species, mean diet 0.19, 2 table
+  carnivores / 0 hunters; the species table is nearly all `H/0C`.
+- `cycle22-trophic-after-2026-11-08.png` — population 69, 12 species, mean diet 0.33, 11
+  carnivores; rows such as `10H/4C`, `7H/1C`, `3H/4C`; the diet trend line rises and body size
+  is selected upward.
+
+**Played run**: Playwright/Edge opened seed-7/tick-3000 on the fixed build and played 1.5 s.
+Tick 3000 -> 3012, population 69, 12 species, 11 carnivores; zero console errors. Screenshot:
+`assets/screenshots/cycle22-trophic-after-played-2026-11-08.png`.
+
+**Stability probe** (not committed): seed 7 held 20 hunters at tick 5,000; seeds 1-10 at tick
+3,000 had hunters on 7 seeds (4, 1, 43, 11, 6, 56 and others), all populations viable.
+
+**Tests**: `test_a_non_lethal_strike_feeds_the_hunter`,
+`test_the_hunt_threshold_matches_the_carnivore_split`,
+`test_a_normal_seeded_run_sustains_carnivores`. All three fail on the pre-fix engine and pass
+after. Suite: 232 -> 235.
+
+**Gates**: `python -m unittest discover` -> 235 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 235 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_trophic.py <9e0fc59-worktree/main> 8844/8845 ...` -> same-seed pair and played
+  run above.
+- Balance/stability probes: `balance_probe.py`, `balance_grid.py`, `stability_probe.py`.
