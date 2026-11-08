@@ -357,6 +357,18 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("position: sticky", block)
         self.assertIn("left: 0", block)
 
+    def test_the_phylogeny_keeps_node_focus_across_live_steps(self):
+        page = render_dashboard(small_engine(seed=4))
+        self.assertIn('class="node node-alive" tabindex="0" data-species="1"', page)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        block = source[source.index("async function load"):source.index("async function pulse")]
+        self.assertIn("focusedSpecies", block)
+        self.assertIn("dataset.species", block)
+        self.assertIn("node.focus({ preventScroll: true })", block)
+        self.assertLess(block.index("focusedSpecies"), block.index("live.innerHTML"))
+        self.assertLess(block.index("live.innerHTML"),
+                        block.index("node.focus({ preventScroll: true })"))
+
     def test_the_map_marks_hunters_with_a_ring(self):
         engine = small_engine(seed=4, founders=10, water_ratio=0.0)
         shocks.predators(engine, 1)
@@ -507,7 +519,7 @@ class DashboardTests(unittest.TestCase):
 
     def test_the_phylogeny_nodes_are_keyboard_focusable(self):
         page = render_dashboard(small_engine(seed=1))
-        self.assertIn('<g class="node node-alive" tabindex="0">', page)
+        self.assertIn('<g class="node node-alive" tabindex="0" data-species="1">', page)
         source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
         self.assertIn(".node:focus-visible circle", source)
         self.assertIn(".node:focus-visible text", source)

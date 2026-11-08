@@ -1769,6 +1769,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   keeps both. The legend and status stay readable while the grid is scrolled. 2 new tests
   (323 to 325) cover the panel scroll and the pinned overlay.
 
+### ADR-105: The phylogeny keeps node focus across live steps
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Phylogeny nodes are tab stops with a cyan keyboard halo, but the live fragment
+  replacement destroyed the focused `<g>` node. Tabbing to species 1, pressing Space to play
+  and waiting to tick 508 left `document.activeElement` on the body, so the halo and keyboard
+  position were lost on the first pulse.
+- **Decision**: Add `data-species="{nid}"` to each phylogeny node. In `app.js`, capture the
+  focused node's species id before the fragment swap and, after the swap and restores, focus
+  the matching `.node` with `focus({ preventScroll: true })`. The payload and saves are
+  unchanged; the tree gains one data attribute.
+- **Consequences**: Version 1.2.86. The same run keeps the species 1 `<g>` focused at tick 508
+  while playing and after pausing, with the cyan halo visible; before the fix the body held
+  focus. 1 new test (325 to 326) pins the data attribute and the capture/restore order.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

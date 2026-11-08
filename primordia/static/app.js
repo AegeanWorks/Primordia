@@ -319,6 +319,9 @@
       }
       const before = eventCounters();
       const mapWasFocused = live.querySelector(".map") === document.activeElement;
+      const focusedNode = document.activeElement && document.activeElement.closest
+        ? document.activeElement.closest(".node") : null;
+      const focusedSpecies = focusedNode ? focusedNode.dataset.species : "";
       const scroll = captureScroll();
       const formValues = captureFormValues();
       live.innerHTML = await response.text();
@@ -335,6 +338,13 @@
         const map = live.querySelector(".map");
         if (map) {
           map.focus({ preventScroll: true });
+        }
+      }
+      if (focusedSpecies) {
+        const node = Array.from(live.querySelectorAll(".node"))
+          .find((candidate) => candidate.dataset.species === focusedSpecies);
+        if (node) {
+          node.focus({ preventScroll: true });
         }
       }
       const after = eventCounters();

@@ -3452,3 +3452,41 @@ visible, zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 86 - 2026-11-08 - The phylogeny keeps node focus across live steps
+
+**Area**: Accessibility / phylogeny keyboard focus.
+
+**Defect**: The phylogeny nodes are tab stops with a cyan keyboard halo, but the live fragment
+replacement destroyed the focused `<g>` node. Tabbing to species 1, pressing Space to play and
+waiting to tick 508 left `document.activeElement` on the body, so the halo and keyboard position
+were lost on the first pulse.
+
+**Fix**: Add `data-species="{nid}"` to each phylogeny node. `app.js` captures the focused node's
+species id before the fragment swap and, after the swap and restores, focuses the matching
+`.node` with `focus({ preventScroll: true })`. The payload and saves are unchanged; the tree
+gains one data attribute. ADR-105.
+
+**Evidence (same `cycle86-base` copy of the seed-7 save, 1440x900 viewport, Tab to species 1,
+Space to play, pause at tick 508)**:
+- `cycle86-phylogeny-focus-before-2026-11-08.png` - focus on the body, no node halo.
+- `cycle86-phylogeny-focus-after-2026-11-08.png` - species 1 `<g>` still focused with its
+  cyan halo after the played pulse.
+
+**Played run**: The after capture advanced the save from tick 500 to 508; the node stayed
+focused while playing and after pausing, with zero console errors.
+
+**Tests**: New phylogeny-focus test; the existing focusable-markup test was updated to expect
+the new `data-species` attribute (it is not weakened); suite 325 -> 326.
+
+**Gates**: `python -m unittest discover` -> 326 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_phylogeny_keeps_node_focus_across_live_steps -v` -> FAIL on HEAD (`data-species` missing), OK after
+- `python audit_phylogeny_focus.py <main> 10610 .../cycle86-phylogeny-focus-before-2026-11-08.png .../cycle86-base.json before` -> at tick 508 active BODY, no node
+- `python audit_phylogeny_focus.py <main> 10611 .../cycle86-phylogeny-focus-after-2026-11-08.png .../cycle86-base.json after` -> at tick 508 active `g.node`, species 1, playing and paused
+- `python -m unittest discover` -> first run failed the old exact-markup assertion; after updating it, `Ran 326 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-85-map-scroll",
+    "task_id": "task-primordia-cycle-86-phylogeny-focus",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794140197.7333398,
+    "updated_at": 1794140841.630031,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794140215.0250044
+    "completed_at": 1794140869.0352151
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-79-reduced-motion",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 79 done: the status dot and button/link/toast transitions stop under prefers-reduced-motion:reduce; an emulated reduced-motion run reports animationName none, transitionDuration 0s and two 600ms frames byte-identical, while a normal-motion control still pulses; a played reduced-motion run advances 512 to 516 with zero console errors; 1 new test, suite 316 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794136548.3147435,
-      "timestamp_str": "2026-11-08 14:15:48",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 80",
-        "open": "commit only",
-        "evidence": "cycle79 motion before/after/played screenshots and computed-style reports"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-79-reduced-motion",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-79-reduced-motion' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794136553.4095297,
-      "timestamp_str": "2026-11-08 14:15:53",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-80-shock-extinction",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: record a lethal shock's extinctions immediately. Culling 100% of the seed-7 save leaves population 0 and species alive 0, but the extinctions meter stays 0 and the fossil record keeps only the older speciations until the next tick. Census the survivors at the shock tick for meteor, cull and ice age, test all three, capture the same save culled to zero before/after, and play +100 to prove there are no duplicate extinctions.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794136925.3570433,
-      "timestamp_str": "2026-11-08 14:22:05",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A shock that wipes a lineage leaves the observatory's extinctions meter and fossil record stale until the next step, so the record contradicts the dead-world notice and the chart drop.",
-        "benefits": "Extinctions land at the shock's own tick, the meter and fossil record agree with the population, and a later step does not count the same census miss twice.",
-        "risks": "contract: shock state and snapshot hash gain extinction events only when a shock removes a whole lineage; dependency: none; concurrency: none; state: existing fossil traces updated at the current tick.",
-        "mitigation": "Add failing shock-extinction tests first, census only after the three lethal shocks, capture the same seed-7 save with a 100% cull before/after, play +100 for duplicate detection, and run the full gates."
-      },
-      "plan_digest": "ebcd737593b799a6ed68ab31d52defcd5de74ce785f8f076cd12e3259ba0e458"
-    },
     {
       "task_id": "task-primordia-cycle-80-shock-extinction",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794140215.0250068,
       "timestamp_str": "2026-11-08 15:16:55",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-86-phylogeny-focus",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep phylogeny node focus through live steps. Tab to species 1 in the tree, press Space to play: by tick 508 the active element is BODY, so the cyan node halo and keyboard position are gone. Add data-species to each node, remember the focused species before the live swap, refocus the matching node after it, test the data key and restore, capture the same save before/after, and play a pulse with the halo held.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794140338.6059515,
+      "timestamp_str": "2026-11-08 15:18:58",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The phylogeny nodes are tab stops, but the first live fragment replacement drops focus to the body, so a keyboard user cannot keep inspecting the tree while the world advances.",
+        "benefits": "The focused species node and its cyan halo survive play and steps, matching the map's focus behavior.",
+        "risks": "contract: adds a data-species attribute to the SVG nodes and JS focus management; payload and saves unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing data-species/focus test first, key the restore by species id, focus with preventScroll, capture the same seed-7 save before/after, play a pulse, and run the full gates."
+      },
+      "plan_digest": "2404b1334ff848369d1d26cf3f9564e703d938239c4286d83933173470c67ce0"
+    },
+    {
+      "task_id": "task-primordia-cycle-86-phylogeny-focus",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 86 done: every phylogeny node carries data-species, and the live swap remembers the focused species and refocuses the matching node with preventScroll; the same run at tick 508 keeps the species 1 g.node focused while playing and after pausing, where before the body held focus; 1 new test (plus the existing markup assertion updated for the new attribute), suite 326 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794140841.630031,
+      "timestamp_str": "2026-11-08 15:27:21",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 87",
+        "open": "commit only",
+        "evidence": "cycle86 phylogeny-focus before/after screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-86-phylogeny-focus",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-86-phylogeny-focus' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794140869.0352175,
+      "timestamp_str": "2026-11-08 15:27:49",
       "agent": "opencode:game-improve"
     }
   ]
