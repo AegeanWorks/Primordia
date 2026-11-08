@@ -310,6 +310,16 @@ main {
   position: relative;
 }
 
+.tile:hover {
+  outline: 1px solid #d7e0ea;
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.tile:hover .dot {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
 .tile.shock-meteor {
   box-shadow: inset 0 0 0 2px #f56565;
 }

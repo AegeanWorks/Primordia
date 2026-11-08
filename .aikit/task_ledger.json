@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-31-dead-world",
+    "task_id": "task-primordia-cycle-32-tile-hover",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794102190.686809,
+    "updated_at": 1794102761.3662617,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794102207.8100827
+    "completed_at": 1794102781.9000525
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-25-radiation",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 25 done: radiation burst applies six mutation rounds; seed 7 tick 500 share 0.3 goes 3 -> 6 species with 3 speciations; species 4 and 6 survive 200 ticks; 1 new test, suite 239 OK; played tick 700/712 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794098700.9626238,
-      "timestamp_str": "2026-11-08 03:45:00",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 26 after the Cycle 25 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle25-radiation-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-25-radiation",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-25-radiation' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794098709.962237,
-      "timestamp_str": "2026-11-08 03:45:09",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-26-fossil-empty",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: explain an empty fossil record. A fresh world renders a blank Fossil record panel; add a muted empty-state note, test both empty and populated states, capture the seed-7 tick-0 pair, and step to tick 500 to prove the note yields to real events. Ice age was probed and rejected: it halves food and shifts 300-tick populations (seed 7 control 26 vs 31-47 shocked), so it is not a no-op.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794098918.6754937,
-      "timestamp_str": "2026-11-08 03:48:38",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A fresh world renders the Fossil record panel with an empty ordered list and no copy, so an operator cannot tell whether the silence is expected or the panel failed to load.",
-        "benefits": "The empty panel explains what will appear there; the note disappears as soon as a speciation or extinction is recorded, leaving the event list unchanged.",
-        "risks": "contract: dashboard fragment markup and CSS only, payload and save format unchanged; dependency: none; concurrency: rendering only; state: no new state.",
-        "mitigation": "Add a failing empty-state test and a populated-state guard, keep the existing event list unchanged, capture the seed-7 tick-0 pair at 1440x900, and step to tick 500 in a played run."
-      },
-      "plan_digest": "c79de2d238fcfedda68ef846d9485fe9794e5428b0c3cc9efdaa1c5c64b39082",
-      "handoff": {
-        "state": "clean HEAD 0b851c4",
-        "next": "failing empty-state test then note markup",
-        "open": "before capture",
-        "evidence": "fresh dashboard blank panel"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-26-fossil-empty",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794102207.8100848,
       "timestamp_str": "2026-11-08 04:43:27",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-32-tile-hover",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make the map's hover target visible. The legend says hover a tile for its stock and mix, but tiles have no hover highlight and only a delayed browser tooltip; add a 1px inset hover outline and a brighter dot, test the CSS tokens, capture the same seed-7 tick-500 map-panel pair, and play a hover sweep. Covered-area rotation: graphics and effects.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794102319.9120705,
+      "timestamp_str": "2026-11-08 04:45:19",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The map legend tells the operator to hover a tile, but the only feedback is the browser's delayed title tooltip; on a dense 36x18 grid the tile under the cursor is not visually marked, so the tooltip's target is ambiguous.",
+        "benefits": "The hovered tile gets an immediate inset outline and its lineage dot brightens, while shock outlines and the rest of the map stay unchanged.",
+        "risks": "contract: CSS only, map markup, payload and save format unchanged; dependency: none; concurrency: none, hover rendering only; state: no new state.",
+        "mitigation": "Add a failing CSS token test, use outline rather than box-shadow so shock outlines survive, capture the same seed-7 tick-500 map panel before and after, and check the hover title in a played sweep."
+      },
+      "plan_digest": "270d2787228f025c78fd5b78fcd14d3d97887051f3dceb0e34136633ca9bc3e8",
+      "handoff": {
+        "state": "clean HEAD 87d2217",
+        "next": "failing hover CSS test then outline",
+        "open": "before capture",
+        "evidence": "no .tile:hover rule"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-32-tile-hover",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 32 done: map tiles get a 1px inset hover outline and brighter dot; tile (14,0) outline none -> solid 1px; three-tile sweep keeps one hovered tile each; 1 new test, suite 250 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794102761.3662617,
+      "timestamp_str": "2026-11-08 04:52:41",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 33 after the Cycle 32 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle32-map-hover-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-32-tile-hover",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-32-tile-hover' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794102781.900055,
+      "timestamp_str": "2026-11-08 04:53:01",
       "agent": "opencode:game-improve"
     }
   ]

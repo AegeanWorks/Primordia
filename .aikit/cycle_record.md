@@ -1246,3 +1246,42 @@ suite 247 -> 249, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 32 - 2026-11-08 - The map outlines the tile under the cursor
+
+**Area**: Graphics and effects / map hover feedback.
+
+**Defect**: The map legend tells the operator to hover a tile for its stock and species mix,
+but the only feedback was the browser's delayed native title tooltip. The seed-7 tick-500 map
+has 77 creature tiles on a dense 36x18 grid, and the tile under the cursor had no visible
+outline, so the tooltip's target was ambiguous.
+
+**Fix**: Add a CSS-only hover state: a 1px `#d7e0ea` inset outline (`outline-offset: -1px`) and
+a brighter glow on the tile's lineage dot. `outline` is used instead of `box-shadow` so the
+meteor/bloom shock outlines survive. The map markup, payload and save format are unchanged.
+ADR-051.
+
+**Evidence (same seed 7, tick 500, viewport 1440x900, map panel, first creature tile)**:
+- `cycle32-map-hover-before-2026-11-08.png` - tile (14,0) hovered with outline `none`.
+- `cycle32-map-hover-after-2026-11-08.png` - the same tile with a white `solid 1px` outline.
+
+**Played run**: Playwright/Edge hovered three creature tiles in sequence: (14,0), (18,0) and
+(20,0). Each retained exactly one `.tile:hover`, reported `solid 1px`, and exposed the correct
+stock/species title; zero console errors. Screenshot:
+`assets/screenshots/cycle32-map-hover-played-2026-11-08.png`.
+
+**Tests**: `test_the_map_tiles_highlight_on_hover` (fails on HEAD because `.tile:hover` is
+absent); suite 249 -> 250, all pass.
+
+**Gates**: `python -m unittest discover` -> 250 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_tiles_highlight_on_hover -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 250 tests ... OK`
+- `python capture_map_hover.py <main> 8873 .../cycle32-map-hover-before-2026-11-08.png capture` -> 77 creature tiles, (14,0) outline `none`
+- `python capture_map_hover.py <main> 8874 .../cycle32-map-hover-after-2026-11-08.png capture` -> (14,0) outline `solid 1px`
+- `python capture_map_hover.py <main> 8875 .../cycle32-map-hover-played-2026-11-08.png play` -> (14,0), (18,0), (20,0) each `solid 1px`, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -202,6 +202,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('class="swatch shock"', page)
         self.assertIn("last meteor / bloom", page)
 
+    def test_the_map_tiles_highlight_on_hover(self):
+        source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".tile:hover", source)
+        self.assertIn("outline:", source)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

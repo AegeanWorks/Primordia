@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.31 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.32 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -35,7 +35,7 @@ keeps the story of what happened.
 > form opens on that same seed and size, the save file and its toast name the active seed, size
 > and tick, a cull always removes at least the weakest creature, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
-> the extinction and names its recovery paths,
+> the extinction and names its recovery paths, map tiles outline the tile under the cursor,
 > malformed saves are refused with a readable reason, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
@@ -231,7 +231,8 @@ python -m primordia web --seed 7 --ticks 500   # serve without opening a browser
 The observatory is a standard-library-only server rendering one world: a food-shaded map with
 every creature dotted in its lineage's colour (a crowded tile fans its species dots and carries
 a count badge, with the exact mix in the hover title) and a legend for food, water, lineage dots
-and the last meteor/bloom outline. A meteor or bloom leaves its land tiles outlined in red or
+and the last meteor/bloom outline. Hovering a tile outlines it and brightens its lineage dot,
+so the stock/mix tooltip has a visible target. A meteor or bloom leaves its land tiles outlined in red or
 green on the map until the next shock, so the affected disc stays visible while the world plays
 on. The population and fossil
 counters, the species table with each lineage's drift,
@@ -305,7 +306,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-249 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+250 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -327,7 +328,7 @@ sampling, loaded-history chart copy, empty, populated and truncated fossil-recor
 dead-world notice and revival, single-point chart
 note separation, trait marker fanning
 and history-ring
-capping, map species dots, stack badges and the map legend, last meteor/bloom map highlights and
+capping, map species dots, stack badges, the map legend and hover outlines, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, the header's world seed/size label and the seed in
 the JSON payload, the New world form's active-world prefill, the save filename's
 seed/size/tick identity and the save toast, the one-creature cull floor,

@@ -914,6 +914,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   revived world plays to tick 12 with zero console errors. 2 new tests (247 to 249) cover the
   dead and alive branches. The save format is unchanged.
 
+### ADR-051: Map tiles outline the tile under the cursor
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map legend tells the operator to hover a tile for its stock and species mix,
+  but the only feedback was the browser's delayed native title tooltip. On a dense 36x18 grid
+  the tile under the cursor was not visually marked, so the tooltip's target was ambiguous.
+- **Decision**: Add a CSS-only hover state: a 1px `#d7e0ea` inset outline (`outline-offset:
+  -1px`) and a brighter glow on the tile's lineage dot. `outline` is used instead of
+  `box-shadow` so the meteor/bloom shock outlines survive. The map markup, payload and save
+  format are unchanged.
+- **Consequences**: Version 1.2.32. On the seed-7 tick-500 map the first creature tile (14,0)
+  reports no outline before and `solid 1px` after; a three-tile sweep (14,0), (18,0), (20,0)
+  keeps exactly one tile hovered with the correct title each time. 1 new test (249 to 250)
+  guards the CSS tokens. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

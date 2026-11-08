@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `73`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `328`
-- **Total Source Lines**: `5914`
+- **Total Class Methods**: `329`
+- **Total Source Lines**: `5921`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1095` lines (`51614` bytes)
+**Size**: `1097` lines (`51760` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1212` lines (`54071` bytes)
+**Size**: `1217` lines (`54282` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -599,6 +599,7 @@
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_the_map_carries_a_legend()`
   - Method `.test_the_legend_explains_the_shock_outline()`
+  - Method `.test_the_map_tiles_highlight_on_hover()`
   - Method `.test_the_map_and_trends_share_the_main_column()`
   - Method `.test_the_header_names_the_world_seed_and_size()`
   - Method `.test_the_new_world_form_prefills_the_active_seed_and_size()`

@@ -65,6 +65,8 @@ a:hover { text-decoration: underline; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
 .tile { width: 16px; height: 16px; position: relative; }
+.tile:hover { outline: 1px solid #d7e0ea; outline-offset: -1px; z-index: 1; }
+.tile:hover .dot { box-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
 .tile.shock-meteor { box-shadow: inset 0 0 0 2px #f56565; }
 .tile.shock-bloom { box-shadow: inset 0 0 0 2px #68d391; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
