@@ -1031,3 +1031,46 @@ suite 239 -> 241, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 27 - 2026-11-08 - The New world form opens on the active world
+
+**Area**: Observatory controls / New world dialog.
+
+**Defect**: The header names the active world's seed and size, but the New world dialog always
+opened at the hardcoded defaults 42 / 60 / 36x18. On a seed-99 / 24x12 world the dialog
+contradicted the header and the "same seed, same history" hint, and restarting or branching the
+current world required retyping its identity.
+
+**Fix**: Render `engine.seed`, `engine.config.width` and `engine.config.height` into the
+dialog's seed, width and height inputs. The founders field stays at 60 (the engine does not
+store the founder count), and the server's `/new` defaults are unchanged for non-JS posts.
+ADR-046.
+
+**Evidence (same seed 99 / 24x12 world, viewport 1440x900, dialog open)**:
+- `cycle27-newworld-before-2026-11-08.png` - header `seed 99 · 24x12`; dialog `42 / 60 / 36 / 18`.
+- `cycle27-newworld-after-2026-11-08.png` - the same world; dialog `99 / 60 / 24 / 12`.
+
+**Played run**: Playwright/Edge created the seed-99 / 24x12 world, stepped it to tick 100,
+opened **New world**, and submitted the prefilled form unchanged. The header stayed
+`seed 99 · 24x12`, the restarted world was at tick 0 with 60 creatures, and playing for 1.5 s
+reached tick 12 with 63 creatures. Zero console errors. Screenshot:
+`assets/screenshots/cycle27-newworld-played-2026-11-08.png`.
+
+**Tests**: `test_the_new_world_form_prefills_the_active_seed_and_size` (fails on HEAD because
+the seed input holds `42`); suite 241 -> 242, all pass.
+
+**Gates**: `python -m unittest discover` -> 242 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_new_world_form_prefills_the_active_seed_and_size -v` -> FAIL on HEAD (`42` not `99`), OK after the fix
+- `python -m unittest discover` -> `Ran 242 tests ... OK`
+- `python capture_new_world.py <main> 8857 .../cycle27-newworld-before-2026-11-08.png dialog` ->
+  header 99/24x12, dialog 42/60/36/18
+- `python capture_new_world.py <main> 8858 .../cycle27-newworld-after-2026-11-08.png dialog` ->
+  header 99/24x12, dialog 99/60/24/12
+- `python capture_new_world.py <main> 8860 .../cycle27-newworld-played-2026-11-08.png play` ->
+  tick 100 -> restart at 0 -> play to 12, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

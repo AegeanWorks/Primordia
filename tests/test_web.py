@@ -215,6 +215,13 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("seed 7", page)
         self.assertIn("16x10", page)
 
+    def test_the_new_world_form_prefills_the_active_seed_and_size(self):
+        engine = Engine(config=WorldConfig(width=24, height=12), seed=99)
+        page = render_dashboard(engine)
+        self.assertIn('name="seed" type="number" value="99"', page)
+        self.assertIn('name="width" type="number" value="24"', page)
+        self.assertIn('name="height" type="number" value="12"', page)
+
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()
         page = render_dashboard(engine)

@@ -834,6 +834,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   494. 2 new tests (239 to 241) cover the empty and populated branches. The payload, save
   format and event list markup are unchanged.
 
+### ADR-046: The New world form opens on the active world's identity
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The header names the active world's seed and size, but the New world dialog
+  always opened at the hardcoded defaults 42 / 60 / 36x18. On a seed-99 / 24x12 world the
+  dialog contradicted both the header and the "same seed, same history" hint, and restarting
+  or branching the current world required retyping its identity.
+- **Decision**: Render `engine.seed`, `engine.config.width` and `engine.config.height` into the
+  dialog's seed, width and height inputs. The founders field stays at its documented default
+  (the engine does not store the founder count), and the server's `/new` request defaults are
+  unchanged, so non-JS and empty-field posts behave as before.
+- **Consequences**: Version 1.2.27. On a seed-99 / 24x12 world the dialog now opens at
+  99 / 60 / 24x12; submitting it unchanged restarts seed 99 / 24x12 at tick 0, then plays to
+  tick 12. 1 new test (241 to 242) pins the prefill. The payload, save format and `/new`
+  contract are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

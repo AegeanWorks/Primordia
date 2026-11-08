@@ -1,56 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-26-fossil-empty",
+    "task_id": "task-primordia-cycle-27-new-world-prefill",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794099286.05785,
+    "updated_at": 1794099829.766658,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794099292.5954938
+    "completed_at": 1794099841.772539
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-21-shock-legend",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: explain the meteor/bloom outline in the map legend. Cycle 20 added red/green tile rings but the legend lists only food, water and lineage dots; add a split red/green 'last meteor / bloom' swatch, test the legend key, capture the same post-meteor map pair and play the meteor run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794093469.1473432,
-      "timestamp_str": "2026-11-08 02:17:49",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A player seeing the new red or green tile rings has no on-page key for them; the legend is the map's decoder and is now incomplete.",
-        "benefits": "The legend explains both shock colours in one compact entry, so the persistent outline is self-explanatory.",
-        "risks": "contract: payloads, save format and map markup unchanged apart from one legend item; dependency: none; concurrency: rendering only; state: none.",
-        "mitigation": "Add one split-colour swatch and label, assert it in the dashboard, and capture the same seed-7 tick-500 meteor map before/after."
-      },
-      "plan_digest": "1004909607631c896bba907b7b19405feef07924ba3b41e6fc9f184704d89c4a"
-    },
-    {
-      "task_id": "task-primordia-cycle-21-shock-legend",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 21 done: split red/green 'last meteor / bloom' legend key; 1 new test, suite 232 OK; same post-meteor map pair; played tick 500->508, 11 outlined tiles, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794093854.6384635,
-      "timestamp_str": "2026-11-08 02:24:14",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-21-shock-legend",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-21-shock-legend' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794093855.0803041,
-      "timestamp_str": "2026-11-08 02:24:15",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-22-trophic-balance",
       "phase": "in_progress",
@@ -294,6 +255,57 @@
       "status": "completed",
       "timestamp": 1794099292.5954964,
       "timestamp_str": "2026-11-08 03:54:52",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-27-new-world-prefill",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: prefill the New world form from the active world. On a seed 99 / 24x12 world the header says so but the dialog still opens at 42 / 36x18; render the current seed, width and height into the form, keep the /new defaults and founders field unchanged, test the prefill, capture the open-dialog pair, and submit it unchanged in a played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794099427.5374038,
+      "timestamp_str": "2026-11-08 03:57:07",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The header names the active world's seed and size, but the New world dialog always opens at 42 / 36x18. Restarting or branching the current world requires retyping its identity, and the form contradicts the header and the 'same seed, same history' hint.",
+        "benefits": "The dialog opens on the active world's seed and size, so a plain Start world replays the current world; changed values still branch normally.",
+        "risks": "contract: server-rendered dialog defaults only, the /new request defaults and save format stay unchanged; dependency: none; concurrency: rendering only; state: no new state.",
+        "mitigation": "Add a failing prefill test, leave founders at its documented default, capture the open dialog at seed 99/24x12, and submit it unchanged in a played run that confirms the header and tick reset."
+      },
+      "plan_digest": "5045c2fc53e8b04d674ec87fd319ec074db87f81ad0b81d0c7cc934e2a6a4581",
+      "handoff": {
+        "state": "clean HEAD 6fcbbe5",
+        "next": "failing prefill test then render engine.seed/config",
+        "open": "before capture",
+        "evidence": "dialog shows 42/36x18 on a 99/24x12 world"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-27-new-world-prefill",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 27 done: New world dialog prefills seed 99 and 24x12 from the active world; unchanged submit restarts seed 99/24x12 at tick 0 and plays to tick 12; 1 new test, suite 242 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794099829.766658,
+      "timestamp_str": "2026-11-08 04:03:49",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 28 after the Cycle 27 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle27-newworld-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-27-new-world-prefill",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-27-new-world-prefill' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794099841.7725413,
+      "timestamp_str": "2026-11-08 04:04:01",
       "agent": "opencode:game-improve"
     }
   ]
