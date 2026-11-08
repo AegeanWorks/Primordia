@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-95-world-tile-cap",
+    "task_id": "task-primordia-history-audit",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794146743.1496396,
+    "updated_at": 1794146971.9113822,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794146753.266729
+    "completed_at": 1794146988.4092684
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-89-world-line",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 89 done: _report prints a world line with seed, founders, dimensions, water share and kills before the summary for run, resume, stats and the repl; the staged 20x12/35%%-water/7-kill save shows the line in stats and in resume after 20 ticks (tick 25), where before stats had no identity; 1 new test, suite 329 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794142496.8719878,
-      "timestamp_str": "2026-11-08 15:54:56",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 90",
-        "open": "commit only",
-        "evidence": "cycle89 CLI world-line before/after/played transcript screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-89-world-line",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-89-world-line' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794142517.2635944,
-      "timestamp_str": "2026-11-08 15:55:17",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-90-save-kills",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the kill count in the save filename. /save names seed, founders, size, water and tick but not kills, while the toast and CLI world line now name kills; a downloaded combat run loses that identity when the toast is gone. Append -k{kills} before .json, update the exact filename test, stage a 7-kill save to prove the header, play 20 ticks and save again, then run the gates.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794142638.1553557,
-      "timestamp_str": "2026-11-08 15:57:18",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The persistent save filename omits the kill count, so a downloaded combat run cannot be identified by its file name once the transient toast is gone, even though the save content and CLI world line carry it.",
-        "benefits": "The filename names seed, founders, size, water, tick and kills, matching the toast and CLI identity; no save format or payload change.",
-        "risks": "contract: filename only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing filename test first, keep the existing seed/size test updated for the new token, stage a 7-kill save for the header evidence, play 20 ticks, and run the full gates."
-      },
-      "plan_digest": "2488d9dd0633151eaa697d448483d048d6a3cd51e330ee3bc279d848054ec1f0"
-    },
     {
       "task_id": "task-primordia-cycle-90-save-kills",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794146753.2667317,
       "timestamp_str": "2026-11-08 17:05:53",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-history-audit",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/2] Plan: commit the cumulative history audit report. The sweep verified checkpoints 1->3 through 1->161 in a detached worktree; 53 checkpoints passed, checkpoint 123 showed one transient error that reran clean three times, and the early CLI/world gaps became Cycles 94 and 95. Write the checkpoint table, findings and verification commands to .aikit/history_audit.md, include the two fix commits, and keep the one non-clean row explicit.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794146916.4544158,
+      "timestamp_str": "2026-11-08 17:08:36",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The objective asks for a durable verification and analysis of the cumulative commit ranges, not only a temporary sweep result.",
+        "benefits": "The report preserves the 54-checkpoint evidence, the transient-error rerun, and the two fixes found by the audit for future agents and reviewers.",
+        "risks": "contract: documentation only; dependency: none; concurrency: none; state: no behavior change.",
+        "mitigation": "Record the exact sweep table from history_test_results.json, rerun the one failing checkpoint three times, name the two fixed gaps, and run the project gates before committing."
+      },
+      "plan_digest": "b12d3cae9ebd8bb43e221fdf29540cd34fc8a117664bf5fcd40ca2159cbf2531"
+    },
+    {
+      "task_id": "task-primordia-history-audit",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[2/2] History audit done: .aikit/history_audit.md records the 54 checkpoint sweep (1->3 through 1->161), all clean except checkpoint 123's one-off error that passed three reruns, plus the two fix commits (162/163); the report names the REPL spaced-path and world-tile-cap gaps and the exact verification commands; current suite 338 OK, gates 4/4; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794146971.9113822,
+      "timestamp_str": "2026-11-08 17:09:31",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "audit report and ledger ready",
+        "next": "explicit staging and commit",
+        "open": "commit only",
+        "evidence": ".aikit/history_audit.md and history_test_results.json"
+      }
+    },
+    {
+      "task_id": "task-primordia-history-audit",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-history-audit' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794146988.4092708,
+      "timestamp_str": "2026-11-08 17:09:48",
       "agent": "opencode:game-improve"
     }
   ]
