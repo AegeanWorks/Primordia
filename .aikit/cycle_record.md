@@ -3638,3 +3638,42 @@ new token (it is not weakened); suite 329 -> 330.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 91 - 2026-11-08 - The founder identity names the founders actually placed
+
+**Area**: World identity / founder count.
+
+**Defect**: A water-only 8x6 world requested with 5 founders had 0 creatures and 0 lineages,
+but the header, new-world notice and save name said 5 founders. The engine stored the request
+instead of the number `_found` could place on the available land.
+
+**Fix**: After `_found`, set `self.founders = len(self.creatures)`, and use `fresh.founders` in
+the `/new` notice and JSON. Old saves keep their stored count; new saves, the header, the
+new-world notice and prefill, the save filename and the CLI world line name the placed count.
+The save format is unchanged. ADR-110.
+
+**Evidence (same new-world action: seed 7, 5 requested founders, 8x6, water 100%, 1440x900)**:
+- `cycle91-founders-before-2026-11-08.png` - population 0 but the header and notice say
+  5 founders.
+- `cycle91-founders-after-2026-11-08.png` - population 0 and the header and notice say
+  0 founders.
+
+**Played run**: The same dead world autoplayed from tick 0 to 12 with the 0-founder header and
+notice, zero console errors. Screenshot:
+`assets/screenshots/cycle91-founders-played-2026-11-08.png`.
+
+**Tests**: New 1x1 engine test and water-only `/new` test; suite 330 -> 332.
+
+**Gates**: `python -m unittest discover` -> 332 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_engine.FounderCountTests.test_the_engine_counts_only_the_creatures_it_placed tests.test_web.NewWorldTests.test_a_water_only_new_world_names_the_founders_it_placed -v` -> FAIL on HEAD (10 != 1, 5 != 0), OK after
+- `git worktree add --detach .../primordia-before HEAD` -> pre-fix tree at `3f4b20d`
+- `python audit_founders.py .../primordia-before 10640 .../cycle91-founders-before-2026-11-08.png .../cycle91-played-before.png` -> header/notice 5 founders, population 0
+- `python audit_founders.py .../primordia 10641 .../cycle91-founders-after-2026-11-08.png .../cycle91-founders-played-2026-11-08.png` -> header/notice 0 founders, played tick 12, zero errors
+- `git worktree remove .../primordia-before` then `git worktree prune` -> clean
+- `python -m unittest discover` -> `Ran 332 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

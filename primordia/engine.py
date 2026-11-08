@@ -104,6 +104,7 @@ class Engine:
         self.last_kill_species: Optional[int] = None
         self.creatures: List[Creature] = []
         self._found(founders)
+        self.founders = len(self.creatures)
         self.world.update(self.tick)
 
     def spawn(self, genome: Genome, x: int, y: int, energy: float = START_ENERGY) -> Creature:

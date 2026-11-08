@@ -80,6 +80,12 @@ class FounderCountTests(unittest.TestCase):
     def test_the_engine_remembers_its_founder_count(self):
         self.assertEqual(Engine(seed=1, founders=10).founders, 10)
 
+    def test_the_engine_counts_only_the_creatures_it_placed(self):
+        engine = Engine(config=WorldConfig(width=1, height=1, water_ratio=0.0),
+                        seed=1, founders=10)
+        self.assertEqual(engine.founders, 1)
+        self.assertEqual(len(engine.creatures), 1)
+
 
 class InvariantTests(unittest.TestCase):
     def test_creatures_stay_alive_on_land_within_bounds(self):

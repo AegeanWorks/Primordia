@@ -1839,6 +1839,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `...-tick5.json` to `...-tick5-k7.json`; after 20 live steps it is
   `...-tick25-k7.json`. 1 new test (329 to 330).
 
+### ADR-110: The founder identity names the creatures actually placed
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A water-only 8x6 world requested with 5 founders had 0 creatures and 0
+  lineages, but the header, new-world notice and save name said 5 founders. The engine stored
+  the requested count, not the number `_found` could place on the available land.
+- **Decision**: After `_found`, set `self.founders = len(self.creatures)`, and use
+  `fresh.founders` in the `/new` notice and JSON. The save format is unchanged; old saves keep
+  their stored count, while new saves, the header, the new-world notice and prefill, the save
+  filename and the CLI world line name the placed count.
+- **Consequences**: Version 1.2.91. A 1x1 world requested with 10 founders reports 1; a
+  water-only 8x6 world requested with 5 reports 0 in the header and notice. Normal worlds are
+  unchanged. 2 new tests (330 to 332) cover the engine count and the `/new` response.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.90 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.91 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -32,7 +32,8 @@ keeps the story of what happened.
 > outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
 > the hunt threshold matches the carnivore split, the predator shock releases a mesopredator that
 > leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
-> founds new species, the header names the active world's seed, founder count and grid size, the New world
+> founds new species, the header names the active world's seed, founder count and grid size,
+> counting only the founders actually placed, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
 > world keeps its confirmation notice through the first autoplay steps, the save
 > file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a lethal shock records its extinctions at the shock tick, a fresh fossil record explains
@@ -275,7 +276,9 @@ panels. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed sl
 world** (seed, founders, width, height and water share; seed, founders, size and water are
 pre-filled from the active world, and small pond, standard and frontier presets fill the scale and water fields),
 a save link, a `seed N · F founders · WxH` pill and a `water P%` pill that name
-the active world and update after **New world** or **Open save**. Play pulls a fresh fragment from
+the active world and update after **New world** or **Open save**. The founder count is the
+number actually placed: a water-only world reports 0 founders, and a crowded world reports the
+number of land tiles it could seed. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
 page reload; the god-mode forms carry visible `x`, `y`, `radius`, `share` and `count` labels,
 post urlencoded pairs over the same channel, and report their result as a toast. The three
@@ -356,7 +359,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-330 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+332 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -383,7 +386,7 @@ map, the timestamped last-shock line for spatial and non-spatial shocks, the ice
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column with its edge, the header's seed/founders/size label and the seed in
-the JSON payload, the New world form's active-world prefill and world presets, the founder count's
+the JSON payload, the New world form's active-world prefill and world presets, the placed founder identity, the founder count's
 engine/save/dialog round trip, the save filename's
 seed/founders/size/tick identity and the save toast, the save filename kill count, the load-notice founder count, the New world notice persistence, the held page notice, the one-creature cull floor,
 the immediate shock extinctions, the bloom share field,

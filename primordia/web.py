@@ -1172,12 +1172,12 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 current.__dict__.update(fresh.__dict__)
                 session["history"][:] = [record_history_point(current)]
                 session["last_shock"] = None
-            notice = (f"new world: seed {seed}, {founders} founders,"
+            notice = (f"new world: seed {seed}, {fresh.founders} founders,"
                       f" {width}x{height}, water {water * 100:g}%")
             if self._wants_json():
                 self._send_json(200, {"notice": notice, "tick": 0,
                                       "width": width, "height": height,
-                                      "founders": founders, "seed": seed,
+                                      "founders": fresh.founders, "seed": seed,
                                       "water": water})
                 return
             self.send_response(303)

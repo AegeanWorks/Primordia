@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `82`
 - **Total Top-Level Functions**: `112`
-- **Total Class Methods**: `410`
-- **Total Source Lines**: `7063`
+- **Total Class Methods**: `412`
+- **Total Source Lines**: `7080`
 
 ---
 
@@ -88,7 +88,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `475` lines (`23186` bytes)
+**Size**: `476` lines (`23230` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -234,7 +234,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1398` lines (`67515` bytes)
+**Size**: `1398` lines (`67527` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -389,7 +389,7 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for the engine: determinism, invariants and the behavioural mechanics.*
 
-**Size**: `377` lines (`17178` bytes)
+**Size**: `383` lines (`17467` bytes)
 
 **Classes:**
 - `class DeterminismTests`
@@ -398,6 +398,7 @@
   - Method `.test_the_hash_sees_rng_temperature_registry_and_fossil_changes()`
 - `class FounderCountTests`
   - Method `.test_the_engine_remembers_its_founder_count()`
+  - Method `.test_the_engine_counts_only_the_creatures_it_placed()`
 - `class InvariantTests`
   - Method `.test_creatures_stay_alive_on_land_within_bounds()`
   - Method `.test_world_layers_stay_in_their_ranges()`
@@ -601,7 +602,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1897` lines (`88224` bytes)
+**Size**: `1907` lines (`88726` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -796,6 +797,7 @@
   - Method `._post(fields, as_ui)`
   - Method `._state()`
   - Method `.test_new_world_resets_the_session_and_its_history()`
+  - Method `.test_a_water_only_new_world_names_the_founders_it_placed()`
   - Method `.test_new_world_sets_the_water_ratio()`
   - Method `.test_new_world_notice_names_the_water_share()`
   - Method `.test_the_load_notice_names_the_water_share()`

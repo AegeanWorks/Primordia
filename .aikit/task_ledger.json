@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-90-save-kills",
+    "task_id": "task-primordia-cycle-91-placed-founders",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794142912.0211945,
+    "updated_at": 1794143437.368118,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794142923.4574144
+    "completed_at": 1794143445.0653172
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-84-notice-hold",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 84 done: the initial page notice is re-inserted across live swaps for 4.5s and retired by a newer notice, then dropped by the first swap after the deadline; the same autoplay save shows the full notice at 1.1s (tick 508) and none at 5.6s (tick 544), where before it was already gone at 1.1s; 1 new test, suite 323 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794139370.0632598,
-      "timestamp_str": "2026-11-08 15:02:50",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 85",
-        "open": "commit only",
-        "evidence": "cycle84 notice before/after screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-84-notice-hold",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-84-notice-hold' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794139377.2837622,
-      "timestamp_str": "2026-11-08 15:02:57",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-85-map-scroll",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: scroll the inspected map tile into view. At 390x844 the map panel is 366px wide; 30 ArrowRight presses select tile (30,0) at x 536 while panel scrollLeft stays 0, so the cyan ring is off-screen and only the status line names it. Scroll the map panel only (not the page) to keep the selected tile inside after each move and live update, test the selectors, capture the same save and viewport before/after, and play a pulse with the ring held in view.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794139545.8225496,
-      "timestamp_str": "2026-11-08 15:05:45",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Keyboard map inspection moves the ring off-screen on a phone or a wide world, so a sighted keyboard user cannot see which tile the status line describes.",
-        "benefits": "The inspected tile stays visible on narrow screens and large worlds; the map panel follows the ring without scrolling the whole page.",
-        "risks": "contract: JS map-panel scroll only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing tile-scroll test first, adjust only the map panel's scrollLeft/scrollTop with a small margin, leave the page scroll untouched, capture the same 390x844 save before/after, play a pulse, and run the full gates."
-      },
-      "plan_digest": "a1bcc06fadadcddc29fd7c250efcc57646c6b0f6992fe09288de2cc030cf925c"
-    },
     {
       "task_id": "task-primordia-cycle-85-map-scroll",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794142923.4574168,
       "timestamp_str": "2026-11-08 16:02:03",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-91-placed-founders",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the founders actually placed. A water-only 8x6 new world with 5 requested founders has 0 creatures and 0 lineages, but the header, notice and save name say 5 founders. Set Engine.founders to the placed count after seeding, use that in the /new notice and response, test a 1-tile world and a water-only /new, capture the same new-world action before/after, and play the dead clock.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794143095.2230692,
+      "timestamp_str": "2026-11-08 16:04:55",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The founder identity lies when the world has fewer land tiles than requested, so the header, notice, save filename and CLI world line name creatures that were never placed.",
+        "benefits": "The header, new-world notice, save filename, CLI world line and new-world prefill all name the creatures actually placed; normal worlds are unchanged.",
+        "risks": "contract: the stored founder count becomes the placed count for new worlds, old saves keep their stored value; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Set the count only after _found, use fresh.founders in the /new notice and JSON, test a 1-tile world and a water-only /new, capture the same water-only action before/after, play the clock, and run the full gates."
+      },
+      "plan_digest": "e759e2351077c23ffa286d8f05987a58a220c06f96151b9738d1725d3f020e78"
+    },
+    {
+      "task_id": "task-primordia-cycle-91-placed-founders",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 91 done: Engine.founders names len(creatures) after seeding, and /new uses fresh.founders in its notice and JSON; a water-only 8x6 world requested with 5 founders now shows 0 in the header and notice (before 5) while population stays 0, and a played dead clock reaches tick 12 with the truthful count; 2 new tests, suite 332 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794143437.368118,
+      "timestamp_str": "2026-11-08 16:10:37",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 92",
+        "open": "commit only",
+        "evidence": "cycle91 founders before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-91-placed-founders",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-91-placed-founders' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794143445.0653195,
+      "timestamp_str": "2026-11-08 16:10:45",
       "agent": "opencode:game-improve"
     }
   ]

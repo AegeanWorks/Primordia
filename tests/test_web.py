@@ -1580,6 +1580,16 @@ class NewWorldTests(ObservatoryServerCase):
         self.assertEqual(state["height"], 9)
         self.assertGreater(state["population"], 0)
         self.assertLessEqual(state["population"], 7)
+
+    def test_a_water_only_new_world_names_the_founders_it_placed(self):
+        with self._post({"seed": "8", "founders": "5", "width": "8",
+                         "height": "6", "water": "1"}) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(data["founders"], 0)
+        self.assertIn("0 founders", data["notice"])
+        state = self._state()
+        self.assertEqual(state["population"], 0)
+        self.assertEqual(state["species_total"], 0)
         with urllib.request.urlopen(self.base + "/history.json", timeout=5) as response:
             history = json.loads(response.read().decode("utf-8"))
         self.assertEqual(len(history), 1)
