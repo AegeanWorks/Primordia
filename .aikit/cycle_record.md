@@ -1285,3 +1285,44 @@ absent); suite 249 -> 250, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 33 - 2026-11-08 - The New world confirmation survives the reload
+
+**Area**: Feedback persistence / New world.
+
+**Defect**: The JS New world path showed a toast and then immediately navigated to `/?play=1`,
+so the toast was destroyed by the reload. The non-JS `/new` redirect and **Open save** both
+carry `notice=` through the reload, leaving the primary UI path inconsistent: after a new
+world the header changed but no confirmation remained.
+
+**Fix**: In `createWorld`, compute the notice, show the immediate toast, and navigate to
+`/?play=1&notice=<encoded notice>`, matching `openSave`. The `/new` endpoint, payload and save
+format are unchanged. ADR-052.
+
+**Evidence (same seed 99 / 24x12 / 60 founders, viewport 1440x900, post-New-world page)**:
+- `cycle33-new-world-notice-before-2026-11-08.png` - URL `?play=1`, no notice, header
+  `seed 99 · 24x12`, tick 0.
+- `cycle33-new-world-notice-after-2026-11-08.png` - URL
+  `?play=1&notice=new%20world%3A%20seed%2099...`, green
+  `new world: seed 99, 60 founders, 24x12` notice, same header, tick 0.
+
+**Played run**: Playwright/Edge created the same world through the dialog. The notice
+persisted, the header read `seed 99 · 24x12`, and the world played 1.5 s to tick 12 with 63
+creatures and zero console errors. Screenshot:
+`assets/screenshots/cycle33-new-world-notice-played-2026-11-08.png`.
+
+**Tests**: `test_the_new_world_action_keeps_its_notice` (fails on HEAD because the `createWorld`
+block has no `&notice=`); suite 250 -> 251, all pass.
+
+**Gates**: `python -m unittest discover` -> 251 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.NewWorldNoticeTests.test_the_new_world_action_keeps_its_notice -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 251 tests ... OK`
+- `python capture_new_world_notice.py <main> 8876 .../cycle33-new-world-notice-before-2026-11-08.png capture` -> URL `?play=1`, no notice
+- `python capture_new_world_notice.py <main> 8877 .../cycle33-new-world-notice-after-2026-11-08.png capture` -> notice present, tick 0
+- `python capture_new_world_notice.py <main> 8878 .../cycle33-new-world-notice-played-2026-11-08.png play` -> notice persists, played to tick 12, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-32-tile-hover",
+    "task_id": "task-primordia-cycle-33-new-world-notice",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794102761.3662617,
+    "updated_at": 1794103308.2628174,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794102781.9000525
+    "completed_at": 1794103349.1796684
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-26-fossil-empty",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 26 done: a fresh fossil panel shows a muted empty-state note; seed 7 tick 0 shows the note, tick 500 replaces it with two speciation events; 2 new tests, suite 241 OK; played 0 -> 500 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794099286.05785,
-      "timestamp_str": "2026-11-08 03:54:46",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 27 after the Cycle 26 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle26-fossil-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-26-fossil-empty",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-26-fossil-empty' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794099292.5954964,
-      "timestamp_str": "2026-11-08 03:54:52",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-27-new-world-prefill",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: prefill the New world form from the active world. On a seed 99 / 24x12 world the header says so but the dialog still opens at 42 / 36x18; render the current seed, width and height into the form, keep the /new defaults and founders field unchanged, test the prefill, capture the open-dialog pair, and submit it unchanged in a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794099427.5374038,
-      "timestamp_str": "2026-11-08 03:57:07",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The header names the active world's seed and size, but the New world dialog always opens at 42 / 36x18. Restarting or branching the current world requires retyping its identity, and the form contradicts the header and the 'same seed, same history' hint.",
-        "benefits": "The dialog opens on the active world's seed and size, so a plain Start world replays the current world; changed values still branch normally.",
-        "risks": "contract: server-rendered dialog defaults only, the /new request defaults and save format stay unchanged; dependency: none; concurrency: rendering only; state: no new state.",
-        "mitigation": "Add a failing prefill test, leave founders at its documented default, capture the open dialog at seed 99/24x12, and submit it unchanged in a played run that confirms the header and tick reset."
-      },
-      "plan_digest": "5045c2fc53e8b04d674ec87fd319ec074db87f81ad0b81d0c7cc934e2a6a4581",
-      "handoff": {
-        "state": "clean HEAD 6fcbbe5",
-        "next": "failing prefill test then render engine.seed/config",
-        "open": "before capture",
-        "evidence": "dialog shows 42/36x18 on a 99/24x12 world"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-27-new-world-prefill",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794102781.900055,
       "timestamp_str": "2026-11-08 04:53:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-33-new-world-notice",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the New world confirmation. createWorld shows a toast and immediately navigates to /?play=1, destroying it; the non-JS /new path and openSave preserve their notices; route the JS path to /?play=1&notice=..., test the createWorld block, capture the post-New-world pair, and play the restart. Covered-area rotation: feedback persistence.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794102898.0737786,
+      "timestamp_str": "2026-11-08 04:54:58",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The JS New world path shows a toast and then immediately navigates to /?play=1, so the confirmation is destroyed by the reload; the non-JS /new redirect and openSave both preserve their notices, leaving the primary UI path inconsistent.",
+        "benefits": "A new world keeps a visible confirmation notice after the reload, matching Open save and the no-JS path, with the seed, founders and size still in the header.",
+        "risks": "contract: app.js navigation URL only, the /new endpoint, payload and save format unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing createWorld block test, keep the immediate toast, use the same seed-99/24x12 flow for the pair, and confirm the notice persists through a played restart."
+      },
+      "plan_digest": "f52d43d40148a946bb9bf71b5367c001dfa232a75af7563a679faed33edde23c",
+      "handoff": {
+        "state": "clean HEAD 9ae2bd6",
+        "next": "failing createWorld notice test then redirect",
+        "open": "before capture",
+        "evidence": "JS path drops the notice after reload"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-33-new-world-notice",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 33 done: New world keeps its notice through the reload; seed 99/24x12 shows the green confirmation, header and tick 0, then plays to tick 12; 1 new test, suite 251 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794103308.2628174,
+      "timestamp_str": "2026-11-08 05:01:48",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 34 after the Cycle 33 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle33-new-world-notice-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-33-new-world-notice",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-33-new-world-notice' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794103349.1796708,
+      "timestamp_str": "2026-11-08 05:02:29",
       "agent": "opencode:game-improve"
     }
   ]

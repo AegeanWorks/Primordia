@@ -291,6 +291,14 @@ class SaveFeedbackTests(unittest.TestCase):
         self.assertIn("at tick", source)
 
 
+class NewWorldNoticeTests(unittest.TestCase):
+    def test_the_new_world_action_keeps_its_notice(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        start = source.index("async function createWorld")
+        end = source.index("async function fire", start)
+        self.assertIn("&notice=", source[start:end])
+
+
 class StepQueueTests(unittest.TestCase):
     def test_the_ui_queues_steps_requested_during_a_load(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")

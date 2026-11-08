@@ -251,8 +251,9 @@
         body: formBody(form),
         headers: { "X-Primordia-UI": "1" },
       });
-      showToast((data && data.notice) || "new world started");
-      window.location.assign("/?play=1");
+      const notice = (data && data.notice) || "new world started";
+      showToast(notice);
+      window.location.assign("/?play=1&notice=" + encodeURIComponent(notice));
     } catch (error) {
       showToast(error.message || "the world could not start", true);
     } finally {

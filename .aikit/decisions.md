@@ -929,6 +929,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   keeps exactly one tile hovered with the correct title each time. 1 new test (249 to 250)
   guards the CSS tokens. The save format is unchanged.
 
+### ADR-052: The New world action keeps its confirmation notice
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The JS New world path showed a toast and then immediately navigated to
+  `/?play=1`, so the toast was destroyed by the reload. The non-JS `/new` redirect and the
+  **Open save** path both carry `notice=` through the reload, leaving the primary UI path
+  inconsistent: after a new world the header changed but no confirmation remained.
+- **Decision**: In `createWorld`, compute the notice, show the immediate toast, and navigate to
+  `/?play=1&notice=<encoded notice>`, matching `openSave`. The `/new` endpoint, payload and save
+  format are unchanged.
+- **Consequences**: Version 1.2.33. After creating seed 99 / 24x12 / 60 founders, the page keeps
+  the green `new world: seed 99, 60 founders, 24x12` notice above the meter, shows the matching
+  header and tick 0, and plays to tick 12. 1 new test (250 to 251) pins the notice in the
+  `createWorld` block. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
