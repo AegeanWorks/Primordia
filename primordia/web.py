@@ -233,7 +233,7 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
 
     return (
         f'<svg width="{int(width)}" height="{int(height)}" viewBox="0 0 {int(width)} {int(height)}" '
-        f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block; max-width:100%;">'
+        f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block;">'
         f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{"".join(elements)}{legend}'
         f'</svg>'
     )
@@ -309,7 +309,7 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
 
     return (
         f'<svg width="{int(width)}" height="{int(height)}" viewBox="0 0 {int(width)} {int(height)}" '
-        f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block; max-width:100%;">'
+        f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block;">'
         f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{"".join(elements)}{"".join(legend_items)}'
         f'</svg>'
     )

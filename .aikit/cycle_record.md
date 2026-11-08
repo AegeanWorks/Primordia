@@ -1326,3 +1326,43 @@ block has no `&notice=`); suite 250 -> 251, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 34 - 2026-11-08 - The ecology charts stay readable on a phone
+
+**Area**: UI readability / responsive charts.
+
+**Defect**: The population and trait SVGs carried an inline `max-width:100%` plus a shared CSS
+clamp. At a 390x844 viewport the 680px chart was squeezed to 334px, its labels rendered at 7px,
+and `.chart-scroll` had no overflow to pan (`scrollWidth == clientWidth == 334`), so a phone
+viewer could not read the chart.
+
+**Fix**: Remove the inline `max-width:100%` from both chart SVGs and add
+`.chart-svg { max-width: none; }` inside the existing `@media (max-width: 980px)` block. The
+desktop shared `max-width:100%` rule stays; at narrow widths the 680px chart overflows and the
+existing `.chart-scroll` pans. The phylogeny SVG is unchanged. ADR-053.
+
+**Evidence (same seed 7, tick 500, viewport 390x844, trends panel)**:
+- `cycle34-mobile-chart-before-2026-11-08.png` - charts 334x100, labels 7px, no overflow.
+- `cycle34-mobile-chart-after-2026-11-08.png` - charts 680x201, labels 14px,
+  `scrollWidth 680 > clientWidth 334`.
+
+**Played run**: Playwright/Edge at 390x844 stepped +100 to tick 600 and scrolled the first chart
+container to the right edge (`scrollLeft 346`). The chart kept its 680px width and readable
+labels at the final tick; zero console errors. Screenshot:
+`assets/screenshots/cycle34-mobile-chart-played-2026-11-08.png`.
+
+**Tests**: `test_the_charts_keep_their_reading_width_on_narrow_screens` (fails on HEAD because
+the inline `max-width:100%` is present); suite 251 -> 252, all pass.
+
+**Gates**: `python -m unittest discover` -> 252 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_charts_keep_their_reading_width_on_narrow_screens -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 252 tests ... OK`
+- `python capture_mobile_chart.py <main> 8879 .../cycle34-mobile-chart-before-2026-11-08.png capture` -> 334x100, 7px labels, no overflow
+- `python capture_mobile_chart.py <main> 8880 .../cycle34-mobile-chart-after-2026-11-08.png capture` -> 680x201, 14px labels, 680 > 334
+- `python capture_mobile_chart.py <main> 8881 .../cycle34-mobile-chart-played-2026-11-08.png play` -> tick 600, scrollLeft 346, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

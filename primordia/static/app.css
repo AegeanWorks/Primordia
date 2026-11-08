@@ -631,6 +631,10 @@ dialog h2 {
     grid-template-columns: 1fr;
   }
 
+  .chart-svg {
+    max-width: none;
+  }
+
   .map-panel {
     justify-self: start;
   }

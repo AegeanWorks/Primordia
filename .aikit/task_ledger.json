@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-33-new-world-notice",
+    "task_id": "task-primordia-cycle-34-mobile-chart",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794103308.2628174,
+    "updated_at": 1794103884.3595054,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794103349.1796684
+    "completed_at": 1794103896.1082242
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-27-new-world-prefill",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 27 done: New world dialog prefills seed 99 and 24x12 from the active world; unchanged submit restarts seed 99/24x12 at tick 0 and plays to tick 12; 1 new test, suite 242 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794099829.766658,
-      "timestamp_str": "2026-11-08 04:03:49",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 28 after the Cycle 27 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle27-newworld-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-27-new-world-prefill",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-27-new-world-prefill' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794099841.7725413,
-      "timestamp_str": "2026-11-08 04:04:01",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-28-save-identity",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the world in the save action. /save downloads primordia-{tick}.json with no seed or size, and the page gives no confirmation; include seed/size/tick in the filename, show a save toast from the current header and tick, test the header, capture the save pair, and round-trip the download through Open save. Covered-area rotation: progression and saves.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794100079.3567495,
-      "timestamp_str": "2026-11-08 04:07:59",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A save downloaded from a seed-99 / 24x12 world is named only primordia-{tick}.json, so saves from different worlds collide in the downloads folder and cannot be told apart; clicking save also gives no in-page confirmation of which world or tick was captured.",
-        "benefits": "The downloaded file names its seed, grid and tick, and a toast confirms the save while the download proceeds; opening the file still restores the same world.",
-        "risks": "contract: Content-Disposition filename and a client toast only, the save JSON and /load contract stay unchanged; dependency: none; concurrency: identity is read under the existing lock; state: no new state.",
-        "mitigation": "Add a failing filename test, keep dump_text and the body untouched, capture the same seed-99/24x12 tick-12 pair, and download then reopen the save in a played run."
-      },
-      "plan_digest": "315e48eaac89076aa6e3fe8960e10d5c55d30b6562a3567172f3953d03712eff",
-      "handoff": {
-        "state": "clean HEAD 5bad2bd",
-        "next": "failing Content-Disposition test then filename and toast",
-        "open": "before capture",
-        "evidence": "save link has no confirmation and filename has no seed"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-28-save-identity",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794103349.1796708,
       "timestamp_str": "2026-11-08 05:02:29",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-34-mobile-chart",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep charts readable on a phone. At 390px the 680px chart is scaled to about 350px, shrinking 10-12px labels to 5-6px even though .chart-scroll can pan; remove the inline max-width, let desktop keep 100%, and override to max-width:none under 980px so the chart keeps 680px and scrolls. Test the SVG/CSS, capture the 390x844 trends pair, and play a +100 and scroll. Covered-area rotation: UI readability / responsive charts.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794103455.3974593,
+      "timestamp_str": "2026-11-08 05:04:15",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The population and trait SVGs carry an inline max-width:100% and a shared CSS clamp, so at a 390px viewport the 680px chart is squeezed to about 350px and its 10-12px labels render at roughly half size; the existing .chart-scroll can pan but never receives an overflow.",
+        "benefits": "On narrow screens the charts keep their 680px reading width and scroll horizontally, so labels and legends stay legible; desktop keeps the current fit-to-column behavior.",
+        "risks": "contract: chart inline styles and a CSS media query only, chart data, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
+        "mitigation": "Add a failing SVG/CSS width test, keep the desktop max-width:100% rule, add the override only under the 980px media query, capture the same 390x844 trends panel, and verify scrollWidth > clientWidth after a played +100."
+      },
+      "plan_digest": "1bb637dafb6e3f2d19cc4b0c3e4a71dc14d49b81b159cc93882c4c20b8ffbecf",
+      "handoff": {
+        "state": "clean HEAD 4efa7be",
+        "next": "failing narrow-chart test then inline/CSS override",
+        "open": "before capture",
+        "evidence": "680px SVG scaled to ~350px at 390px"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-34-mobile-chart",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 34 done: at 390x844 the charts now stay 680x201 with 14px labels and scroll 680 > 334 instead of squeezing to 334x100/7px; played +100 to tick 600 and scrolled to 346; 1 new test, suite 252 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794103884.3595054,
+      "timestamp_str": "2026-11-08 05:11:24",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 35 after the Cycle 34 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle34-mobile-chart-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-34-mobile-chart",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-34-mobile-chart' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794103896.1082265,
+      "timestamp_str": "2026-11-08 05:11:36",
       "agent": "opencode:game-improve"
     }
   ]

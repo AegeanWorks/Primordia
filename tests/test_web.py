@@ -207,6 +207,18 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".tile:hover", source)
         self.assertIn("outline:", source)
 
+    def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
+        history = [{"tick": 0, "population": 10, "species_alive": 1,
+                    "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,
+                               "metabolism": 0.5, "thermophily": 0.6}}]
+        for svg in (build_population_svg(history), build_traits_svg(history)):
+            self.assertIn('width="680"', svg)
+            self.assertNotIn("max-width:100%", svg)
+        source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        narrow = source[source.index("@media (max-width: 980px)"):]
+        self.assertIn(".chart-svg", narrow)
+        self.assertIn("max-width: none", narrow)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

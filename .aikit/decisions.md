@@ -944,6 +944,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   header and tick 0, and plays to tick 12. 1 new test (250 to 251) pins the notice in the
   `createWorld` block. The save format is unchanged.
 
+### ADR-053: The ecology charts keep their reading width on a phone
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The population and trait SVGs carried an inline `max-width:100%` plus a shared
+  CSS clamp. At a 390x844 viewport the 680px chart was squeezed to 334px, its labels rendered
+  at 7px, and `.chart-scroll` had no overflow to pan (`scrollWidth == clientWidth == 334`), so a
+  phone viewer could not read the chart.
+- **Decision**: Remove the inline `max-width:100%` from both chart SVGs and add
+  `.chart-svg { max-width: none; }` inside the existing `@media (max-width: 980px)` block. The
+  shared desktop `max-width:100%` rule stays, so desktop behavior is unchanged; at narrow
+  widths the 680px chart overflows and the existing `.chart-scroll` pans. The phylogeny SVG is
+  unchanged.
+- **Consequences**: Version 1.2.34. At 390x844 the charts now render at 680x201 with 14px
+  labels and `scrollWidth 680 > clientWidth 334`; the played +100 to tick 600 scrolls the
+  container to 346. 1 new test (251 to 252) pins the inline/CSS width contract. The payload and
+  save format are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
