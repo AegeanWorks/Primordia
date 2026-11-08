@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `387`
-- **Total Source Lines**: `6773`
+- **Total Class Methods**: `388`
+- **Total Source Lines**: `6784`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1358` lines (`65406` bytes)
+**Size**: `1359` lines (`65475` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -597,7 +597,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1680` lines (`77006` bytes)
+**Size**: `1690` lines (`77564` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -771,6 +771,7 @@
   - Method `.test_new_world_resets_the_session_and_its_history()`
   - Method `.test_new_world_sets_the_water_ratio()`
   - Method `.test_new_world_notice_names_the_water_share()`
+  - Method `.test_the_load_notice_names_the_water_share()`
   - Method `.test_the_save_filename_names_the_water_share()`
   - Method `.test_new_world_refuses_out_of_bounds_water()`
   - Method `.test_new_world_refuses_out_of_bounds_fields_as_json()`

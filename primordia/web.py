@@ -1092,7 +1092,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 session["last_shock"] = _last_shock_from_save(
                     raw.get("last_shock"), fresh)
             notice = (f"save opened: seed {fresh.seed}, {fresh.founders} founders,"
-                      f" {fresh.config.width}x{fresh.config.height}, tick {fresh.tick},"
+                      f" {fresh.config.width}x{fresh.config.height},"
+                      f" water {fresh.config.water_ratio * 100:g}%, tick {fresh.tick},"
                       f" {fresh.kills} kills, {len(fresh.creatures)} creatures,"
                       f" {len(fresh.registry)} lineages")
             self._send_json(200, {"notice": notice, "tick": fresh.tick,

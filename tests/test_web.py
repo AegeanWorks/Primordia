@@ -1392,6 +1392,16 @@ class NewWorldTests(ObservatoryServerCase):
         self.assertEqual(data["water"], 0.6)
         self.assertIn("water 60%", data["notice"])
 
+    def test_the_load_notice_names_the_water_share(self):
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            text = response.read().decode("utf-8")
+        request = urllib.request.Request(
+            self.base + "/load", data=text.encode("utf-8"),
+            headers={"Content-Type": "application/json", "X-Primordia-UI": "1"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        self.assertIn("water 12%", data["notice"])
+
     def test_the_save_filename_names_the_water_share(self):
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             self.assertIn("-w12-", response.headers["Content-Disposition"])

@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-71-new-world-water",
+    "task_id": "task-primordia-cycle-72-load-water",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794129054.106566,
+    "updated_at": 1794130401.802153,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794129066.2304027
+    "completed_at": 1794130425.5598617
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-65-water-share",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 65 done: the New world form exposes a water share pre-filled from the active world, parses and validates 0..1 with a 0.12 default, and passes water_ratio; step any keeps the 0.12 default valid after LOOK caught the red border; before/after dialog and dry/wet play (0/160 vs 110/160 water tiles); 3 new tests, suite 300 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794125276.561102,
-      "timestamp_str": "2026-11-08 11:07:56",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 66",
-        "open": "commit only",
-        "evidence": "cycle65 water-field before/after and dry/wet screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-65-water-share",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-65-water-share' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794125287.616626,
-      "timestamp_str": "2026-11-08 11:08:07",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-66-hunters",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: show active hunters in the meter. The payload and map already count and ring hunters, but the meter omits the count, so predator pressure requires scanning the map; add a hunters card after tick, test it, capture the same predator save before/after, and play introduce-plus-100-cull.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794125639.2949216,
-      "timestamp_str": "2026-11-08 11:13:59",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Predator pressure is a core enemies signal but the summary meter never reports it, leaving the player to count map rings.",
-        "benefits": "An active-hunter count at a glance, updated by shocks and steps; the stat sits after tick so the JS event-counter indexes stay valid; no server or save change.",
-        "risks": "contract: meter markup only; dependency: none; concurrency: none; state: no new state, the payload already counts hunters.",
-        "mitigation": "Add a failing meter hunter test first, keep the card after tick, capture the same predator save before/after, play introduce-plus-100-cull, and run the full gates."
-      },
-      "plan_digest": "297c461017e723e37872f98867cda0b0f6bb843410e70441805c3a81583a4dee"
-    },
     {
       "task_id": "task-primordia-cycle-66-hunters",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794129066.230405,
       "timestamp_str": "2026-11-08 12:11:06",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-72-load-water",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the water share in the Open save notice. The /load notice names seed/founders/size/tick/kills/creatures/lineages but not water, so loading a dry or wet save gives the same confirmation; append water to the notice, test it, capture the same dry save before/after, and play dry/wet loads.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794130383.9859352,
+      "timestamp_str": "2026-11-08 12:33:03",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The load confirmation cannot distinguish a dry from a wet save, so the action's own feedback omits the level parameter.",
+        "benefits": "The load notice names the water share, matching the header, save name and new-world notice; no save or schema change.",
+        "risks": "contract: notice text only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing load-notice water test first, reload the base between file-input loads to avoid a stale notice URL, capture the same dry save before/after, play dry/wet loads, and run the full gates."
+      },
+      "plan_digest": "2e8b94581f263c050277fd1f9237e509a101d82e8d9a24e33ba20582907c31cd"
+    },
+    {
+      "task_id": "task-primordia-cycle-72-load-water",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 72 done: the /load notice appends water P% after the grid size; the same dry save shows no water before and water 0% after; a played dry/wet pair shows 0%/60%; 1 new test, suite 309 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794130401.802153,
+      "timestamp_str": "2026-11-08 12:33:21",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 73",
+        "open": "commit only",
+        "evidence": "cycle72 load-notice before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-72-load-water",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-72-load-water' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794130425.55988,
+      "timestamp_str": "2026-11-08 12:33:45",
       "agent": "opencode:game-improve"
     }
   ]

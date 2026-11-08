@@ -1547,6 +1547,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   the JSON response gains the same numeric value. 1 new test (307 to 308) pins both. The Open
   save notice remains a separate follow-up.
 
+### ADR-091: The Open save notice names the water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The `/load` notice named the seed, founders, grid size, tick, kills, creatures and
+  lineages, but not the water share. Loading a dry or wet save therefore gave the same
+  confirmation even though the header pill and save names carried the share. The load tests did
+  not cover water.
+- **Decision**: Append `water {fresh.config.water_ratio * 100:g}%` to the load notice after the
+  grid size. No save schema, request field or persistent state change.
+- **Consequences**: Version 1.2.72. Loading a dry save confirms `water 0%` and a wet one
+  `water 60%`; the capture reloads the base page between two file-input loads so the previous
+  `notice=` URL cannot be mistaken for the new one. 1 new test (308 to 309) pins the notice.
+  The header, save name and save toast already carry the same value.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

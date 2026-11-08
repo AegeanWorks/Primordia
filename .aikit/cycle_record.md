@@ -2900,3 +2900,40 @@ the notices read `water 0%` and `water 60%`, with zero console errors. Screensho
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 72 - 2026-11-08 - The Open save notice names the water share
+
+**Area**: Progression and saves / load confirmation.
+
+**Defect**: The `/load` notice named the seed, founders, grid size, tick, kills, creatures and
+lineages, but not the water share. Loading a dry or wet save therefore gave the same
+confirmation even though the header pill and save names carried the share. The load tests did
+not cover water.
+
+**Fix**: Append `water {fresh.config.water_ratio * 100:g}%` to the load notice after the grid
+size. No save schema, request field or persistent state change. ADR-091.
+
+**Evidence (same dry 16x10 save, seed 7, viewport 1440x900, notice after Open save)**:
+- `cycle72-load-notice-before-2026-11-08.png` - `save opened: ... 16x10, tick 0, ...`.
+- `cycle72-load-notice-after-2026-11-08.png` - `... 16x10, water 0%, tick 0, ...`.
+
+**Played run**: Playwright/Edge loaded the dry save (`water 0%`) and the wet save
+(`water 60%`); zero console errors. The capture reloads the base page between the two file
+inputs so the previous `notice=` URL cannot be mistaken for the new one. Screenshot:
+`assets/screenshots/cycle72-load-notice-played-2026-11-08.png`.
+
+**Tests**: New load-notice water test; suite 308 -> 309, all pass.
+
+**Gates**: `python -m unittest discover` -> 309 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.NewWorldTests.test_the_load_notice_names_the_water_share -v` -> FAIL on HEAD (`water 12%` absent), OK after
+- `python -m unittest discover` -> `Ran 309 tests ... OK`
+- `python capture_load_notice_water.py <main> 10100 ... generate` -> dry/wet saves `-w0-`/`-w60-`
+- `python capture_load_notice_water.py <main> 10101 .../cycle72-load-notice-before-2026-11-08.png .../cycle72-dry-save.json before` -> no water in notice
+- `python capture_load_notice_water.py <main> 10102 .../cycle72-load-notice-after-2026-11-08.png .../cycle72-dry-save.json after` -> `water 0%`
+- `python capture_load_notice_water.py <main> 10104 .../cycle72-load-notice-played-2026-11-08.png .../cycle72-dry-save.json play .../cycle72-wet-save.json` -> dry 0%, wet 60%, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
