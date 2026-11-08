@@ -5,6 +5,17 @@ This report verifies the project in cumulative commit ranges: **1 -> 3, 1 -> 6, 
 primordia via aikit new`). Each checkpoint was checked out in a detached worktree and its
 own test suite was run there.
 
+## Baseline: the beginning
+
+| # | Commit | Subject | Tests | Result |
+|---|---|---|---|---|
+| 1 | `7dcbc6c` | chore(seed): scaffold primordia via aikit new | 0 | baseline scaffold; no code/tests |
+| 2 | `0b9302c` | feat(genome): add bounded gene vector with mutation, crossover and distance | 17 | OK |
+
+Commit 1 is the scaffold, so it has no test suite (`python -m unittest discover` reports
+`Ran 0 tests` and `NO TESTS RAN`). Commit 2 adds the genome package and its 17 tests. The
+first cumulative checkpoint, `1 -> 3`, covers commits 2 and 3 and runs 37 tests.
+
 ## Checkpoints
 
 | # | Commit | Subject | Tests | Result |
@@ -104,3 +115,10 @@ The sweep stopped at `55e522a` (334 tests); the report adds the two fix commits 
 
 The sweep's raw result file is `history_test_results.json` in the session temp directory; the
 table above is the durable record. The one non-clean row is explicitly rerun and explained.
+
+## Archive
+
+The completed audit is archived under `.aikit/archive/history-audit-2026-11-08/` and as
+`.aikit/archive/primordia-history-audit-2026-11-08.zip`. The folder holds this report, the raw
+sweep result, the sweep script, the baseline transcript and a `CHECKSUMS.sha256` manifest.
+

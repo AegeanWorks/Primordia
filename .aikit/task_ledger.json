@@ -1,44 +1,16 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-history-audit",
+    "task_id": "task-primordia-history-archive",
     "last_phase": "implementation",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794146971.9113822,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1794149103.0421715,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
-    "continuations": [],
-    "completed_at": 1794146988.4092684
+    "continuations": []
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-90-save-kills",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 90 done: /save appends -k{kills} before .json, so the staged 20x12/35%%-water/7-kill save downloads as ...-tick5-k7.json and after 20 live steps as ...-tick25-k7.json; the existing exact filename test now includes the token and a new staged test pins it; 1 new test, suite 330 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794142912.0211945,
-      "timestamp_str": "2026-11-08 16:01:52",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 91",
-        "open": "commit only",
-        "evidence": "cycle90 save-name before/after/played transcript screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-90-save-kills",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-90-save-kills' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794142923.4574168,
-      "timestamp_str": "2026-11-08 16:02:03",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-91-placed-founders",
       "phase": "planning",
@@ -308,6 +280,41 @@
       "timestamp": 1794146988.4092708,
       "timestamp_str": "2026-11-08 17:09:48",
       "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-history-archive",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/2] Plan: archive the completed history check. Commit 1 is the scaffold with no tests and commit 2 has 17 genome tests; both are now explicitly checked. The report gains a baseline section, and the archive holds the report, raw sweep results, sweep script, baseline transcript, manifest, checksums and a zip. Commit the archive after the project gates pass.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794149000.3664427,
+      "timestamp_str": "2026-11-08 17:43:20",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The cumulative audit is complete back to commit 1, but its evidence lived in a temp directory and a single report file; the user asked to archive it once the beginning was confirmed.",
+        "benefits": "The audit report, raw 54-checkpoint sweep, baseline 0/17-test evidence, script and checksums are preserved in one tracked archive and zip.",
+        "risks": "contract: documentation/archive only, no code behavior; dependency: none; concurrency: none; state: new .aikit/archive files.",
+        "mitigation": "Add the baseline row, copy the exact artifacts, checksum each file, verify the zip entries, run the project gates, and commit explicit paths only."
+      },
+      "plan_digest": "d3bd36fdb001f06d46c685a51887a6fc8f94b3f94991cec631785fd8923353bf"
+    },
+    {
+      "task_id": "task-primordia-history-archive",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[2/2] History archive done: commit 1 (scaffold) runs 0 tests and commit 2 (genome) 17 tests, so the beginning is checked; the report has baseline and archive sections; .aikit/archive/history-audit-2026-11-08/ holds the report, raw 54-row sweep, script, baseline transcript, manifest and SHA-256 checksums, and the zip lists the same six files; project gates 4/4; suite 338 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794149103.0421715,
+      "timestamp_str": "2026-11-08 17:45:03",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "audit report, archive folder and zip verified",
+        "next": "explicit staging and commit",
+        "open": "commit only",
+        "evidence": ".aikit/archive/primordia-history-audit-2026-11-08.zip and CHECKSUMS.sha256"
+      }
     }
   ]
 }
