@@ -16,6 +16,7 @@
   const openSaveInput = document.getElementById("open-save");
   const startForm = document.getElementById("new-world-form");
   const sort = document.body.dataset.sort || "alive";
+  const SOUND_KEY = "primordia-sound";
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
@@ -24,7 +25,7 @@
   let pendingStep = 0;
   let pendingNotice = "";
   let toastTimer = null;
-  let soundOn = false;
+  let soundOn = readSound();
   let audioContext = null;
   let mapIndex = 0;
   let mapSelected = false;
@@ -92,6 +93,22 @@
     }
   }
 
+  function readSound() {
+    try {
+      return window.localStorage.getItem(SOUND_KEY) === "on";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function writeSound() {
+    try {
+      window.localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off");
+    } catch (error) {
+      // Storage can be blocked; the toggle still works for this page.
+    }
+  }
+
   function describeSound() {
     if (!soundButton) {
       return;
@@ -102,6 +119,7 @@
 
   function setSound(value) {
     soundOn = Boolean(value);
+    writeSound();
     describeSound();
     if (soundOn) {
       cue("toggle");

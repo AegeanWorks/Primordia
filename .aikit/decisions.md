@@ -1352,6 +1352,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   100 founders/60x30. 1 new test (289 to 290) pins the markup/JS path. The save format is
   unchanged.
 
+### ADR-079: The opt-in sound preference survives navigation
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The audio cue layer was opt-in, but `soundOn` started as a hard-coded `false`
+  and nothing was stored. A player who enabled sound lost it on every reload, including the
+  reload that follows New world and Open save, and the next Play emitted no cue.
+- **Decision**: Persist the preference in `localStorage` under `primordia-sound`, read it during
+  startup, and write it on every toggle. Both calls sit in `try/catch` so blocked storage falls
+  back to off for the page. The default with no stored value stays off.
+- **Consequences**: Version 1.2.60. On the same seed-7 tick-500 save, before has `Sound off`
+  after a reload and Play emits 0 oscillators; after has `Sound on` after the reload and Play
+  emits 2. The value is a client preference only; the save format, server and requests are
+  unchanged. 1 new test (290 to 291) pins the storage key, read/write calls and initialization.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

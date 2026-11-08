@@ -2425,3 +2425,40 @@ Screenshot: `assets/screenshots/cycle59-preset-active-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 60 - 2026-11-08 - The opt-in sound preference survives navigation
+
+**Area**: Audio cues / opt-in preferences.
+
+**Defect**: The sound toggle was hard-coded to `false` on every load and `app.js` had no storage
+API. Enabling sound survived only the current document; any reload - including the navigation
+after New world or Open save - showed `Sound off` again and the next Play emitted no cue.
+
+**Fix**: Persist the preference in `localStorage` under `primordia-sound`, read it during startup,
+write it on every toggle, and keep both calls in `try/catch` so blocked storage falls back to the
+off default. No server, payload, save or request change. ADR-079.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, topbar after enabling sound and
+reloading)**:
+- `cycle60-sound-persist-before-2026-11-08.png` - `Sound off`, `aria-pressed:false`, stored null.
+- `cycle60-sound-persist-after-2026-11-08.png` - `Sound on`, `aria-pressed:true`, stored `on`.
+
+**Played run**: Playwright/Edge enabled sound, reloaded, confirmed `Sound on` persisted, then
+clicked Play. Instrumented `AudioContext.createOscillator` counted 2 oscillators from the play
+cue (before the fix: 0 after the same reload), with zero console errors. Screenshot:
+`assets/screenshots/cycle60-sound-persist-played-2026-11-08.png`.
+
+**Tests**: New storage/initialization source test; suite 290 -> 291, all pass.
+
+**Gates**: `python -m unittest discover` -> 291 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.AudioCueTests.test_the_sound_preference_survives_a_reload -v` -> FAIL on HEAD (`primordia-sound` missing), OK after
+- `python -m unittest discover` -> `Ran 291 tests ... OK`
+- `python capture_sound.py <main> 9080 .../cycle60-sound-persist-before-2026-11-08.png .../cycle44-world.json before` -> after enabling and reloading: Sound off, stored null, Play 0 oscillators
+- `python capture_sound.py <main> 9081 .../cycle60-sound-persist-after-2026-11-08.png .../cycle44-world.json after` -> after enabling and reloading: Sound on, stored on, Play 2 oscillators
+- `python capture_sound.py <main> 9082 .../cycle60-sound-persist-played-2026-11-08.png .../cycle44-world.json play` -> persisted on, Play 2 oscillators, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

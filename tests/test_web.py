@@ -455,6 +455,13 @@ class AudioCueTests(unittest.TestCase):
                       "cue(\"shock\")", "speciation", "extinction"):
             self.assertIn(token, source)
 
+    def test_the_sound_preference_survives_a_reload(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("primordia-sound", "localStorage.getItem(SOUND_KEY)",
+                      "localStorage.setItem(SOUND_KEY",
+                      "let soundOn = readSound();"):
+            self.assertIn(token, source)
+
 
 class SaveFeedbackTests(unittest.TestCase):
     def test_the_save_link_confirms_the_world_in_a_toast(self):

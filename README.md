@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.59 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.60 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -269,7 +269,8 @@ post urlencoded pairs over the same channel, and report their result as a toast.
 `share` fields start at 0.05, and an out-of-range number is marked red and blocked by the
 browser before a request leaves the page. An opt-in
 **Sound off/on** button synthesizes short WebAudio cues for play/pause, steps, shocks and
-speciation/extinction events, with no audio assets or network requests; it starts off. Step
+speciation/extinction events, with no audio assets or network requests; it starts off and
+remembers the opt-in across reloads in `localStorage`. Step
 clicks made while a live fragment is still loading are queued and applied when it finishes, so a
 quick burst of `+100` never loses a press.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
@@ -330,7 +331,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-290 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+291 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -363,7 +364,7 @@ seed/founders/size/tick identity and the save toast, the load-notice founder cou
 the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form
-posts, opt-in WebAudio cue synthesis and the sound toggle, the rapid-step queue, live fragments,
+posts, opt-in WebAudio cue synthesis and the sound toggle, its persisted preference across reloads, the rapid-step queue, live fragments,
 session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with
 their line-ending policy; byte-identical replays of the same seed,

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `369`
-- **Total Source Lines**: `6506`
+- **Total Class Methods**: `370`
+- **Total Source Lines**: `6513`
 
 ---
 
@@ -594,7 +594,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1504` lines (`68279` bytes)
+**Size**: `1511` lines (`68634` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -648,6 +648,7 @@
   - Method `.test_the_dashboard_omits_the_dead_world_note_while_alive()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
+  - Method `.test_the_sound_preference_survives_a_reload()`
 - `class SaveFeedbackTests`
   - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
   - Method `.test_the_save_toast_names_the_kill_count()`

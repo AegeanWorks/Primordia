@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-59-preset-active",
+    "task_id": "task-primordia-cycle-60-sound-persist",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794122069.7989204,
+    "updated_at": 1794122491.1555202,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794122078.663546
+    "completed_at": 1794122499.5641687
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-53-carn-sort",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 53 done: the species table now accepts carn sort, marks diet descending and orders by carnivore count before id; same hunter save shows species 1 first before and species 4 (10C) first after, and a played diet sort +100 keeps species 4 at 16C at tick 600; 1 new test, suite 282 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794118541.1267993,
-      "timestamp_str": "2026-11-08 09:15:41",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 54 after the Cycle 53 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle53-carn-sort-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-53-carn-sort",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-53-carn-sort' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794118564.402682,
-      "timestamp_str": "2026-11-08 09:16:04",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-54-world-presets",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: add world-scale presets to the New world dialog. The dialog exposes only raw seed/founder/width/height, so a new player must know the size trade-offs; add small pond/standard/frontier preset buttons that fill those fields, test the markup/JS, capture the same dialog before/after, and play each preset then start frontier. Covered-area rotation: levels / world starts.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794118744.762999,
-      "timestamp_str": "2026-11-08 09:19:04",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The New world dialog gives raw numeric fields but no named scale presets, so choosing a starter world requires knowing the simulation's size/founder trade-offs.",
-        "benefits": "One click selects a named small pond, standard or frontier world while leaving seed entry and all existing validation intact.",
-        "risks": "contract: dialog markup, one delegated JS click path and CSS only, server/save unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing preset markup/JS test, keep the existing number fields and labels, capture the same dialog before/after, and play each preset then start frontier."
-      },
-      "plan_digest": "d5dac256af04ecb3969e82890bdc2ff902813aed3d3e666bb8d8d5b923731b90",
-      "handoff": {
-        "state": "clean HEAD b6ab409",
-        "next": "failing preset test then dialog/JS/CSS",
-        "open": "dialog capture and preset play",
-        "evidence": "no preset controls in current dialog"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-54-world-presets",
       "phase": "implementation",
@@ -343,6 +292,51 @@
       "status": "completed",
       "timestamp": 1794122078.6635485,
       "timestamp_str": "2026-11-08 10:14:38",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-60-sound-persist",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the opt-in sound preference across reloads. The toggle starts hard-coded off and app.js has no storage API, so enabling audio is lost on every reload, including the navigation after New world and Open save; persist the choice in localStorage, restore it on startup, guard blocked storage, test the storage path, capture the topbar after a reload before/after, and play a cue after the reload.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794122482.4735568,
+      "timestamp_str": "2026-11-08 10:21:22",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The audio layer is opt-in, but a player who opts in must re-enable it after every navigation; the next Play emits no cue.",
+        "benefits": "One stored preference keeps the chosen audio state across reloads and new worlds while the no-value default stays off.",
+        "risks": "contract: client-only localStorage preference and JS init, server/save unchanged; dependency: none; concurrency: no shared server state; state: one local key, blocked storage falls back to off.",
+        "mitigation": "Guard reads/writes with try/catch, add a failing source test first, capture the same save/state/viewport after a reload, and play a cue with oscillator instrumentation."
+      },
+      "plan_digest": "bd4be21707c865620cab806c9eee6f20287bea00e1afcc51d129baf8152a9299"
+    },
+    {
+      "task_id": "task-primordia-cycle-60-sound-persist",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 60 done: the opt-in sound preference persists in localStorage under primordia-sound, restores on startup, writes on every toggle and falls back to off when storage is blocked; before/after topbar pair after a reload and a played cue with 2 oscillators; 1 new test, suite 291 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794122491.1555202,
+      "timestamp_str": "2026-11-08 10:21:31",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 61",
+        "open": "commit only",
+        "evidence": "cycle60-sound-persist-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-60-sound-persist",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-60-sound-persist' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794122499.5641708,
+      "timestamp_str": "2026-11-08 10:21:39",
       "agent": "opencode:game-improve"
     }
   ]
