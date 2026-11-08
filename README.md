@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.61 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.62 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -276,15 +276,16 @@ quick burst of `+100` never loses a press.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
 clock before rendering, and `?step=N&auto=S` adds a meta refresh so a tab can watch a world
 live. A `--ticks` pre-roll samples the trend history from tick 0, so the charts open with the
-whole run instead of one point. A web save carries that sampled history too: reopening it
-restores the charts, while a CLI save or an older file without the field starts a fresh history
+whole run instead of one point. A web save carries that sampled history and the last intervention
+too: reopening it restores the charts and the last-shock line and frost, while a CLI save or an
+older file without those fields starts a fresh history and no last-shock line
 there and the single-point charts say so (`history starts at tick N; step the world to record ...`) rather
 than prompting as if the world were new. A single-point chart left-aligns that note and keeps
 its markers at the right edge, so the caption never sits under a dot; the trait chart fans its
 five single-point markers across a small band so close values stay visible. `/state.json` serves
 the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the save file (with the web
-session's sampled history) as `primordia-seedN-fF-WxH-tickT.json` and confirms the seed,
+session's sampled history and last shock) as `primordia-seedN-fF-WxH-tickT.json` and confirms the seed,
 founders, size, tick and kill count in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice through the
 reload. **Open save** reads a downloaded save file and
@@ -331,7 +332,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-292 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+295 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

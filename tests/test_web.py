@@ -14,13 +14,15 @@ from unittest import mock
 from primordia import shocks
 from primordia.engine import Engine, HUNT_AGGRESSION_MIN, HUNT_DIET_MIN
 from primordia.genome import GENES, Genome, genetic_distance
-from primordia.save import SAVE_VERSION, SaveError, dump_text
+from primordia.save import SAVE_VERSION, SaveError, dump_text, loads
 from primordia.species import SPECIATION_DISTANCE
 from primordia.web import (
     MAX_HISTORY,
     STATIC_DIR,
     _god_forms,
+    _last_shock_from_save,
     _map_html,
+    _save_text_with_history,
     build_phylogeny_svg,
     build_population_svg,
     build_traits_svg,
@@ -476,6 +478,36 @@ class SaveFeedbackTests(unittest.TestCase):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         self.assertIn('[data-stat="kills"]', source)
         self.assertIn("kills.textContent", source)
+
+
+class SavedShockTests(unittest.TestCase):
+    def test_a_web_save_round_trips_the_last_shock(self):
+        engine = small_engine(seed=3, founders=0)
+        history = [record_history_point(engine)]
+        last = {"action": "ice_age", "detail": "share 0.5", "tick": 12}
+        text = _save_text_with_history(engine, history, last)
+        data = json.loads(text)
+        self.assertEqual(data["last_shock"], last)
+        loaded = loads(text)
+        self.assertEqual(_last_shock_from_save(data["last_shock"], loaded), last)
+
+    def test_a_web_save_without_a_shock_stays_clean(self):
+        engine = small_engine(seed=3, founders=0)
+        text = _save_text_with_history(engine, [record_history_point(engine)])
+        self.assertNotIn("last_shock", json.loads(text))
+        self.assertIsNone(_last_shock_from_save(None, engine))
+
+    def test_a_malformed_last_shock_is_refused(self):
+        engine = small_engine(seed=3, founders=0)
+        for raw in ({"action": "meteor", "tick": 5},
+                    {"action": "unknown", "tick": 5},
+                    {"action": "ice_age", "tick": True},
+                    {"action": "ice_age", "tick": -1},
+                    {"action": "ice_age", "detail": 3}):
+            self.assertIsNone(_last_shock_from_save(raw, engine))
+        valid = {"action": "meteor", "detail": "radius 2 at (1, 1)", "tick": 5,
+                 "x": 1, "y": 1, "radius": 2}
+        self.assertEqual(_last_shock_from_save(valid, engine), valid)
 
 
 class NewWorldNoticeTests(unittest.TestCase):

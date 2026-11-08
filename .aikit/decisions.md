@@ -1381,6 +1381,25 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   a water tile reads `temp 0.36`. 1 new test (291 to 292) pins both branches and the legend
   hint. The save format is unchanged.
 
+### ADR-081: Web saves keep the last intervention
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A web save carried the sampled trend history but not the session's last shock.
+  `/load` explicitly reset `last_shock` to `None`, so saving after an ice age and reopening the
+  file removed both the `last shock: ice age ...` line and the `data-shock="ice_age"` frost ring.
+  The save already tolerates the web-only `history` key, so the layer existed.
+- **Decision**: Write the optional `last_shock` beside `history` in web saves and restore it on
+  `/load` through `_last_shock_from_save`, which accepts only known shock actions, a string
+  detail, an optional non-negative integer tick, and in-bounds integer x/y/radius for
+  meteor/bloom. Invalid or absent metadata becomes `None`; old saves and CLI saves are
+  unchanged, and older builds ignore the extra key. `SAVE_VERSION` and the engine save schema
+  do not change.
+- **Consequences**: Version 1.2.62. The same fixed-built ice-age save loaded in the pre-fix
+  build shows `shock: null` and no line; in the fixed build it shows `data-shock="ice_age"` and
+  `last shock: ice age (share 0.5) at tick 500`, and the line/frost survive a played `+100` to
+  tick 600. 3 new tests (292 to 295) cover the round trip, the clean-save default and malformed
+  metadata. The save file gains only the optional web key.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

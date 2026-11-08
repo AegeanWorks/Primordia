@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `76`
-- **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `371`
-- **Total Source Lines**: `6531`
+- **Total Classes**: `77`
+- **Total Top-Level Functions**: `108`
+- **Total Class Methods**: `374`
+- **Total Source Lines**: `6604`
 
 ---
 
@@ -232,13 +232,14 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1290` lines (`61776` bytes)
+**Size**: `1331` lines (`63453` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
 - `def record_history_point(engine)` - *Capture one snapshot of population and trait trends for time-series charts.*
-- `def _save_text_with_history(engine, history)` - *The standard save text plus the web session's sampled trend history.*
+- `def _save_text_with_history(engine, history, last_shock)` - *The standard save text plus the web session's history and last shock.*
 - `def _history_from_save(raw, engine)` - *Validate an optional web-save history and keep it only for this exact tick.*
+- `def _last_shock_from_save(raw, engine)` - *Validate the optional web-only last shock before rendering it again.*
 - `def _last_shock_line(last_shock)` - *Name the latest intervention, including shocks that have no map radius.*
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
@@ -594,7 +595,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1527` lines (`69444` bytes)
+**Size**: `1559` lines (`70988` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -652,6 +653,10 @@
 - `class SaveFeedbackTests`
   - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
   - Method `.test_the_save_toast_names_the_kill_count()`
+- `class SavedShockTests`
+  - Method `.test_a_web_save_round_trips_the_last_shock()`
+  - Method `.test_a_web_save_without_a_shock_stays_clean()`
+  - Method `.test_a_malformed_last_shock_is_refused()`
 - `class NewWorldNoticeTests`
   - Method `.test_the_new_world_action_keeps_its_notice()`
   - Method `.test_the_new_world_dialog_offers_world_presets()`

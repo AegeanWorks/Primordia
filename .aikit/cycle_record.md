@@ -2501,3 +2501,48 @@ Screenshot: `assets/screenshots/cycle61-temperature-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 62 - 2026-11-08 - Web saves keep the last intervention
+
+**Area**: Progression and saves.
+
+**Defect**: A web save carried the sampled trend history but not the session's last shock.
+`/load` explicitly set `last_shock` to `None`, so saving after an ice age and reopening the file
+removed both the `last shock: ice age ...` line and the `data-shock="ice_age"` frost ring, even
+though the trend history survived.
+
+**Fix**: Write the optional web-only `last_shock` beside `history`; restore it through
+`_last_shock_from_save`, which accepts only known actions, a string detail, an optional
+non-negative integer tick, and in-bounds integer x/y/radius for meteor/bloom. Invalid or absent
+metadata becomes `None`; old saves, CLI saves and older builds are unaffected. `SAVE_VERSION`
+and the engine save schema do not change. ADR-081.
+
+**Evidence (same fixed-built ice-age save, seed 7, tick 500, viewport 1440x900, map panel after
+Open save)**:
+- `cycle62-saved-shock-before-2026-11-08.png` - pre-fix build: `shock:null`, no line, no frost.
+- `cycle62-saved-shock-after-2026-11-08.png` - fixed build: `shock:ice_age`, blue frost ring,
+  `last shock: ice age (share 0.5) at tick 500`.
+
+**Played run**: Playwright/Edge fired ice age, downloaded the save, reopened it through Open
+save, confirmed the line/frost, then clicked `+100` to tick 600; the line and frost remained,
+zero console errors. Screenshot:
+`assets/screenshots/cycle62-saved-shock-played-2026-11-08.png`.
+
+**Tests**: New round-trip, clean-default and malformed-metadata tests; suite 292 -> 295, all pass.
+
+**Gates**: `python -m unittest discover` -> 295 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.SavedShockTests -v` -> ImportError on HEAD (`_last_shock_from_save` missing), 3 OK after
+- `python -m unittest discover` -> `Ran 295 tests ... OK`
+- `python capture_saved_shock.py <main> 9100 .../cycle62-saved-shock-before-2026-11-08.png .../cycle62-ice-age-save.json repro` -> after save/reopen: `shock:null`, no line
+- `python capture_saved_shock.py <main> 9104 .../cycle62-saved-shock-after-2026-11-08.png .../cycle62-ice-age-save.json generate` -> fixed save written with `last_shock`
+- `git worktree add --detach .../primordia-head62 3ba417c` -> pre-fix worktree
+- `python capture_saved_shock.py <worktree> 9101 .../cycle62-saved-shock-before-2026-11-08.png .../cycle62-ice-age-save.json load` -> same save: `shock:null`
+- `python capture_saved_shock.py <main> 9102 .../cycle62-saved-shock-after-2026-11-08.png .../cycle62-ice-age-save.json load` -> same save: `shock:ice_age`, line present
+- `python capture_saved_shock.py <main> 9103 .../cycle62-saved-shock-played-2026-11-08.png .../cycle62-ice-age-play-save.json play` -> reopened, `+100` tick 600, line/frost intact, zero errors
+- `git worktree remove .../primordia-head62` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

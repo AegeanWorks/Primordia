@@ -38,6 +38,9 @@ MIN_WORLD_HEIGHT, MAX_WORLD_HEIGHT = 6, 80
 MAX_FOUNDERS = 500
 MIN_SEED, MAX_SEED = -2_147_483_648, 2_147_483_647
 UI_HEADER = "X-Primordia-UI"
+SHOCK_ACTIONS = frozenset({
+    "meteor", "bloom", "cull", "introduce", "predators", "ice_age", "radiation_burst",
+})
 STATIC_DIR = Path(__file__).resolve().with_name("static")
 STATIC_TYPES = {
     "app.css": "text/css; charset=utf-8",
@@ -180,10 +183,13 @@ def record_history_point(engine: Engine) -> Dict[str, Any]:
     }
 
 
-def _save_text_with_history(engine: Engine, history: List[Dict[str, Any]]) -> str:
-    """The standard save text plus the web session's sampled trend history."""
+def _save_text_with_history(engine: Engine, history: List[Dict[str, Any]],
+                            last_shock: Optional[Dict[str, Any]] = None) -> str:
+    """The standard save text plus the web session's history and last shock."""
     data = json.loads(dump_text(engine))
     data["history"] = history[-MAX_HISTORY:]
+    if last_shock:
+        data["last_shock"] = last_shock
     return json.dumps(data, separators=(",", ":"), allow_nan=False)
 
 
@@ -232,6 +238,39 @@ def _history_from_save(raw: object, engine: Engine) -> List[Dict[str, Any]]:
             or last["species_alive"] != len(species_counts(engine.creatures))):
         return []
     return points
+
+
+def _last_shock_from_save(raw: object,
+                          engine: Engine) -> Optional[Dict[str, Any]]:
+    """Validate the optional web-only last shock before rendering it again."""
+    if not isinstance(raw, dict):
+        return None
+    action = raw.get("action")
+    if not isinstance(action, str) or action not in SHOCK_ACTIONS:
+        return None
+    detail = raw.get("detail", "")
+    if not isinstance(detail, str):
+        return None
+    tick = raw.get("tick")
+    if tick is not None and (isinstance(tick, bool)
+                             or not isinstance(tick, int) or tick < 0):
+        return None
+    clean: Dict[str, Any] = {"action": action, "detail": detail}
+    if tick is not None:
+        clean["tick"] = tick
+    if action in ("meteor", "bloom"):
+        values: List[int] = []
+        for name in ("x", "y", "radius"):
+            value = raw.get(name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                return None
+            values.append(value)
+        x, y, radius = values
+        if not (0 <= x < engine.config.width and 0 <= y < engine.config.height
+                and 1 <= radius <= max(engine.config.width, engine.config.height)):
+            return None
+        clean.update({"x": x, "y": y, "radius": radius})
+    return clean
 
 
 def _last_shock_line(last_shock: Optional[Dict[str, Any]]) -> str:
@@ -939,7 +978,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 with lock:
                     engine_now = session["engine"]
                     body = _save_text_with_history(
-                        engine_now, session["history"]).encode("utf-8")
+                        engine_now, session["history"],
+                        session["last_shock"]).encode("utf-8")
                     filename = (f"primordia-seed{engine_now.seed}-f{engine_now.founders}-"
                                 f"{engine_now.config.width}x{engine_now.config.height}-"
                                 f"tick{engine_now.tick}.json")
@@ -1034,7 +1074,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 saved_history = _history_from_save(raw.get("history"), fresh)
                 session["history"][:] = (saved_history
                                          or [record_history_point(current)])
-                session["last_shock"] = None
+                session["last_shock"] = _last_shock_from_save(
+                    raw.get("last_shock"), fresh)
             notice = (f"save opened: seed {fresh.seed}, {fresh.founders} founders,"
                       f" {fresh.config.width}x{fresh.config.height}, tick {fresh.tick},"
                       f" {fresh.kills} kills, {len(fresh.creatures)} creatures,"

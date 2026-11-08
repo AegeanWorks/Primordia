@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-61-tile-temperature",
+    "task_id": "task-primordia-cycle-62-saved-shock",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794122976.489161,
+    "updated_at": 1794123606.8987901,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794122986.5361762
+    "completed_at": 1794123619.503526
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-55-shock-tick",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 55 done: the persistent last-shock line now includes the intervention tick; same ice-age state before had no timestamp and after reads at tick 500, and a played +100 then cull moves it to tick 600; 1 new test, suite 284 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794119666.1814382,
-      "timestamp_str": "2026-11-08 09:34:26",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 56 after the Cycle 55 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle55-shock-tick-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-55-shock-tick",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-55-shock-tick' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794119691.5875747,
-      "timestamp_str": "2026-11-08 09:34:51",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-56-load-kills",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name kills in the Open save notice. The save toast and JSON carry kills, but the load notice still omits them; add the count to the notice, test it, capture the same 89-kill load before/after, and play an actual upload. Covered-area rotation: progression and saves / load identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794119787.4597955,
-      "timestamp_str": "2026-11-08 09:36:27",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The save/load identity is inconsistent: downloads name kills in the toast, while reopening the same save does not name them in the load notice.",
-        "benefits": "The load notice confirms the kill record a player just opened, matching the save toast and making combat saves self-describing.",
-        "risks": "contract: notice text only, save schema/validation/filename unchanged; dependency: none; concurrency: notice built under the existing session lock; state: no new state.",
-        "mitigation": "Add a failing notice test, keep existing substrings, capture the same 89-kill upload before/after, and play the file-input load."
-      },
-      "plan_digest": "42244e5c87bb9fec3f43122cb9bd9280f12746f11f7ec581225e1bc414f7ace1",
-      "handoff": {
-        "state": "clean HEAD ee76e2f",
-        "next": "failing load-kills notice test then string",
-        "open": "capture and upload play",
-        "evidence": "notice omits kills"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-56-load-kills",
       "phase": "implementation",
@@ -331,6 +280,51 @@
       "status": "completed",
       "timestamp": 1794122986.5361779,
       "timestamp_str": "2026-11-08 10:29:46",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-62-saved-shock",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the last intervention in web saves. The save writer stores history but /load resets last_shock, so a saved ice-age world loses its last-shock line and frost; write the optional web-only key, validate it on load, test the round trip and malformed metadata, capture the same fixed-built save in pre-fix/fixed builds, and play fire-save-reopen-plus-100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794123593.1234791,
+      "timestamp_str": "2026-11-08 10:39:53",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The web save deliberately preserves session context (trend history) but drops the last shock on load, so reopening a saved ice-age world hides the intervention that shaped it.",
+        "benefits": "The last-shock line and map frost survive save/reopen while old saves, CLI saves and older builds stay compatible; no core save schema change.",
+        "risks": "contract: optional web-only save key, engine SAVE_VERSION unchanged; dependency: none; concurrency: none; state: one optional metadata dict, invalid values dropped to none.",
+        "mitigation": "Validate known actions/types/bounds on load, add failing round-trip and malformed tests first, capture both builds loading the same fixed save, and play fire-save-reopen-plus-100."
+      },
+      "plan_digest": "bddabe9d092ea9d28e1168d6b8af0d7f7db90f3015b4fe79bda0e31b8cd92486"
+    },
+    {
+      "task_id": "task-primordia-cycle-62-saved-shock",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 62 done: web saves carry an optional validated last_shock and /load restores the last-shock line and map frost; the same fixed-built save shows null/no line in the pre-fix build and ice_age/line/frost in the fixed build; a played fire-save-reopen-plus-100 keeps it at tick 600; 3 new tests, suite 295 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794123606.8987901,
+      "timestamp_str": "2026-11-08 10:40:06",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 63",
+        "open": "commit only",
+        "evidence": "cycle62-saved-shock-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-62-saved-shock",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-62-saved-shock' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794123619.5035279,
+      "timestamp_str": "2026-11-08 10:40:19",
       "agent": "opencode:game-improve"
     }
   ]
