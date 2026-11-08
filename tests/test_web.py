@@ -1346,7 +1346,7 @@ class HttpSmokeTests(unittest.TestCase):
             tick = json.loads(response.read().decode("utf-8"))["tick"]
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             disposition = response.headers.get("Content-Disposition", "")
-        self.assertIn(f'primordia-seed4-f30-16x10-w12-tick{tick}.json', disposition)
+        self.assertIn(f'primordia-seed4-f30-16x10-w12-tick{tick}-k{self.engine.kills}.json', disposition)
 
     def test_favicon_is_answered_quietly(self):
         with urllib.request.urlopen(self.base + "/favicon.ico", timeout=5) as response:
@@ -1479,6 +1479,18 @@ class ObservatoryServerCase(unittest.TestCase):
         self.addCleanup(stop)
         host, port = server.server_address[:2]
         return f"http://{host}:{port}"
+
+
+class SaveFilenameTests(ObservatoryServerCase):
+    def setUp(self):
+        self.engine = small_engine(seed=4, founders=30)
+        self.base = self.start_observatory(self.engine)
+
+    def test_the_save_filename_names_the_kill_count(self):
+        self.engine.kills = 7
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            disposition = response.headers["Content-Disposition"]
+        self.assertIn("-k7.json", disposition)
 
 
 class LiveFragmentTests(ObservatoryServerCase):

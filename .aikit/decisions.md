@@ -1826,6 +1826,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   starts with the world line before the same tick-5 summary; `resume --ticks 20` reports the
   line and tick 25 and saves the file. 1 new test (328 to 329).
 
+### ADR-109: Save filenames name the kill count
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `/save` named the seed, founders, dimensions, water share and tick in the
+  `Content-Disposition` filename, but not the kill count. The toast and the CLI world line name
+  kills, so once the toast disappeared a downloaded combat run lost that part of its identity.
+- **Decision**: Append `-k{kills}` before `.json`, yielding
+  `primordia-seedN-fF-WxH-wW-tickT-kK.json`. The save payload is unchanged. The existing exact
+  filename test now expects the kill token, and a staged 7-kill save pins it.
+- **Consequences**: Version 1.2.90. The staged 20x12, 35%-water save at tick 5 changes from
+  `...-tick5.json` to `...-tick5-k7.json`; after 20 live steps it is
+  `...-tick25-k7.json`. 1 new test (329 to 330).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

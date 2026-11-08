@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `81`
+- **Total Classes**: `82`
 - **Total Top-Level Functions**: `112`
-- **Total Class Methods**: `408`
-- **Total Source Lines**: `7051`
+- **Total Class Methods**: `410`
+- **Total Source Lines**: `7063`
 
 ---
 
@@ -234,7 +234,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1398` lines (`67495` bytes)
+**Size**: `1398` lines (`67515` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -601,7 +601,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1885` lines (`87736` bytes)
+**Size**: `1897` lines (`88224` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -780,6 +780,9 @@
   - Method `.test_serve_passes_a_pre_rolled_history_to_the_server()`
 - `class ObservatoryServerCase` - *A real socket on a free port, torn down with the test.*
   - Method `.start_observatory(engine, history)`
+- `class SaveFilenameTests`
+  - Method `.setUp()`
+  - Method `.test_the_save_filename_names_the_kill_count()`
 - `class LiveFragmentTests`
   - Method `.setUp()`
   - Method `.test_live_fragment_steps_the_world_without_a_page_shell()`

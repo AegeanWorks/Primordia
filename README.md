@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.89 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.90 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -42,7 +42,7 @@ keeps the story of what happened.
 > and keeps focus through live steps, the inspected tile scrolls into view while the legend and
 > status stay pinned, phylogeny nodes glow under the cursor and take keyboard focus, keep that focus through live steps, malformed saves are refused
 > with a readable reason, the observatory stops its status pulse and transitions when the
-> operating system asks for reduced motion, the chosen speed persists across reloads, CLI reports name the world's seed, founders, size, water and kills, opt-in audio
+> operating system asks for reduced motion, the chosen speed persists across reloads, CLI reports name the world's seed, founders, size, water and kills, save filenames name the kill count too, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -300,7 +300,7 @@ its markers at the right edge, so the caption never sits under a dot; the trait 
 five single-point markers across a small band so close values stay visible. `/state.json` serves
 the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the save file (with the web
-session's sampled history and last shock) as `primordia-seedN-fF-WxH-wW-tickT.json` and confirms the seed,
+session's sampled history and last shock) as `primordia-seedN-fF-WxH-wW-tickT-kK.json` and confirms the seed,
 founders, size, water share, tick and kill count in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice, including the
 water share, through the reload. **Open save** reads a downloaded save file and
@@ -356,7 +356,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-329 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+330 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -385,7 +385,7 @@ their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column with its edge, the header's seed/founders/size label and the seed in
 the JSON payload, the New world form's active-world prefill and world presets, the founder count's
 engine/save/dialog round trip, the save filename's
-seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the held page notice, the one-creature cull floor,
+seed/founders/size/tick identity and the save toast, the save filename kill count, the load-notice founder count, the New world notice persistence, the held page notice, the one-creature cull floor,
 the immediate shock extinctions, the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 the god-mode form persistence, share bounds and invalid-field styling, and urlencoded browser form

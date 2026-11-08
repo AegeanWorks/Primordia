@@ -3604,3 +3604,37 @@ screenshots render the exact captured stdout in Edge)**:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 90 - 2026-11-08 - Save filenames name the kill count
+
+**Area**: Save identity / download filename.
+
+**Defect**: `/save` named the seed, founders, dimensions, water share and tick in the
+`Content-Disposition` filename, but not the kill count. The toast and the CLI world line name
+kills, so once the toast disappeared a downloaded combat run lost that part of its identity.
+
+**Fix**: Append `-k{kills}` before `.json`, yielding
+`primordia-seedN-fF-WxH-wW-tickT-kK.json`. The save payload is unchanged. The existing exact
+filename test now expects the kill token, and a staged 7-kill save pins it. ADR-109.
+
+**Evidence (the transcript screenshots render the exact captured `Content-Disposition` headers
+for the staged seed-7, 20x12, 35%-water, 7-kill save)**:
+- `cycle90-save-name-before-2026-11-08.png` - tick 5, `...-tick5.json`.
+- `cycle90-save-name-after-2026-11-08.png` - tick 5, `...-tick5-k7.json`.
+- `cycle90-save-name-played-2026-11-08.png` - after 20 live steps, `...-tick25-k7.json`.
+
+**Tests**: New staged kill-filename test; the existing exact filename test was updated for the
+new token (it is not weakened); suite 329 -> 330.
+
+**Gates**: `python -m unittest discover` -> 330 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.SaveFilenameTests.test_the_save_filename_names_the_kill_count -v` -> FAIL on HEAD (`-k7.json` missing), OK after
+- `python audit_save_filename.py .../cycle89-world.json` before -> tick 5 `...-tick5.json`, tick 25 `...-tick25.json`
+- `python audit_save_filename.py .../cycle89-world.json` after -> tick 5 `...-tick5-k7.json`, tick 25 `...-tick25-k7.json`
+- `python render_save_transcript.py` -> three transcript screenshots
+- `python -m unittest discover` -> `Ran 330 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1036,7 +1036,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     water = f"{engine_now.config.water_ratio * 100:g}"
                     filename = (f"primordia-seed{engine_now.seed}-f{engine_now.founders}-"
                                 f"{engine_now.config.width}x{engine_now.config.height}-"
-                                f"w{water}-tick{engine_now.tick}.json")
+                                f"w{water}-tick{engine_now.tick}-k{engine_now.kills}.json")
                 self._send(200, body, "application/json; charset=utf-8",
                            extra={"Content-Disposition":
                                   f'attachment; filename="{filename}"'})
