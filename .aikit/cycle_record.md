@@ -1160,3 +1160,46 @@ existing 4-creature / 0.5 deterministic cull test still removes 2; suite 244 -> 
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 30 - 2026-11-08 - The fossil record says when it is truncated
+
+**Area**: UI readability / fossil history depth.
+
+**Defect**: Seed 1 at tick 500 held 26 fossil events (23 speciations + 3 extinctions), but the
+panel rendered only the latest 20 with no count. Six events were silently hidden, so an
+operator could not tell the history was truncated.
+
+**Fix**: Compute `total_events = speciations + extinctions` from the monotonic counters. When it
+exceeds `RECENT_EVENTS`, render a muted `latest 20 of N events` caption above the event list;
+when every event fits, render no caption. The empty note, order and 20-row window are
+unchanged. ADR-049.
+
+**Evidence (same seed 1, tick 500, 26-event save, viewport 1440x900)**:
+- `cycle30-fossil-count-before-2026-11-08.png` - 20 list rows, no caption, 26 events known.
+- `cycle30-fossil-count-after-2026-11-08.png` - the same 20 rows with
+  `latest 20 of 26 events` above them.
+
+**Played run**: Playwright/Edge opened the tick-500 save with the caption at 26, stepped +100 to
+tick 600 (caption 27), and played 1.5 s to tick 612 (caption 28). The list stayed at 20 rows
+throughout, and every caption matched `speciations + extinctions` from `/state.json`; zero
+console errors. Screenshot:
+`assets/screenshots/cycle30-fossil-count-played-2026-11-08.png`.
+
+**Tests**: `test_the_fossil_record_says_when_it_is_truncated` (fails on HEAD because the caption
+is absent) and `test_the_fossil_record_omits_the_count_when_every_event_fits`; suite 245 -> 247,
+all pass.
+
+**Gates**: `python -m unittest discover` -> 247 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_fossil_record_says_when_it_is_truncated tests.test_web.DashboardTests.test_the_fossil_record_omits_the_count_when_every_event_fits -v` -> 1 FAIL / 1 OK before the fix, 2 OK after
+- `python -m unittest tests.test_web.DashboardTests.test_the_fossil_record_says_when_it_is_truncated tests.test_web.DashboardTests.test_the_fossil_record_omits_the_count_when_every_event_fits tests.test_web.DashboardTests.test_the_fossil_record_explains_an_empty_history tests.test_web.DashboardTests.test_the_fossil_record_shows_events_instead_of_the_empty_note -v` -> 4 tests, OK
+- `python -m unittest discover` -> `Ran 247 tests ... OK`
+- `python make_fossil_fixture.py <main> .../cycle30-fossil26.json` -> seed 1, tick 500, 26 events, 122 creatures
+- `python capture_fossil_count.py <main> 8867 .../cycle30-fossil-count-before-2026-11-08.png .../cycle30-fossil26.json` -> 20 rows, no caption
+- `python capture_fossil_count.py <main> 8868 .../cycle30-fossil-count-after-2026-11-08.png .../cycle30-fossil26.json` -> 20 rows, `latest 20 of 26 events`
+- `python play_cycle30.py <main> 8869 .../cycle30-fossil-count-played-2026-11-08.png .../cycle30-fossil26.json` -> caption 26 -> 27 -> 28, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

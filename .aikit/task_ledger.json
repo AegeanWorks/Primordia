@@ -1,63 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-29-cull-floor",
+    "task_id": "task-primordia-cycle-30-fossil-count",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794101070.253355,
+    "updated_at": 1794101637.3713102,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794101082.7799015
+    "completed_at": 1794101647.0067327
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-23-shock-balance",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: predator shock collapse. Under the per-strike economy, 10 injected apex predators leave seed-7 at tick 1000 with population 3/1 species; 3/5/8/10 all go extinct. Add a seeded collapse test, replace the apex template with a milder mesopredator (size .65/sense .55/diet .70/fecundity .12), and prove with the same shock/steps pair plus a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794097326.5769515,
-      "timestamp_str": "2026-11-08 03:22:06",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The predator shock was intended to introduce a playable hunter niche, but it wipes out the prey base and then the predators themselves, ending the world.",
-        "benefits": "The shock now establishes a visible predator lineage while prey and other species survive; normal evolution and the hunt economy are unchanged.",
-        "risks": "contract: only shocks.HUNTER_TRAITS changes, with save format and normal runs untouched; dependency: none; concurrency: none; state: no new fields.",
-        "mitigation": "Probe counts 3/5/8/10 and several templates, keep the count/form API unchanged, add a population-floor plus hunter-presence test, and check a 20-predator injection too."
-      },
-      "plan_digest": "1a3379f3895cdea90305b6e5b5e769194de54028c6e4013aea8f00010b6569de"
-    },
-    {
-      "task_id": "task-primordia-cycle-23-shock-balance",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-23-shock-balance' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794097326.9771647,
-      "timestamp_str": "2026-11-08 03:22:06",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-24-world-id",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: world identity in the header. The dashboard never shows the active seed or grid size; add seed to state_payload and a 'seed N \u00b7 WxH' label in the brand, test the payload/header, capture the same-state topbar pair, and play a New world 99/24x12 to prove it updates.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794097494.5320973,
-      "timestamp_str": "2026-11-08 03:24:54",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The seed and dimensions identify a Primordia run and are already carried by the save and load notice, but the main view hides them; an operator cannot verify which world they are watching.",
-        "benefits": "The active seed and size are always visible, the JSON payload carries the same identity, and a new world updates the label immediately.",
-        "risks": "contract: additive payload key and header markup only; dependency: none; concurrency: rendering only; state: no new state.",
-        "mitigation": "Render the seed/size from the server-rendered top bar (both /new and /load reload the page), keep the existing brand text, test payload and header, and play a new-world change."
-      },
-      "plan_digest": "21b2ed7176c955513bf70fb977d58f5b0b03fd6e99357962b9a00a274ac1b371"
-    },
     {
       "task_id": "task-primordia-cycle-24-world-id",
       "phase": "in_progress",
@@ -338,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794101082.779903,
       "timestamp_str": "2026-11-08 04:24:42",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-30-fossil-count",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: say when the fossil record is truncated. Seed 1 tick 500 has 26 events but the panel silently lists only the latest 20; add a 'latest 20 of N events' caption above the list, test the 21-event and 2-event branches, capture the seed-1 tick-500 pair, and step/play to show the total update. Covered-area rotation: UI readability / history depth.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794101203.973174,
+      "timestamp_str": "2026-11-08 04:26:43",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The fossil record keeps 26 events on seed 1 at tick 500 but renders only the latest 20 with no count, so the panel silently hides six events and the operator cannot tell the history is truncated.",
+        "benefits": "The panel states how many events exist when it shows only the latest 20; the caption disappears when every event fits, and the empty-state note is unchanged.",
+        "risks": "contract: dashboard fragment and CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state, the event list order and 20-event window stay unchanged.",
+        "mitigation": "Add a failing 21-event caption test plus a 2-event no-caption guard, keep the existing empty/populated tests, and verify the caption against speciations+extinctions from /state.json in a played run."
+      },
+      "plan_digest": "029dd4e54e58dcf0ea8fce7099523d1fd9cb19053d0914673e3007eed0ff55a0",
+      "handoff": {
+        "state": "clean HEAD c790643",
+        "next": "failing truncation test then caption",
+        "open": "before capture",
+        "evidence": "seed 1 tick 500 has 26 events, UI shows 20"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-30-fossil-count",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 30 done: seed 1 tick 500 shows latest 20 of 26 events; stepping to 600 updates to 27, playing to 612 updates to 28, list stays 20; 2 new tests, suite 247 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794101637.3713102,
+      "timestamp_str": "2026-11-08 04:33:57",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 31 after the Cycle 30 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle30-fossil-count-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-30-fossil-count",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-30-fossil-count' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794101647.006735,
+      "timestamp_str": "2026-11-08 04:34:07",
       "agent": "opencode:game-improve"
     }
   ]

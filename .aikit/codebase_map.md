@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `73`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `324`
-- **Total Source Lines**: `5872`
+- **Total Class Methods**: `326`
+- **Total Source Lines**: `5892`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1078` lines (`50750` bytes)
+**Size**: `1085` lines (`51101` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1187` lines (`52971` bytes)
+**Size**: `1200` lines (`53556` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -605,6 +605,8 @@
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
   - Method `.test_the_fossil_record_explains_an_empty_history()`
   - Method `.test_the_fossil_record_shows_events_instead_of_the_empty_note()`
+  - Method `.test_the_fossil_record_says_when_it_is_truncated()`
+  - Method `.test_the_fossil_record_omits_the_count_when_every_event_fits()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
 - `class SaveFeedbackTests`

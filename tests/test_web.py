@@ -245,6 +245,19 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("No events yet", page)
         self.assertIn("speciation of species 2", page)
 
+    def test_the_fossil_record_says_when_it_is_truncated(self):
+        engine = small_engine()
+        for _ in range(21):
+            engine.fossil.record_speciation(engine.tick, 1, ancestor=0, detail="test")
+        page = render_dashboard(engine)
+        self.assertIn("latest 20 of 21 events", page)
+
+    def test_the_fossil_record_omits_the_count_when_every_event_fits(self):
+        engine = small_engine()
+        engine.fossil.record_speciation(engine.tick, 1, ancestor=0, detail="test")
+        page = render_dashboard(engine)
+        self.assertNotIn("latest 20 of", page)
+
 
 class AudioCueTests(unittest.TestCase):
     def test_the_ui_has_an_opt_in_audio_cue_layer(self):

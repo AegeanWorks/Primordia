@@ -883,6 +883,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   tick 12. The existing 4-creature / 0.5 deterministic test still removes 2. 1 new test
   (244 to 245) pins the one-creature floor. The save format is unchanged.
 
+### ADR-049: The fossil record says when it is showing only the latest 20 events
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Seed 1 at tick 500 held 26 fossil events (23 speciations + 3 extinctions),
+  but the panel rendered only the latest 20 with no count. Six events were silently hidden, so
+  an operator could not tell the fossil history was truncated.
+- **Decision**: Compute `total_events = speciations + extinctions` from the monotonic counters.
+  When it exceeds `RECENT_EVENTS`, render a muted `p.event-count` reading
+  `latest 20 of N events` above the event list; when every event fits, render no caption. The
+  empty-world note, event order and 20-row window are unchanged.
+- **Consequences**: Version 1.2.30. The seed-1 tick-500 save shows `latest 20 of 26 events`;
+  stepping to tick 600 raises the caption to 27, and playing to tick 612 raises it to 28, while
+  the list stays at 20 rows. 2 new tests (245 to 247) cover the truncated and complete branches.
+  The payload and save format are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

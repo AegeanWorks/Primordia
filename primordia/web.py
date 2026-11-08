@@ -58,6 +58,7 @@ a:hover { text-decoration: underline; }
 .traits { margin: 2px 0; color: #93a5b8; }
 .closest { margin: 2px 0; color: #9fd0a8; }
 .empty-note { margin: 0; color: #6f8296; font-size: 12px; line-height: 1.5; }
+.event-count { margin: 0 0 6px; color: #6f8296; font-size: 11px; }
 .notice { background: #1c2a1e; border: 1px solid #2f6b3a; padding: 6px 10px; border-radius: 6px; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
@@ -333,9 +334,15 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
         f" {event['species']} (ancestor {event['ancestor'] or '-'})"
         f"{html.escape(' ' + event['detail']) if event['detail'] else ''}</li>"
         for event in reversed(payload["events"][-RECENT_EVENTS:]))
-    fossil_html = (f"<ol>{events_html}</ol>" if events_html
-                   else '<p class="empty-note">No events yet. Speciations and extinctions'
-                        ' will appear here as the world runs.</p>')
+    total_events = payload["speciations"] + payload["extinctions"]
+    if events_html:
+        count_html = (f'<p class="event-count">latest {RECENT_EVENTS} of'
+                      f' {total_events} events</p>'
+                      if total_events > RECENT_EVENTS else "")
+        fossil_html = f"{count_html}<ol>{events_html}</ol>"
+    else:
+        fossil_html = ('<p class="empty-note">No events yet. Speciations and extinctions'
+                       ' will appear here as the world runs.</p>')
     god_html = _god_forms(cx, cy, width, height)
     return f"""
 {notice_html}

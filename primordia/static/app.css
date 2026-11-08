@@ -238,6 +238,12 @@ main {
   line-height: 1.5;
 }
 
+.event-count {
+  margin: 0 0 6px;
+  color: #6f8296;
+  font-size: 11px;
+}
+
 .notice {
   margin: 0 0 12px;
   background: #1c2a1e;
