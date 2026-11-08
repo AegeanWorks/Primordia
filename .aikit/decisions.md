@@ -1872,6 +1872,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   trends visible. Standard maps below 460px are unchanged. 1 net new test (333 total) plus the
   updated scroll target assertions.
 
+### ADR-112: The held page notice expires while the world is paused
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The 4.5s notice hold was re-checked only inside `load()`, so a page opened with
+  `?notice=...` and no autoplay never performed a live swap. At 5.2s the paused seed-7 page
+  still showed the full save-opened notice, contradicting the documented expiry.
+- **Decision**: At module load, if an initial `.notice` node exists, set a `NOTICE_HOLD_MS`
+  timer that removes it when it is still attached to the document. A newer shock notice
+  replaces and detaches the initial node, so the timer cannot remove it. Markup, payload and
+  saves are unchanged.
+- **Consequences**: Version 1.2.93. The paused page drops the notice at 4.5s while the tick
+  stays 500; the played page reaches tick 540 with the notice gone. 1 new test (333 to 334)
+  pins the timer and the attached-node guard.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

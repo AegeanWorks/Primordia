@@ -3719,3 +3719,39 @@ tick 100 to 108 with the trends still visible and zero console errors. Screensho
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 93 - 2026-11-08 - The held page notice expires while paused
+
+**Area**: UI feedback / notice expiry.
+
+**Defect**: The 4.5s notice hold was re-checked only inside `load()`, so a page opened with
+`?notice=...` and no autoplay never performed a live swap. At 5.2s the paused seed-7 page
+still showed the full save-opened notice, contradicting the documented expiry.
+
+**Fix**: At module load, if an initial `.notice` node exists, set a `NOTICE_HOLD_MS` timer that
+removes it while it is still attached. A newer shock notice replaces and detaches the initial
+node, so the timer cannot remove it. Markup, payload and saves are unchanged. ADR-112.
+
+**Evidence (same `cycle93-base` copy of the seed-7 save, 1440x900, `?notice=...` without
+autoplay, 5.2s after load)**:
+- `cycle93-notice-paused-before-2026-11-08.png` - the full notice still visible, tick 500.
+- `cycle93-notice-paused-after-2026-11-08.png` - the notice gone, tick still 500.
+
+**Played run**: `?play=1&notice=...` reached tick 540 in 5.2s with the notice gone and zero
+console errors. Screenshot:
+`assets/screenshots/cycle93-notice-played-2026-11-08.png`.
+
+**Tests**: New paused-notice expiry test; suite 333 -> 334.
+
+**Gates**: `python -m unittest discover` -> 334 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets). The first map update flagged README at 32,533 chars
+over the 32,500 limit; the redundant notice and map prose was trimmed, and the rerun passed.
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_page_notice_expires_without_a_live_swap -v` -> ERROR on HEAD (`if (pageNotice)` missing), OK after
+- `python audit_notice_expiry.py <main> 10660 .../cycle93-notice-paused-before-2026-11-08.png .../cycle93-base.json paused` -> notice present at 5.2s, tick 500
+- `python audit_notice_expiry.py <main> 10661 .../cycle93-notice-paused-after-2026-11-08.png .../cycle93-base.json paused` -> notice empty at 5.2s, tick 500
+- `python audit_notice_expiry.py <main> 10662 .../cycle93-notice-played-2026-11-08.png .../cycle93-base.json play` -> tick 540, notice empty, zero errors
+- `python -m unittest discover` -> `Ran 334 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> README 32,533 -> trimmed -> map updated, checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -22,6 +22,13 @@
   const NOTICE_HOLD_MS = 4500;
   const pageNotice = live ? live.querySelector(".notice") : null;
   let noticeUntil = pageNotice ? Date.now() + NOTICE_HOLD_MS : 0;
+  if (pageNotice) {
+    window.setTimeout(() => {
+      if (pageNotice.parentNode) {
+        pageNotice.remove();
+      }
+    }, NOTICE_HOLD_MS);
+  }
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;

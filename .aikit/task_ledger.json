@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-92-tall-map",
+    "task_id": "task-primordia-cycle-93-notice-expiry",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794144054.0219717,
+    "updated_at": 1794144535.8118544,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794144066.8117535
+    "completed_at": 1794144544.415807
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-86-phylogeny-focus",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 86 done: every phylogeny node carries data-species, and the live swap remembers the focused species and refocuses the matching node with preventScroll; the same run at tick 508 keeps the species 1 g.node focused while playing and after pausing, where before the body held focus; 1 new test (plus the existing markup assertion updated for the new attribute), suite 326 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794140841.630031,
-      "timestamp_str": "2026-11-08 15:27:21",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 87",
-        "open": "commit only",
-        "evidence": "cycle86 phylogeny-focus before/after screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-86-phylogeny-focus",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-86-phylogeny-focus' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794140869.0352175,
-      "timestamp_str": "2026-11-08 15:27:49",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-87-speed-persist",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: persist the speed preference. The slider set to 20x shows 20x but reloads to 8x and stores nothing, while the sound preference already survives navigation. Read a validated 1-30 speed from localStorage at load, apply it to the slider and output, and write it on input; test the key/read/write, capture the same save and controls before/after a reload, and play at the restored speed.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794141173.2017806,
-      "timestamp_str": "2026-11-08 15:32:53",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The speed slider resets on every reload and new-world navigation, so a player who prefers a faster or slower clock must set it again each time; the adjacent sound toggle already persists.",
-        "benefits": "The chosen speed survives reloads and new worlds, starts autoplay at the preferred rate, and falls back to the server-rendered 8x when storage is blocked or the value is invalid.",
-        "risks": "contract: JS preference storage only, markup and payload unchanged; dependency: none; concurrency: none; state: one localStorage key.",
-        "mitigation": "Add a failing speed-persistence test first, validate and clamp the stored integer, apply it before autoplay and status rendering, capture the same save and controls before/after a reload, play at 20x, and run the full gates."
-      },
-      "plan_digest": "53e432dc431131b516d1451657092130334bd5fc98435e11abbd73bf71ef934a"
-    },
     {
       "task_id": "task-primordia-cycle-87-speed-persist",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794144066.811755,
       "timestamp_str": "2026-11-08 16:21:06",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-93-notice-expiry",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: expire the held page notice without a live swap. The 4.5s notice hold is only re-checked in load(), so a page opened with ?notice=... and no autoplay keeps the notice forever; the README says it expires at 4.5s. Add a timer that removes the initial notice node at the deadline unless a newer notice replaced it, test the timer, capture the same paused save at 5.2s before/after, and play one autoplay run to show the normal expiry.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794144218.9126482,
+      "timestamp_str": "2026-11-08 16:23:38",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The notice hold promises a 4.5s expiry, but a paused page never triggers the live swap that drops it, so the confirmation banner stays indefinitely.",
+        "benefits": "The initial notice expires on time in paused and playing pages; a newer shock notice still takes precedence.",
+        "risks": "contract: JS notice timer only, markup and payload unchanged; dependency: none; concurrency: none; state: one module-level timer.",
+        "mitigation": "Add a failing timer test first, remove only the initial node and only while it is attached, capture the same paused save at 5.2s before/after, play one autoplay run, and run the full gates."
+      },
+      "plan_digest": "8c9924689bdb4e2f35e5d526131da5322ed3c276442d93f95ffbe76c6c208720"
+    },
+    {
+      "task_id": "task-primordia-cycle-93-notice-expiry",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 93 done: a NOTICE_HOLD_MS timer removes the initial page notice even when no live swap occurs, while a newer notice detaches it; the paused seed-7 page drops the notice at 5.2s with tick 500 (before it stayed), and the autoplay page reaches tick 540 with it gone; README was trimmed from 32,533 chars to fit the 32,500 limit; 1 new test, suite 334 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794144535.8118544,
+      "timestamp_str": "2026-11-08 16:28:55",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 94",
+        "open": "commit only",
+        "evidence": "cycle93 notice paused before/after and played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-93-notice-expiry",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-93-notice-expiry' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794144544.4158084,
+      "timestamp_str": "2026-11-08 16:29:04",
       "agent": "opencode:game-improve"
     }
   ]

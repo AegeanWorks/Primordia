@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.92 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.93 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -35,13 +35,13 @@ keeps the story of what happened.
 > founds new species, the header names the active world's seed, founder count and grid size,
 > counting only the founders actually placed, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
-> world keeps its confirmation notice through the first autoplay steps, the save
+> world keeps its confirmation notice through the first autoplay steps, the paused notice expires on the same timer, the save
 > file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a lethal shock records its extinctions at the shock tick, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
 > active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys
 > and keeps focus through live steps, the inspected tile scrolls into view in a bounded map
-> area while the legend and status stay fixed below it, phylogeny nodes glow under the cursor and take keyboard focus, keep that focus through live steps, malformed saves are refused
+> with its legend and status fixed, phylogeny nodes glow under the cursor and take keyboard focus, keep that focus through live steps, malformed saves are refused
 > with a readable reason, the observatory stops its status pulse and transitions when the
 > operating system asks for reduced motion, the chosen speed persists across reloads, CLI reports name the world's seed, founders, size, water and kills, save filenames name the kill count too, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
@@ -257,16 +257,15 @@ a cyan inspection ring across the grid, and an `aria-live` line below the legend
 selected tile's food, creatures and species mix. The selection is reapplied after live steps,
 and the map keeps keyboard focus across the fragment swap, so a keyboard user can inspect the
 map while the world advances and the next arrow keeps moving the ring instead of stepping the
-world. When the ring moves beyond the visible grid, the map scroll area moves just enough to keep
-it in view, while the legend, tile status and last-shock line stay fixed below it. A tall map
-scrolls inside a bounded map area (`min(55vh, 460px)`), so the trends stay near the fold instead
-of below a 1360px grid. A meteor or bloom leaves its land tiles outlined in red or
+world. When the ring moves beyond the visible grid, the map scroll area follows it, while the
+legend, tile status and last-shock line stay fixed below. A tall map scrolls inside a
+`min(55vh, 460px)` area, keeping the trends near the fold. A meteor or bloom leaves its land tiles outlined in red or
 green on the map until the next shock, so the affected disc stays visible while the world plays
 on. The population, fossil, kill and active-hunter
 counters, the species table with each lineage's drift,
 near-threshold count, diet split, kill count and a colour swatch matching its map dots, and the recent
 fossil events. The species-table headers sort by id, living count, peak, drift, near-threshold
-count, carnivore count, kills, birth tick or ancestor; the active order is marked and survives live steps. The id column stays pinned at the left edge while the rest of the table scrolls sideways, so a row stays identifiable at the ancestor end. The pinned strip uses the page background and a soft right edge, so it reads as a fixed pane rather than clipped content. Live steps also restore the table's scroll position, along with the map scroll area, chart and phylogeny pans, so a panned view stays where it was. A fresh world's fossil panel says that no events have been recorded yet; the
+count, carnivore count, kills, birth tick or ancestor; the active order is marked and survives live steps. The id column stays pinned at the left edge while the rest of the table scrolls sideways, so a row stays identifiable at the ancestor end. The pinned strip uses the page background and a soft right edge, reading as a fixed pane. Live steps also restore the table's scroll position, along with the map scroll area, chart and phylogeny pans, so a panned view stays where it was. A fresh world's fossil panel says that no events have been recorded yet; the
 note gives way to the event list as soon as a speciation or extinction lands. When more than
 20 events exist, the panel says `latest 20 of N events` rather than silently truncating the
 history. When no creatures remain, a red notice explains the extinction and points to **New
@@ -312,8 +311,8 @@ water share, through the reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
 CLI, resumes that exact tick in place and names the loaded seed, founder count, dimensions, water share and kill count in its notice
 (the 8 MiB cap and every refusal leave the current world untouched). An initial notice stays
-visible for 4.5 seconds across the first autoplay steps, then expires; a newer shock notice
-takes its place.
+visible for 4.5 seconds across the first autoplay steps, then expires, even when paused. A
+newer shock notice replaces it.
 
 Below the map, the observatory renders two rich vector views:
 1. **Ecology Trends & Population History**: inline SVG charts tracking total population, living
@@ -361,7 +360,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-333 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+334 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -390,7 +389,7 @@ their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column with its edge, the header's seed/founders/size label and the seed in
 the JSON payload, the New world form's active-world prefill and world presets, the placed founder identity, the founder count's
 engine/save/dialog round trip, the save filename's
-seed/founders/size/tick identity and the save toast, the save filename kill count, the load-notice founder count, the New world notice persistence, the held page notice, the one-creature cull floor,
+seed/founders/size/tick identity and the save toast, the save filename kill count, the load-notice founder count, the New world notice persistence, the held page notice, the paused notice expiry, the one-creature cull floor,
 the immediate shock extinctions, the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 the god-mode form persistence, share bounds and invalid-field styling, and urlencoded browser form

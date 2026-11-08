@@ -350,6 +350,12 @@ class DashboardTests(unittest.TestCase):
         self.assertLess(block.index("live.innerHTML"), block.index("live.prepend(pageNotice)"))
         self.assertIn("noticeUntil = 0", block)
 
+    def test_the_page_notice_expires_without_a_live_swap(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        block = source[source.index("if (pageNotice)"):source.index("let playing")]
+        self.assertIn("setTimeout", block)
+        self.assertIn("pageNotice.remove()", block)
+
     def test_the_inspected_map_tile_scrolls_into_view(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         block = source[source.index("function applyMapSelection"):
