@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-30-fossil-count",
+    "task_id": "task-primordia-cycle-31-dead-world",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794101637.3713102,
+    "updated_at": 1794102190.686809,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794101647.0067327
+    "completed_at": 1794102207.8100827
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-24-world-id",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 24 done: header names seed 7/36x18 and updates to seed 99/24x12 on New world; 2 new tests, suite 238 OK; played tick 200-212 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794098004.00152,
-      "timestamp_str": "2026-11-08 03:33:24",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "Cycle 24 implemented, gated and recorded",
-        "next": "Cycle 25 after the Cycle 24 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle24-world-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-24-world-id",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-24-world-id' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794098011.1729746,
-      "timestamp_str": "2026-11-08 03:33:31",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-25-radiation",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make the radiation burst's speciation real. One mutate round is about 0.05 RMS against the 0.18 species threshold; probe rounds 2/4/6/8, pin default-share speciation with a failing test, keep the API and save format unchanged, and prove the change with a same-state screenshot pair and a 200-tick played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794098689.9687743,
-      "timestamp_str": "2026-11-08 03:44:49",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The radiation burst advertises mutations and speciation, but one mutate round per selected creature stays far below the 0.18 speciation distance; seed 7 tick 500 produced zero new species at shares 0.3, 0.5 and 0.8, and seed 3 did the same.",
-        "benefits": "The burst now reliably founds new species at its default share, so its label, toast and fossil record agree; the new lineages can survive and reproduce.",
-        "risks": "contract: shocks.radiation_burst report and API stay the same, only mutation rounds change; dependency: none; concurrency: none; state: no new save fields.",
-        "mitigation": "Probe 2/4/6/8 rounds across seeds 7/3/1, add a failing default-share test first, leave normal reproduction mutation untouched, and verify survival in a played run."
-      },
-      "plan_digest": "dc8385a5f058c8e4104646de9b4fd412d4933dc43fabf743a33463e3be6a0271",
-      "handoff": {
-        "state": "clean HEAD 1f7d854, before screenshot captured",
-        "next": "failing test then six-round fix",
-        "open": "implementation and after capture",
-        "evidence": "cycle25-radiation-before-2026-11-08.png"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-25-radiation",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794101647.006735,
       "timestamp_str": "2026-11-08 04:34:07",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-31-dead-world",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: explain and recover a dead world. Culling the last creature leaves population 0 and a blank species table with no explanation; add a dead-world notice naming New world and introduce-near-clones, test the dead and alive branches, capture the 1-creature cull pair, and play a cull-to-death then introduce revival. Covered-area rotation: UI readability / world state.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794101768.4447854,
+      "timestamp_str": "2026-11-08 04:36:08",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "After the last creature dies the dashboard shows population 0 and a species table with no rows, but no message; the operator cannot tell whether the world is extinct by design or the observatory failed, and there is no visible recovery path.",
+        "benefits": "The dashboard explains the extinction and names both recovery paths; the notice disappears as soon as introduce-near-clones restores a living creature.",
+        "risks": "contract: dashboard fragment markup and CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state, the existing registry drives the recovery wording.",
+        "mitigation": "Add a failing dead-world notice test plus a living-world guard, keep cull and introduce behavior unchanged, use the same 1-creature fixture for the pair, and play cull-to-death then introduce-to-revival."
+      },
+      "plan_digest": "f7fd19eec949afd87a6a466a0e2c9b56edf4b2b88498385e5916ddc3977b3221",
+      "handoff": {
+        "state": "clean HEAD cf05a72",
+        "next": "failing dead-world test then notice and CSS",
+        "open": "before capture",
+        "evidence": "0 population leaves a blank species table with no message"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-31-dead-world",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 31 done: a dead world shows a red notice naming New world and introduce-near-clones; introducing 3 clears it, restores population 3, and plays to tick 12; 2 new tests, suite 249 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794102190.686809,
+      "timestamp_str": "2026-11-08 04:43:10",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 32 after the Cycle 31 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle31-dead-world-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-31-dead-world",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-31-dead-world' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794102207.8100848,
+      "timestamp_str": "2026-11-08 04:43:27",
       "agent": "opencode:game-improve"
     }
   ]

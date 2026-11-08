@@ -60,6 +60,8 @@ a:hover { text-decoration: underline; }
 .empty-note { margin: 0; color: #6f8296; font-size: 12px; line-height: 1.5; }
 .event-count { margin: 0 0 6px; color: #6f8296; font-size: 11px; }
 .notice { background: #1c2a1e; border: 1px solid #2f6b3a; padding: 6px 10px; border-radius: 6px; }
+.dead-world { background: #2a1618; border: 1px solid #9b2c2c; color: #fed7d7;
+              padding: 6px 10px; border-radius: 6px; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
 .tile { width: 16px; height: 16px; position: relative; }
@@ -321,6 +323,13 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     width, height = payload["width"], payload["height"]
     cx, cy = width // 2, height // 2
     notice_html = f'<p class="notice">{html.escape(notice)}</p>' if notice else ""
+    if payload["population"] == 0:
+        recovery = ("Start a new world, or introduce near-clones to revive the"
+                    " ancestral lineage." if payload["species_total"]
+                    else "Start a new world to begin again.")
+        dead_html = f'<p class="dead-world">No living creatures remain. {recovery}</p>'
+    else:
+        dead_html = ""
     traits = " ".join(f"{name} {value:.2f}" for name, value in payload["traits"].items())
     rows_html = "".join(
         f'<tr><td><span class="swatch" style="background:hsl({lineage_hue(row["id"])}, 80%, 60%)">'
@@ -346,6 +355,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     god_html = _god_forms(cx, cy, width, height)
     return f"""
 {notice_html}
+{dead_html}
 <div class="meter" id="live-meter">
   <div class="stat"><span class="value">{payload['population']}</span><span class="label">population</span></div>
   <div class="stat"><span class="value">{payload['species_alive']}</span><span class="label">species alive</span></div>

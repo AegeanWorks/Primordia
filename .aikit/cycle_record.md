@@ -1203,3 +1203,46 @@ all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 31 - 2026-11-08 - The dashboard explains a dead world
+
+**Area**: UI readability / world state.
+
+**Defect**: After the last creature died, the dashboard showed population 0 and a species table
+with only its header row, but no message. The world looked broken, and the two recovery paths
+(start a new world or introduce near-clones) were invisible unless the operator knew the
+god-mode forms.
+
+**Fix**: When `population == 0`, render a red `p.dead-world` notice above the meter reading
+"No living creatures remain." and, when the registry is non-empty, "Start a new world, or
+introduce near-clones to revive the ancestral lineage."; a world with no registry says "Start a
+new world to begin again." The engine, payload and save format are unchanged. ADR-050.
+
+**Evidence (same seed 7, 36x18, tick 0, one-creature save, viewport 1440x900)**:
+- `cycle31-dead-world-before-2026-11-08.png` - cull 1.0 leaves population 0 and a blank species
+  table with no explanation.
+- `cycle31-dead-world-after-2026-11-08.png` - the same dead world shows the red
+  "No living creatures remain..." notice.
+
+**Played run**: Playwright/Edge culled the only creature (population 0, notice present), then
+introduced three near-clones: the notice disappeared and population returned to 3. The revived
+world played 1.5 s to tick 12 with 3 creatures and one species; zero console errors.
+Screenshot: `assets/screenshots/cycle31-dead-world-played-2026-11-08.png`.
+
+**Tests**: `test_the_dashboard_explains_a_dead_world` (fails on HEAD because
+`class="dead-world"` is absent) and `test_the_dashboard_omits_the_dead_world_note_while_alive`;
+suite 247 -> 249, all pass.
+
+**Gates**: `python -m unittest discover` -> 249 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_dashboard_explains_a_dead_world tests.test_web.DashboardTests.test_the_dashboard_omits_the_dead_world_note_while_alive -v` -> 1 FAIL / 1 OK before the fix, 2 OK after
+- `python -m unittest discover` -> `Ran 249 tests ... OK`
+- `python make_dead_fixture.py <main> .../cycle31-dead1.json` -> seed 7, 36x18, tick 0, 1 creature
+- `python capture_dead_world.py <main> 8870 .../cycle31-dead-world-before-2026-11-08.png .../cycle31-dead1.json` -> population 0, no note
+- `python capture_dead_world.py <main> 8871 .../cycle31-dead-world-after-2026-11-08.png .../cycle31-dead1.json` -> population 0, note present
+- `python play_cycle31.py <main> 8872 .../cycle31-dead-world-played-2026-11-08.png .../cycle31-dead1.json` -> 0 -> 3, notice gone, played to tick 12, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

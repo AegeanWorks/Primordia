@@ -258,6 +258,18 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertNotIn("latest 20 of", page)
 
+    def test_the_dashboard_explains_a_dead_world(self):
+        engine = small_engine(founders=1)
+        shocks.cull(engine, 1.0)
+        page = render_dashboard(engine)
+        self.assertIn('class="dead-world"', page)
+        self.assertIn("No living creatures remain", page)
+        self.assertIn("introduce near-clones", page)
+
+    def test_the_dashboard_omits_the_dead_world_note_while_alive(self):
+        page = render_dashboard(small_engine())
+        self.assertNotIn("No living creatures remain", page)
+
 
 class AudioCueTests(unittest.TestCase):
     def test_the_ui_has_an_opt_in_audio_cue_layer(self):

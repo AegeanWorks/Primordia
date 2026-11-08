@@ -898,6 +898,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   the list stays at 20 rows. 2 new tests (245 to 247) cover the truncated and complete branches.
   The payload and save format are unchanged.
 
+### ADR-050: The dashboard explains a dead world and names its recovery paths
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: After the last creature died, the dashboard showed population 0 and a species
+  table with only its header row, but no message. The world looked broken, and the two ways to
+  recover (start a new world or introduce near-clones) were invisible unless the operator knew
+  the god-mode forms.
+- **Decision**: When `population == 0`, render a red `p.dead-world` notice above the meter
+  reading "No living creatures remain." and, when the registry is non-empty, "Start a new
+  world, or introduce near-clones to revive the ancestral lineage."; a world with no registry
+  says "Start a new world to begin again." The engine, payload and save format are unchanged.
+- **Consequences**: Version 1.2.31. Culling the only creature on a seed-7 one-creature save
+  shows the notice; introducing three near-clones clears it, restores population 3, and the
+  revived world plays to tick 12 with zero console errors. 2 new tests (247 to 249) cover the
+  dead and alive branches. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

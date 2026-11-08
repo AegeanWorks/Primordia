@@ -253,6 +253,15 @@ main {
   border-radius: 8px;
 }
 
+.dead-world {
+  margin: 0 0 12px;
+  background: #2a1618;
+  border: 1px solid #9b2c2c;
+  color: #fed7d7;
+  padding: 7px 11px;
+  border-radius: 8px;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, max-content) minmax(340px, 1fr);
