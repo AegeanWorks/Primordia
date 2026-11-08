@@ -1577,6 +1577,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   and a 6px corner badge as invisible at 16px tiles; the full outline hue plus the legend is
   the clear cue.
 
+### ADR-093: Every shock has its own audio cue
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: All seven god-mode shocks called `cue("shock")`, the same `[196 sawtooth, 98]`
+  signature, even though the last-shock line named the action. The opt-in audio layer could not
+  distinguish a meteor from a cull, predators, an ice age or a radiation burst.
+- **Decision**: Add seven `shock_<action>` cues with distinct two-tone signatures; `fire(form)`
+  derives the action name from the `/god/<action>` path and calls
+  `cue(CUES["shock_" + name] ? "shock_" + name : "shock")`, keeping the generic fallback. No
+  server, payload or save change.
+- **Consequences**: Version 1.2.74. Before the fix every shock starts `[196, 98]` (predators and
+  radiation then add the speciation pair); after it, meteor is `[130.81, 98]`, bloom
+  `[523.25, 659.25]`, cull `[329.63, 220]`, introduce `[440, 554.37]`, predators
+  `[174.61, 130.81]`, ice age `[392, 293.66]` and radiation `[880, 1108.73]`. A played run
+  instruments the oscillators and records zero console errors. 1 new test (310 to 311); the old
+  audio test now pins the dispatch. The audio signatures are the mechanics proof; the screenshots
+  record the sound-on state and the last-shock line.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

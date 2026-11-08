@@ -36,6 +36,13 @@
     pause: [{ freq: 392.0, ms: 80 }],
     step: [{ freq: 659.25, ms: 35 }],
     shock: [{ freq: 196.0, ms: 160, type: "sawtooth" }, { freq: 98.0, ms: 220 }],
+    shock_meteor: [{ freq: 130.81, ms: 140, type: "sawtooth" }, { freq: 98.0, ms: 200 }],
+    shock_bloom: [{ freq: 523.25, ms: 80 }, { freq: 659.25, ms: 120 }],
+    shock_cull: [{ freq: 329.63, ms: 100 }, { freq: 220.0, ms: 160 }],
+    shock_introduce: [{ freq: 440.0, ms: 80 }, { freq: 554.37, ms: 110 }],
+    shock_predators: [{ freq: 174.61, ms: 120, type: "sawtooth" }, { freq: 130.81, ms: 180 }],
+    shock_ice_age: [{ freq: 392.0, ms: 120 }, { freq: 293.66, ms: 180 }],
+    shock_radiation_burst: [{ freq: 880.0, ms: 80 }, { freq: 1108.73, ms: 130 }],
     error: [{ freq: 146.83, ms: 180, type: "square" }],
     speciation: [{ freq: 880.0, ms: 90 }, { freq: 1174.66, ms: 140 }],
     extinction: [{ freq: 220.0, ms: 160 }, { freq: 164.81, ms: 220 }],
@@ -342,7 +349,8 @@
         body: formBody(form),
         headers: { "X-Primordia-UI": "1" },
       });
-      cue("shock");
+      const name = action.split("/").pop();
+      cue(CUES["shock_" + name] ? "shock_" + name : "shock");
       const notice = (data && data.notice) || "";
       await load(0, notice);
       if (notice) {

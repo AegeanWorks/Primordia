@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-73-kill-hue",
+    "task_id": "task-primordia-cycle-74-shock-cues",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794131642.758091,
+    "updated_at": 1794132339.774527,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794131672.7962441
+    "completed_at": 1794132355.3313026
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-67-save-water",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 67 done: save filenames add a w-percent segment, body exposes data-water, and the save toast appends water N%; the same base save toast names water 12%; dry/wet downloads are -w0-/-w60- with 0%/60% toasts; 2 new tests plus the old filename assertion updated, suite 303 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794126248.081264,
-      "timestamp_str": "2026-11-08 11:24:08",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 68",
-        "open": "commit only",
-        "evidence": "cycle67 save-toast before/after and dry/wet download reports"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-67-save-water",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-67-save-water' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794126270.2891092,
-      "timestamp_str": "2026-11-08 11:24:30",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-68-last-kill-species",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the hunter lineage on the last kill. Engine.last_kill is a 3-tuple and the map title only names the tick even though hunter.species is known at the kill site; add an optional last_kill_species beside the tuple, save/validate it, expose it in the payload and map title, test the species and old-save fallback, capture the same save in pre-fix/fixed builds, and play +100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794126934.183839,
-      "timestamp_str": "2026-11-08 11:35:34",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The last-kill ring cannot identify the lineage that made the kill, forcing a cross-reference with the kill counts.",
-        "benefits": "The ring title names the killer species while the 3-tuple stays valid for old builds and old saves default to no species; no SAVE_VERSION change.",
-        "risks": "contract: optional save field, payload and title; dependency: none; concurrency: none; state: one optional species id validated against the registry.",
-        "mitigation": "Keep the 3-tuple, add failing map/save tests first, include the species in the hash only for relative comparisons, capture the same fixed save before/after, play +100, and run the full gates."
-      },
-      "plan_digest": "4fb1d781c723154ff20744bd675cdbedb9c26298b5ce4c2c784764daec3bba87"
-    },
     {
       "task_id": "task-primordia-cycle-68-last-kill-species",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794131672.7962458,
       "timestamp_str": "2026-11-08 12:54:32",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-74-shock-cues",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: give each shock its own audio cue. All seven shocks call cue(shock), the same [196,98] signature, so the opt-in audio cannot distinguish actions even though the line names them; add seven shock_<action> cues, dispatch by the /god path with a generic fallback, test the keys and dispatch, capture the played oscillator report before/after, and keep the screenshots as the sound-on state.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794132326.1349823,
+      "timestamp_str": "2026-11-08 13:05:26",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The audio feedback is identical for every god-mode action, so it adds no information about which intervention fired.",
+        "benefits": "Seven distinct two-tone signatures identify meteor, bloom, cull, introduce, predators, ice age and radiation at a glance; the generic fallback remains; no server or save change.",
+        "risks": "contract: client-side cue map and dispatch only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add failing cue/dispatch tests first, record the before/after oscillator frequencies in a played run, update the old audio token, and run the full gates."
+      },
+      "plan_digest": "08c6cb2ceb2d1ec226f34e02f85a4fbed803158471db68021181784effa17628"
+    },
+    {
+      "task_id": "task-primordia-cycle-74-shock-cues",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 74 done: seven shock_<action> cues with distinct two-tone signatures and dispatch by the /god path with the generic fallback; before all shocks start [196,98], after each has its own pair; a played oscillator report with Sound on shows zero errors; 1 new test, suite 311 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794132339.774527,
+      "timestamp_str": "2026-11-08 13:05:39",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 75",
+        "open": "commit only",
+        "evidence": "cycle74 shock-cues before/after screenshots and frequency report"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-74-shock-cues",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-74-shock-cues' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794132355.3313053,
+      "timestamp_str": "2026-11-08 13:05:55",
       "agent": "opencode:game-improve"
     }
   ]

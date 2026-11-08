@@ -517,8 +517,16 @@ class AudioCueTests(unittest.TestCase):
     def test_the_ui_has_an_opt_in_audio_cue_layer(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         for token in ("sound-toggle", "AudioContext", "createOscillator",
-                      "cue(\"shock\")", "speciation", "extinction"):
+                      'cue(CUES["shock_" + name] ? "shock_" + name : "shock")',
+                      "speciation", "extinction"):
             self.assertIn(token, source)
+
+    def test_each_shock_has_its_own_cue(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for action in ("meteor", "bloom", "cull", "introduce", "predators",
+                       "ice_age", "radiation_burst"):
+            self.assertIn(f"shock_{action}:", source)
+        self.assertIn('cue(CUES["shock_" + name] ? "shock_" + name : "shock")', source)
 
     def test_the_sound_preference_survives_a_reload(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")

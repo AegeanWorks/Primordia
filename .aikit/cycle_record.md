@@ -2977,3 +2977,40 @@ Screenshot: `assets/screenshots/cycle73-kill-hue-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 74 - 2026-11-08 - Every shock has its own audio cue
+
+**Area**: Audio cues / shock feedback.
+
+**Defect**: All seven god-mode shocks called `cue("shock")`, the same `[196 sawtooth, 98]`
+signature, even though the last-shock line named the action. The opt-in audio layer could not
+distinguish a meteor from a cull, predators, an ice age or a radiation burst.
+
+**Fix**: Add seven `shock_<action>` cues with distinct two-tone signatures; `fire(form)` derives
+the action name from the `/god/<action>` path and calls
+`cue(CUES["shock_" + name] ? "shock_" + name : "shock")`, keeping the generic fallback. No
+server, payload or save change. ADR-093.
+
+**Evidence (played run, sound on, oscillator frequencies)**:
+- Before: meteor/bloom/cull/introduce/predators/ice age/radiation all start `[196, 98]`
+  (predators and radiation add the speciation pair).
+- After: meteor `[130.81, 98]`, bloom `[523.25, 659.25]`, cull `[329.63, 220]`, introduce
+  `[440, 554.37]`, predators `[174.61, 130.81]`, ice age `[392, 293.66]`, radiation
+  `[880, 1108.73]`; predators and radiation then add the speciation pair.
+- Screenshots: `cycle74-shock-cues-before-2026-11-08.png` and
+  `cycle74-shock-cues-after-2026-11-08.png` show `Sound on` and the `radiation burst` last-shock
+  line; zero console errors.
+
+**Tests**: New per-shock cue test; the old audio test now pins the dispatch. Suite 310 -> 311.
+
+**Gates**: `python -m unittest discover` -> 311 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python capture_shock_audio.py <main> 10300 .../cycle74-shock-cues-before-2026-11-08.png .../cycle44-world.json before` -> all seven start [196, 98]
+- `python -m unittest tests.test_web.AudioCueTests -v` -> 3 tests OK after the change
+- `python -m unittest discover` -> `Ran 311 tests ... OK`
+- `python capture_shock_audio.py <main> 10301 .../cycle74-shock-cues-after-2026-11-08.png .../cycle44-world.json after` -> distinct signatures, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
