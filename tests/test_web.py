@@ -1385,6 +1385,13 @@ class NewWorldTests(ObservatoryServerCase):
         state = self._state()
         self.assertTrue(all(tile == LAND for tile in state["terrain"]))
 
+    def test_new_world_notice_names_the_water_share(self):
+        with self._post({"seed": "8", "founders": "5", "width": "16",
+                         "height": "10", "water": "0.6"}) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(data["water"], 0.6)
+        self.assertIn("water 60%", data["notice"])
+
     def test_the_save_filename_names_the_water_share(self):
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             self.assertIn("-w12-", response.headers["Content-Disposition"])

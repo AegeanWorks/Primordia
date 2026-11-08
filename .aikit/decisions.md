@@ -1534,6 +1534,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   exactly one pressed each time. 1 new test (306 to 307) pins the preset shares and handler.
   The save format is unchanged.
 
+### ADR-090: The New world notice names the water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The `/new` notice said `new world: seed 7, 20 founders, 16x10` and the JSON
+  response had no water field. Creating a dry or wet level therefore produced the same
+  confirmation, even though the header pill and save names carried the share. The notice tests
+  covered seed, founders and size only.
+- **Decision**: Append `, water {water * 100:g}%` to the notice and add `"water": water` to the
+  `/new` JSON response. No save schema, request field or persistent state change.
+- **Consequences**: Version 1.2.71. A dry level confirms `water 0%` and a wet one `water 60%`;
+  the JSON response gains the same numeric value. 1 new test (307 to 308) pins both. The Open
+  save notice remains a separate follow-up.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

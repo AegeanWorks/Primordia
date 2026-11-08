@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.70 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.71 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -287,8 +287,8 @@ the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the save file (with the web
 session's sampled history and last shock) as `primordia-seedN-fF-WxH-wW-tickT.json` and confirms the seed,
 founders, size, water share, tick and kill count in a toast, and
-`/new` resets the session from the start form and keeps its confirmation notice through the
-reload. **Open save** reads a downloaded save file and
+`/new` resets the session from the start form and keeps its confirmation notice, including the
+water share, through the reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
 CLI, resumes that exact tick in place and names the loaded seed, founder count, dimensions and kill count in its notice
 (the 8 MiB cap and every refusal leave the current world untouched).
@@ -332,7 +332,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-307 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+308 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

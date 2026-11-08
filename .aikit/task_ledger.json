@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-70-preset-water",
+    "task_id": "task-primordia-cycle-71-new-world-water",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794128468.1374228,
+    "updated_at": 1794129054.106566,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794128488.7104685
+    "completed_at": 1794129066.2304027
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-64-kills-sort",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 64 done: kills joins SORT_KEYS, sorts descending with id ties, and the KILLS header links with aria-sort; the same predator save shows plain rows 1,4 before and KILLS-active rows 4 (89),1 after; a played +100 to tick 800 keeps species 4 at 109 first; 1 new test plus the old header assertion updated, suite 297 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794124645.9408898,
-      "timestamp_str": "2026-11-08 10:57:25",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 65",
-        "open": "commit only",
-        "evidence": "cycle64-kills-sort-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-64-kills-sort",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-64-kills-sort' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794124654.686746,
-      "timestamp_str": "2026-11-08 10:57:34",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-65-water-share",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: choose the world water share. WorldConfig.water_ratio is validated and saved but _new_world ignores it and the form has no field, so every level is 12% water; add a water share input prefilled from the active world, parse/validate the optional field with a 0.12 default, test form/request/invalid values, capture the dialog before/after, and play dry and wet worlds.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794125265.2991507,
-      "timestamp_str": "2026-11-08 11:07:45",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The engine and save already carry water_ratio, but the New world form cannot set it, so players cannot choose a dry or wet level.",
-        "benefits": "A 0..1 water share with the active value prefilled; old forms keep 0.12 and the save schema is unchanged.",
-        "risks": "contract: optional new form field plus server validation; dependency: none; concurrency: none; state: WorldConfig already saved.",
-        "mitigation": "Add failing form/request/invalid tests first, use step any so the 0.12 default is valid, capture the dialog before/after and play dry/wet worlds, then run the full gates."
-      },
-      "plan_digest": "2214940b3f8068e3fac8edfe367d23a751d78cafe381f8962bab6228495e8eb1"
-    },
     {
       "task_id": "task-primordia-cycle-65-water-share",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794128488.710471,
       "timestamp_str": "2026-11-08 12:01:28",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-71-new-world-water",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the water share in the New world notice. The /new notice and JSON omit water, so creating a dry or wet level gives the same confirmation even though the header and save names carry the share; append water to the notice, add water to the JSON, test it, capture the dry notice before/after, and play dry/wet notices.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794129033.3320127,
+      "timestamp_str": "2026-11-08 12:10:33",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The creation confirmation cannot distinguish a dry from a wet level, so the action's own feedback omits the level parameter.",
+        "benefits": "The notice and JSON name the water share, matching the header and save names; old requests and the save schema are unchanged.",
+        "risks": "contract: notice text and an optional JSON field only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing notice/JSON water test first, capture the same dry-world notice before/after, play dry/wet notices, and run the full gates."
+      },
+      "plan_digest": "b6a47cfe5818cfdd37e8200616986f9c16d124ec12a85dafb0d65a519b3b31b7"
+    },
+    {
+      "task_id": "task-primordia-cycle-71-new-world-water",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 71 done: the /new notice appends water P% and the JSON response carries the numeric water share; the same dry-world notice shows no water before and water 0% after; a played dry/wet pair shows 0%/60%; 1 new test, suite 308 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794129054.106566,
+      "timestamp_str": "2026-11-08 12:10:54",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 72",
+        "open": "commit only",
+        "evidence": "cycle71 new-world-water before/after/played notices"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-71-new-world-water",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-71-new-world-water' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794129066.230405,
+      "timestamp_str": "2026-11-08 12:11:06",
       "agent": "opencode:game-improve"
     }
   ]

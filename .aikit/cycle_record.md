@@ -2864,3 +2864,39 @@ console errors. Screenshot: `assets/screenshots/cycle70-preset-water-played-2026
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 71 - 2026-11-08 - The New world notice names the water share
+
+**Area**: Levels / New world confirmation.
+
+**Defect**: The `/new` notice said `new world: seed 7, 20 founders, 16x10` and the JSON response
+had no water field. Creating a dry or wet level therefore produced the same confirmation, even
+though the header pill and save names carried the share. The notice tests covered seed, founders
+and size only.
+
+**Fix**: Append `, water {water * 100:g}%` to the notice and add `"water": water` to the `/new`
+JSON response. No save schema, request field or persistent state change. ADR-090.
+
+**Evidence (same seed-7 base save, viewport 1440x900, notice after creating a dry 16x10
+world)**:
+- `cycle71-new-world-water-before-2026-11-08.png` - `new world: seed 7, 20 founders, 16x10`.
+- `cycle71-new-world-water-after-2026-11-08.png` - `... , water 0%`.
+
+**Played run**: Playwright/Edge created a dry (`water 0`) and a wet (`water 0.6`) 16x10 world;
+the notices read `water 0%` and `water 60%`, with zero console errors. Screenshot:
+`assets/screenshots/cycle71-new-world-water-played-2026-11-08.png`.
+
+**Tests**: New notice/JSON water test; suite 307 -> 308, all pass.
+
+**Gates**: `python -m unittest discover` -> 308 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.NewWorldTests.test_new_world_notice_names_the_water_share -v` -> ERROR on HEAD (`KeyError: water`), OK after
+- `python -m unittest discover` -> `Ran 308 tests ... OK`
+- `python capture_new_world_water.py <main> 10000 .../cycle71-new-world-water-before-2026-11-08.png .../cycle44-world.json before` -> dry notice no water
+- `python capture_new_world_water.py <main> 10001 .../cycle71-new-world-water-after-2026-11-08.png .../cycle44-world.json after` -> `water 0%`
+- `python capture_new_world_water.py <main> 10002 .../cycle71-new-world-water-played-2026-11-08.png .../cycle44-world.json play` -> 0%/60%, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1133,11 +1133,12 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 session["history"][:] = [record_history_point(current)]
                 session["last_shock"] = None
             notice = (f"new world: seed {seed}, {founders} founders,"
-                      f" {width}x{height}")
+                      f" {width}x{height}, water {water * 100:g}%")
             if self._wants_json():
                 self._send_json(200, {"notice": notice, "tick": 0,
                                       "width": width, "height": height,
-                                      "founders": founders, "seed": seed})
+                                      "founders": founders, "seed": seed,
+                                      "water": water})
                 return
             self.send_response(303)
             self.send_header("Location", "/?play=1&notice=" + urllib.parse.quote(notice))
