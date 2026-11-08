@@ -1,34 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-project-archive",
-    "last_phase": "implementation",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794151140.1518223,
+    "task_id": "task-primordia-aikit-archive",
+    "last_phase": "planning",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1794152589.2297106,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794151152.187553
+    "impact_assessment": {
+      "why": "AIKit defines archiving as the archive command: an Archived README banner, a pushed commit, a GitHub description/archive, a move to projects/archive/<name>, and an archived record in project.json. Manual zips are not that process.",
+      "benefits": "The project leaves projects/ with a proper read-only README and GitHub archive, and the project record explains the retirement.",
+      "risks": "contract: project retirement, not a code change; dependency: gh auth and origin; concurrency: none; state: the project folder moves and project.json records archived.",
+      "mitigation": "Remove the manual zips, commit a clean tree, run the gates, then run the sanctioned archive command and verify the destination, banner, and project.json fields."
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-92-tall-map",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 92 done: the map sits in a .map-scroll with max-height min(55vh,460px) and overflow auto, the legend/status/last-shock stay outside it, and live scroll/focus follow the new container; the 36x80 save moves from a 1435px panel with trends at 1687 (hidden) to 534px, 460px scroll, trends at 786 (visible), and a scrolled played map keeps the trends at tick 108; 1 net new test, suite 333 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794144054.0219717,
-      "timestamp_str": "2026-11-08 16:20:54",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 93",
-        "open": "commit only",
-        "evidence": "cycle92 tall-map before/after/played screenshots"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-92-tall-map",
       "phase": "completed",
@@ -308,6 +296,24 @@
       "timestamp": 1794151152.1875558,
       "timestamp_str": "2026-11-08 18:19:12",
       "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-aikit-archive",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/2] Plan: retire Primordia with AIKit's archive command, not a manual zip. Remove the .aikit/archive zip artifacts, correct the audit report's retirement section, run the gates, then run python aikit.py archive primordia --reason 'Cumulative history audit completed through commit 1; project retired as a reference artifact.' and verify the move to projects/archive/primordia plus the README banner and project.json record.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794152589.2297106,
+      "timestamp_str": "2026-11-08 18:43:09",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "AIKit defines archiving as the archive command: an Archived README banner, a pushed commit, a GitHub description/archive, a move to projects/archive/<name>, and an archived record in project.json. Manual zips are not that process.",
+        "benefits": "The project leaves projects/ with a proper read-only README and GitHub archive, and the project record explains the retirement.",
+        "risks": "contract: project retirement, not a code change; dependency: gh auth and origin; concurrency: none; state: the project folder moves and project.json records archived.",
+        "mitigation": "Remove the manual zips, commit a clean tree, run the gates, then run the sanctioned archive command and verify the destination, banner, and project.json fields."
+      },
+      "plan_digest": "87d6bc12d710cce8524016a85d64e32f87812eeb972c40f3a5a45aa0e0491310"
     }
   ]
 }

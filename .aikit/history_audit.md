@@ -116,13 +116,8 @@ The sweep stopped at `55e522a` (334 tests); the report adds the two fix commits 
 The sweep's raw result file is `history_test_results.json` in the session temp directory; the
 table above is the durable record. The one non-clean row is explicitly rerun and explained.
 
-## Archive
+## Retirement
 
-The completed audit is archived under `.aikit/archive/history-audit-2026-11-08/` and as
-`.aikit/archive/primordia-history-audit-2026-11-08.zip`. The folder holds this report, the raw
-sweep result, the sweep script, the baseline transcript and a `CHECKSUMS.sha256` manifest.
-
-The full project snapshot (code, tests, assets, docs and this report) is archived as
-`.aikit/archive/primordia-project-2026-11-08.zip` with a top-level `primordia/` folder; its
-SHA-256 is in `.aikit/archive/primordia-project-2026-11-08.zip.sha256`.
+The project is retired with AIKit's `archive` command; the README banner and
+`.aikit/project.json` record the reason and date. No manual zip is part of the archive.
 
