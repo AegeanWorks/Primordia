@@ -435,6 +435,13 @@ class DashboardTests(unittest.TestCase):
                                        seed=99, founders=10))
         self.assertIn("10 founders", page)
 
+    def test_the_header_names_the_water_share(self):
+        page = render_dashboard(small_engine())
+        self.assertIn("water-id", page)
+        self.assertIn("water 12%", page)
+        dry = render_dashboard(small_engine(water_ratio=0.0))
+        self.assertIn("water 0%", dry)
+
     def test_the_new_world_form_prefills_the_active_seed_and_size(self):
         engine = Engine(config=WorldConfig(width=24, height=12), seed=99)
         page = render_dashboard(engine)

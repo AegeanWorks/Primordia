@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.68 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.69 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -261,8 +261,8 @@ the left column, so the trends sit above the fold beside the god-mode, species a
 panels. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
 world** (seed, founders, width, height and water share; seed, founders, size and water are
 pre-filled from the active world, and small pond, standard and frontier presets fill the scale fields),
-a save link, and a `seed N · F founders · WxH` pill that names
-the active world and updates after **New world** or **Open save**. Play pulls a fresh fragment from
+a save link, a `seed N · F founders · WxH` pill and a `water P%` pill that name
+the active world and update after **New world** or **Open save**. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
 page reload; the god-mode forms carry visible `x`, `y`, `radius`, `share` and `count` labels,
 post urlencoded pairs over the same channel, and report their result as a toast. The three
@@ -332,7 +332,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-305 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+306 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

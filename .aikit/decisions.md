@@ -1503,6 +1503,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   2 new tests (303 to 305); the hunt, map and round-trip tests now pin the species. `SAVE_VERSION`
   is unchanged.
 
+### ADR-088: The header names the active water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The header's `world-id` pill named the seed, founder count and grid size, but
+  not the water share. Since Cycle 65 water is a level parameter, so dry and wet worlds looked
+  identical in the header even though the body carried `data-water` and save names carried the
+  share. The header tests covered only seed, size and founders.
+- **Decision**: Add a separate `water-id` pill after the world-id showing
+  `water {water_ratio * 100:g}%`, sharing the `.world-id` styling. Keeping it separate leaves
+  the save toast's `.world-id` lookup on the first pill, so the toast's own water suffix is not
+  duplicated. No server, payload or save change.
+- **Consequences**: Version 1.2.69. The base seed-7 header shows `water 12%`; a played dry
+  world shows `water 0%` and a wet world `water 60%`. 1 new test (305 to 306) pins the pill and
+  the dry value. The save toast and save filename are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

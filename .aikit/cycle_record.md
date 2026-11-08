@@ -2790,3 +2790,40 @@ round-trip tests now pin the species. Suite 303 -> 305, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 69 - 2026-11-08 - The header names the active water share
+
+**Area**: UI readability / active world identity.
+
+**Defect**: The header `world-id` pill named the seed, founder count and grid size, but not the
+water share. Since Cycle 65 water is a level parameter, so dry and wet worlds looked identical
+in the header even though the body carried `data-water` and save names carried the share. The
+header tests covered only seed, size and founders.
+
+**Fix**: Add a separate `water-id` pill after the world-id showing `water P%`, sharing the
+`.world-id` styling. Keeping it separate leaves the save toast's `.world-id` lookup on the first
+pill, so the toast's own water suffix is not duplicated. No server, payload or save change.
+ADR-088.
+
+**Evidence (same seed-7 base save, viewport 1440x900, topbar)**:
+- `cycle69-water-header-before-2026-11-08.png` - `seed 7 · 60 founders · 36x18`, no water pill.
+- `cycle69-water-header-after-2026-11-08.png` - the same pill plus `water 12%`.
+
+**Played run**: Playwright/Edge created a dry 16x10 world (`water 0`) and a wet one
+(`water 0.6`): the header showed `water 0%` and `water 60%`, with zero console errors.
+Screenshot: `assets/screenshots/cycle69-water-header-played-2026-11-08.png`.
+
+**Tests**: New header water test; suite 305 -> 306, all pass.
+
+**Gates**: `python -m unittest discover` -> 306 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_header_names_the_water_share -v` -> FAIL on HEAD (`water-id` absent), OK after
+- `python -m unittest discover` -> `Ran 306 tests ... OK`
+- `python capture_water_header.py <main> 9800 .../cycle69-water-header-before-2026-11-08.png .../cycle44-world.json before` -> no water pill
+- `python capture_water_header.py <main> 9801 .../cycle69-water-header-after-2026-11-08.png .../cycle44-world.json after` -> `water 12%`
+- `python capture_water_header.py <main> 9802 .../cycle69-water-header-played-2026-11-08.png .../cycle44-world.json play` -> dry 0%, wet 60%, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-68-last-kill-species",
+    "task_id": "task-primordia-cycle-69-water-header",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794126948.8437624,
+    "updated_at": 1794127906.2179189,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794126961.309876
+    "completed_at": 1794127931.2416997
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-62-saved-shock",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 62 done: web saves carry an optional validated last_shock and /load restores the last-shock line and map frost; the same fixed-built save shows null/no line in the pre-fix build and ice_age/line/frost in the fixed build; a played fire-save-reopen-plus-100 keeps it at tick 600; 3 new tests, suite 295 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794123606.8987901,
-      "timestamp_str": "2026-11-08 10:40:06",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 63",
-        "open": "commit only",
-        "evidence": "cycle62-saved-shock-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-62-saved-shock",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-62-saved-shock' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794123619.5035279,
-      "timestamp_str": "2026-11-08 10:40:19",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-63-radiation-ring",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: ring the map during a radiation burst. The panel already carries data-shock=radiation_burst and the line, but only ice_age has a map treatment; add a purple ring in both stylesheets, test the attribute/CSS, capture the same radiation save before/after, and play radiation-save-reopen-plus-100-cull.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794124070.7531638,
-      "timestamp_str": "2026-11-08 10:47:50",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A radiation burst leaves the map visually unchanged even though the last-shock line names it and the state survives save/reopen, so the intervention is invisible where the player looks.",
-        "benefits": "The map shows a purple radiation ring at a glance, clearing naturally when the next shock replaces data-shock; no JS, server, payload or save change.",
-        "risks": "contract: CSS only, mirrored in the inline style and app.css; dependency: none; concurrency: none; state: no new state, the existing data-shock attribute drives it.",
-        "mitigation": "Add a failing attribute/CSS test first, load the same radiation save before/after, play radiation-save-reopen-plus-100-cull, and run the full gates."
-      },
-      "plan_digest": "5bc90248c99a5658a62b1c6ae89dfb429329707c4d7648bdf6bc9de760b7ea85"
-    },
     {
       "task_id": "task-primordia-cycle-63-radiation-ring",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794126961.309878,
       "timestamp_str": "2026-11-08 11:36:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-69-water-header",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: show the active water share in the header. The world-id pill names seed/founders/size but not water, so dry and wet worlds look identical in the header even though water is a level parameter and the body carries data-water; add a separate water-id pill, test it, capture the topbar before/after, and play dry/wet headers.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794127893.8269286,
+      "timestamp_str": "2026-11-08 11:51:33",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The active world identity omits the water share, so the header cannot distinguish two levels that differ only by water.",
+        "benefits": "A water P% pill at a glance that updates after New world or Open save; the separate class keeps the save toast's world-id lookup intact; no server or save change.",
+        "risks": "contract: header markup only; dependency: none; concurrency: none; state: no new state, the value derives from the saved config.",
+        "mitigation": "Use a separate water-id pill after the world-id, add a failing header test first, capture the same base topbar before/after, play dry/wet headers, and run the full gates."
+      },
+      "plan_digest": "580d191797933f6e94a435c38fe8a3b3e3f4e04d501198a7409ce5e52fdff9c2"
+    },
+    {
+      "task_id": "task-primordia-cycle-69-water-header",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 69 done: the header adds a separate water-id pill next to the world-id, showing water P% and updating after New world/Open save; the same base topbar shows no water before and water 12% after; a played dry world shows 0% and wet 60%; 1 new test, suite 306 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794127906.2179189,
+      "timestamp_str": "2026-11-08 11:51:46",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 70",
+        "open": "commit only",
+        "evidence": "cycle69 water-header before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-69-water-header",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-69-water-header' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794127931.2417014,
+      "timestamp_str": "2026-11-08 11:52:11",
       "agent": "opencode:game-improve"
     }
   ]

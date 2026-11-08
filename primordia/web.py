@@ -632,7 +632,8 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">&#9673;</span> Primordia
     <span class="sub">evolution observatory</span>
-    <span class="world-id" title="active world seed, founders and grid size">seed {engine.seed} &middot; {engine.founders} founders &middot; {engine.config.width}x{engine.config.height}</span></div>
+    <span class="world-id" title="active world seed, founders and grid size">seed {engine.seed} &middot; {engine.founders} founders &middot; {engine.config.width}x{engine.config.height}</span>
+    <span class="world-id water-id" title="active world water share">water {engine.config.water_ratio * 100:g}%</span></div>
   <div class="controls" role="toolbar" aria-label="World controls">
     <button type="button" id="new-world-button" class="ghost">New world</button>
     <button type="button" id="play-toggle" class="primary" aria-pressed="false">Play</button>
