@@ -343,6 +343,20 @@ class DashboardTests(unittest.TestCase):
         self.assertLess(block.index("live.innerHTML"), block.index("live.prepend(pageNotice)"))
         self.assertIn("noticeUntil = 0", block)
 
+    def test_the_inspected_map_tile_scrolls_into_view(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        block = source[source.index("function applyMapSelection"):
+                        source.index("function moveMapSelection")]
+        for token in ('closest(".map-panel")', "getBoundingClientRect",
+                      "scrollLeft", "scrollTop"):
+            self.assertIn(token, block)
+
+    def test_the_map_legend_and_status_stay_put_when_scrolled(self):
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        block = styles[styles.index(".legend,\n.map-status,\n.shock-status"):]
+        self.assertIn("position: sticky", block)
+        self.assertIn("left: 0", block)
+
     def test_the_map_marks_hunters_with_a_ring(self):
         engine = small_engine(seed=4, founders=10, water_ratio=0.0)
         shocks.predators(engine, 1)

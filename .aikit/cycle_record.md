@@ -3412,3 +3412,43 @@ run reached tick 544 by 5.6s with the notice gone at the deadline, zero console 
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 85 - 2026-11-08 - The inspected map tile scrolls into view
+
+**Area**: Accessibility / keyboard map inspection on narrow screens.
+
+**Defect**: At 390x844 the map panel is 366px wide and the seed-7 map is 611px wide. Thirty
+ArrowRight presses selected tile (30, 0) at x 536 while the panel stayed at `scrollLeft` 0, so
+the cyan ring was off-screen and only the status line named it. Scrolling the whole panel to
+reach the ring also clipped the legend and status line.
+
+**Fix**: `applyMapSelection` measures the tile and `.map-panel` boxes and adjusts only the
+panel's `scrollLeft`/`scrollTop` by the overflow plus a 2px margin, never the page scroll. The
+legend, tile status and last-shock line are `position: sticky; left: 0`, so they stay pinned
+while the grid scrolls. Markup and payload are unchanged. ADR-104.
+
+**Evidence (same `cycle85-base` copy of the seed-7 save, 390x844 viewport, map focused, 30
+ArrowRight presses)**:
+- `cycle85-map-scroll-before-2026-11-08.png` - `scrollLeft` 0, selected tile (30, 0) at
+  536-552, outside the 366px panel; the visible map is the left side with no ring.
+- `cycle85-map-scroll-after-2026-11-08.png` - `scrollLeft` 176, the selected tile at 360-376
+  inside the panel, with the legend and status pinned at the left edge.
+
+**Played run**: The same selection played to tick 508 with `scrollLeft` 176 and the tile still
+visible, zero console errors. Screenshot:
+`assets/screenshots/cycle85-map-scroll-played-2026-11-08.png`.
+
+**Tests**: New tile-scroll and pinned-legend tests; suite 323 -> 325.
+
+**Gates**: `python -m unittest discover` -> 325 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_inspected_map_tile_scrolls_into_view tests.test_web.DashboardTests.test_the_map_legend_and_status_stay_put_when_scrolled -v` -> FAIL on HEAD (`closest(".map-panel")` and the sticky selector group missing), OK after
+- `python audit_map_scroll.py <main> 10600 .../cycle85-map-scroll-before-2026-11-08.png .../cycle85-base.json before` -> selected 30, scroll 0, tile 536-552, visible false
+- `python audit_map_scroll.py <main> 10603 .../cycle85-map-scroll-after-2026-11-08.png .../cycle85-base.json after` -> selected 30, scroll 176, tile 360-376, visible true
+- `python audit_map_scroll.py <main> 10604 .../cycle85-map-scroll-played-2026-11-08.png .../cycle85-base.json play` -> tick 508, scroll 176, visible true, zero errors
+- `python -m unittest discover` -> `Ran 325 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

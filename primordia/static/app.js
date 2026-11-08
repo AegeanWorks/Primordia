@@ -181,6 +181,22 @@
     const tile = tiles[mapIndex];
     if (tile) {
       describeMapTile(`inspecting tile ${tile.getAttribute("title") || mapIndex}`);
+      const panel = map.closest(".map-panel");
+      if (panel) {
+        const tileBox = tile.getBoundingClientRect();
+        const panelBox = panel.getBoundingClientRect();
+        const margin = 2;
+        if (tileBox.left < panelBox.left + margin) {
+          panel.scrollLeft -= panelBox.left + margin - tileBox.left;
+        } else if (tileBox.right > panelBox.right - margin) {
+          panel.scrollLeft += tileBox.right - (panelBox.right - margin);
+        }
+        if (tileBox.top < panelBox.top + margin) {
+          panel.scrollTop -= panelBox.top + margin - tileBox.top;
+        } else if (tileBox.bottom > panelBox.bottom - margin) {
+          panel.scrollTop += tileBox.bottom - (panelBox.bottom - margin);
+        }
+      }
     }
   }
 

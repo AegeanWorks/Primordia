@@ -1751,6 +1751,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   (tick 508) and has dropped it by 5.6s (tick 544); before the fix it was gone at 1.1s. Shock
   notices keep taking precedence. 1 new test (322 to 323) pins the hold and the prepend order.
 
+### ADR-104: Keyboard map inspection keeps its tile and legend in view
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: At 390x844 the map panel is 366px wide and the seed-7 map is 611px wide.
+  Pressing ArrowRight 30 times selected tile (30, 0) at x 536 while the panel stayed at
+  `scrollLeft` 0, so the cyan ring was off-screen and only the status line named it. The whole
+  panel is the scroll container, so manually scrolling to the ring also clipped the legend and
+  status line.
+- **Decision**: In `applyMapSelection`, after describing the tile, measure the tile and
+  `.map-panel` boxes and adjust only the panel's `scrollLeft`/`scrollTop` by the overflow plus a
+  2px margin; the page scroll is untouched. Add
+  `.legend, .map-status, .shock-status { position: sticky; left: 0; }` so the legend, tile status
+  and last-shock line stay pinned while the grid scrolls.
+- **Consequences**: Version 1.2.85. The same 390x844 run moves tile 30 to 360-376 inside the
+  366px panel with `scrollLeft` 176 (before: 536-552 and 0), and a played pulse to tick 508
+  keeps both. The legend and status stay readable while the grid is scrolled. 2 new tests
+  (323 to 325) cover the panel scroll and the pinned overlay.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
