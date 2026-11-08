@@ -226,6 +226,18 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('data-autoplay="0"', page)
         self.assertIn('data-autoplay="1"', render_dashboard(engine, autoplay=True))
 
+    def test_the_fossil_record_explains_an_empty_history(self):
+        page = render_dashboard(small_engine())
+        self.assertIn('class="empty-note"', page)
+        self.assertIn("No events yet", page)
+
+    def test_the_fossil_record_shows_events_instead_of_the_empty_note(self):
+        engine = small_engine()
+        engine.fossil.record_speciation(engine.tick, 2, ancestor=1, detail="test")
+        page = render_dashboard(engine)
+        self.assertNotIn("No events yet", page)
+        self.assertIn("speciation of species 2", page)
+
 
 class AudioCueTests(unittest.TestCase):
     def test_the_ui_has_an_opt_in_audio_cue_layer(self):

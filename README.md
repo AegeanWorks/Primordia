@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.25 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.26 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -31,8 +31,9 @@ keeps the story of what happened.
 > outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
 > the hunt threshold matches the carnivore split, the predator shock releases a mesopredator that
 > leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
-> founds new species, the header names the active world's seed and grid size, malformed saves are
-> refused with a readable reason, opt-in audio
+> founds new species, the header names the active world's seed and grid size, a fresh fossil
+> record explains its empty state, malformed saves are refused with a readable reason, opt-in
+> audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -232,7 +233,9 @@ green on the map until the next shock, so the affected disc stays visible while 
 on. The population and fossil
 counters, the species table with each lineage's drift,
 near-threshold count, diet split and a colour swatch matching its map dots, and the recent
-fossil events. A closest-to-speciation line above the map names the lineage nearest its split,
+fossil events. A fresh world's fossil panel says that no events have been recorded yet; the
+note gives way to the event list as soon as a speciation or extinction lands. A
+closest-to-speciation line above the map names the lineage nearest its split,
 its drift share of the threshold and how many of its creatures are near. The map and the two
 ecology charts share
 the left column, so the trends sit above the fold beside the god-mode, species and fossil
@@ -294,7 +297,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-239 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+241 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -312,7 +315,8 @@ geometry for god-mode shocks, request body
 validation, bind failures, predator-morph genes and a staged predator kill, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
-sampling, loaded-history chart copy, single-point chart note separation, trait marker fanning
+sampling, loaded-history chart copy, empty and populated fossil-record states, single-point chart
+note separation, trait marker fanning
 and history-ring
 capping, map species dots, stack badges and the map legend, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, the header's world seed/size label and the seed in

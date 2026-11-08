@@ -982,3 +982,52 @@ species alive, species 4 and 6 still present with 2 and 3; zero console errors. 
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 26 - 2026-11-08 - The fossil record explains an empty history
+
+**Area**: Observatory UI readability / fossil record empty state.
+
+**Dead end**: Ice age was probed first and rejected. At seed 7 tick 500 it halves food and
+shifts the 300-tick population (control 26 vs 43 at share 0.5), and seed 3 stays viable, so it
+is not a no-op and has no defect to chase.
+
+**Defect**: A fresh world rendered the Fossil record panel as an empty `<ol>` with no copy; at
+seed 7 tick 0 the panel read only "FOSSIL RECORD". An operator could not tell whether the
+silence was expected or the panel had failed. The suite only rendered worlds with events, so
+the empty branch was never covered.
+
+**Fix**: When the recent-event list is empty, render a muted `p.empty-note` ("No events yet.
+Speciations and extinctions will appear here as the world runs."); otherwise keep the existing
+`<ol>`. The note uses the chart-caption grey in both the inline fallback and `static/app.css`.
+ADR-045.
+
+**Evidence (same seed 7, tick 0, viewport 1440x900)**:
+- `cycle26-fossil-before-2026-11-08.png` - the fossil panel shows only its heading; the panel is
+  blank underneath.
+- `cycle26-fossil-after-2026-11-08.png` - the same fresh world shows the muted empty-state note.
+
+**Played run**: Playwright/Edge opened the seed-7 tick-0 world and stepped +100 five times to
+tick 500. At tick 500 the note was gone and the panel listed two events (speciation of species
+3 at tick 494, species 2 at tick 485); the world held 108 creatures and 3 species. Zero console
+errors. Screenshot: `assets/screenshots/cycle26-fossil-played-2026-11-08.png`.
+
+**Tests**: `test_the_fossil_record_explains_an_empty_history` (fails on HEAD because
+`class="empty-note"` is absent) and `test_the_fossil_record_shows_events_instead_of_the_empty_note`;
+suite 239 -> 241, all pass.
+
+**Gates**: `python -m unittest discover` -> 241 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_fossil_record_explains_an_empty_history tests.test_web.DashboardTests.test_the_fossil_record_shows_events_instead_of_the_empty_note -v` -> 1 FAIL / 1 OK before the fix, 2 OK after
+- `python -m unittest discover` -> `Ran 241 tests ... OK`
+- `python probe_ice_age.py <main>` -> ice age halved food and shifted populations; rejected
+- `python capture_fossil_empty.py <main> 8854 .../cycle26-fossil-before-2026-11-08.png` ->
+  blank panel, 0 events
+- `python capture_fossil_empty.py <main> 8855 .../cycle26-fossil-after-2026-11-08.png` ->
+  empty note present, 0 events
+- `python capture_fossil_empty.py <main> 8856 .../cycle26-fossil-played-2026-11-08.png 500` ->
+  tick 500, 2 events, note gone, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

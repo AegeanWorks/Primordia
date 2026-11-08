@@ -818,6 +818,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   diverge by design once a burst fires; the save format is unchanged. 1 new test (238 to 239)
   pins the default-share speciation, and the old radiation test still passes.
 
+### ADR-045: The fossil record explains an empty history
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A fresh world rendered the Fossil record panel as an empty `<ol>` with no copy;
+  at seed 7 tick 0 the panel contained only its heading, so an operator could not tell whether
+  the silence was expected or the panel had failed to load. The test suite only rendered worlds
+  with events, so the empty branch was uncovered.
+- **Decision**: When the recent-event list is empty, render a muted
+  `p.empty-note` ("No events yet. Speciations and extinctions will appear here as the world
+  runs."); otherwise render the existing `<ol>` unchanged. Style the note with the same muted
+  grey as the chart captions in both the inline fallback style and `static/app.css`.
+- **Consequences**: Version 1.2.26. A fresh seed-7 tick-0 world shows the note and no console
+  errors; stepping to tick 500 replaces it with the two real speciation rows at ticks 485 and
+  494. 2 new tests (239 to 241) cover the empty and populated branches. The payload, save
+  format and event list markup are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

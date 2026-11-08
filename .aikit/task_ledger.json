@@ -1,55 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-25-radiation",
+    "task_id": "task-primordia-cycle-26-fossil-empty",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794098700.9626238,
+    "updated_at": 1794099286.05785,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794098709.962235
+    "completed_at": 1794099292.5954938
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-20-shock-highlight",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-20-shock-highlight' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794093332.3727264,
-      "timestamp_str": "2026-11-08 02:15:32",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-20-shock-highlight",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: persistent meteor/bloom map highlight. Spatial shocks only leave a transient toast; keep the latest spatial shock in the session, outline its land tiles on the map, clear it on other shocks/new/load, test the disc and HTTP clearing, and capture the same-state meteor pair plus a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794093357.1237743,
-      "timestamp_str": "2026-11-08 02:15:57",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "After a meteor or bloom the map shows changed food but no durable indication of the affected disc; the toast disappears and stepping makes the cause harder to relate to the map.",
-        "benefits": "The affected disc stays visible while the world plays on, and the tile title names the event.",
-        "risks": "contract: save format, engine state and payloads unchanged, marker is session-only; dependency: none; concurrency: set under the existing handler lock; state: last_shock cleared on new/load/other shocks.",
-        "mitigation": "Store action/x/y/radius only for meteor and bloom, use the same Euclidean disc, add CSS classes, clear on non-spatial shocks and world replacement, and test both the disc count and the HTTP clear."
-      },
-      "plan_digest": "c93993daca97d0a5b0110f7620b6edc70b0b1365eba010540133c9cb4fa0f3fc"
-    },
-    {
-      "task_id": "task-primordia-cycle-20-shock-highlight",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-20-shock-highlight' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794093357.4767544,
-      "timestamp_str": "2026-11-08 02:15:57",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-21-shock-legend",
       "phase": "in_progress",
@@ -281,6 +243,57 @@
       "status": "completed",
       "timestamp": 1794098709.962237,
       "timestamp_str": "2026-11-08 03:45:09",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-26-fossil-empty",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: explain an empty fossil record. A fresh world renders a blank Fossil record panel; add a muted empty-state note, test both empty and populated states, capture the seed-7 tick-0 pair, and step to tick 500 to prove the note yields to real events. Ice age was probed and rejected: it halves food and shifts 300-tick populations (seed 7 control 26 vs 31-47 shocked), so it is not a no-op.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794098918.6754937,
+      "timestamp_str": "2026-11-08 03:48:38",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A fresh world renders the Fossil record panel with an empty ordered list and no copy, so an operator cannot tell whether the silence is expected or the panel failed to load.",
+        "benefits": "The empty panel explains what will appear there; the note disappears as soon as a speciation or extinction is recorded, leaving the event list unchanged.",
+        "risks": "contract: dashboard fragment markup and CSS only, payload and save format unchanged; dependency: none; concurrency: rendering only; state: no new state.",
+        "mitigation": "Add a failing empty-state test and a populated-state guard, keep the existing event list unchanged, capture the seed-7 tick-0 pair at 1440x900, and step to tick 500 in a played run."
+      },
+      "plan_digest": "c79de2d238fcfedda68ef846d9485fe9794e5428b0c3cc9efdaa1c5c64b39082",
+      "handoff": {
+        "state": "clean HEAD 0b851c4",
+        "next": "failing empty-state test then note markup",
+        "open": "before capture",
+        "evidence": "fresh dashboard blank panel"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-26-fossil-empty",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 26 done: a fresh fossil panel shows a muted empty-state note; seed 7 tick 0 shows the note, tick 500 replaces it with two speciation events; 2 new tests, suite 241 OK; played 0 -> 500 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794099286.05785,
+      "timestamp_str": "2026-11-08 03:54:46",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 27 after the Cycle 26 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle26-fossil-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-26-fossil-empty",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-26-fossil-empty' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794099292.5954964,
+      "timestamp_str": "2026-11-08 03:54:52",
       "agent": "opencode:game-improve"
     }
   ]
