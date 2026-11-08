@@ -226,6 +226,12 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('name="share"', block)
         self.assertIn('name="radius"', block)
 
+    def test_the_phylogeny_keeps_its_reading_width_on_narrow_screens(self):
+        source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        narrow = source[source.index("@media (max-width: 980px)"):]
+        self.assertIn(".tree-svg", narrow)
+        self.assertIn("max-width: none", narrow)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

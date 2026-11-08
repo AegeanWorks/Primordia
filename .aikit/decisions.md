@@ -977,6 +977,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   512. 1 new test (252 to 253) pins the bloom-form share, with the two inventory guards updated
   for the new field. The save format is unchanged.
 
+### ADR-055: The phylogeny keeps its reading width on a phone
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The shared `.chart-svg, .tree-svg { max-width:100%; height:auto; }` rule
+  clamped the phylogeny at narrow widths. At 390x844 the seed-1 tick-500 tree shrank to
+  334x364 with 8px labels, and `.tree-container` had no overflow to pan, even though it already
+  had `overflow-x:auto`.
+- **Decision**: Add `.tree-svg { max-width: none; }` inside the existing
+  `@media (max-width: 980px)` block, matching the chart override. Desktop keeps the shared
+  `max-width:100%` behavior; the tree markup, payload and save format are unchanged.
+- **Consequences**: Version 1.2.36. At 390x844 the same tree renders at 610x666 with 14px
+  labels and `scrollWidth 610 > clientWidth 334`; a played scroll reaches 276. 1 new test
+  (253 to 254) pins the narrow-tree CSS contract. The before/after pair was recaptured from a
+  detached HEAD worktree with identical 390x844 framing. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -1406,3 +1406,46 @@ suite 252 -> 253, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 36 - 2026-11-08 - The phylogeny stays readable on a phone
+
+**Area**: UI readability / phylogeny.
+
+**Defect**: The shared `.chart-svg, .tree-svg { max-width:100%; height:auto; }` rule clamped
+the phylogeny at narrow widths. At 390x844 the seed-1 tick-500 tree shrank to 334x364 with 8px
+labels, and `.tree-container` had no overflow to pan, even though it already had
+`overflow-x:auto`.
+
+**Fix**: Add `.tree-svg { max-width: none; }` inside the existing
+`@media (max-width: 980px)` block, matching the chart override. Desktop keeps the shared
+`max-width:100%` behavior; the tree markup, payload and save format are unchanged. ADR-055.
+
+**Evidence (same seed 1 tick-500 save, viewport 390x844, identical panel/scroll framing)**:
+- `cycle36-phylogeny-before-2026-11-08.png` - captured from a detached HEAD worktree: tree
+  334x364, labels 8px, `scrollWidth == clientWidth == 334`.
+- `cycle36-phylogeny-after-2026-11-08.png` - main tree: 610x666, labels 14px,
+  `scrollWidth 610 > clientWidth 334`.
+- The pair was recaptured after the first after-shot showed the sticky topbar over the heading,
+  so both halves now use the same 390x844 viewport and the same panel-top scroll offset.
+
+**Played run**: Playwright/Edge at 390x844 scrolled the tree container to the right edge
+(`scrollLeft 276`). The tree kept its 610px width and readable labels; zero console errors.
+Screenshot: `assets/screenshots/cycle36-phylogeny-played-2026-11-08.png`.
+
+**Tests**: `test_the_phylogeny_keeps_its_reading_width_on_narrow_screens` (fails on HEAD because
+`.tree-svg` is absent from the 980px block); suite 253 -> 254, all pass.
+
+**Gates**: `python -m unittest discover` -> 254 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 254 tests ... OK`
+- `git worktree add --detach .../primordia-head HEAD` -> detached pre-fix worktree at 0f79e9c
+- `python capture_phylogeny_mobile.py <worktree> 8889 .../cycle36-phylogeny-before-2026-11-08.png .../cycle30-fossil26.json capture` -> 334x364, 8px labels, no overflow
+- `python capture_phylogeny_mobile.py <main> 8890 .../cycle36-phylogeny-after-2026-11-08.png .../cycle30-fossil26.json capture` -> 610x666, 14px labels, 610 > 334
+- `python capture_phylogeny_mobile.py <main> 8891 .../cycle36-phylogeny-played-2026-11-08.png .../cycle30-fossil26.json play` -> scrollLeft 276, zero console errors
+- `git worktree remove .../primordia-head` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

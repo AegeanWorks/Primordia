@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-35-bloom-share",
+    "task_id": "task-primordia-cycle-36-phylogeny-mobile",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794104534.4950407,
+    "updated_at": 1794105135.04737,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794104549.4403217
+    "completed_at": 1794105147.7902102
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-29-cull-floor",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 29 done: a 5% cull on 10 creatures now removes 1 (10 -> 9) instead of 0; two culls go 10 -> 9 -> 8 and play to tick 12; 1 new test, suite 245 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794101070.253355,
-      "timestamp_str": "2026-11-08 04:24:30",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 30 after the Cycle 29 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle29-cull-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-29-cull-floor",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-29-cull-floor' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794101082.779903,
-      "timestamp_str": "2026-11-08 04:24:42",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-30-fossil-count",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: say when the fossil record is truncated. Seed 1 tick 500 has 26 events but the panel silently lists only the latest 20; add a 'latest 20 of N events' caption above the list, test the 21-event and 2-event branches, capture the seed-1 tick-500 pair, and step/play to show the total update. Covered-area rotation: UI readability / history depth.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794101203.973174,
-      "timestamp_str": "2026-11-08 04:26:43",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The fossil record keeps 26 events on seed 1 at tick 500 but renders only the latest 20 with no count, so the panel silently hides six events and the operator cannot tell the history is truncated.",
-        "benefits": "The panel states how many events exist when it shows only the latest 20; the caption disappears when every event fits, and the empty-state note is unchanged.",
-        "risks": "contract: dashboard fragment and CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state, the event list order and 20-event window stay unchanged.",
-        "mitigation": "Add a failing 21-event caption test plus a 2-event no-caption guard, keep the existing empty/populated tests, and verify the caption against speciations+extinctions from /state.json in a played run."
-      },
-      "plan_digest": "029dd4e54e58dcf0ea8fce7099523d1fd9cb19053d0914673e3007eed0ff55a0",
-      "handoff": {
-        "state": "clean HEAD c790643",
-        "next": "failing truncation test then caption",
-        "open": "before capture",
-        "evidence": "seed 1 tick 500 has 26 events, UI shows 20"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-30-fossil-count",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794104549.4403243,
       "timestamp_str": "2026-11-08 05:22:29",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the phylogeny readable on a phone. At 390x844 the tree SVG is clamped by the shared max-width:100% rule and shrinks its 12px labels, while .tree-container can pan; add a narrow-screen max-width:none override like the charts, test the CSS, capture the seed-1 tick-500 tree pair, and scroll it in a played run. Covered-area rotation: UI readability / phylogeny.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794104652.434181,
+      "timestamp_str": "2026-11-08 05:24:12",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The shared .chart-svg, .tree-svg rule clamps the phylogeny to 100% at narrow widths, so at 390px the tree's 12px labels shrink with it even though .tree-container already has overflow-x:auto; the interactive cladogram becomes unreadable on a phone.",
+        "benefits": "The phylogeny keeps its intrinsic width on narrow screens and pans horizontally, so node labels and birth/status text stay legible; desktop keeps the current fit-to-column behavior.",
+        "risks": "contract: one CSS media-query rule only, tree markup, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
+        "mitigation": "Add a failing narrow-tree CSS test, keep the desktop max-width:100% rule, capture the same seed-1 tick-500 phylogeny panel at 390x844, and verify scrollWidth > clientWidth in a played scroll."
+      },
+      "plan_digest": "43c4560cc63a3ab395d5150fe89d7237e5738087e989637d54ccdf471487b558",
+      "handoff": {
+        "state": "clean HEAD 0f79e9c",
+        "next": "failing tree CSS test then narrow override",
+        "open": "before capture",
+        "evidence": "tree labels shrink at 390px"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 36 done: at 390x844 the phylogeny stays 610x666 with 14px labels and scrolls 610 > 334 instead of squeezing to 334x364/8px; played scroll reaches 276; 1 new test, suite 254 OK; pair recaptured from a HEAD worktree with identical framing; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794105135.04737,
+      "timestamp_str": "2026-11-08 05:32:15",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 37 after the Cycle 36 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle36-phylogeny-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-36-phylogeny-mobile' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794105147.7902126,
+      "timestamp_str": "2026-11-08 05:32:27",
       "agent": "opencode:game-improve"
     }
   ]

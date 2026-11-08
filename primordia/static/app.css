@@ -635,6 +635,10 @@ dialog h2 {
     max-width: none;
   }
 
+  .tree-svg {
+    max-width: none;
+  }
+
   .map-panel {
     justify-self: start;
   }
