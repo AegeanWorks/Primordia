@@ -1336,6 +1336,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   43 kills at tick 600. 3 new tests (286 to 289) cover payload/table, save round trip and
   old-save empty. The save format gains only the optional mapping.
 
+### ADR-078: The preset that filled the form stays visibly pressed
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The New world presets filled founders/width/height but never showed which preset
+  was active. After a click the fields could be a preset or a manual edit, and the dialog gave
+  no visual answer.
+- **Decision**: Give all three preset buttons `aria-pressed="false"`. A preset click sets exactly
+  that button to `aria-pressed="true"` and fills the fields; any `input` event on the start form
+  clears all three to `false`. Style `[aria-pressed="true"]` with the green action colour. No
+  server, payload, save or request change.
+- **Consequences**: Version 1.2.59. On the same seed-7 dialog with 60/36/18, before has no
+  pressed attribute and after selecting `standard` shows `standard:true` with a green button;
+  a played run selects small pond, standard and frontier in turn and starts frontier at
+  100 founders/60x30. 1 new test (289 to 290) pins the markup/JS path. The save format is
+  unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

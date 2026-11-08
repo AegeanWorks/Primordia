@@ -2387,3 +2387,41 @@ now checks the per-species increment. Suite 286 -> 289, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 59 - 2026-11-08 - The chosen world preset stays visibly pressed
+
+**Area**: UI readability / New world preset feedback.
+
+**Defect**: The New world presets filled founders/width/height but none looked selected. After a
+click the fields could be a preset or a manual edit, and the dialog gave no visual answer.
+
+**Fix**: Give each preset `aria-pressed="false"`; a click sets exactly that preset to `true` and
+fills the fields; any input on the start form clears all three; the active button gets the green
+action style. No server, payload, save or request change. ADR-078.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, New world dialog after selecting
+`standard`)**: 
+- `cycle59-preset-active-before-2026-11-08.png` - `standard` unmarked, all `aria-pressed:null`.
+- `cycle59-preset-active-after-2026-11-08.png` - `standard` green, `standard:true`, fields 60/36/18.
+
+**Played run**: Playwright/Edge opened the dialog and selected small pond (20/16/10), standard
+(60/36/18) and frontier (100/60/30); each click left exactly its own `aria-pressed:true`, then
+the frontier world started at `seed 7 - 100 founders - 60x30` with zero console errors.
+Screenshot: `assets/screenshots/cycle59-preset-active-played-2026-11-08.png`.
+
+**Tests**: New markup/JS test; suite 289 -> 290, all pass.
+
+**Gates**: `python -m unittest discover` -> 290 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.NewWorldNoticeTests.test_the_world_presets_show_the_active_choice -v` -> fails on HEAD (no aria-pressed), OK after
+- `python -m unittest discover` -> `Ran 290 tests ... OK`
+- `git worktree add --detach .../primordia-head59 2559838` -> pre-fix worktree
+- `python capture_presets.py <worktree> 9073 .../cycle59-preset-active-before-2026-11-08.png .../cycle44-world.json capture` -> after clicking standard, `aria-pressed:null`, no green
+- `python capture_presets.py <main> 9074 .../cycle59-preset-active-after-2026-11-08.png ... capture` -> `standard:true`, green, fields 60/36/18
+- `python capture_presets.py <main> 9072 .../cycle59-preset-active-played-2026-11-08.png .../cycle44-world.json play` -> small pond, standard, frontier each pressed in turn; frontier started, zero errors
+- `git worktree remove .../primordia-head59` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

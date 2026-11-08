@@ -14,6 +14,7 @@
   const toast = document.getElementById("toast");
   const soundButton = document.getElementById("sound-toggle");
   const openSaveInput = document.getElementById("open-save");
+  const startForm = document.getElementById("new-world-form");
   const sort = document.body.dataset.sort || "alive";
 
   let playing = false;
@@ -401,7 +402,10 @@
     }
     const preset = target.closest("[data-preset]");
     if (preset) {
-      const form = document.getElementById("new-world-form");
+      document.querySelectorAll("button[data-preset]").forEach((button) => {
+        button.setAttribute("aria-pressed", button === preset ? "true" : "false");
+      });
+      const form = startForm;
       if (form) {
         form.elements.founders.value = preset.dataset.founders;
         form.elements.width.value = preset.dataset.width;
@@ -513,6 +517,14 @@
         openSave(file);
       }
       openSaveInput.value = "";
+    });
+  }
+
+  if (startForm) {
+    startForm.addEventListener("input", () => {
+      startForm.querySelectorAll("button[data-preset]").forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+      });
     });
   }
 

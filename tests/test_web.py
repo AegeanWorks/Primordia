@@ -488,6 +488,16 @@ class NewWorldNoticeTests(unittest.TestCase):
                       "form.elements.width"):
             self.assertIn(token, source)
 
+    def test_the_world_presets_show_the_active_choice(self):
+        page = render_dashboard(small_engine())
+        start = page.index('class="presets"')
+        block = page[start:page.index("</div>", start)]
+        self.assertEqual(block.count('aria-pressed="false"'), 3)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("button === preset", "startForm.addEventListener(\"input\"",
+                      "aria-pressed"):
+            self.assertIn(token, source)
+
 
 class StepQueueTests(unittest.TestCase):
     def test_the_ui_queues_steps_requested_during_a_load(self):

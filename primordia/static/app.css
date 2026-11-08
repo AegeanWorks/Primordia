@@ -680,6 +680,12 @@ dialog h2 {
   font-size: 12px;
 }
 
+.presets button[aria-pressed="true"] {
+  background: #1f6f43;
+  border-color: #2f9e5f;
+  color: #f0fff4;
+}
+
 .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
