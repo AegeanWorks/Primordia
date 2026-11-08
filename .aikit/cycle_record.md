@@ -3529,3 +3529,41 @@ reload, `.controls` capture)**:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 88 - 2026-11-08 - The pinned species column reads as a fixed pane
+
+**Area**: UI readability / pinned species table column.
+
+**Defect**: The sticky ID cells used the panel background `#0e141b` and had no edge, so at the
+ancestor end the pinned strip blended into the table and the partly covered PEAK header looked
+like clipped content. A first attempt with only a 1px line was too subtle in the 390px capture.
+
+**Fix**: Give the pinned first cells the page background `#0b0f14`, a `1px 0 0 #26384a` right
+edge and a soft `6px 0 8px -6px rgba(0, 0, 0, 0.9)` shadow; the hover background stays
+`#121b25`. Markup and payload are unchanged. ADR-107.
+
+**Evidence (same `cycle88-base` copy of the seed-7 save, 1440x900 viewport, table scrolled to
+`scrollWidth`, then `+100`, `.table-wrap` capture)**:
+- `cycle88-table-edge-before-2026-11-08.png` - tick 600, `scrollLeft` 77, the ID strip blends
+  into the panel with no boundary.
+- `cycle88-table-edge-after-2026-11-08.png` - tick 600, `scrollLeft` 77, the darker ID strip
+  and its soft right edge separate the pinned pane from the scrolled columns.
+
+**Played run**: With the table at the ancestor end, Play advanced the save from tick 500 to
+508 while `scrollLeft` stayed 84 and the edged strip stayed visible, with zero console errors.
+Screenshot: `assets/screenshots/cycle88-table-edge-played-2026-11-08.png`.
+
+**Tests**: New pinned-column edge test; suite 327 -> 328.
+
+**Gates**: `python -m unittest discover` -> 328 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_pinned_species_column_has_an_edge -v` -> FAIL on HEAD (no edge or page background), OK after
+- `python audit_scroll_restore.py <main> 10630 .../cycle88-table-edge-before-2026-11-08.png .../cycle88-base.json after` -> scroll 77, ancestor visible, no edge
+- `python audit_scroll_restore.py <main> 10633 .../cycle88-table-edge-after-2026-11-08.png .../cycle88-base.json after` -> scroll 77, ancestor visible, darker strip and edge
+- `python audit_scroll_restore.py <main> 10634 .../cycle88-table-edge-played-2026-11-08.png .../cycle88-base.json play` -> tick 508, scroll 84, ancestor visible, zero errors
+- `python -m unittest discover` -> `Ran 328 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

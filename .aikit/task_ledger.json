@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-87-speed-persist",
+    "task_id": "task-primordia-cycle-88-table-edge",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794141526.08636,
+    "updated_at": 1794141986.697185,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794141537.413097
+    "completed_at": 1794142000.4702077
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-81-map-focus",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 81 done: the live fragment remembers whether the map was focused and refocuses the new map after applyMapSelection; the same seed-7 run keeps focused true through play and pause, ArrowRight moves the ring from 37 to 38 with tick 512 unchanged (before: focus false, tick 513, ring 37), and the played run keeps the focus ring to tick 508; 1 new test, suite 320 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794138071.435144,
-      "timestamp_str": "2026-11-08 14:41:11",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 82",
-        "open": "commit only",
-        "evidence": "cycle81 map-arrows before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-81-map-focus",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-81-map-focus' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794138086.1313996,
-      "timestamp_str": "2026-11-08 14:41:26",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-82-scroll-restore",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep panel scroll positions through live steps. The species table scrolled to the ancestor end jumps back to the left after +100 (scrollLeft 84 to 0, the ancestor header disappears); the same fragment swap resets the map, chart and phylogeny scroll containers, so phone pans are lost too. Capture every container's scroll before the swap, restore it after, test the order and selectors, capture the same save scrolled to the ancestor end before/after +100, and play a pulse with the table held at the ancestor end.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794138219.1365294,
-      "timestamp_str": "2026-11-08 14:43:39",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Live updates replace the fragment and rebuild every scroll container at scrollLeft 0, so a player reading the ancestor column or panning a wide chart loses their place on the next step.",
-        "benefits": "The table, map, charts and phylogeny keep their horizontal and vertical pan through live steps, matching the sticky id column and narrow-screen pan promises.",
-        "risks": "contract: JS scroll management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing scroll-preservation test first, capture and restore by stable selector arrays, restore before refocusing the map, capture the same save at the ancestor end before/after +100, play a pulse, and run the full gates."
-      },
-      "plan_digest": "0e2cb5784899f8a031a6054800d6b6ec960d266e1d6d2ba2a1f4c9cf0ac171f7"
-    },
     {
       "task_id": "task-primordia-cycle-82-scroll-restore",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794141537.413099,
       "timestamp_str": "2026-11-08 15:38:57",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-88-table-edge",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: give the pinned species column an edge. At the ancestor end the pinned ID cells blend into the panel and the partly covered PEAK header looks clipped; add a 1px shadow at the pinned cells' right edge, test it, capture the same scrolled table before/after, and play a step with the edge held.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794141617.5418015,
+      "timestamp_str": "2026-11-08 15:40:17",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The sticky ID column has no visible boundary, so the scrolled table reads as clipped content rather than a pinned pane, especially where the next header peeks out.",
+        "benefits": "A clear edge separates the pinned ID from the scrolling columns at every scroll position, without changing layout or payload.",
+        "risks": "contract: CSS-only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing edge test first, use a 1px shadow that does not widen the cell, capture the same save scrolled to the ancestor end before/after, play a step, and run the full gates."
+      },
+      "plan_digest": "55dfec3bf2cc70a4bbb784c4fc68ae650e9e2bdaba015e715fc747c479693ea8"
+    },
+    {
+      "task_id": "task-primordia-cycle-88-table-edge",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 88 done: the pinned species cells use the page background plus a 1px right edge and a soft shadow, so the frozen ID strip reads as a pane while the rest of the table scrolls; the same scrolled save shows the darker strip and edge (the first 1px-only attempt was too subtle), and a played pulse to tick 508 keeps scroll 84 and the strip; 1 new test, suite 328 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794141986.697185,
+      "timestamp_str": "2026-11-08 15:46:26",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 89",
+        "open": "commit only",
+        "evidence": "cycle88 table-edge before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-88-table-edge",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-88-table-edge' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794142000.4702103,
+      "timestamp_str": "2026-11-08 15:46:40",
       "agent": "opencode:game-improve"
     }
   ]

@@ -236,6 +236,13 @@ class DashboardTests(unittest.TestCase):
                       "position: sticky", "left: 0"):
             self.assertIn(token, styles)
 
+    def test_the_pinned_species_column_has_an_edge(self):
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        start = styles.index(".table-wrap th:first-child")
+        block = styles[start:styles.index("table {", start)]
+        self.assertIn("background: #0b0f14", block)
+        self.assertIn("box-shadow: 1px 0 0", block)
+
     def test_the_species_table_sorts_by_drift(self):
         from primordia.web import _clean_sort, _sort_rows
         rows = [

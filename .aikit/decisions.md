@@ -1798,6 +1798,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   instead of 8x; a played run reports `playing 20x` and advances the seed-7 save from tick 500
   to 520 in 1.2s. 1 new test (326 to 327) pins the key, validation and restore.
 
+### ADR-107: The pinned species column reads as a fixed pane
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The sticky ID cells used the panel background `#0e141b` and had no edge, so at
+  the ancestor end the pinned strip blended into the table and the partly covered PEAK header
+  looked like clipped content. A 1px edge alone was too subtle in the 390px capture.
+- **Decision**: Use the page background `#0b0f14` for the pinned first cells and give them a
+  `1px 0 0 #26384a` edge plus a `6px 0 8px -6px rgba(0, 0, 0, 0.9)` soft shadow; the hover
+  background stays `#121b25`. Markup and payload are unchanged.
+- **Consequences**: Version 1.2.88. The same table at the ancestor end now shows a darker ID
+  strip with a visible right edge, and a played pulse to tick 508 keeps `scrollLeft` 84 and the
+  strip. 1 new test (327 to 328) pins the background and the edge.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

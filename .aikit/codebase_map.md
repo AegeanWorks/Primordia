@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `81`
 - **Total Top-Level Functions**: `111`
-- **Total Class Methods**: `406`
-- **Total Source Lines**: `7023`
+- **Total Class Methods**: `407`
+- **Total Source Lines**: `7030`
 
 ---
 
@@ -599,7 +599,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1878` lines (`87383` bytes)
+**Size**: `1885` lines (`87736` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -621,6 +621,7 @@
   - Method `.test_the_species_table_sorts_by_kills()`
   - Method `.test_the_species_table_sorts_by_ancestor()`
   - Method `.test_the_species_id_column_stays_visible_when_scrolled()`
+  - Method `.test_the_pinned_species_column_has_an_edge()`
   - Method `.test_the_species_table_sorts_by_drift()`
   - Method `.test_the_species_table_headers_offer_sorts()`
   - Method `.test_auto_refresh_is_optional()`

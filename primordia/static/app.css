@@ -553,7 +553,8 @@ input:invalid {
 .table-wrap td:first-child {
   position: sticky;
   left: 0;
-  background: #0e141b;
+  background: #0b0f14;
+  box-shadow: 1px 0 0 #26384a, 6px 0 8px -6px rgba(0, 0, 0, 0.9);
   z-index: 1;
 }
 
