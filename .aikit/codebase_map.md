@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `73`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `323`
-- **Total Source Lines**: `5862`
+- **Total Class Methods**: `324`
+- **Total Source Lines**: `5872`
 
 ---
 
@@ -190,7 +190,7 @@
 ### [`primordia/shocks.py`](primordia/shocks.py)
 > *God-mode interventions: meteors, blooms, culls, introductions, ice ages and radiation bursts.*
 
-**Size**: `221` lines (`9548` bytes)
+**Size**: `222` lines (`9671` bytes)
 
 **Classes:**
 - `class ShockReport` - *What one intervention did, for the operator and the tests.*
@@ -198,7 +198,7 @@
 **Functions:**
 - `def meteor(engine, x, y, radius)` - *Burn a disc: its land tiles lose their food and every creature in it dies unburied.*
 - `def bloom(engine, x, y, radius, share)` - *Feed a disc: its land tiles rise toward the food cap without ever passing it.*
-- `def cull(engine, share)` - *Thin the population: the weakest share (lowest energy, then lowest cid) is removed.*
+- `def cull(engine, share)` - *Thin the population: the weakest share (at least one for a positive share) is removed.*
 - `def introduce(engine, count)` - *Release near-clones of the ancestral lineage onto random land tiles.*
 - `def predators(engine, count)` - *Release near-clones of a hunter morph built from the ancestral lineage.*
 - `def ice_age(engine, share)` - *Climatic chill: land tiles lose a share of food and creatures suffer thermophily stress.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1178` lines (`52496` bytes)
+**Size**: `1187` lines (`52971` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -647,6 +647,7 @@
   - Method `.test_bloom_raises_food_toward_the_cap_without_passing_it()`
 - `class CullTests`
   - Method `.test_cull_removes_the_weakest_share_deterministically()`
+  - Method `.test_a_small_cull_still_removes_one_creature()`
 - `class IntroduceTests`
   - Method `.test_introduce_releases_near_clones_of_the_founder_lineage()`
 - `class PredatorTests`

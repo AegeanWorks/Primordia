@@ -1,48 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-28-save-identity",
+    "task_id": "task-primordia-cycle-29-cull-floor",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794100564.8261971,
+    "updated_at": 1794101070.253355,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794100573.8024619
+    "completed_at": 1794101082.7799015
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-22-trophic-balance",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-22-trophic-balance' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794096491.9835286,
-      "timestamp_str": "2026-11-08 03:08:11",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-23-shock-balance",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 23 done: mesopredator shock template (size .65/sense .55/diet .70/fecundity .12); 1 new collapse test, suite 236 OK; same-seed 10-predator pair pop 3 -> 83, 3 species/10 carnivores; played tick 1008 pop 83, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794097306.3531106,
-      "timestamp_str": "2026-11-08 03:21:46",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-23-shock-balance",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-23-shock-balance' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794097306.8125556,
-      "timestamp_str": "2026-11-08 03:21:46",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-23-shock-balance",
       "phase": "in_progress",
@@ -318,6 +287,57 @@
       "status": "completed",
       "timestamp": 1794100573.802464,
       "timestamp_str": "2026-11-08 04:16:13",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-29-cull-floor",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make a small cull remove at least one. The cull form allows share 0.05, but with 10 creatures int(10 * 0.05) is 0, so the button reports 0 creatures and changes nothing; floor a positive share at the single weakest creature, test it, capture the 10-creature pair, and play two culls. Covered-area rotation: god-mode mechanics.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794100719.6294963,
+      "timestamp_str": "2026-11-08 04:18:39",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "At the form's minimum share of 0.05, a 10-creature world culls int(0.5) = 0 creatures; the toast reports '(0 creatures)' and the population does not change, so the button looks broken.",
+        "benefits": "Every positive cull share removes at least the weakest living creature, so the intervention is meaningful on small populations while larger shares keep their rounded-down counts.",
+        "risks": "contract: cull count and report only, the share bounds, order and save format stay unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing 10-creature/0.05 test, keep the existing 4-creature/0.5 deterministic test unchanged, and prove the before/after on a fixed save plus two played culls."
+      },
+      "plan_digest": "06d7cf8dc8af76a4e80d714db648ae61dca9ef4bb9ae44d716a35d10d8b2dd6c",
+      "handoff": {
+        "state": "clean HEAD 943ef4f",
+        "next": "failing small-cull test then max(1, int(n*share))",
+        "open": "before capture",
+        "evidence": "10 creatures -> 0 killed at 0.05"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-29-cull-floor",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 29 done: a 5% cull on 10 creatures now removes 1 (10 -> 9) instead of 0; two culls go 10 -> 9 -> 8 and play to tick 12; 1 new test, suite 245 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794101070.253355,
+      "timestamp_str": "2026-11-08 04:24:30",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 30 after the Cycle 29 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle29-cull-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-29-cull-floor",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-29-cull-floor' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794101082.779903,
+      "timestamp_str": "2026-11-08 04:24:42",
       "agent": "opencode:game-improve"
     }
   ]

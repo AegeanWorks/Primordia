@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.28 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.29 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -33,7 +33,8 @@ keeps the story of what happened.
 > leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
 > founds new species, the header names the active world's seed and grid size, the New world
 > form opens on that same seed and size, the save file and its toast name the active seed, size
-> and tick, a fresh fossil record explains its empty state,
+> and tick, a cull always removes at least the weakest creature, a fresh fossil record explains
+> its empty state,
 > malformed saves are refused with a readable reason, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
@@ -278,7 +279,8 @@ Below the map, the observatory renders two rich vector views:
    between living and extinct species, birth ticks, and rich tooltip metadata.
 
 God mode provides seven interventions - `meteor` (burn a disc of food and everyone in it), `bloom`
-(feed a disc), `cull` (thin the weakest share), `introduce` (release near-clones of the
+(feed a disc), `cull` (thin the weakest share, at least one for a positive share), `introduce`
+(release near-clones of the
 ancestral lineage), `predators` (release mesopredator near-clones: high diet and aggression but
 moderate size/sense and low fecundity, so the prey base survives), `ice_age` (chills land food
 across the grid and imposes thermophily stress), and
@@ -300,7 +302,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-244 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+245 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -324,7 +326,7 @@ and history-ring
 capping, map species dots, stack badges and the map legend, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, the header's world seed/size label and the seed in
 the JSON payload, the New world form's active-world prefill, the save filename's
-seed/size/tick identity and the save toast,
+seed/size/tick identity and the save toast, the one-creature cull floor,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form
 posts, opt-in WebAudio cue synthesis and the sound toggle, the rapid-step queue, live fragments,

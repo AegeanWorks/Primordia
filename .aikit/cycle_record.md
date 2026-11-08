@@ -1119,3 +1119,44 @@ all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 29 - 2026-11-08 - A small cull always removes one creature
+
+**Area**: God-mode mechanics / cull.
+
+**Defect**: The cull form allows a minimum share of 0.05, but `cull` used
+`int(len(living) * share)`. On a 10-creature world that is `int(0.5) = 0`, so the button
+reported `cull: share 0.05 (0 tiles, 0 creatures)` and the population stayed at 10; the button
+looked broken at its own minimum setting.
+
+**Fix**: When any creature is alive, `doomed = max(1, int(len(living) * share))`; an empty
+world keeps 0. The share bounds, weakest-first energy/cid order, report shape and save format
+are unchanged. ADR-048.
+
+**Evidence (same seed 7, 36x18, tick 0, 10-creature save, viewport 1440x900)**:
+- `cycle29-cull-before-2026-11-08.png` - population 10, toast
+  `cull: share 0.05 (0 tiles, 0 creatures)`.
+- `cycle29-cull-after-2026-11-08.png` - population 9, toast
+  `cull: share 0.05 (0 tiles, 1 creatures)`.
+
+**Played run**: Playwright/Edge opened the 10-creature save and culled 5% twice: populations
+10 -> 9 -> 8. The survivors then played for 1.5 s to tick 12 at population 8 with one species;
+zero console errors. Screenshot: `assets/screenshots/cycle29-cull-played-2026-11-08.png`.
+
+**Tests**: `test_a_small_cull_still_removes_one_creature` (fails on HEAD with `0 != 1`); the
+existing 4-creature / 0.5 deterministic cull test still removes 2; suite 244 -> 245, all pass.
+
+**Gates**: `python -m unittest discover` -> 245 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.CullTests.test_a_small_cull_still_removes_one_creature -v` -> FAIL on HEAD (`0 != 1`), OK after the fix
+- `python -m unittest tests.test_web.CullTests -v` -> 2 tests, OK
+- `python -m unittest discover` -> `Ran 245 tests ... OK`
+- `python make_cull_fixture.py <main> .../cycle29-cull10.json` -> seed 7, 36x18, tick 0, 10 creatures
+- `python capture_cull.py <main> 8864 .../cycle29-cull-before-2026-11-08.png .../cycle29-cull10.json` -> 10 -> 10, toast 0 creatures
+- `python capture_cull.py <main> 8865 .../cycle29-cull-after-2026-11-08.png .../cycle29-cull10.json` -> 10 -> 9, toast 1 creatures
+- `python play_cycle29.py <main> 8866 .../cycle29-cull-played-2026-11-08.png .../cycle29-cull10.json` -> 10 -> 9 -> 8, played to tick 12, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

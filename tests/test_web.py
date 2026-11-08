@@ -542,6 +542,15 @@ class CullTests(unittest.TestCase):
         self.assertEqual(report.creatures, 2)
         self.assertEqual([creature.energy for creature in engine.creatures], [30.0, 40.0])
 
+    def test_a_small_cull_still_removes_one_creature(self):
+        engine = small_engine(seed=4, founders=10)
+        before = sorted((creature.energy, creature.cid) for creature in engine.creatures)
+        report = shocks.cull(engine, 0.05)
+        after = sorted((creature.energy, creature.cid) for creature in engine.creatures)
+        self.assertEqual(report.creatures, 1)
+        self.assertEqual(len(engine.creatures), 9)
+        self.assertEqual(after, before[1:])
+
 
 class IntroduceTests(unittest.TestCase):
     def test_introduce_releases_near_clones_of_the_founder_lineage(self):

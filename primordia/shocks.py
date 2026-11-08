@@ -78,11 +78,12 @@ def bloom(engine: Engine, x: int, y: int, radius: int, share: float = 1.0) -> Sh
 
 
 def cull(engine: Engine, share: float) -> ShockReport:
-    """Thin the population: the weakest share (lowest energy, then lowest cid) is removed."""
+    """Thin the population: the weakest share (at least one for a positive share) is removed."""
     _check_share(share)
     living = sorted((creature for creature in engine.creatures if creature.alive),
                     key=lambda creature: (creature.energy, creature.cid))
-    doomed = int(len(living) * share)
+    # A positive share must do something on a small population: floor at one weakest creature.
+    doomed = max(1, int(len(living) * share)) if living else 0
     for creature in living[:doomed]:
         creature.alive = False
         creature.energy = 0.0

@@ -868,6 +868,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   81 creatures, then plays to tick 34. 2 new tests (242 to 244) cover the filename and the
   save-toast source guard. The save format is unchanged.
 
+### ADR-048: A positive cull share always removes at least one creature
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The cull form allows a minimum share of 0.05, but `cull` used
+  `int(len(living) * share)`. On a 10-creature world that is `int(0.5) = 0`, so the button
+  reported "(0 creatures)" and changed nothing; a god-mode intervention that silently does
+  nothing at its own minimum setting looks broken.
+- **Decision**: When any creature is alive, use
+  `doomed = max(1, int(len(living) * share))`; when the world is empty, keep `doomed = 0`.
+  The share bounds, weakest-first energy/cid order, report shape and save format are unchanged.
+- **Consequences**: Version 1.2.29. A 10-creature seed-7 world at share 0.05 now goes to 9 and
+  the toast says 1 creature; two successive culls go 10 -> 9 -> 8 and the survivors play to
+  tick 12. The existing 4-creature / 0.5 deterministic test still removes 2. 1 new test
+  (244 to 245) pins the one-creature floor. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
