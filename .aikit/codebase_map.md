@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1097` lines (`51902` bytes)
+**Size**: `1097` lines (`51914` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -582,7 +582,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1270` lines (`56910` bytes)
+**Size**: `1270` lines (`56923` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -609,9 +609,9 @@
   - Method `.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens()`
   - Method `.test_the_map_and_trends_share_the_main_column()`
   - Method `.test_the_header_names_the_world_seed_and_size()`
+  - Method `.test_the_header_names_the_world_founders()`
   - Method `.test_the_new_world_form_prefills_the_active_seed_and_size()`
   - Method `.test_the_new_world_form_prefills_the_founder_count()`
-  - Method `.test_the_save_link_carries_the_founder_count()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
   - Method `.test_the_fossil_record_explains_an_empty_history()`
   - Method `.test_the_fossil_record_shows_events_instead_of_the_empty_note()`

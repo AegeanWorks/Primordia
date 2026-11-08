@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-39-load-notice",
+    "task_id": "task-primordia-cycle-40-header-founders",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794107343.151844,
+    "updated_at": 1794108543.3238885,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794107380.0419958
+    "completed_at": 1794108558.1220653
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-33-new-world-notice",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 33 done: New world keeps its notice through the reload; seed 99/24x12 shows the green confirmation, header and tick 0, then plays to tick 12; 1 new test, suite 251 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794103308.2628174,
-      "timestamp_str": "2026-11-08 05:01:48",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 34 after the Cycle 33 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle33-new-world-notice-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-33-new-world-notice",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-33-new-world-notice' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794103349.1796708,
-      "timestamp_str": "2026-11-08 05:02:29",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-34-mobile-chart",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep charts readable on a phone. At 390px the 680px chart is scaled to about 350px, shrinking 10-12px labels to 5-6px even though .chart-scroll can pan; remove the inline max-width, let desktop keep 100%, and override to max-width:none under 980px so the chart keeps 680px and scrolls. Test the SVG/CSS, capture the 390x844 trends pair, and play a +100 and scroll. Covered-area rotation: UI readability / responsive charts.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794103455.3974593,
-      "timestamp_str": "2026-11-08 05:04:15",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The population and trait SVGs carry an inline max-width:100% and a shared CSS clamp, so at a 390px viewport the 680px chart is squeezed to about 350px and its 10-12px labels render at roughly half size; the existing .chart-scroll can pan but never receives an overflow.",
-        "benefits": "On narrow screens the charts keep their 680px reading width and scroll horizontally, so labels and legends stay legible; desktop keeps the current fit-to-column behavior.",
-        "risks": "contract: chart inline styles and a CSS media query only, chart data, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
-        "mitigation": "Add a failing SVG/CSS width test, keep the desktop max-width:100% rule, add the override only under the 980px media query, capture the same 390x844 trends panel, and verify scrollWidth > clientWidth after a played +100."
-      },
-      "plan_digest": "1bb637dafb6e3f2d19cc4b0c3e4a71dc14d49b81b159cc93882c4c20b8ffbecf",
-      "handoff": {
-        "state": "clean HEAD 4efa7be",
-        "next": "failing narrow-chart test then inline/CSS override",
-        "open": "before capture",
-        "evidence": "680px SVG scaled to ~350px at 390px"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-34-mobile-chart",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794107380.0419984,
       "timestamp_str": "2026-11-08 06:09:40",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-40-header-founders",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the founders in the header. The world-id pill still shows only seed and size; adding founders would duplicate the save toast, which reads the pill and separately appends data-founders; make the pill the single identity text (seed \u00b7 N founders \u00b7 WxH), drop the data-founders append/attribute, test the header, capture the same 12-founder save header pair, and play open/save. Covered-area rotation: UI readability / world identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794107541.141344,
+      "timestamp_str": "2026-11-08 06:12:21",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The header pill still shows only seed and size after founders became part of the world identity in Cycles 37-39; adding founders naively would duplicate them in the save toast, which reads the whole pill and appends data-founders separately.",
+        "benefits": "The header names the full identity at a glance, and the save toast reads that one source instead of carrying a second founder append.",
+        "risks": "contract: header text, save-link attribute and toast source only; the save filename, save JSON and /load notice stay unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing header-founder test, replace the save-link data-founders test with the header test, keep the filename's fN, capture the same 12-founder save at tick 15 from a HEAD worktree and main, and check the toast once in a played save."
+      },
+      "plan_digest": "26d245a79bd3cd157c838ee2c779e85f2cc0c2a9a2beeab15af6ce69fdf57503",
+      "handoff": {
+        "state": "clean HEAD bf5ab8d",
+        "next": "failing header test then pill and toast consolidation",
+        "open": "before capture",
+        "evidence": "header lacks founders and toast would duplicate"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-40-header-founders",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 40 done: header pill names seed, founders and size; same 12-founder save shows seed 9 \u00b7 20x12 before and seed 9 \u00b7 12 founders \u00b7 20x12 after; save toast reads the header once, filename keeps f12, dialog still prefills 12; header test swapped for the data-founders guard, suite 260 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794108543.3238885,
+      "timestamp_str": "2026-11-08 06:29:03",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 41 after the Cycle 40 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle40-header-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-40-header-founders",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-40-header-founders' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794108558.1220677,
+      "timestamp_str": "2026-11-08 06:29:18",
       "agent": "opencode:game-improve"
     }
   ]

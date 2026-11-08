@@ -245,6 +245,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("seed 7", page)
         self.assertIn("16x10", page)
 
+    def test_the_header_names_the_world_founders(self):
+        page = render_dashboard(Engine(config=WorldConfig(width=24, height=12),
+                                       seed=99, founders=10))
+        self.assertIn("10 founders", page)
+
     def test_the_new_world_form_prefills_the_active_seed_and_size(self):
         engine = Engine(config=WorldConfig(width=24, height=12), seed=99)
         page = render_dashboard(engine)
@@ -256,11 +261,6 @@ class DashboardTests(unittest.TestCase):
         engine = Engine(config=WorldConfig(width=24, height=12), seed=99, founders=10)
         page = render_dashboard(engine)
         self.assertIn('name="founders" type="number" value="10"', page)
-
-    def test_the_save_link_carries_the_founder_count(self):
-        engine = Engine(config=WorldConfig(width=24, height=12), seed=99, founders=10)
-        page = render_dashboard(engine)
-        self.assertIn('data-founders="10"', page)
 
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()
@@ -324,7 +324,7 @@ class SaveFeedbackTests(unittest.TestCase):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         self.assertIn('a[href="/save"]', source)
         self.assertIn("at tick", source)
-        self.assertIn("founders", source)
+        self.assertIn("world.textContent", source)
 
 
 class NewWorldNoticeTests(unittest.TestCase):

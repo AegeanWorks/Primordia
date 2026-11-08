@@ -431,7 +431,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">&#9673;</span> Primordia
     <span class="sub">evolution observatory</span>
-    <span class="world-id" title="active world seed and grid size">seed {engine.seed} &middot; {engine.config.width}x{engine.config.height}</span></div>
+    <span class="world-id" title="active world seed, founders and grid size">seed {engine.seed} &middot; {engine.founders} founders &middot; {engine.config.width}x{engine.config.height}</span></div>
   <div class="controls" role="toolbar" aria-label="World controls">
     <button type="button" id="new-world-button" class="ghost">New world</button>
     <button type="button" id="play-toggle" class="primary" aria-pressed="false">Play</button>
@@ -449,7 +449,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
             title="toggle audio cues">Sound off</button>
     <button type="button" id="open-save-button" class="ghost">Open save</button>
     <input id="open-save" type="file" accept=".json,application/json" hidden>
-    <a class="button ghost" href="/save" data-founders="{engine.founders}">save</a>
+    <a class="button ghost" href="/save">save</a>
   </div>
 </header>
 <dialog id="new-world-dialog" aria-labelledby="new-world-title">

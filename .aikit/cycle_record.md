@@ -1588,3 +1588,46 @@ creatures at tick 15. Zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 40 - 2026-11-08 - The header pill names the full world identity
+
+**Area**: UI readability / world identity.
+
+**Defect**: The header pill still showed only `seed 9 · 20x12` after founders became part of the
+world identity in Cycles 37-39. Adding founders would have duplicated them in the save toast,
+because the toast read the whole pill and separately appended `data-founders`.
+
+**Fix**: Render `seed {seed} · {founders} founders · {width}x{height}` in the header and update
+its title. Remove the save link's `data-founders` attribute and the toast's separate founder
+append; the toast now reads the header as the single identity text. The save filename keeps its
+`fN` segment, and the save JSON and `/load` contract are unchanged. ADR-059.
+
+**Evidence (same 12-founder seed-9 tick-15 save, viewport 1440x900, topbar)**:
+- `cycle40-header-before-2026-11-08.png` - pill `seed 9 · 20x12`.
+- `cycle40-header-after-2026-11-08.png` - pill `seed 9 · 12 founders · 20x12`.
+
+**Played run**: Playwright/Edge saved the tick-15 world. The toast read
+`save: seed 9 · 12 founders · 20x12 at tick 15` (one mention, no duplication), the filename was
+`primordia-seed9-f12-20x12-tick15.json`, and the New world dialog still prefilled seed 9,
+founders 12, width 20, height 12. Zero console errors. Screenshot:
+`assets/screenshots/cycle40-header-played-2026-11-08.png`.
+
+**Tests**: the save-link `data-founders` test was replaced by
+`test_the_header_names_the_world_founders` (fails on HEAD because the pill lacks founders); the
+save feedback guard now requires `world.textContent`. Suite stays at 260, all pass.
+
+**Gates**: `python -m unittest discover` -> 260 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_header_names_the_world_founders -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest tests.test_web.DashboardTests.test_the_header_names_the_world_founders tests.test_web.DashboardTests.test_the_header_names_the_world_seed_and_size tests.test_web.SaveFeedbackTests -v` -> 3 tests, OK
+- `python -m unittest discover` -> `Ran 260 tests ... OK`
+- `git worktree add --detach .../primordia-head40 HEAD` -> pre-fix bf5ab8d
+- `python capture_header_founders.py <worktree> 8901 .../cycle40-header-before-2026-11-08.png .../cycle39-load12.json capture` -> `seed 9 · 20x12`
+- `python capture_header_founders.py <main> 8902 .../cycle40-header-after-2026-11-08.png .../cycle39-load12.json capture` -> `seed 9 · 12 founders · 20x12`
+- `python capture_header_founders.py <main> 8903 .../cycle40-header-played-2026-11-08.png .../cycle39-load12.json play` -> toast once, filename f12, dialog founders 12, zero console errors
+- `git worktree remove .../primordia-head40` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1041,6 +1041,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   dialog after loading still prefills founders 12. 1 new test (259 to 260) pins the notice.
   The save format is unchanged.
 
+### ADR-059: The header pill names the full world identity
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The header pill still showed only `seed 9 · 20x12` after founders became part
+  of the world identity in Cycles 37-39. Adding founders would have duplicated them in the save
+  toast, because the toast read the whole pill and separately appended `data-founders`.
+- **Decision**: Render `seed {seed} · {founders} founders · {width}x{height}` in the header and
+  update its title. Remove the save link's `data-founders` attribute and the toast's separate
+  founder append; the toast now reads the header as the single identity text. The save filename
+  keeps its `fN` segment, and the save JSON and `/load` contract are unchanged.
+- **Consequences**: Version 1.2.40. The same 12-founder save now shows
+  `seed 9 · 12 founders · 20x12`; the save toast reads
+  `save: seed 9 · 12 founders · 20x12 at tick 15` with no duplication, the filename remains
+  `primordia-seed9-f12-20x12-tick15.json`, and the dialog still prefills founders 12. The
+  save-link data test was replaced by a header-founder test; the suite stays at 260.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
