@@ -70,6 +70,7 @@ a:hover { text-decoration: underline; }
 .tile { width: 16px; height: 16px; position: relative; }
 .tile:hover { outline: 1px solid #d7e0ea; outline-offset: -1px; z-index: 1; }
 .tile:hover .dot { box-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
+.tile.last-kill { outline: 2px solid #fc8181; outline-offset: -2px; z-index: 2; }
 .tile.selected { outline: 2px solid #63b3ed; outline-offset: -2px; z-index: 2;
                  box-shadow: 0 0 10px rgba(99, 179, 237, 0.75); }
 .tile.selected .dot { box-shadow: 0 0 8px rgba(99, 179, 237, 0.95); }
@@ -143,6 +144,7 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
         "speciations": engine.fossil.speciations,
         "extinctions": engine.fossil.extinctions,
         "kills": engine.kills,
+        "last_kill": (list(engine.last_kill) if engine.last_kill is not None else None),
         "traits": {name: round(value, 3) for name, value in trait_means(engine.creatures).items()},
         "width": engine.config.width,
         "height": engine.config.height,
@@ -512,6 +514,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch water"></i>water</span>
     <span><i class="swatch creature"></i>lineage dot</span>
     <span><i class="swatch hunter"></i>hunter ring</span>
+    <span><i class="swatch kill"></i>last kill</span>
     <span><i class="swatch shock"></i>last meteor / bloom</span>
     <span class="legend-hint">hover or focus a tile for its stock and species mix</span>
   </div>
@@ -776,6 +779,9 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
     for x, y, species_id in payload.get("hunters", []):
         mix = hunter_mix.setdefault(y * payload["width"] + x, {})
         mix[species_id] = mix.get(species_id, 0) + 1
+    last_kill = payload.get("last_kill")
+    kill_index = (last_kill[1] * payload["width"] + last_kill[0]
+                  if last_kill is not None else None)
     tiles = []
     for index, terrain in enumerate(payload["terrain"]):
         x, y = engine.world.xy(index)
@@ -792,6 +798,10 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
         dots = _creature_dots(mix, hunters)
         stack = f'<span class="stack">{total}</span>' if total > 1 else ""
         title += _stack_title(mix, hunters)
+        tile_class = "tile"
+        if index == kill_index:
+            tile_class += " last-kill"
+            title += f" · last kill at tick {last_kill[2]}"
         shock_class = ""
         if (last_shock is not None and last_shock.get("action") in ("meteor", "bloom")
                 and terrain == LAND):
@@ -800,7 +810,7 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
             if dx * dx + dy * dy <= int(last_shock["radius"]) ** 2:
                 shock_class = f' shock-{last_shock["action"]}'
                 title += f' · last {last_shock["action"]}'
-        tiles.append(f'<div class="tile{shock_class}" style="background:{background}"'
+        tiles.append(f'<div class="{tile_class}{shock_class}" style="background:{background}"'
                      f' title="{title}">{dots}{stack}</div>')
     return "".join(tiles)
 

@@ -326,6 +326,12 @@ main {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
 }
 
+.tile.last-kill {
+  outline: 2px solid #fc8181;
+  outline-offset: -2px;
+  z-index: 2;
+}
+
 .tile.selected {
   outline: 2px solid #63b3ed;
   outline-offset: -2px;
@@ -423,6 +429,12 @@ main {
   border-radius: 50%;
   background: hsl(137, 80%, 60%);
   box-shadow: 0 0 0 1px #f6ad55;
+}
+
+.legend .swatch.kill {
+  border-radius: 2px;
+  background: #121a23;
+  box-shadow: inset 0 0 0 1px #fc8181;
 }
 
 .legend .swatch.shock {

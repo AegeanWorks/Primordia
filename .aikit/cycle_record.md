@@ -2108,3 +2108,45 @@ existing legend test now expects the new wording. Suite 277 -> 278, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 52 - 2026-11-08 - The map marks the last successful kill
+
+**Area**: Graphics and effects / combat feedback.
+
+**Defect**: The meter counted 89 kills in a predator run, but the map had no spatial record of
+a successful hunt. `Engine.kills` was aggregate, `state_payload` exposed no kill location, and
+`_map_html` could mark hunters and shocks but not kills.
+
+**Fix**: Add optional `Engine.last_kill = (x, y, tick)`, set only when `_attack` kills. Include
+it in the snapshot hash and save data (old saves default to None); validate three whole numbers,
+world bounds and `0 <= tick <= engine.tick` on load. Expose it in `state_payload`, mark its map
+tile with a red `.last-kill` ring and title `last kill at tick T`, and add a `last kill` legend
+key. `SAVE_VERSION` and the request contract are unchanged. ADR-071.
+
+**Evidence (same seed-7 tick-700 predator save, viewport 1440x900, map panel)**:
+- `cycle52-last-kill-before-2026-11-08.png` - no marker, no `last kill` legend key.
+- `cycle52-last-kill-after-2026-11-08.png` - one red ring on (6,5), title
+  `last kill at tick 694`, legend key present.
+
+**Played run**: Playwright/Edge introduced 10 predators, stepped `+100` to tick 600, and the map
+marked (31,16) with `last kill at tick 599`; zero console errors. Screenshot:
+`assets/screenshots/cycle52-last-kill-played-2026-11-08.png`.
+
+**Tests**: New payload/map and save tests plus the old-save None fallback; the staged predator
+test now checks the coordinate. Suite 278 -> 281, all pass.
+
+**Gates**: `python -m unittest discover` -> 281 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <last-kill focused tests> -v` -> 4 errors on HEAD, OK after
+- `python -m unittest discover` -> `Ran 281 tests ... OK`
+- `python - (predator fixture)` -> step to 700, kills 89, last_kill (6,5,694), saved `cycle52-last-kill.json`
+- `git worktree add --detach .../primordia-head52 84c3896` -> pre-fix worktree
+- `python capture_last_kill.py <worktree> 9000 .../cycle52-last-kill-before-2026-11-08.png ... capture` -> 0 markers, no key
+- `python capture_last_kill.py <main> 9001 .../cycle52-last-kill-after-2026-11-08.png ...` -> 1 marker, last kill at tick 694
+- `python capture_last_kill.py <main> 9002 .../cycle52-last-kill-played-2026-11-08.png ... play` -> marker (31,16) at tick 599, zero errors
+- `git worktree remove .../primordia-head52` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

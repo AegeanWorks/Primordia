@@ -1231,6 +1231,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   tick 600 with the new hint. 1 new test (277 to 278) pins the wording. The payload and save
   format are unchanged.
 
+### ADR-071: The map marks the last successful kill
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The meter counted 89 kills in a predator run, but the map had no spatial record
+  of a successful hunt. `Engine.kills` was aggregate, `state_payload` exposed no kill location,
+  and `_map_html` could mark hunters and shocks but not kills.
+- **Decision**: Add optional `Engine.last_kill = (x, y, tick)`, set only when `_attack` kills.
+  Include it in the snapshot hash and save data (old saves default to None); validate three
+  whole numbers, world bounds and `0 <= tick <= engine.tick` on load. Expose it in
+  `state_payload`, mark its map tile with a red `.last-kill` ring and title
+  `last kill at tick T`, and add a `last kill` legend key. `SAVE_VERSION` and the request
+  contract are unchanged.
+- **Consequences**: Version 1.2.52. On the same seed-7 tick-700 predator save, before has no
+  marker or legend key; after marks (6,5) at tick 694. A played predator run and `+100` marks
+  (31,16) at tick 599. 3 new tests (278 to 281) cover payload/map, save round trip and old-save
+  default; the staged predator test also checks the coordinate. The save format gains only the
+  optional field.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

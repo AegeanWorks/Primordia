@@ -223,6 +223,7 @@ def _engine_to_data(engine: Engine) -> Dict[str, Any]:
         "tick": engine.tick,
         "next_cid": engine.next_cid,
         "kills": engine.kills,
+        "last_kill": list(engine.last_kill) if engine.last_kill is not None else None,
         "config": asdict(engine.config),
         "species_distance": engine.registry.distance,
         "rng": {"version": state[0], "state": list(state[1]), "gauss_next": state[2]},
@@ -310,6 +311,8 @@ def _engine_from_data(data: Dict[str, Any]) -> Engine:
     engine.tick = int(data["tick"])
     engine.next_cid = int(data["next_cid"])
     engine.kills = data.get("kills", 0)
+    last_kill = data.get("last_kill")
+    engine.last_kill = tuple(last_kill) if isinstance(last_kill, (list, tuple)) else last_kill
     state = data["rng"]
     engine.rng.setstate((int(state["version"]), tuple(int(word) for word in state["state"]),
                          state["gauss_next"]))
@@ -341,6 +344,15 @@ def _verify_engine(engine: Engine) -> None:
     if (isinstance(engine.kills, bool) or not isinstance(engine.kills, int)
             or engine.kills < 0):
         raise ValueError("the kill count must be a non-negative whole number")
+    if engine.last_kill is not None:
+        if (not isinstance(engine.last_kill, tuple) or len(engine.last_kill) != 3
+                or any(isinstance(value, bool) or not isinstance(value, int)
+                       for value in engine.last_kill)):
+            raise ValueError("the last-kill coordinates must be three whole numbers")
+        kill_x, kill_y, kill_tick = engine.last_kill
+        if not (0 <= kill_x < width and 0 <= kill_y < height
+                and 0 <= kill_tick <= engine.tick):
+            raise ValueError("the last-kill coordinate is outside the world or the run")
     if (isinstance(engine.founders, bool) or not isinstance(engine.founders, int)
             or engine.founders < 0):
         raise ValueError("the founder count must be a non-negative whole number")

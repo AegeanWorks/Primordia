@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-51-legend-hint",
+    "task_id": "task-primordia-cycle-52-last-kill",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794117451.7027767,
+    "updated_at": 1794118036.3416243,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794117472.1623728
+    "completed_at": 1794118067.076385
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-45-hunters",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 45 done: active hunters carry an orange map ring and the legend/tile titles name them; same predator save shows 0 unmarked vs 10 ringed dots, and a played predator shock plus +100 reaches tick 600 with 13 rings; 1 new test, suite 266 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794113752.5910177,
-      "timestamp_str": "2026-11-08 07:55:52",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 46 after the Cycle 45 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle45-hunters-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-45-hunters",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-45-hunters' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794113772.3346837,
-      "timestamp_str": "2026-11-08 07:56:12",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-46-save-history",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: carry the observatory's trend history through web saves. /save writes engine state only and /load resets history to one point, so a reopened tick-500 world loses its charts; add an optional validated history field to web saves, restore it only when its final point matches the loaded engine, fall back for old/CLI/malformed saves, test save and load, capture the same seed-7 tick-500 fixture before/after, and play a download then reopen. Covered-area rotation: progression and saves.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794114126.7505946,
-      "timestamp_str": "2026-11-08 08:02:06",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Saving a live web world drops the sampled trend history: /save returns dump_text(engine), and /load resets session history to a single point at the loaded tick, so the charts lose the run.",
-        "benefits": "A downloaded web save reopens with its full ecology trends, while CLI saves and older files still load with the existing single-point note; the engine and save version stay unchanged.",
-        "risks": "contract: optional history field in web saves only, loader validates and ignores stale or malformed history; dependency: none; concurrency: history is read under the existing session lock; state: no engine state change and no save-version bump.",
-        "mitigation": "Add failing save/load history tests first, validate shape and final tick/population/species count against the loaded engine, fall back to one point, capture the same fixture from a HEAD worktree and main, and play a download then open-save round trip."
-      },
-      "plan_digest": "56aded0667baaa00c7bc300be26dbdb7bca2b270fa673f58cf7b6c44217d74d0",
-      "handoff": {
-        "state": "clean HEAD 06aa7ad",
-        "next": "failing history save/load tests then optional field",
-        "open": "history fixture and before capture",
-        "evidence": "/save omits history and /load resets it"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-46-save-history",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794117472.1623745,
       "timestamp_str": "2026-11-08 08:57:52",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-52-last-kill",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: mark the last successful kill on the map. The meter counts kills globally but no state, payload, save or tile records where the last kill happened; add Engine.last_kill (x,y,tick), snapshot/save support with old-save None, payload, red map ring and legend, failing engine/payload/save tests, a predator fixture pair, and a played predator +100 with save/reopen. Covered-area rotation: graphics and effects / combat feedback.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794117561.525613,
+      "timestamp_str": "2026-11-08 08:59:21",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Kills are counted in the meter but disappear from the map; the engine keeps no last-kill tile and the save/payload carry no spatial trace.",
+        "benefits": "A red last-kill ring shows where the latest successful hunt landed and survives save/load, making predation legible in space as well as count.",
+        "risks": "contract: optional last_kill tuple/save field defaulting to None, save version unchanged; dependency: none; concurrency: state updates under the engine tick; state: one optional coordinate/tick tuple.",
+        "mitigation": "Add failing engine/payload/map/save tests first, validate coordinates and tick on load, capture the same predator save before/after, and play a predator +100 plus save/reopen."
+      },
+      "plan_digest": "31527863f36929139b8dc65d126bf1ad0fe680cedb5e1d2338fdb4ac5e196daa",
+      "handoff": {
+        "state": "clean HEAD 84c3896",
+        "next": "failing last-kill tests then engine/save/map",
+        "open": "fixture and captures",
+        "evidence": "kills count has no spatial marker"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-52-last-kill",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 52 done: Engine.last_kill now records the successful kill coordinate/tick, persists through save with old-save None, appears in state_payload and marks the map tile with a red last-kill ring and legend key; same tick-700 save marks (6,5) at tick 694, and a live predator +100 marks (31,16) at tick 599; 3 new tests, suite 281 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794118036.3416243,
+      "timestamp_str": "2026-11-08 09:07:16",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 53 after the Cycle 52 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle52-last-kill-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-52-last-kill",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-52-last-kill' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794118067.0763874,
+      "timestamp_str": "2026-11-08 09:07:47",
       "agent": "opencode:game-improve"
     }
   ]

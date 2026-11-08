@@ -173,7 +173,7 @@ class DashboardTests(unittest.TestCase):
         for action in ("/god/meteor", "/god/bloom", "/god/cull", "/god/introduce",
                        "/god/predators", "/god/ice_age", "/god/radiation_burst", "/save"):
             self.assertIn(action, page)
-        self.assertEqual(page.count('class="tile"'), engine.world.length)
+        self.assertEqual(page.count('class="tile'), engine.world.length)
 
     def test_dashboard_species_table_shows_drift_near_and_diet(self):
         engine = small_engine()
@@ -273,6 +273,15 @@ class DashboardTests(unittest.TestCase):
         engine.kills = 3
         page = render_dashboard(engine)
         self.assertIn('<span class="value">3</span><span class="label">kills</span>', page)
+
+    def test_the_map_marks_the_last_kill(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.last_kill = (2, 3, 7)
+        self.assertEqual(state_payload(engine)["last_kill"], [2, 3, 7])
+        page = render_dashboard(engine)
+        self.assertIn('class="tile last-kill"', page)
+        self.assertIn("last kill at tick 7", page)
+        self.assertIn("last kill", page)
 
     def test_the_last_shock_is_named_on_the_map(self):
         engine = small_engine(seed=4, founders=10)
@@ -786,6 +795,7 @@ class PredatorTests(unittest.TestCase):
         engine.step()
         self.assertFalse(prey.alive)
         self.assertEqual(engine.kills, 1)
+        self.assertEqual(engine.last_kill, (prey.x, prey.y, 0))
 
     def test_predators_refuse_bad_counts(self):
         engine = small_engine(seed=4)
@@ -1092,7 +1102,7 @@ class LiveFragmentTests(ObservatoryServerCase):
         self.assertEqual(self.engine.tick, before + 3)
         self.assertNotIn("<html", body.lower())
         self.assertIn('class="tile"', body)
-        self.assertEqual(body.count('class="tile"'), self.engine.world.length)
+        self.assertEqual(body.count('class="tile'), self.engine.world.length)
 
     def test_live_refuses_a_negative_step(self):
         with self.assertRaises(urllib.error.HTTPError) as caught:
