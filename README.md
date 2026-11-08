@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.79 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.80 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -35,7 +35,7 @@ keeps the story of what happened.
 > founds new species, the header names the active world's seed, founder count and grid size, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
 > world keeps its confirmation notice, the save
-> file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a fresh fossil record explains
+> file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a lethal shock records its extinctions at the shock tick, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
 > active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys,
@@ -191,7 +191,10 @@ species (first and last seen, peak population, extinction tick) plus a bounded e
 speciations and extinction episodes; the counters stay monotone even when the window forgets an
 old event, so a long run costs bounded memory and still tells its whole story. An extinction
 episode is one census miss, and a species that reappears clears its date and can end again -
-the counter counts moments, not gravestones. Extinction rows resolve the lineage's recorded
+the counter counts moments, not gravestones. A lethal shock censuses the living population
+before and after its strike, so a cull, meteor or ice age that wipes a lineage records the
+extinction at the shock's own tick, including a lineage introduced since the last census.
+Extinction rows resolve the lineage's recorded
 ancestor from the registry (in the dashboard, `/state.json` and the shell's `fossil` listing),
 so an extinct branch stays traceable even when the raw event was written without an ancestor.
 
@@ -339,7 +342,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-316 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+319 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -369,7 +372,7 @@ alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned spec
 the JSON payload, the New world form's active-world prefill and world presets, the founder count's
 engine/save/dialog round trip, the save filename's
 seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the one-creature cull floor,
-the bloom share field,
+the immediate shock extinctions, the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form
 posts, opt-in per-shock WebAudio cue synthesis and the sound toggle, its persisted preference across reloads, the rapid-step queue, live fragments,

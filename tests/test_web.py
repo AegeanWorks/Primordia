@@ -546,6 +546,54 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(small_engine())
         self.assertNotIn("No living creatures remain", page)
 
+    def test_a_lethal_cull_records_its_extinctions_immediately(self):
+        engine = small_engine(founders=12)
+        for _ in range(10):
+            engine.step()
+        before = engine.fossil.extinctions
+        shocks.cull(engine, 1.0)
+        self.assertEqual(len(engine.creatures), 0)
+        self.assertEqual(engine.fossil.extinctions, before + 1)
+        payload = state_payload(engine)
+        extinctions = [event for event in payload["events"]
+                       if event["kind"] == "extinction"]
+        self.assertTrue(extinctions)
+        self.assertEqual(extinctions[-1]["tick"], engine.tick)
+        self.assertIn("extinction of species 1", render_dashboard(engine))
+        counted = engine.fossil.extinctions
+        engine.step()
+        self.assertEqual(engine.fossil.extinctions, counted)
+
+    def test_meteor_and_ice_age_record_their_extinctions_immediately(self):
+        for action in ("meteor", "ice_age"):
+            with self.subTest(action=action):
+                engine = small_engine(founders=6)
+                for _ in range(3):
+                    engine.step()
+                before = engine.fossil.extinctions
+                if action == "meteor":
+                    tile = engine.creatures[0]
+                    for creature in engine.creatures:
+                        creature.x, creature.y = tile.x, tile.y
+                    shocks.meteor(engine, tile.x, tile.y, radius=1)
+                else:
+                    for creature in engine.creatures:
+                        creature.energy = 0.01
+                    shocks.ice_age(engine, 0.5)
+                self.assertEqual(len(engine.creatures), 0)
+                self.assertEqual(engine.fossil.extinctions, before + 1)
+
+    def test_a_lethal_shock_records_a_lineage_new_since_the_census(self):
+        engine = small_engine(founders=4)
+        for _ in range(3):
+            engine.step()
+        x, y = land_tile(engine)
+        creature = engine.spawn(Genome(genes=tuple(1.0 for _ in GENES)), x, y)
+        self.assertNotIn(creature.species, engine.fossil.traces)
+        before = engine.fossil.extinctions
+        shocks.cull(engine, 1.0)
+        self.assertEqual(engine.fossil.extinctions, before + 2)
+
 
 class AudioCueTests(unittest.TestCase):
     def test_the_ui_has_an_opt_in_audio_cue_layer(self):

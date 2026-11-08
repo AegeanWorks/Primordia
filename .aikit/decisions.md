@@ -1670,6 +1670,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   run still pulses and transitions. A played reduced-motion run advanced the same save from
   tick 512 to 516 with zero console errors. 1 new test (315 to 316) pins the media block.
 
+### ADR-099: A lethal shock records its extinctions at the shock tick
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A 100% cull on the seed-7 save left population 0 and species alive 0, but the
+  extinctions meter stayed 0 and the fossil record kept only the older speciations until the
+  next step. A lineage introduced at the current tick had no fossil trace at all, so even a
+  post-shock census could not record its extinction.
+- **Decision**: `shocks._census` wraps `fossil.census(species_counts(...), engine.tick)`. The
+  three lethal shocks - meteor, cull and ice age - census before the strike, giving every
+  living lineage a trace, and again after it, recording the wiped lineages at the current tick.
+  Non-lethal shocks and the step loop are unchanged, and no state or save key is added.
+- **Consequences**: Version 1.2.80. The same culled save now reports 4 extinctions and 7 fossil
+  events (3 speciations and 4 extinctions) at tick 500; a played `+100` to tick 600 keeps that
+  count with no duplicates. 3 new tests (316 to 319) cover cull, meteor, ice age and a lineage
+  introduced since the last census.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

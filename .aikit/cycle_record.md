@@ -3210,3 +3210,48 @@ tick 512 to 516 with zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 80 - 2026-11-08 - A lethal shock records its extinctions immediately
+
+**Area**: Simulation state / fossil record and shock feedback.
+
+**Defect**: A 100% cull on the seed-7 save left population 0 and species alive 0, but the
+extinctions meter stayed 0 and the fossil record kept only the three older speciations until
+the next step. The cull showed a second edge: species 4 had been introduced at tick 500 and
+had no fossil trace yet, so a post-shock census alone counted only 3 of the 4 wiped lineages.
+
+**Fix**: Add `shocks._census`, a `fossil.census(species_counts(...), engine.tick)` call, and
+run it before and after the three lethal shocks - meteor, cull and ice age. The pre-strike
+census gives every living lineage a trace; the post-strike census records the wiped lineages
+at the shock's own tick. Non-lethal shocks and the step loop are unchanged. ADR-099.
+
+**Evidence (same `cycle45-hunters` save, seed 7, tick 500, 1440x900 viewport, cull share 1)**:
+- `cycle80-extinction-before-2026-11-08.png` - population 0 and the dead-world notice, but
+  extinctions 0 and only the 3 older speciation events.
+- `cycle80-extinction-after-2026-11-08.png` - extinctions 4 and 7 events: the 3 speciations
+  plus 4 extinctions, all at tick 500.
+
+**LOOK catch**: censusing only after the strike reported 3 extinctions because species 4 had no
+trace. The pre-strike census gives it a trace; the final run reports all four with no duplicate
+on the following step.
+
+**Played run**: Playwright/Edge fired the 100% cull, then `+100` to tick 600; extinctions stay
+at 4 and the event list at 7, with zero console errors. Screenshot:
+`assets/screenshots/cycle80-extinction-played-2026-11-08.png`.
+
+**Tests**: New tests for cull, for meteor and ice age, and for a lineage introduced since the
+last census; suite 316 -> 319.
+
+**Gates**: `python -m unittest discover` -> 319 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_a_lethal_cull_records_its_extinctions_immediately tests.test_web.DashboardTests.test_meteor_and_ice_age_record_their_extinctions_immediately -v` -> FAIL on HEAD (`0 != 1` for cull, meteor and ice age), OK after
+- `python -m unittest tests.test_web.DashboardTests.test_a_lethal_shock_records_a_lineage_new_since_the_census -v` -> FAIL on HEAD (`1 != 2`), OK after
+- `python audit_shock_extinction.py <main> 10550 .../cycle80-extinction-before-2026-11-08.png .../cycle45-hunters.json before` -> extinctions 0, events 3
+- `python audit_shock_extinction.py <main> 10552 .../cycle80-extinction-after-2026-11-08.png .../cycle45-hunters.json after` -> extinctions 4, events 7
+- `python audit_shock_extinction.py <main> 10553 .../cycle80-extinction-played-2026-11-08.png .../cycle45-hunters.json play` -> tick 600, extinctions 4, events 7, zero errors
+- `python -m unittest discover` -> `Ran 319 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

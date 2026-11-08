@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
-- **Total Top-Level Functions**: `110`
-- **Total Class Methods**: `395`
-- **Total Source Lines**: `6889`
+- **Total Top-Level Functions**: `111`
+- **Total Class Methods**: `398`
+- **Total Source Lines**: `6949`
 
 ---
 
@@ -190,7 +190,7 @@
 ### [`primordia/shocks.py`](primordia/shocks.py)
 > *God-mode interventions: meteors, blooms, culls, introductions, ice ages and radiation bursts.*
 
-**Size**: `222` lines (`9671` bytes)
+**Size**: `234` lines (`10041` bytes)
 
 **Classes:**
 - `class ShockReport` - *What one intervention did, for the operator and the tests.*
@@ -209,6 +209,7 @@
 - `def _check_spot(engine, x, y)`
 - `def _check_radius(radius)`
 - `def _check_share(share)`
+- `def _census(engine)` - *Record the survivors at the shock tick so a wiped lineage is immediately extinct.*
 
 ---
 
@@ -598,7 +599,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1756` lines (`80883` bytes)
+**Size**: `1804` lines (`83100` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -660,6 +661,9 @@
   - Method `.test_the_fossil_record_omits_the_count_when_every_event_fits()`
   - Method `.test_the_dashboard_explains_a_dead_world()`
   - Method `.test_the_dashboard_omits_the_dead_world_note_while_alive()`
+  - Method `.test_a_lethal_cull_records_its_extinctions_immediately()`
+  - Method `.test_meteor_and_ice_age_record_their_extinctions_immediately()`
+  - Method `.test_a_lethal_shock_records_a_lineage_new_since_the_census()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
   - Method `.test_each_shock_has_its_own_cue()`

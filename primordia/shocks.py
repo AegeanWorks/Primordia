@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from primordia.analytics import species_counts
 from primordia.engine import FOUNDER_JITTER, Engine
 from primordia.genome import GENES, Genome, mutate
 from primordia.world import LAND
@@ -49,6 +50,7 @@ def meteor(engine: Engine, x: int, y: int, radius: int) -> ShockReport:
     """Burn a disc: its land tiles lose their food and every creature in it dies unburied."""
     _check_spot(engine, x, y)
     _check_radius(radius)
+    _census(engine)
     tiles = 0
     for tx, ty in _disc(engine, x, y, radius):
         engine.world.food[engine.world.index(tx, ty)] = 0.0
@@ -60,6 +62,7 @@ def meteor(engine: Engine, x: int, y: int, radius: int) -> ShockReport:
             creature.energy = 0.0
             killed += 1
     engine.creatures = [creature for creature in engine.creatures if creature.alive]
+    _census(engine)
     return ShockReport("meteor", f"radius {radius} at ({x}, {y})", tiles=tiles, creatures=killed)
 
 
@@ -80,6 +83,7 @@ def bloom(engine: Engine, x: int, y: int, radius: int, share: float = 1.0) -> Sh
 def cull(engine: Engine, share: float) -> ShockReport:
     """Thin the population: the weakest share (at least one for a positive share) is removed."""
     _check_share(share)
+    _census(engine)
     living = sorted((creature for creature in engine.creatures if creature.alive),
                     key=lambda creature: (creature.energy, creature.cid))
     # A positive share must do something on a small population: floor at one weakest creature.
@@ -88,6 +92,7 @@ def cull(engine: Engine, share: float) -> ShockReport:
         creature.alive = False
         creature.energy = 0.0
     engine.creatures = [creature for creature in engine.creatures if creature.alive]
+    _census(engine)
     return ShockReport("cull", f"share {share:g}", creatures=doomed)
 
 
@@ -139,6 +144,7 @@ def predators(engine: Engine, count: int) -> ShockReport:
 def ice_age(engine: Engine, share: float = 0.5) -> ShockReport:
     """Climatic chill: land tiles lose a share of food and creatures suffer thermophily stress."""
     _check_share(share)
+    _census(engine)
     tiles = 0
     for tile in range(engine.world.length):
         if engine.world.terrain[tile] == LAND:
@@ -154,6 +160,7 @@ def ice_age(engine: Engine, share: float = 0.5) -> ShockReport:
                 creature.energy = 0.0
                 killed += 1
     engine.creatures = [creature for creature in engine.creatures if creature.alive]
+    _census(engine)
     return ShockReport("ice_age", f"share {share:g}", tiles=tiles, creatures=killed)
 
 
@@ -220,3 +227,8 @@ def _check_share(share: float) -> None:
         raise ValueError(f"share must be a number between 0 and 1, got {share!r}")
     if not math.isfinite(share) or not 0.0 < share <= 1.0:
         raise ValueError("share must be greater than 0 and at most 1")
+
+
+def _census(engine: Engine) -> None:
+    """Record the survivors at the shock tick so a wiped lineage is immediately extinct."""
+    engine.fossil.census(species_counts(engine.creatures), engine.tick)

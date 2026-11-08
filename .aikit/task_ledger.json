@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-79-reduced-motion",
+    "task_id": "task-primordia-cycle-80-shock-extinction",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794136548.3147435,
+    "updated_at": 1794137342.1906173,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794136553.4095273
+    "completed_at": 1794137349.0981655
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-73-kill-hue",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 73 done: the last-kill ring uses the hunter lineage hue when known (red for old saves) and the legend shows a multi-hue last kill (lineage hue) swatch; the same save shows red before and cyan after; a played +100 shows the cyan ring; 1 new test, suite 310 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794131642.758091,
-      "timestamp_str": "2026-11-08 12:54:02",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 74",
-        "open": "commit only",
-        "evidence": "cycle73 kill-hue before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-73-kill-hue",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-73-kill-hue' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794131672.7962458,
-      "timestamp_str": "2026-11-08 12:54:32",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-74-shock-cues",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: give each shock its own audio cue. All seven shocks call cue(shock), the same [196,98] signature, so the opt-in audio cannot distinguish actions even though the line names them; add seven shock_<action> cues, dispatch by the /god path with a generic fallback, test the keys and dispatch, capture the played oscillator report before/after, and keep the screenshots as the sound-on state.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794132326.1349823,
-      "timestamp_str": "2026-11-08 13:05:26",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The audio feedback is identical for every god-mode action, so it adds no information about which intervention fired.",
-        "benefits": "Seven distinct two-tone signatures identify meteor, bloom, cull, introduce, predators, ice age and radiation at a glance; the generic fallback remains; no server or save change.",
-        "risks": "contract: client-side cue map and dispatch only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add failing cue/dispatch tests first, record the before/after oscillator frequencies in a played run, update the old audio token, and run the full gates."
-      },
-      "plan_digest": "08c6cb2ceb2d1ec226f34e02f85a4fbed803158471db68021181784effa17628"
-    },
     {
       "task_id": "task-primordia-cycle-74-shock-cues",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794136553.4095297,
       "timestamp_str": "2026-11-08 14:15:53",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-80-shock-extinction",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: record a lethal shock's extinctions immediately. Culling 100% of the seed-7 save leaves population 0 and species alive 0, but the extinctions meter stays 0 and the fossil record keeps only the older speciations until the next tick. Census the survivors at the shock tick for meteor, cull and ice age, test all three, capture the same save culled to zero before/after, and play +100 to prove there are no duplicate extinctions.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794136925.3570433,
+      "timestamp_str": "2026-11-08 14:22:05",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A shock that wipes a lineage leaves the observatory's extinctions meter and fossil record stale until the next step, so the record contradicts the dead-world notice and the chart drop.",
+        "benefits": "Extinctions land at the shock's own tick, the meter and fossil record agree with the population, and a later step does not count the same census miss twice.",
+        "risks": "contract: shock state and snapshot hash gain extinction events only when a shock removes a whole lineage; dependency: none; concurrency: none; state: existing fossil traces updated at the current tick.",
+        "mitigation": "Add failing shock-extinction tests first, census only after the three lethal shocks, capture the same seed-7 save with a 100% cull before/after, play +100 for duplicate detection, and run the full gates."
+      },
+      "plan_digest": "ebcd737593b799a6ed68ab31d52defcd5de74ce785f8f076cd12e3259ba0e458"
+    },
+    {
+      "task_id": "task-primordia-cycle-80-shock-extinction",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 80 done: meteor, cull and ice age census before and after the strike, so a wiped lineage is recorded extinct at the shock tick; the same seed-7 save culled 100% moves from 0 extinctions/3 events to 4 extinctions/7 events at tick 500, a +100 to tick 600 keeps 4/7 with no duplicates, and a lineage introduced since the last census is counted; 3 new tests, suite 319 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794137342.1906173,
+      "timestamp_str": "2026-11-08 14:29:02",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 81",
+        "open": "commit only",
+        "evidence": "cycle80 extinction before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-80-shock-extinction",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-80-shock-extinction' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794137349.0981693,
+      "timestamp_str": "2026-11-08 14:29:09",
       "agent": "opencode:game-improve"
     }
   ]
