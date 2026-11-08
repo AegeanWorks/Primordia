@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-42-species-sort",
+    "task_id": "task-primordia-cycle-43-tree-focus",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794110536.47355,
+    "updated_at": 1794111256.3941045,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794110554.4855278
+    "completed_at": 1794111273.7903945
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 36 done: at 390x844 the phylogeny stays 610x666 with 14px labels and scrolls 610 > 334 instead of squeezing to 334x364/8px; played scroll reaches 276; 1 new test, suite 254 OK; pair recaptured from a HEAD worktree with identical framing; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794105135.04737,
-      "timestamp_str": "2026-11-08 05:32:15",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 37 after the Cycle 36 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle36-phylogeny-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-36-phylogeny-mobile' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794105147.7902126,
-      "timestamp_str": "2026-11-08 05:32:27",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-37-founders",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: remember the founder count. Engine discards founders, the save lacks it, and the dialog hardcodes 60; store it on the engine, add an additive save key with a 60 default for old saves, prefill the dialog, test engine/save/dialog, and prove a 10-founder save pair plus a played replay. Covered-area rotation: progression and saves / world identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794105313.977295,
-      "timestamp_str": "2026-11-08 05:35:13",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Engine.__init__ accepts founders but keeps no record; the save payload has no founders key, and the New world dialog hardcodes 60. A world created with 10 founders cannot be replayed by submitting the prefilled dialog, so the 'same seed, same history' promise is incomplete.",
-        "benefits": "The founder count joins seed and size as part of the world identity: saves carry it, old saves default to 60, and the New world form can replay the exact world.",
-        "risks": "contract: one additive save key and one dialog value, the /new endpoint, simulation and state hashes unchanged; dependency: none; concurrency: none; state: one metadata field on Engine and in the save JSON.",
-        "mitigation": "Add failing engine, save-round-trip, old-save-default and dialog tests first, validate a non-negative integer, keep SAVE_VERSION 1 and the state hash untouched, and use a 10-founder save for both halves of the pair and the played replay."
-      },
-      "plan_digest": "a03cc00e5c461c72f5447ac460a7da0fd281b9fde65244001847bea0dc4741ed",
-      "handoff": {
-        "state": "clean HEAD d2d3404",
-        "next": "failing founder tests then engine/save/dialog",
-        "open": "before capture",
-        "evidence": "dialog hardcodes 60"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-37-founders",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794110554.4855301,
       "timestamp_str": "2026-11-08 07:02:34",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-43-tree-focus",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make phylogeny nodes keyboard-focusable. The tree nodes are hover-only, so keyboard users cannot reach their title metadata; add tabindex=0 to each node, extend the cyan hover styles to :focus-visible, test the markup/CSS, capture the seed-1 tick-500 tree with the born sort link then Tab, and play two Tab hops. Covered-area rotation: UI readability / keyboard accessibility.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794110725.6084874,
+      "timestamp_str": "2026-11-08 07:05:25",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The phylogeny nodes expose rich title metadata on mouse hover, but they are not in the tab order and have no focus style; a keyboard user cannot reach or see the selected lineage, even though the tree has only 24 nodes.",
+        "benefits": "Each phylogeny node becomes a visible tab stop with the same cyan halo as hover, so keyboard users can traverse the tree and read the title metadata; the map can follow later.",
+        "risks": "contract: tree node tabindex and focus CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
+        "mitigation": "Add a failing markup/CSS test, share the hover selectors to avoid divergence, capture the same seed-1 tick-500 tree with the born sort link then Tab from a HEAD worktree and main, and play two Tab hops."
+      },
+      "plan_digest": "fe243d21eddbde1dbf8f67f52c5034883de5edc7657b0bc4cb032e18852d5b20",
+      "handoff": {
+        "state": "clean HEAD ea14a72",
+        "next": "failing focus test then tabindex/focus CSS",
+        "open": "before capture",
+        "evidence": "nodes hover-only and absent from the tab order"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-43-tree-focus",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 43 done: phylogeny nodes are tab stops with the shared cyan focus-visible halo; Tab from the born sort link goes BODY before and Species 1 cyan 2.5px/white after; played two Tabs reach Species 1 and 2; 1 new test, suite 264 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794111256.3941045,
+      "timestamp_str": "2026-11-08 07:14:16",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 44 after the Cycle 43 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle43-tree-focus-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-43-tree-focus",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-43-tree-focus' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794111273.7903972,
+      "timestamp_str": "2026-11-08 07:14:33",
       "agent": "opencode:game-improve"
     }
   ]

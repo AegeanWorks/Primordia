@@ -1089,6 +1089,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   near-threshold creatures and 23 rows. 2 new tests (261 to 263) pin the helper and the header
   markup. The save format is unchanged.
 
+### ADR-062: Phylogeny nodes are keyboard-focusable
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The phylogeny nodes exposed rich title metadata on mouse hover, but they were
+  absent from the tab order and had no focus style. A keyboard user could not reach or see the
+  selected lineage, even though the tree has only 24 nodes.
+- **Decision**: Add `tabindex="0"` to each `<g class="node ...">` and extend the existing cyan
+  hover rules to `:focus-visible`; `.node:focus-visible` drops the default outline because the
+  cyan circle halo and white label are the focus indicator. The tree markup otherwise, payload
+  and save format are unchanged. The map remains pointer-only.
+- **Consequences**: Version 1.2.43. On the seed-1 tick-500 tree, Tab from the born sort link
+  lands on `BODY` before and on `g.node-alive` Species 1 (cyan 2.5px, white label) after; a
+  played two-Tab sequence reaches Species 1 and Species 2. 1 new test (263 to 264) pins the
+  markup and CSS. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

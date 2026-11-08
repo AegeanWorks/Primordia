@@ -559,14 +559,20 @@ li {
   cursor: help;
 }
 
-.node:hover circle {
+.node:hover circle,
+.node:focus-visible circle {
   stroke: #63b3ed;
   stroke-width: 2.5;
   filter: drop-shadow(0 0 4px rgba(99, 179, 237, 0.9));
 }
 
-.node:hover text {
+.node:hover text,
+.node:focus-visible text {
   fill: #ffffff;
+}
+
+.node:focus-visible {
+  outline: none;
 }
 
 dialog {

@@ -260,6 +260,13 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".node:hover circle", source)
         self.assertIn(".node:hover text", source)
 
+    def test_the_phylogeny_nodes_are_keyboard_focusable(self):
+        page = render_dashboard(small_engine(seed=1))
+        self.assertIn('<g class="node node-alive" tabindex="0">', page)
+        source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".node:focus-visible circle", source)
+        self.assertIn(".node:focus-visible text", source)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

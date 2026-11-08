@@ -1718,3 +1718,45 @@ table test now checks the drift/near links. Suite 261 -> 263, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 43 - 2026-11-08 - Phylogeny nodes are keyboard-focusable
+
+**Area**: UI readability / keyboard accessibility.
+
+**Defect**: The phylogeny nodes exposed rich title metadata on mouse hover, but they were absent
+from the tab order and had no focus style. A keyboard user could not reach or see the selected
+lineage, even though the tree has only 24 nodes.
+
+**Fix**: Add `tabindex="0"` to each `<g class="node ...">` and extend the existing cyan hover
+rules to `:focus-visible`; `.node:focus-visible` drops the default outline because the cyan
+circle halo and white label are the focus indicator. The tree markup otherwise, payload and save
+format are unchanged. The map remains pointer-only. ADR-062.
+
+**Evidence (same seed-1 tick-500 save, viewport 1440x900, tree panel)**:
+- `cycle43-tree-focus-before-2026-11-08.png` - after focusing the born sort link and pressing
+  Tab, the active element is `BODY`; no tree node can take focus.
+- `cycle43-tree-focus-after-2026-11-08.png` - the same Tab lands on `g.node-alive` Species 1
+  with the cyan 2.5px halo, white label and `focus-visible`.
+
+**Played run**: Playwright/Edge focused the born sort link, then pressed Tab twice. Focus moved
+from Species 1 to Species 2, both reporting the cyan 2.5px halo, white label and `focus-visible`;
+zero console errors. Screenshot:
+`assets/screenshots/cycle43-tree-focus-played-2026-11-08.png`.
+
+**Tests**: `test_the_phylogeny_nodes_are_keyboard_focusable` (fails on HEAD because the `<g>` has
+no tabindex and the CSS has no focus-visible rules); suite 263 -> 264, all pass.
+
+**Gates**: `python -m unittest discover` -> 264 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_phylogeny_nodes_are_keyboard_focusable -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 264 tests ... OK`
+- `git worktree add --detach .../primordia-head43 HEAD` -> pre-fix ea14a72
+- `python capture_tree_focus.py <worktree> 8910 .../cycle43-tree-focus-before-2026-11-08.png .../cycle30-fossil26.json capture` -> active element BODY
+- `python capture_tree_focus.py <main> 8911 .../cycle43-tree-focus-after-2026-11-08.png .../cycle30-fossil26.json capture` -> Species 1 cyan focus
+- `python capture_tree_focus.py <main> 8912 .../cycle43-tree-focus-played-2026-11-08.png .../cycle30-fossil26.json play` -> Species 1 -> Species 2, zero console errors
+- `git worktree remove .../primordia-head43` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

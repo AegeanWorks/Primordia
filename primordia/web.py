@@ -609,7 +609,7 @@ def build_phylogeny_svg(payload: Dict[str, Any]) -> str:
         )
 
         node_elements.append(
-            f'<g class="node {label_class}">'
+            f'<g class="node {label_class}" tabindex="0">'
             f'<title>{tooltip}</title>'
             f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="{radius}" fill="{circle_color}" '
             f'stroke="{stroke}" stroke-width="1.5"/>'
