@@ -1736,6 +1736,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   bloom fields stay at their own 18/9 defaults, proving the keys do not collide; a played pulse
   to tick 508 keeps the typed values. 1 new test (321 to 322).
 
+### ADR-103: The page notice survives the first autoplay steps
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The save, load and new-world confirmations are rendered inside the live fragment,
+  and autoplay starts a pulse after 500ms. On the seed-7 save the full notice was readable at
+  tick 500 but gone by tick 508, so the seed, water, tick and kill identity the notices carry
+  could not be read.
+- **Decision**: `app.js` keeps the initial `.notice` node and a `NOTICE_HOLD_MS` deadline of
+  4.5 seconds. After each fragment swap it prepends that node again while the deadline is live,
+  unless the fresh fragment carries a newer notice; a newer notice retires the hold. The notice
+  is dropped by the first swap after the deadline. Markup, payload and saves are unchanged.
+- **Consequences**: Version 1.2.84. The same autoplay save still shows the notice at 1.1s
+  (tick 508) and has dropped it by 5.6s (tick 544); before the fix it was gone at 1.1s. Shock
+  notices keep taking precedence. 1 new test (322 to 323) pins the hold and the prepend order.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

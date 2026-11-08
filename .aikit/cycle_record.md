@@ -3375,3 +3375,40 @@ the fields stayed at 3/4/5, with zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 84 - 2026-11-08 - The page notice survives the first autoplay steps
+
+**Area**: UI feedback / save, load and new-world notices.
+
+**Defect**: The initial confirmation notice lives inside the live fragment. With autoplay, the
+first pulse at 500ms replaced the fragment and erased it: on the seed-7 save the full notice was
+readable at tick 500 but gone by tick 508 (1.1s), so the long seed, water, tick and kill
+identity could not be read.
+
+**Fix**: `app.js` keeps the initial `.notice` node and a 4.5s `NOTICE_HOLD_MS` deadline. After
+each fragment swap it prepends that node again while the deadline is live, unless the fresh
+fragment carries a newer notice; a newer notice retires the hold, and the first swap after the
+deadline drops the notice. Markup, payload and saves are unchanged. ADR-103.
+
+**Evidence (same `cycle84-base` copy of the seed-7 save, 1440x900 viewport, autoplay at
+`/?play=1&notice=...`, 1.1s after load)**:
+- `cycle84-notice-before-2026-11-08.png` - tick 508, no notice.
+- `cycle84-notice-after-2026-11-08.png` - tick 508, the full notice still visible above the
+  meter while the world plays.
+
+**Played run**: The after capture is the autoplay run (`playing 8x`, tick 500 -> 508); the same
+run reached tick 544 by 5.6s with the notice gone at the deadline, zero console errors.
+
+**Tests**: New notice-hold test; suite 322 -> 323.
+
+**Gates**: `python -m unittest discover` -> 323 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_page_notice_survives_early_live_steps -v` -> FAIL on HEAD (`NOTICE_HOLD_MS` missing), OK after
+- `python audit_notice_hold.py <main> 10590 .../cycle84-notice-before-2026-11-08.png .../cycle84-base.json before` -> immediate notice; at 1.1s tick 508, notice empty
+- `python audit_notice_hold.py <main> 10591 .../cycle84-notice-after-2026-11-08.png .../cycle84-base.json after` -> immediate notice; at 1.1s tick 508, notice present; at 5.6s tick 544, notice empty
+- `python -m unittest discover` -> `Ran 323 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

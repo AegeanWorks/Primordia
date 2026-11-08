@@ -334,6 +334,15 @@ class DashboardTests(unittest.TestCase):
         self.assertLess(block.index("captureFormValues()"), block.index("live.innerHTML"))
         self.assertLess(block.index("live.innerHTML"), block.index("restoreFormValues("))
 
+    def test_the_page_notice_survives_early_live_steps(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("NOTICE_HOLD_MS", "pageNotice", "let noticeUntil"):
+            self.assertIn(token, source)
+        block = source[source.index("async function load"):source.index("async function pulse")]
+        self.assertIn("live.prepend(pageNotice)", block)
+        self.assertLess(block.index("live.innerHTML"), block.index("live.prepend(pageNotice)"))
+        self.assertIn("noticeUntil = 0", block)
+
     def test_the_map_marks_hunters_with_a_ring(self):
         engine = small_engine(seed=4, founders=10, water_ratio=0.0)
         shocks.predators(engine, 1)

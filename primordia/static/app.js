@@ -18,6 +18,9 @@
   const sort = document.body.dataset.sort || "alive";
   const SOUND_KEY = "primordia-sound";
   const SCROLL_AREAS = [".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"];
+  const NOTICE_HOLD_MS = 4500;
+  const pageNotice = live ? live.querySelector(".notice") : null;
+  let noticeUntil = pageNotice ? Date.now() + NOTICE_HOLD_MS : 0;
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
@@ -303,6 +306,12 @@
       const scroll = captureScroll();
       const formValues = captureFormValues();
       live.innerHTML = await response.text();
+      const freshNotice = live.querySelector(".notice");
+      if (freshNotice) {
+        noticeUntil = 0;
+      } else if (pageNotice && Date.now() < noticeUntil) {
+        live.prepend(pageNotice);
+      }
       restoreScroll(scroll);
       restoreFormValues(formValues);
       applyMapSelection();

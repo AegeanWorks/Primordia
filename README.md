@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.83 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.84 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -34,7 +34,7 @@ keeps the story of what happened.
 > leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
 > founds new species, the header names the active world's seed, founder count and grid size, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
-> world keeps its confirmation notice, the save
+> world keeps its confirmation notice through the first autoplay steps, the save
 > file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a lethal shock records its extinctions at the shock tick, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
@@ -298,7 +298,9 @@ founders, size, water share, tick and kill count in a toast, and
 water share, through the reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
 CLI, resumes that exact tick in place and names the loaded seed, founder count, dimensions, water share and kill count in its notice
-(the 8 MiB cap and every refusal leave the current world untouched).
+(the 8 MiB cap and every refusal leave the current world untouched). An initial notice stays
+visible for 4.5 seconds across the first autoplay steps, then expires; a newer shock notice
+takes its place.
 
 Below the map, the observatory renders two rich vector views:
 1. **Ecology Trends & Population History**: inline SVG charts tracking total population, living
@@ -345,7 +347,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-322 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+323 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -374,7 +376,7 @@ their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column, the header's seed/founders/size label and the seed in
 the JSON payload, the New world form's active-world prefill and world presets, the founder count's
 engine/save/dialog round trip, the save filename's
-seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the one-creature cull floor,
+seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the held page notice, the one-creature cull floor,
 the immediate shock extinctions, the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 the god-mode form persistence, share bounds and invalid-field styling, and urlencoded browser form
