@@ -666,6 +666,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
       <label>founders <input name="founders" type="number" value="{max(1, min(engine.founders, MAX_FOUNDERS))}" min="1" max="{MAX_FOUNDERS}"></label>
       <label>width <input name="width" type="number" value="{engine.config.width}" min="{MIN_WORLD_WIDTH}" max="{MAX_WORLD_WIDTH}"></label>
       <label>height <input name="height" type="number" value="{engine.config.height}" min="{MIN_WORLD_HEIGHT}" max="{MAX_WORLD_HEIGHT}"></label>
+      <label>water share <input name="water" type="number" value="{engine.config.water_ratio:g}" min="0" max="1" step="any"></label>
     </div>
     <div class="dialog-actions">
       <button type="button" id="new-world-cancel" class="ghost">Cancel</button>
@@ -1098,16 +1099,20 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 founders = _field_int(fields, "founders", default=60)
                 width = _field_int(fields, "width", default=36)
                 height = _field_int(fields, "height", default=18)
+                water = _field_float(fields, "water",
+                                     default=WorldConfig().water_ratio)
                 _bounded("seed", seed, MIN_SEED, MAX_SEED)
                 _bounded("founders", founders, 1, MAX_FOUNDERS)
                 _bounded("width", width, MIN_WORLD_WIDTH, MAX_WORLD_WIDTH)
                 _bounded("height", height, MIN_WORLD_HEIGHT, MAX_WORLD_HEIGHT)
-                fresh = Engine(config=WorldConfig(width=width, height=height),
+                _bounded_float("water", water, 0.0, 1.0)
+                fresh = Engine(config=WorldConfig(width=width, height=height,
+                                                  water_ratio=water),
                                seed=seed, founders=founders)
             except ValueError as error:
                 self._fail(400, str(error),
                            "use a seed inside the signed 32-bit range, 1-500 founders,"
-                           " a width of 8-120 and a height of 6-80")
+                           " a width of 8-120, a height of 6-80 and water within 0-1")
                 return
             with lock:
                 # Swap in place so a `cli._web` save-path reference still sees the new world;
@@ -1311,6 +1316,13 @@ def _bounded(name: str, value: int, low: int, high: int) -> int:
     """Refuse a value outside the world's safe creation bounds."""
     if not low <= value <= high:
         raise ValueError(f"{name} must be between {low} and {high}, got {value}")
+    return value
+
+
+def _bounded_float(name: str, value: float, low: float, high: float) -> float:
+    """Refuse a non-finite or out-of-range float before world creation."""
+    if not math.isfinite(value) or not low <= value <= high:
+        raise ValueError(f"{name} must be between {low:g} and {high:g}, got {value}")
     return value
 
 

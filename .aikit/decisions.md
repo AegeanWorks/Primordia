@@ -1433,6 +1433,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   1 new test (296 to 297); the existing `<th>kills</th>` assertion now pins the sortable header
   while keeping the kills-cell check. The save format is unchanged.
 
+### ADR-084: New worlds choose their water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `WorldConfig.water_ratio` defaults to 0.12, is validated within [0, 1] and is
+  already stored in every save, but the New world form exposed only seed, founders, width and
+  height. `_new_world` built `WorldConfig(width, height)`, so every level had the same water
+  fraction and a player could not choose a dry or wet world.
+- **Decision**: Add a `water share` number input (0..1, `step="any"`, prefilled from the active
+  world), parse the optional `water` form field with a 0.12 default, validate it as finite and
+  within [0, 1] through `_bounded_float`, and pass it as `water_ratio`. Old forms and CLI runs
+  keep 0.12; the save schema and `WorldConfig` are unchanged.
+- **Consequences**: Version 1.2.65. The same seed-7 base dialog shows no water field before and
+  `water share 0.12` after; a played dry world (0.0) has 0 of 160 water tiles and a wet world
+  (0.6) has 110 of 160. 3 new tests (297 to 300) cover the form, the dry request and invalid
+  water. LOOK caught the first capture showing the 0.12 default with a red invalid border
+  because `step="0.05"` rejected it; `step="any"` fixes it and the form test pins the step.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -714,6 +714,15 @@ class MapTemperatureTests(unittest.TestCase):
         self.assertIn("stock, temperature and species mix", page)
 
 
+class WorldWaterFormTests(unittest.TestCase):
+    def test_the_new_world_form_names_the_water_share(self):
+        page = render_dashboard(small_engine())
+        self.assertIn('name="water"', page)
+        self.assertIn('value="0.12"', page)
+        self.assertIn('step="any"', page)
+        self.assertIn("water share", page)
+
+
 class PhylogenyTests(unittest.TestCase):
     def test_empty_lineage_renders_fallback_svg(self):
         svg = build_phylogeny_svg({"lineage": []})
@@ -1319,6 +1328,23 @@ class NewWorldTests(ObservatoryServerCase):
             history = json.loads(response.read().decode("utf-8"))
         self.assertEqual(len(history), 1)
         self.assertEqual(history[0]["tick"], 0)
+
+    def test_new_world_sets_the_water_ratio(self):
+        with self._post({"seed": "8", "founders": "5", "width": "16", "height": "10",
+                         "water": "0"}) as response:
+            json.loads(response.read().decode("utf-8"))
+        state = self._state()
+        self.assertTrue(all(tile == LAND for tile in state["terrain"]))
+
+    def test_new_world_refuses_out_of_bounds_water(self):
+        for water in ("1.5", "nan"):
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                self._post({"seed": "5", "founders": "5", "width": "16",
+                            "height": "10", "water": water})
+            self.assertEqual(caught.exception.code, 400)
+            body = json.loads(caught.exception.read().decode("utf-8"))
+            caught.exception.close()
+            self.assertIn("water", body["why"])
 
     def test_new_world_refuses_out_of_bounds_fields_as_json(self):
         request = urllib.request.Request(

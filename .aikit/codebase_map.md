@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `77`
-- **Total Top-Level Functions**: `108`
-- **Total Class Methods**: `376`
-- **Total Source Lines**: `6634`
+- **Total Classes**: `78`
+- **Total Top-Level Functions**: `109`
+- **Total Class Methods**: `379`
+- **Total Source Lines**: `6672`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1336` lines (`63843` bytes)
+**Size**: `1348` lines (`64566` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -265,6 +265,7 @@
 - `def _query_int(query, name, default, low, high)`
 - `def _field_int(fields, name, default)`
 - `def _bounded(name, value, low, high)` - *Refuse a value outside the world's safe creation bounds.*
+- `def _bounded_float(name, value, low, high)` - *Refuse a non-finite or out-of-range float before world creation.*
 - `def _field_float(fields, name, default)`
 - `def _error_page(message)` - *A refusal page that names what was rejected and how to fix the request.*
 
@@ -595,7 +596,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1584` lines (`72323` bytes)
+**Size**: `1610` lines (`73515` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -687,6 +688,8 @@
   - Method `.test_a_single_creature_tile_keeps_the_plain_dot()`
 - `class MapTemperatureTests`
   - Method `.test_each_tile_reports_its_temperature()`
+- `class WorldWaterFormTests`
+  - Method `.test_the_new_world_form_names_the_water_share()`
 - `class PhylogenyTests`
   - Method `.test_empty_lineage_renders_fallback_svg()`
   - Method `.test_populated_lineage_renders_cladogram_nodes_and_branches()`
@@ -758,6 +761,8 @@
   - Method `._post(fields, as_ui)`
   - Method `._state()`
   - Method `.test_new_world_resets_the_session_and_its_history()`
+  - Method `.test_new_world_sets_the_water_ratio()`
+  - Method `.test_new_world_refuses_out_of_bounds_water()`
   - Method `.test_new_world_refuses_out_of_bounds_fields_as_json()`
   - Method `.test_a_plain_form_new_world_redirects_to_the_playing_page()`
   - Method `.test_new_world_swaps_in_place_so_a_save_path_still_sees_it()`

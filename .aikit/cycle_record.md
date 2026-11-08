@@ -2625,3 +2625,46 @@ sortable header while retaining the kills-cell check. Suite 296 -> 297, all pass
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 65 - 2026-11-08 - New worlds choose their water share
+
+**Area**: Levels / world creation.
+
+**Defect**: `WorldConfig.water_ratio` defaults to 0.12, is validated within [0, 1] and is already
+stored in every save, but the New world form exposed only seed, founders, width and height and
+`_new_world` built `WorldConfig(width, height)`. Every level had the same water fraction, so a
+player could not choose a dry or wet world.
+
+**Fix**: Add a `water share` number input (0..1, `step="any"`, prefilled from the active world),
+parse the optional `water` field with a 0.12 default, validate it as finite and within [0, 1]
+through `_bounded_float`, and pass `water_ratio` to `WorldConfig`. Old forms and CLI runs keep
+0.12; the save schema and `WorldConfig` are unchanged. ADR-084.
+
+**Evidence (same seed-7 base save, viewport 1440x900, New world dialog)**:
+- `cycle65-water-field-before-2026-11-08.png` - no water field.
+- `cycle65-water-field-after-2026-11-08.png` - `water share 0.12`, valid (no red border).
+
+**LOOK catch**: the first after capture showed `0,12` with a red invalid border because
+`step="0.05"` rejected the 0.12 default. The step became `step="any"`, the form test pins it,
+and the dialog was re-captured; the field is valid.
+
+**Played run**: Playwright/Edge created a dry 16x10 world (`water 0`) and a wet 16x10 world
+(`water 0.6`): 0 of 160 water tiles versus 110 of 160, zero console errors. Screenshots:
+`assets/screenshots/cycle65-water-dry-played-2026-11-08.png` and
+`cycle65-water-wet-played-2026-11-08.png`.
+
+**Tests**: New form, dry-request and invalid-water tests; suite 297 -> 300, all pass.
+
+**Gates**: `python -m unittest discover` -> 300 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.WorldWaterFormTests tests.test_web.NewWorldTests.test_new_world_sets_the_water_ratio tests.test_web.NewWorldTests.test_new_world_refuses_out_of_bounds_water -v` -> 3 failures on HEAD, 3 OK after
+- `python -m unittest discover` -> `Ran 300 tests ... OK`
+- `python capture_water_field.py <main> 9400 .../cycle65-water-field-before-2026-11-08.png .../cycle44-world.json before` -> no water field
+- `python capture_water_field.py <main> 9401 .../cycle65-water-field-after-2026-11-08.png .../cycle44-world.json after` -> first capture showed the invalid 0.12 border
+- `python capture_water_field.py <main> 9402 .../cycle65-water-dry-played-2026-11-08.png .../cycle44-world.json play .../cycle65-water-wet-played-2026-11-08.png` -> dry 0/160, wet 110/160 water tiles, zero errors
+- `python capture_water_field.py <main> 9403 .../cycle65-water-field-after-2026-11-08.png .../cycle44-world.json after` -> valid `0,12` after `step="any"`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
