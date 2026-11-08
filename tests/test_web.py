@@ -259,6 +259,17 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".dot[data-hunter]", styles)
         self.assertIn(".legend .swatch.hunter", styles)
 
+    def test_the_last_shock_is_named_on_the_map(self):
+        engine = small_engine(seed=4, founders=10)
+        page = render_dashboard(
+            engine, last_shock={"action": "ice_age", "detail": "share 0.5"})
+        self.assertIn('class="shock-status"', page)
+        self.assertIn("last shock: ice age (share 0.5)", page)
+        html = _map_html(
+            engine, state_payload(engine),
+            last_shock={"action": "ice_age", "detail": "share 0.5"})
+        self.assertNotIn("shock-ice_age", html)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,
@@ -1315,6 +1326,13 @@ class ShockHighlightServerTests(ObservatoryServerCase):
         self.assertIn("shock-meteor", self._live())
         self._post("/god/cull", {"share": 0.1})
         self.assertNotIn("shock-meteor", self._live())
+        self.assertIn("last shock: cull (share 0.1)", self._live())
+
+    def test_an_ice_age_is_named_in_the_live_fragment(self):
+        self._post("/god/ice_age", {"share": 0.4})
+        live = self._live()
+        self.assertIn("last shock: ice age (share 0.4)", live)
+        self.assertNotIn("shock-ice_age", live)
 
 
 class JsonShockTests(ObservatoryServerCase):

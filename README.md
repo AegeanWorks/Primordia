@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.46 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.47 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -22,8 +22,8 @@ keeps the story of what happened.
 > submits what you type, rapid step clicks queue instead of vanishing, a downloaded save can be
 > reopened with **Open save**, an introduce-predators shock makes the hunt playable, the species
 > table carries the map's lineage colours and sorts by its analysis columns, the map and ecology charts share the left column so
-> the trends open above the fold, a map legend explains food, water and lineage dots, a
-> closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
+> the trends open above the fold, a map legend explains food, water and lineage dots, a last-shock
+> line names every intervention, a closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
 > marked red and blocked before a request, the open-save notice names the loaded seed, founder
 > count and dimensions, web saves carry the sampled trend history, older saves name the tick where
 > history starts, single-point chart notes sit clear of the data markers, single-point trait markers fan apart so close values stay
@@ -238,7 +238,9 @@ every creature dotted in its lineage's colour (a crowded tile fans its species d
 a count badge, with the exact mix in the hover title) and a legend for food, water, lineage dots,
 active hunters and the last meteor/bloom outline. Hovering a tile outlines it and brightens its
 lineage dot, so the stock/mix tooltip has a visible target. Active hunters carry an orange ring
-around their dot, and the tile title adds the hunter count to the species mix. The map is also one tab stop: the arrow keys move
+around their dot, and the tile title adds the hunter count to the species mix. A last-shock line
+below the legend names the latest intervention, including non-spatial culls and ice ages, while
+meteor and bloom also keep their tile outlines. The map is also one tab stop: the arrow keys move
 a cyan inspection ring across the grid, and an `aria-live` line below the legend names the
 selected tile's food, creatures and species mix. The selection is reapplied after live steps,
 so a keyboard user can inspect the map while the world advances. A meteor or bloom leaves its land tiles outlined in red or
@@ -324,7 +326,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-269 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+271 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -347,7 +349,7 @@ dead-world notice and revival, single-point chart
 note separation, trait marker fanning
 and history-ring
 capping, map species dots, stack badges, the map legend and hover outlines, hunter rings on the
-map, phylogeny node hover and keyboard focus, narrow-screen chart
+map, the persistent last-shock line for spatial and non-spatial shocks, phylogeny node hover and keyboard focus, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, the header's seed/founders/size label and the seed in

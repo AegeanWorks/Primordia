@@ -74,6 +74,7 @@ a:hover { text-decoration: underline; }
                  box-shadow: 0 0 10px rgba(99, 179, 237, 0.75); }
 .tile.selected .dot { box-shadow: 0 0 8px rgba(99, 179, 237, 0.95); }
 .map-status { margin: 6px 0 0; color: #93a5b8; font-size: 11px; }
+.shock-status { margin: 4px 0 0; color: #9fd0a8; font-size: 11px; }
 .tile.shock-meteor { box-shadow: inset 0 0 0 2px #f56565; }
 .tile.shock-bloom { box-shadow: inset 0 0 0 2px #68d391; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
@@ -226,6 +227,17 @@ def _history_from_save(raw: object, engine: Engine) -> List[Dict[str, Any]]:
             or last["species_alive"] != len(species_counts(engine.creatures))):
         return []
     return points
+
+
+def _last_shock_line(last_shock: Optional[Dict[str, Any]]) -> str:
+    """Name the latest intervention, including shocks that have no map radius."""
+    if not last_shock or not last_shock.get("action"):
+        return ""
+    action = str(last_shock["action"]).replace("_", " ")
+    detail = str(last_shock.get("detail", ""))
+    suffix = f" ({html.escape(detail)})" if detail else ""
+    return (f'<p class="shock-status" id="shock-status">last shock: '
+            f'{html.escape(action)}{suffix}</p>')
 
 
 def _history_note(history: List[Dict[str, Any]], fresh: str, loaded: str) -> str:
@@ -438,6 +450,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     width, height = payload["width"], payload["height"]
     cx, cy = width // 2, height // 2
     notice_html = f'<p class="notice">{html.escape(notice)}</p>' if notice else ""
+    shock_html = _last_shock_line(last_shock)
     if payload["population"] == 0:
         recovery = ("Start a new world, or introduce near-clones to revive the"
                     " ancestral lineage." if payload["species_total"]
@@ -494,6 +507,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span class="legend-hint">hover a tile for its stock and species mix</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">focus the map and use the arrow keys to inspect tiles</p>
+  {shock_html}
 </section>
 <section class="panel trends-panel">
 <h2>Ecology trends &amp; population history</h2>
@@ -770,7 +784,8 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
         stack = f'<span class="stack">{total}</span>' if total > 1 else ""
         title += _stack_title(mix, hunters)
         shock_class = ""
-        if last_shock is not None and terrain == LAND:
+        if (last_shock is not None and last_shock.get("action") in ("meteor", "bloom")
+                and terrain == LAND):
             dx = x - int(last_shock["x"])
             dy = y - int(last_shock["y"])
             if dx * dx + dy * dy <= int(last_shock["radius"]) ** 2:
@@ -918,15 +933,16 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     self._fail(400, str(error))
                     return
                 self._record_locked()
+                session["last_shock"] = {
+                    "action": report.action,
+                    "detail": report.detail,
+                }
                 if report.action in ("meteor", "bloom"):
-                    session["last_shock"] = {
-                        "action": report.action,
+                    session["last_shock"].update({
                         "x": _field_int(fields, "x"),
                         "y": _field_int(fields, "y"),
                         "radius": _field_int(fields, "radius"),
-                    }
-                else:
-                    session["last_shock"] = None
+                    })
                 tick = session["engine"].tick
             summary = (f"{report.action}: {report.detail}"
                        f" ({report.tiles} tiles, {report.creatures} creatures)")

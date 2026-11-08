@@ -1898,3 +1898,48 @@ Screenshot: `assets/screenshots/cycle46-history-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 47 - 2026-11-08 - Every intervention leaves a named last-shock line
+
+**Area**: UI readability / shock feedback.
+
+**Defect**: Meteor and bloom stored a `last_shock` and kept their map outline, but cull,
+introduce, predators, ice age and radiation cleared the session value. Those non-spatial shocks
+left only a transient toast, so once it faded the dashboard could not say which intervention had
+changed the world.
+
+**Fix**: Store `action` and `detail` for every successful shock and render a persistent
+`last shock: ...` line below the map legend. Keep tile outlines only for the spatial meteor and
+bloom actions by guarding `_map_html` on the action and retaining their radius fields. The save
+format, engine state and request contract are unchanged. ADR-066.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, map panel)**:
+- `cycle47-shock-status-before-2026-11-08.png` - the ice-age notice is present, no persistent
+  line, 0 shock tiles.
+- `cycle47-shock-status-after-2026-11-08.png` - `last shock: ice age (share 0.5)`, still 0
+  tile outlines; same tick and 563 chilled tiles.
+
+**Played run**: Playwright/Edge fired the ice-age form, stepped `+100` to tick 600, then fired
+cull. The persistent line stayed through the step and changed to
+`last shock: cull (share 0.25)`, with no false tile outlines; zero console errors. Screenshot:
+`assets/screenshots/cycle47-shock-status-played-2026-11-08.png`.
+
+**Tests**: `test_the_last_shock_is_named_on_the_map` and
+`test_an_ice_age_is_named_in_the_live_fragment` fail on HEAD (missing line, KeyError on the
+non-spatial outline path) and pass after; the meteor-to-cull test now also checks the cull line.
+Suite 269 -> 271, all pass.
+
+**Gates**: `python -m unittest discover` -> 271 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <shock-status tests> -v` -> missing line + KeyError on HEAD, OK after
+- `python -m unittest discover` -> `Ran 271 tests ... OK`
+- `git worktree add --detach .../primordia-head47 f7d89f2` -> pre-fix worktree
+- `python capture_shock_status.py <worktree> 8950 .../cycle47-shock-status-before-2026-11-08.png .../cycle44-world.json capture` -> no line, 0 outline
+- `python capture_shock_status.py <main> 8951 .../cycle47-shock-status-after-2026-11-08.png ...` -> `last shock: ice age (share 0.5)`, 0 outline
+- `python capture_shock_status.py <main> 8953 .../cycle47-shock-status-played-2026-11-08.png ... play` -> ice age -> +100 -> cull, line updates, zero console errors
+- `git worktree remove .../primordia-head47` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

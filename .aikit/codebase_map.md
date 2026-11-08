@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
-- **Total Top-Level Functions**: `106`
-- **Total Class Methods**: `348`
-- **Total Source Lines**: `6240`
+- **Total Top-Level Functions**: `107`
+- **Total Class Methods**: `350`
+- **Total Source Lines**: `6274`
 
 ---
 
@@ -232,13 +232,14 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1232` lines (`58329` bytes)
+**Size**: `1248` lines (`59071` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
 - `def record_history_point(engine)` - *Capture one snapshot of population and trait trends for time-series charts.*
 - `def _save_text_with_history(engine, history)` - *The standard save text plus the web session's sampled trend history.*
 - `def _history_from_save(raw, engine)` - *Validate an optional web-save history and keep it only for this exact tick.*
+- `def _last_shock_line(last_shock)` - *Name the latest intervention, including shocks that have no map radius.*
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
@@ -587,7 +588,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1374` lines (`62098` bytes)
+**Size**: `1392` lines (`62936` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -613,6 +614,7 @@
   - Method `.test_the_map_tiles_highlight_on_hover()`
   - Method `.test_the_map_is_keyboard_inspectable()`
   - Method `.test_the_map_marks_hunters_with_a_ring()`
+  - Method `.test_the_last_shock_is_named_on_the_map()`
   - Method `.test_the_charts_keep_their_reading_width_on_narrow_screens()`
   - Method `.test_the_bloom_form_exposes_its_share()`
   - Method `.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens()`
@@ -749,6 +751,7 @@
   - Method `._post(path, fields)`
   - Method `._live()`
   - Method `.test_a_meteor_stays_highlighted_until_the_next_shock()`
+  - Method `.test_an_ice_age_is_named_in_the_live_fragment()`
 - `class JsonShockTests`
   - Method `.setUp()`
   - Method `.test_a_ui_shock_returns_a_json_notice_and_mutates_the_world()`

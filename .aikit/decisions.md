@@ -1158,6 +1158,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   600. 3 new tests (266 to 269) cover save export, load restore and stale-history fallback. The
   engine save format is unchanged.
 
+### ADR-066: Every intervention leaves a named last-shock line
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Meteor and bloom stored a `last_shock` radius and kept their map outline, but
+  cull, introduce, predators, ice age and radiation cleared the session value. Those shocks
+  left only a transient toast, so after it faded the map could not say which intervention had
+  changed the world.
+- **Decision**: Store the action and detail for every successful shock, and render a persistent
+  `last shock: ...` line below the map legend. Keep map outlines only for the spatial meteor and
+  bloom actions by guarding `_map_html` on the action and retaining their radius fields. The
+  save format, engine state and request contract are unchanged.
+- **Consequences**: Version 1.2.47. On the same seed-7 tick-500 save, an ice age leaves no map
+  outline in either build but adds `last shock: ice age (share 0.5)` after; a played ice age,
+  `+100` to tick 600 and cull changes the line to `last shock: cull (share 0.25)`. 2 new tests
+  (269 to 271) cover the line and the no-outline path. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

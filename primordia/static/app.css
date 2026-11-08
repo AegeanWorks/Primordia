@@ -343,6 +343,12 @@ main {
   font-size: 11px;
 }
 
+.shock-status {
+  margin: 4px 0 0;
+  color: #9fd0a8;
+  font-size: 11px;
+}
+
 .tile.shock-meteor {
   box-shadow: inset 0 0 0 2px #f56565;
 }
