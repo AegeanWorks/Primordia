@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.48 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.49 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -292,9 +292,10 @@ CLI, resumes that exact tick in place and names the loaded seed, founder count a
 Below the map, the observatory renders two rich vector views:
 1. **Ecology Trends & Population History**: inline SVG charts tracking total population, living
    species counts, and five key trait trajectories (`diet`, `size`, `speed`, `metabolism`,
-   `thermophily`) across recent simulation ticks. On a narrow screen the charts keep their
-   680px reading width and pan horizontally inside their scroll container, so labels stay
-   legible instead of shrinking with the viewport.
+   `thermophily`) across recent simulation ticks. The population chart labels its two y-axes
+   directly (`population` left, `species` right), so the two units do not rely on colour alone.
+   On a narrow screen the charts keep their 680px reading width and pan horizontally inside
+   their scroll container, so labels stay legible instead of shrinking with the viewport.
 2. **Interactive Phylogenetic Cladogram**: an SVG cladogram rendering the complete branching
    tree of all lineages ever founded, color-coded by lineage hue, with visual distinctions
    between living and extinct species, birth ticks, and rich tooltip metadata. On a narrow
@@ -326,7 +327,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-275 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+276 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -346,7 +347,7 @@ full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
 sampling, loaded-history chart copy and web-save history round trips, empty, populated and truncated fossil-record states, the
 dead-world notice and revival, single-point chart
-note separation, trait marker fanning
+note separation, trait marker fanning, population-chart axis labels
 and history-ring
 capping, map species dots, stack badges, the map legend and hover outlines, hunter rings on the
 map, the persistent last-shock line for spatial and non-spatial shocks, phylogeny node hover and keyboard focus, narrow-screen chart

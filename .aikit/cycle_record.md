@@ -1987,3 +1987,44 @@ missing meter text, AttributeError); the staged predator test now asserts one ki
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 49 - 2026-11-08 - The population chart labels both axes
+
+**Area**: UI readability / chart axes.
+
+**Defect**: The population chart drew a green population series against the left y-axis and a
+teal species series against the right y-axis, but neither axis was labelled. The top legend
+named the series by colour only, so the unit of each scale had to be inferred.
+
+**Fix**: Add small `population` (left) and `species` (right) labels at the bottom of the
+population SVG, coloured to match the series and tagged with the `axis-label` class. The trait
+chart, payload, save format and chart width are unchanged. ADR-068.
+
+**Evidence (same pre-rolled seed-7 tick-500 chart, viewport 1440x900, trends panel)**:
+- `cycle49-axis-before-2026-11-08.png` - 7 polylines, ticks 0 to 500, no axis labels.
+- `cycle49-axis-after-2026-11-08.png` - the same 7 polylines plus `population` and `species`
+  beneath the tick labels.
+
+**Played run**: Playwright/Edge opened the pre-rolled world, stepped `+100` to tick 600 and
+re-captured; both axis labels stayed in place and the chart showed 7 polylines from tick 0 to
+600. Zero console errors. Screenshot:
+`assets/screenshots/cycle49-axis-played-2026-11-08.png`.
+
+**Tests**: `test_the_population_chart_labels_both_axes` fails on HEAD with 0 labels and passes
+after; suite 275 -> 276, all pass.
+
+**Gates**: `python -m unittest discover` -> 276 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.TimeSeriesTests.test_the_population_chart_labels_both_axes -v` -> 0 != 2 on HEAD, OK after
+- `python -m unittest discover` -> `Ran 276 tests ... OK`
+- `python -m primordia web --help` -> confirms `--seed`, `--ticks`, `--port`
+- `git worktree add --detach .../primordia-head49 9e68a1d` -> pre-fix worktree
+- `python capture_axis.py <worktree> 8970 .../cycle49-axis-before-2026-11-08.png capture` -> no axis labels
+- `python capture_axis.py <main> 8971 .../cycle49-axis-after-2026-11-08.png capture` -> population + species labels
+- `python capture_axis.py <main> 8972 .../cycle49-axis-played-2026-11-08.png play` -> +100 to tick 600, labels intact, zero errors
+- `git worktree remove .../primordia-head49` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

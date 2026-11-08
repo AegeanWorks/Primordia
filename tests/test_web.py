@@ -579,6 +579,18 @@ class PhylogenyTests(unittest.TestCase):
 
 
 class TimeSeriesTests(unittest.TestCase):
+    def test_the_population_chart_labels_both_axes(self):
+        history = [
+            {"tick": 0, "population": 10, "species_alive": 1,
+             "traits": {"diet": 0.2}},
+            {"tick": 10, "population": 20, "species_alive": 2,
+             "traits": {"diet": 0.3}},
+        ]
+        svg = build_population_svg(history)
+        self.assertEqual(svg.count('class="axis-label"'), 2)
+        self.assertIn(">population</text>", svg)
+        self.assertIn(">species</text>", svg)
+
     def test_a_loaded_single_point_names_the_tick(self):
         history = [{
             "tick": 500,

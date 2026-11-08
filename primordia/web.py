@@ -313,11 +313,18 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
         f'<text x="{x0}" y="18" fill="#48bb78" font-family="ui-monospace, monospace" font-size="12" font-weight="600">● Population ({cur_pop})</text>'
         f'<text x="{x0 + 170}" y="18" fill="#38b2ac" font-family="ui-monospace, monospace" font-size="12" font-weight="600">● Species ({cur_sp})</text>'
     )
+    axis_labels = (
+        f'<text x="{x0}" y="194" class="axis-label" fill="#48bb78" '
+        f'font-family="ui-monospace, monospace" font-size="10">population</text>'
+        f'<text x="{x0 + pw}" y="194" class="axis-label" fill="#38b2ac" '
+        f'font-family="ui-monospace, monospace" font-size="10" text-anchor="end">species</text>'
+    )
 
     return (
         f'<svg width="{int(width)}" height="{int(height)}" viewBox="0 0 {int(width)} {int(height)}" '
         f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block;">'
-        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{"".join(elements)}{legend}'
+        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{axis_labels}'
+        f'{"".join(elements)}{legend}'
         f'</svg>'
     )
 

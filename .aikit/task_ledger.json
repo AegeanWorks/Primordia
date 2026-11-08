@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-48-kills",
+    "task_id": "task-primordia-cycle-49-axis-labels",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794115953.321238,
+    "updated_at": 1794116424.089153,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794115975.649667
+    "completed_at": 1794116461.970315
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-42-species-sort",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 42 done: species table sorts by id/alive/peak/drift/near/born via ?sort=, with aria-sort/arrow headers and the sort preserved through /live; seed-1 tick-500 alive starts species 1, drift starts species 16 (0.168); played drift -> near -> +100 keeps near at tick 600, 23 rows; 2 new tests, suite 263 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794110536.47355,
-      "timestamp_str": "2026-11-08 07:02:16",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 43 after the Cycle 42 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle42-species-sort-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-42-species-sort",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-42-species-sort' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794110554.4855301,
-      "timestamp_str": "2026-11-08 07:02:34",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-43-tree-focus",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make phylogeny nodes keyboard-focusable. The tree nodes are hover-only, so keyboard users cannot reach their title metadata; add tabindex=0 to each node, extend the cyan hover styles to :focus-visible, test the markup/CSS, capture the seed-1 tick-500 tree with the born sort link then Tab, and play two Tab hops. Covered-area rotation: UI readability / keyboard accessibility.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794110725.6084874,
-      "timestamp_str": "2026-11-08 07:05:25",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The phylogeny nodes expose rich title metadata on mouse hover, but they are not in the tab order and have no focus style; a keyboard user cannot reach or see the selected lineage, even though the tree has only 24 nodes.",
-        "benefits": "Each phylogeny node becomes a visible tab stop with the same cyan halo as hover, so keyboard users can traverse the tree and read the title metadata; the map can follow later.",
-        "risks": "contract: tree node tabindex and focus CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
-        "mitigation": "Add a failing markup/CSS test, share the hover selectors to avoid divergence, capture the same seed-1 tick-500 tree with the born sort link then Tab from a HEAD worktree and main, and play two Tab hops."
-      },
-      "plan_digest": "fe243d21eddbde1dbf8f67f52c5034883de5edc7657b0bc4cb032e18852d5b20",
-      "handoff": {
-        "state": "clean HEAD ea14a72",
-        "next": "failing focus test then tabindex/focus CSS",
-        "open": "before capture",
-        "evidence": "nodes hover-only and absent from the tab order"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-43-tree-focus",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794115975.6496692,
       "timestamp_str": "2026-11-08 08:32:55",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-49-axis-labels",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: label the population chart's two y-axes. The legend names population and species by colour, but the left 0-161 and right 0-6 scales have no axis labels; add small bottom axis labels, test them, capture the same pre-rolled chart pair, and play +100. Covered-area rotation: UI readability / chart axes.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794116093.57703,
+      "timestamp_str": "2026-11-08 08:34:53",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The population chart combines two different y-axis units but does not label either axis; readers must infer the left and right scales from colour alone.",
+        "benefits": "Direct population/species axis labels make the dual scales unambiguous without moving the plot or changing any data.",
+        "risks": "contract: SVG markup only, no payload or save change; dependency: none; concurrency: none, deterministic rendering; state: no new state.",
+        "mitigation": "Add a failing axis-label test, use small bottom labels clear of the tick labels, capture the same seed-7 tick-500 pre-roll before/after, and play a +100 step."
+      },
+      "plan_digest": "84eddd977dbd4ec676ad1c1fa3f317b0afa8674608f1082e7bc727555f66eacd",
+      "handoff": {
+        "state": "clean HEAD 9e68a1d",
+        "next": "failing axis-label test then SVG labels",
+        "open": "before capture and play",
+        "evidence": "chart axes unnamed"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-49-axis-labels",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 49 done: the population chart now labels its two y-axes (population/species) at the bottom, with the trait chart and data unchanged; same pre-rolled chart shows no labels before and both after, and +100 keeps them; 1 new test, suite 276 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794116424.089153,
+      "timestamp_str": "2026-11-08 08:40:24",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 50 after the Cycle 49 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle49-axis-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-49-axis-labels",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-49-axis-labels' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794116461.9703186,
+      "timestamp_str": "2026-11-08 08:41:01",
       "agent": "opencode:game-improve"
     }
   ]

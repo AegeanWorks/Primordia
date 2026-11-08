@@ -1191,6 +1191,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   meter, round trip and old-save default; the staged predator test also checks the increment.
   The save format gains only the optional counter.
 
+### ADR-068: The population chart labels both y-axes
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The population chart draws a green population series against the left y-axis and
+  a teal species series against the right y-axis. The top legend named the series by colour, but
+  neither axis had a label, leaving readers to infer which scale belonged to which series.
+- **Decision**: Add small `population` (left) and `species` (right) labels at the bottom of the
+  population SVG, coloured to match the series and tagged with the `axis-label` class. The trait
+  chart, payload, save format and layout width are unchanged.
+- **Consequences**: Version 1.2.49. On the same pre-rolled seed-7 tick-500 chart, before has no
+  axis labels while after shows both beneath the 0–500 tick labels; a played `+100` to tick 600
+  keeps them. 1 new test (275 to 276) pins both labels. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
