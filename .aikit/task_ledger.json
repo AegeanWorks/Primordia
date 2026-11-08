@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-40-header-founders",
+    "task_id": "task-primordia-cycle-41-tree-hover",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794108543.3238885,
+    "updated_at": 1794109493.2032506,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794108558.1220653
+    "completed_at": 1794109578.7354968
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-34-mobile-chart",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 34 done: at 390x844 the charts now stay 680x201 with 14px labels and scroll 680 > 334 instead of squeezing to 334x100/7px; played +100 to tick 600 and scrolled to 346; 1 new test, suite 252 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794103884.3595054,
-      "timestamp_str": "2026-11-08 05:11:24",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 35 after the Cycle 34 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle34-mobile-chart-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-34-mobile-chart",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-34-mobile-chart' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794103896.1082265,
-      "timestamp_str": "2026-11-08 05:11:36",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-35-bloom-share",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: expose bloom's share. The /god/bloom form sends x, y and radius only, while shocks.bloom and _apply_god already accept share (default 1.0) and the other share shocks expose it; add a share field with the current default 1, test the form block, capture the form pair, and play a 0.2 bloom with the expected food delta. Covered-area rotation: god-mode controls.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794104017.7306154,
-      "timestamp_str": "2026-11-08 05:13:37",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The bloom form exposes only x, y and radius, but the shock and request path already support a share with a default of 1.0; a partial bloom is possible through the API but invisible in the UI, unlike cull, ice age and radiation, which all show their share field.",
-        "benefits": "The bloom form matches its API and the other share-based shocks, so the operator can feed a disc partially with the current full-bloom default preserved.",
-        "risks": "contract: dashboard form markup only, the bloom shock, payload and save format unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing bloom-form share test, keep the default share at 1, capture the same seed-7 tick-500 form pair, and play a 0.2 bloom while comparing the food delta and toast."
-      },
-      "plan_digest": "2f33a34b35fa6f1df5c6caf1d6fb789900cb9e26b8c4d7f0fbcc91fca463040d",
-      "handoff": {
-        "state": "clean HEAD e05bb17",
-        "next": "failing bloom share test then form field",
-        "open": "before capture",
-        "evidence": "bloom form lacks share while the API accepts it"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-35-bloom-share",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794108558.1220677,
       "timestamp_str": "2026-11-08 06:29:18",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-41-tree-hover",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make phylogeny nodes respond to hover. The tree nodes have native title tooltips but no hover mark, and their 6px circles are hard to target on a 610px tree; add a CSS hover stroke/text brighten, test the tokens, capture the same seed-1 tick-500 tree pair, and play a hover sweep. Covered-area rotation: graphics and effects / phylogeny interaction.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794108708.1620007,
+      "timestamp_str": "2026-11-08 06:31:48",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The interactive cladogram's nodes expose rich title metadata, but the only hover feedback is the browser's delayed native tooltip; on a 610px-wide tree the small circles give no visible target, unlike the map tiles that gained a hover ring.",
+        "benefits": "Hovering a node brightens its stroke and label so the tooltip target is obvious; the tree markup, data and save format stay unchanged.",
+        "risks": "contract: CSS-only hover styling, the tree SVG and payload unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
+        "mitigation": "Add a failing node-hover CSS test, use the existing title tooltips, capture the same seed-1 tick-500 tree at 1440x900 from a HEAD worktree and main, and check three hover targets in a played sweep."
+      },
+      "plan_digest": "6383c7aecca70b2741784c9113fc50b4cd672ffcd90198f6c747b81ec591df0c",
+      "handoff": {
+        "state": "clean HEAD 7a349c7",
+        "next": "failing node-hover test then CSS",
+        "open": "before capture",
+        "evidence": "nodes have tooltips but no hover mark"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-41-tree-hover",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 41 done: phylogeny nodes glow cyan 2.5px with white labels on hover; same seed-1 tick-500 first node goes white 1.5px/#d7e0ea to cyan 2.5px/white; played sweep Species 1/2/3 keeps one hovered node each; 1 new test, suite 261 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794109493.2032506,
+      "timestamp_str": "2026-11-08 06:44:53",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 42 after the Cycle 41 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle41-tree-hover-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-41-tree-hover",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-41-tree-hover' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794109578.735499,
+      "timestamp_str": "2026-11-08 06:46:18",
       "agent": "opencode:game-improve"
     }
   ]

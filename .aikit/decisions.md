@@ -1057,6 +1057,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `primordia-seed9-f12-20x12-tick15.json`, and the dialog still prefills founders 12. The
   save-link data test was replaced by a header-founder test; the suite stays at 260.
 
+### ADR-060: Phylogeny nodes glow under the cursor
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The interactive cladogram's nodes expose rich title metadata, but the only hover
+  feedback was the browser's delayed native tooltip. On the 610px seed-1 tree the small circles
+  gave no visible target, unlike the map tiles that gained a hover ring in ADR-051.
+- **Decision**: Add CSS-only hover styling: `.node:hover circle` uses a `#63b3ed` stroke at
+  2.5px plus a `drop-shadow` glow, and `.node:hover text` turns white; `.node` uses a help
+  cursor. The tree markup, payload and save format are unchanged.
+- **Consequences**: Version 1.2.41. On the seed-1 tick-500 tree the first node changes from a
+  white 1.5px stroke with `#d7e0ea` text to a cyan 2.5px glow with white text; a played sweep
+  over Species 1, 2 and 3 keeps exactly one hovered node. 1 new test (260 to 261) pins the CSS
+  tokens. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

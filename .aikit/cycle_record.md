@@ -1631,3 +1631,44 @@ save feedback guard now requires `world.textContent`. Suite stays at 260, all pa
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 41 - 2026-11-08 - Phylogeny nodes glow under the cursor
+
+**Area**: Graphics and effects / phylogeny interaction.
+
+**Defect**: The interactive cladogram's nodes expose rich title metadata, but the only hover
+feedback was the browser's delayed native tooltip. On the 610px seed-1 tree the small circles
+gave no visible target, unlike the map tiles that gained a hover ring.
+
+**Fix**: Add CSS-only hover styling: `.node:hover circle` uses a `#63b3ed` stroke at 2.5px plus
+a `drop-shadow` glow, `.node:hover text` turns white, and `.node` uses a help cursor. The tree
+markup, payload and save format are unchanged. ADR-060.
+
+**Evidence (same seed-1 tick-500 save, viewport 1440x900, first node)**:
+- `cycle41-tree-hover-before-2026-11-08.png` - Species 1 with its inline white 1.5px stroke and
+  `#d7e0ea` label.
+- `cycle41-tree-hover-after-2026-11-08.png` - the same node with a cyan 2.5px glow and white
+  label.
+
+**Played run**: Playwright/Edge hovered Species 1, 2 and 3 in sequence. Each kept exactly one
+`.node:hover`, reported the cyan 2.5px stroke and white label, and exposed the correct title;
+zero console errors. Screenshot:
+`assets/screenshots/cycle41-tree-hover-played-2026-11-08.png`.
+
+**Tests**: `test_the_phylogeny_nodes_highlight_on_hover` (fails on HEAD because `.node:hover
+circle` is absent); suite 260 -> 261, all pass.
+
+**Gates**: `python -m unittest discover` -> 261 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_phylogeny_nodes_highlight_on_hover -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> `Ran 261 tests ... OK`
+- `git worktree add --detach .../primordia-head41 HEAD` -> pre-fix 7a349c7
+- `python capture_tree_hover.py <worktree> 8904 .../cycle41-tree-hover-before-2026-11-08.png .../cycle30-fossil26.json capture` -> white 1.5px stroke, first living node
+- `python capture_tree_hover.py <main> 8905 .../cycle41-tree-hover-after-2026-11-08.png .../cycle30-fossil26.json capture` -> cyan 2.5px stroke, white label
+- `python capture_tree_hover.py <main> 8906 .../cycle41-tree-hover-played-2026-11-08.png .../cycle30-fossil26.json play` -> Species 1/2/3, one hovered each, zero console errors
+- `git worktree remove .../primordia-head41` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

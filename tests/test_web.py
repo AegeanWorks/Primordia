@@ -232,6 +232,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".tree-svg", narrow)
         self.assertIn("max-width: none", narrow)
 
+    def test_the_phylogeny_nodes_highlight_on_hover(self):
+        source = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".node:hover circle", source)
+        self.assertIn(".node:hover text", source)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')

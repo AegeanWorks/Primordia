@@ -540,6 +540,20 @@ li {
   height: auto;
 }
 
+.node {
+  cursor: help;
+}
+
+.node:hover circle {
+  stroke: #63b3ed;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px rgba(99, 179, 237, 0.9));
+}
+
+.node:hover text {
+  fill: #ffffff;
+}
+
 dialog {
   width: min(440px, calc(100vw - 32px));
   padding: 20px;
