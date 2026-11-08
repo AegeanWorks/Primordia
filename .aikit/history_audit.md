@@ -122,3 +122,7 @@ The completed audit is archived under `.aikit/archive/history-audit-2026-11-08/`
 `.aikit/archive/primordia-history-audit-2026-11-08.zip`. The folder holds this report, the raw
 sweep result, the sweep script, the baseline transcript and a `CHECKSUMS.sha256` manifest.
 
+The full project snapshot (code, tests, assets, docs and this report) is archived as
+`.aikit/archive/primordia-project-2026-11-08.zip` with a top-level `primordia/` folder; its
+SHA-256 is in `.aikit/archive/primordia-project-2026-11-08.zip.sha256`.
+

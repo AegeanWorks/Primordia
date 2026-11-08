@@ -1,34 +1,22 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-history-archive",
-    "last_phase": "implementation",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1794149103.0421715,
+    "task_id": "task-primordia-project-archive",
+    "last_phase": "planning",
+    "active_phase": 2,
+    "status": "in_progress",
+    "updated_at": 1794151030.1129355,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794149138.879294
+    "impact_assessment": {
+      "why": "The user asked to archive the checked project, and the audit-only zip did not contain the Primordia folder/source at all.",
+      "benefits": "A portable project snapshot includes the source package, tests, screenshots, docs and the audit report, with a SHA-256 checksum.",
+      "risks": "contract: documentation/archive only; dependency: none; concurrency: none; state: new binary zip in .aikit/archive.",
+      "mitigation": "Commit the report note first, generate the zip from HEAD with git archive, verify the entry list and checksum, run the gates, and commit explicit paths."
+    }
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-91-placed-founders",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 91 done: Engine.founders names len(creatures) after seeding, and /new uses fresh.founders in its notice and JSON; a water-only 8x6 world requested with 5 founders now shows 0 in the header and notice (before 5) while population stays 0, and a played dead clock reaches tick 12 with the truthful count; 2 new tests, suite 332 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794143437.368118,
-      "timestamp_str": "2026-11-08 16:10:37",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 92",
-        "open": "commit only",
-        "evidence": "cycle91 founders before/after/played screenshots"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-91-placed-founders",
       "phase": "completed",
@@ -308,6 +296,24 @@
       "timestamp": 1794149138.8792963,
       "timestamp_str": "2026-11-08 17:45:38",
       "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-project-archive",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/2] Plan: archive the whole Primordia project folder, not only the audit evidence. The prior zip held just audit docs, so build a git archive of HEAD with a top-level primordia/ prefix containing code, tests, assets, .aikit docs and the audit report; checksum it, commit it, and verify the zip entries include primordia/primordia and primordia/tests.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794151030.1129355,
+      "timestamp_str": "2026-11-08 18:17:10",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The user asked to archive the checked project, and the audit-only zip did not contain the Primordia folder/source at all.",
+        "benefits": "A portable project snapshot includes the source package, tests, screenshots, docs and the audit report, with a SHA-256 checksum.",
+        "risks": "contract: documentation/archive only; dependency: none; concurrency: none; state: new binary zip in .aikit/archive.",
+        "mitigation": "Commit the report note first, generate the zip from HEAD with git archive, verify the entry list and checksum, run the gates, and commit explicit paths."
+      },
+      "plan_digest": "4604d0e3d88e48491ccac0c26dcac3fa0d73a7301a0aa9a313a05e0a30c602f7"
     }
   ]
 }
