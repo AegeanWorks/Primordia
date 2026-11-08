@@ -175,9 +175,19 @@ class RoundTripTests(unittest.TestCase):
     def test_the_last_kill_survives_the_round_trip(self):
         engine = Engine(config=small_config(), seed=7, founders=10)
         engine.last_kill = (2, 3, 0)
+        engine.last_kill_species = 1
         loaded = loads(dump_text(engine))
         self.assertEqual(loaded.last_kill, (2, 3, 0))
+        self.assertEqual(loaded.last_kill_species, 1)
         self.assertEqual(loaded.snapshot_hash(), engine.snapshot_hash())
+
+    def test_an_old_save_without_a_last_kill_species_uses_none(self):
+        engine = Engine(config=small_config(), seed=7, founders=10)
+        engine.last_kill = (2, 3, 0)
+        data = json.loads(dump_text(engine))
+        data.pop("last_kill_species", None)
+        loaded = loads(json.dumps(data))
+        self.assertIsNone(loaded.last_kill_species)
 
     def test_an_old_save_without_a_last_kill_uses_none(self):
         engine = Engine(config=small_config(), seed=7, founders=10)

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.67 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.68 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -238,7 +238,7 @@ a count badge, with the exact mix in the hover title) and a legend for food, wat
 active hunters and the last meteor/bloom outline. Hovering or focusing a tile outlines it and brightens its
 lineage dot, so the stock/temperature/mix tooltip has a visible target. Active hunters carry an orange ring
 around their dot, and the tile title adds the hunter count to the species mix. The last successful
-kill leaves a red ring on its tile, keyed as `last kill` and titled with the kill tick. A
+kill leaves a red ring on its tile, keyed as `last kill` and titled with the killer lineage and kill tick. A
 last-shock line below the legend names the latest intervention and its tick, including non-spatial
 culls and ice ages, while meteor and bloom also keep their tile outlines. An ice age rings
 the map in frost blue and a radiation burst rings it in purple, both until the next shock. The map is also one tab stop: the arrow keys move
@@ -332,7 +332,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-303 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+305 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

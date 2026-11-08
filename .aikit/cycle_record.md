@@ -2746,3 +2746,47 @@ the `w12` segment. Suite 301 -> 303, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 68 - 2026-11-08 - The last-kill ring names the hunter lineage
+
+**Area**: Combat feel / last-kill attribution.
+
+**Defect**: The last successful kill left a red ring and a title with only the kill tick.
+`Engine.last_kill` was a `(x, y, tick)` tuple even though `hunter.species` was known at the kill
+site, so a player seeing the ring could not tell which lineage made the kill without checking
+the kill counts.
+
+**Fix**: Keep the 3-tuple `last_kill` for old-build compatibility and add an optional
+`last_kill_species` beside it. The engine records the hunter species at the kill and includes it
+in `snapshot_hash`; the save writes, reads and validates it against the registry; the payload
+exposes it; the map title says `last kill by species N at tick T` when known, with the old
+`last kill at tick T` fallback for old saves. No stored snapshot hash exists, so older builds
+ignore the extra key. ADR-087.
+
+**Evidence (same fixed-build save, seed 7, tick 800, last_kill `[24, 6, 798]`, species 4,
+viewport 1440x900, map panel at the kill tile)**:
+- `cycle68-last-kill-species-before-2026-11-08.png` - `last kill at tick 798`.
+- `cycle68-last-kill-species-after-2026-11-08.png` - `last kill by species 4 at tick 798`.
+
+**Played run**: Playwright/Edge loaded the predator save, stepped `+100` to tick 800, focused the
+last-kill tile and read `last kill by species 4 at tick 798`; zero console errors. Screenshot:
+`assets/screenshots/cycle68-last-kill-species-played-2026-11-08.png`.
+
+**Tests**: 2 new tests (map species title, old-save species default); the hunt, map and save
+round-trip tests now pin the species. Suite 303 -> 305, all pass.
+
+**Gates**: `python -m unittest discover` -> 305 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_marks_the_last_kill tests.test_save -v` -> 3 errors on HEAD (missing field), OK after
+- `python -m unittest discover` -> `Ran 305 tests ... OK`
+- `python capture_last_kill_species.py <main> 9700 ... generate` -> tick 800, last_kill [24,6,798], species 4, save downloaded
+- `git worktree add --detach .../primordia-head68 0fceca9` -> pre-fix worktree
+- `python capture_last_kill_species.py <worktree> 9701 .../cycle68-last-kill-species-before-2026-11-08.png ... load` -> `last_kill_species:null`, old title
+- `python capture_last_kill_species.py <main> 9702 .../cycle68-last-kill-species-after-2026-11-08.png ... load` -> species 4, new title
+- `python capture_last_kill_species.py <main> 9703 .../cycle68-last-kill-species-played-2026-11-08.png ... play` -> tick 800, species 4, zero errors
+- `git worktree remove .../primordia-head68` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

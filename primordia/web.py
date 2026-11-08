@@ -151,6 +151,7 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
         "extinctions": engine.fossil.extinctions,
         "kills": engine.kills,
         "last_kill": (list(engine.last_kill) if engine.last_kill is not None else None),
+        "last_kill_species": engine.last_kill_species,
         "traits": {name: round(value, 3) for name, value in trait_means(engine.creatures).items()},
         "width": engine.config.width,
         "height": engine.config.height,
@@ -868,7 +869,12 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
         tile_class = "tile"
         if index == kill_index:
             tile_class += " last-kill"
-            title += f" · last kill at tick {last_kill[2]}"
+            last_species = payload.get("last_kill_species")
+            if last_species is not None:
+                title += (f" · last kill by species {last_species}"
+                          f" at tick {last_kill[2]}")
+            else:
+                title += f" · last kill at tick {last_kill[2]}"
         shock_class = ""
         if (last_shock is not None and last_shock.get("action") in ("meteor", "bloom")
                 and terrain == LAND):

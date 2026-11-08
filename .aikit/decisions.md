@@ -1484,6 +1484,25 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   both previously collided on `primordia-seed7-f20-16x10-tick0.json`. 2 new tests (301 to 303);
   the existing exact filename test now pins the water segment. Zero console errors.
 
+### ADR-087: The last-kill ring names the hunter lineage
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The last successful kill left a red ring and a title with only the kill tick;
+  `Engine.last_kill` was a `(x, y, tick)` tuple even though the hunter's species was known at the
+  kill site. A player seeing the ring could not tell which lineage made the kill without
+  cross-referencing the kill counts.
+- **Decision**: Keep the 3-tuple `last_kill` so older builds still validate it, and add an
+  optional `last_kill_species` beside it. The engine records `hunter.species` at the kill and
+  includes the field in `snapshot_hash`; the save writes, reads and validates it against the
+  registry; the payload exposes it; the map title says `last kill by species N at tick T` when
+  known and falls back to `last kill at tick T` for old saves. The save has no stored snapshot
+  hash, so older builds ignore the extra key and still load the file.
+- **Consequences**: Version 1.2.68. The same fixed-build save (tick 800, last_kill
+  `[24, 6, 798]`, species 4) loaded in the pre-fix build says `last kill at tick 798`; the fixed
+  build says `last kill by species 4 at tick 798`, and a played `+100` shows the same species 4.
+  2 new tests (303 to 305); the hunt, map and round-trip tests now pin the species. `SAVE_VERSION`
+  is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

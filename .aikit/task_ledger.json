@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-67-save-water",
+    "task_id": "task-primordia-cycle-68-last-kill-species",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794126248.081264,
+    "updated_at": 1794126948.8437624,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794126270.289106
+    "completed_at": 1794126961.309876
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-61-tile-temperature",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 61 done: every land and water tile title carries temp {value}, the legend names temperature, and the hover/keyboard status line shows it; before/after map-panel pair at tile (5,0) and a played +100 to tick 600 on a water tile; 1 new test, suite 292 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794122976.489161,
-      "timestamp_str": "2026-11-08 10:29:36",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 62",
-        "open": "commit only",
-        "evidence": "cycle61-temperature-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-61-tile-temperature",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-61-tile-temperature' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794122986.5361779,
-      "timestamp_str": "2026-11-08 10:29:46",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-62-saved-shock",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the last intervention in web saves. The save writer stores history but /load resets last_shock, so a saved ice-age world loses its last-shock line and frost; write the optional web-only key, validate it on load, test the round trip and malformed metadata, capture the same fixed-built save in pre-fix/fixed builds, and play fire-save-reopen-plus-100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794123593.1234791,
-      "timestamp_str": "2026-11-08 10:39:53",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The web save deliberately preserves session context (trend history) but drops the last shock on load, so reopening a saved ice-age world hides the intervention that shaped it.",
-        "benefits": "The last-shock line and map frost survive save/reopen while old saves, CLI saves and older builds stay compatible; no core save schema change.",
-        "risks": "contract: optional web-only save key, engine SAVE_VERSION unchanged; dependency: none; concurrency: none; state: one optional metadata dict, invalid values dropped to none.",
-        "mitigation": "Validate known actions/types/bounds on load, add failing round-trip and malformed tests first, capture both builds loading the same fixed save, and play fire-save-reopen-plus-100."
-      },
-      "plan_digest": "bddabe9d092ea9d28e1168d6b8af0d7f7db90f3015b4fe79bda0e31b8cd92486"
-    },
     {
       "task_id": "task-primordia-cycle-62-saved-shock",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794126270.2891092,
       "timestamp_str": "2026-11-08 11:24:30",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-68-last-kill-species",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the hunter lineage on the last kill. Engine.last_kill is a 3-tuple and the map title only names the tick even though hunter.species is known at the kill site; add an optional last_kill_species beside the tuple, save/validate it, expose it in the payload and map title, test the species and old-save fallback, capture the same save in pre-fix/fixed builds, and play +100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794126934.183839,
+      "timestamp_str": "2026-11-08 11:35:34",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The last-kill ring cannot identify the lineage that made the kill, forcing a cross-reference with the kill counts.",
+        "benefits": "The ring title names the killer species while the 3-tuple stays valid for old builds and old saves default to no species; no SAVE_VERSION change.",
+        "risks": "contract: optional save field, payload and title; dependency: none; concurrency: none; state: one optional species id validated against the registry.",
+        "mitigation": "Keep the 3-tuple, add failing map/save tests first, include the species in the hash only for relative comparisons, capture the same fixed save before/after, play +100, and run the full gates."
+      },
+      "plan_digest": "4fb1d781c723154ff20744bd675cdbedb9c26298b5ce4c2c784764daec3bba87"
+    },
+    {
+      "task_id": "task-primordia-cycle-68-last-kill-species",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 68 done: an optional last_kill_species records the hunter at the kill, saves and validates it, and the map title says last kill by species N at tick T with the old fallback; the same fixed save shows the old title pre-fix and species 4 fixed; a played +100 shows species 4 at tick 800; 2 new tests, suite 305 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794126948.8437624,
+      "timestamp_str": "2026-11-08 11:35:48",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 69",
+        "open": "commit only",
+        "evidence": "cycle68 last-kill-species before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-68-last-kill-species",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-68-last-kill-species' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794126961.309878,
+      "timestamp_str": "2026-11-08 11:36:01",
       "agent": "opencode:game-improve"
     }
   ]

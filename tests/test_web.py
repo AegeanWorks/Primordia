@@ -329,11 +329,22 @@ class DashboardTests(unittest.TestCase):
     def test_the_map_marks_the_last_kill(self):
         engine = small_engine(seed=4, founders=10)
         engine.last_kill = (2, 3, 7)
-        self.assertEqual(state_payload(engine)["last_kill"], [2, 3, 7])
+        engine.last_kill_species = 4
+        payload = state_payload(engine)
+        self.assertEqual(payload["last_kill"], [2, 3, 7])
+        self.assertEqual(payload["last_kill_species"], 4)
         page = render_dashboard(engine)
         self.assertIn('class="tile last-kill"', page)
-        self.assertIn("last kill at tick 7", page)
+        self.assertIn("last kill by species 4 at tick 7", page)
         self.assertIn("last kill", page)
+
+    def test_the_last_kill_falls_back_without_a_species(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.last_kill = (2, 3, 7)
+        engine.last_kill_species = None
+        page = render_dashboard(engine)
+        self.assertIn("last kill at tick 7", page)
+        self.assertNotIn("last kill by species", page)
 
     def test_the_last_shock_is_named_on_the_map(self):
         engine = small_engine(seed=4, founders=10)
@@ -963,6 +974,7 @@ class PredatorTests(unittest.TestCase):
         self.assertEqual(engine.kills, 1)
         self.assertEqual(engine.kill_counts, {hunter.species: 1})
         self.assertEqual(engine.last_kill, (prey.x, prey.y, 0))
+        self.assertEqual(engine.last_kill_species, hunter.species)
 
     def test_predators_refuse_bad_counts(self):
         engine = small_engine(seed=4)

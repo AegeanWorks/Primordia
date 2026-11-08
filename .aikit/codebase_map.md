@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `79`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `382`
-- **Total Source Lines**: `6707`
+- **Total Class Methods**: `384`
+- **Total Source Lines**: `6746`
 
 ---
 
@@ -87,7 +87,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `471` lines (`23002` bytes)
+**Size**: `475` lines (`23186` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -162,7 +162,7 @@
 ### [`primordia/save.py`](primordia/save.py)
 > *Persistence: one versioned JSON snapshot carries a whole run across processes.*
 
-**Size**: `471` lines (`21758` bytes)
+**Size**: `478` lines (`22197` bytes)
 
 **Classes:**
 - `class SaveError` - *A save could not be read or written; the message carries Why and Fix lines.*
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1350` lines (`64822` bytes)
+**Size**: `1356` lines (`65123` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -509,7 +509,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `453` lines (`19820` bytes)
+**Size**: `463` lines (`20269` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -529,6 +529,7 @@
   - Method `.test_the_kill_count_survives_the_round_trip()`
   - Method `.test_an_old_save_without_kills_uses_zero()`
   - Method `.test_the_last_kill_survives_the_round_trip()`
+  - Method `.test_an_old_save_without_a_last_kill_species_uses_none()`
   - Method `.test_an_old_save_without_a_last_kill_uses_none()`
   - Method `.test_species_kill_counts_survive_the_round_trip()`
   - Method `.test_an_old_save_without_kill_counts_uses_empty()`
@@ -596,7 +597,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1643` lines (`75314` bytes)
+**Size**: `1655` lines (`75853` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -630,6 +631,7 @@
   - Method `.test_the_meter_reports_active_hunters()`
   - Method `.test_the_species_table_reports_lineage_kills()`
   - Method `.test_the_map_marks_the_last_kill()`
+  - Method `.test_the_last_kill_falls_back_without_a_species()`
   - Method `.test_the_last_shock_is_named_on_the_map()`
   - Method `.test_the_last_shock_line_names_the_tick()`
   - Method `.test_an_ice_age_frosts_the_map()`

@@ -226,6 +226,7 @@ def _engine_to_data(engine: Engine) -> Dict[str, Any]:
         "kill_counts": {str(species_id): count
                         for species_id, count in engine.kill_counts.items()},
         "last_kill": list(engine.last_kill) if engine.last_kill is not None else None,
+        "last_kill_species": engine.last_kill_species,
         "config": asdict(engine.config),
         "species_distance": engine.registry.distance,
         "rng": {"version": state[0], "state": list(state[1]), "gauss_next": state[2]},
@@ -318,6 +319,7 @@ def _engine_from_data(data: Dict[str, Any]) -> Engine:
                           for species_id, count in raw_counts.items()}
     last_kill = data.get("last_kill")
     engine.last_kill = tuple(last_kill) if isinstance(last_kill, (list, tuple)) else last_kill
+    engine.last_kill_species = data.get("last_kill_species")
     state = data["rng"]
     engine.rng.setstate((int(state["version"]), tuple(int(word) for word in state["state"]),
                          state["gauss_next"]))
@@ -366,6 +368,11 @@ def _verify_engine(engine: Engine) -> None:
         if not (0 <= kill_x < width and 0 <= kill_y < height
                 and 0 <= kill_tick <= engine.tick):
             raise ValueError("the last-kill coordinate is outside the world or the run")
+    if engine.last_kill_species is not None:
+        if (isinstance(engine.last_kill_species, bool)
+                or not isinstance(engine.last_kill_species, int)
+                or not 1 <= engine.last_kill_species <= len(engine.registry)):
+            raise ValueError("the last-kill species names an unknown lineage")
     if (isinstance(engine.founders, bool) or not isinstance(engine.founders, int)
             or engine.founders < 0):
         raise ValueError("the founder count must be a non-negative whole number")
