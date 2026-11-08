@@ -452,7 +452,7 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     )
 
 
-SORT_KEYS = frozenset({"id", "alive", "peak", "drift", "near", "born", "carn"})
+SORT_KEYS = frozenset({"id", "alive", "peak", "drift", "near", "born", "carn", "kills"})
 
 
 def _clean_sort(value: str) -> str:
@@ -472,6 +472,8 @@ def _sort_rows(rows: List[Dict[str, Any]], sort: str) -> List[Dict[str, Any]]:
         return sorted(rows, key=lambda row: (-row["near_speciation"], row["id"]))
     if sort == "carn":
         return sorted(rows, key=lambda row: (-row["carnivores"], row["id"]))
+    if sort == "kills":
+        return sorted(rows, key=lambda row: (-row["kills"], row["id"]))
     if sort == "born":
         return sorted(rows, key=lambda row: (row["birth_tick"], row["id"]))
     return sorted(rows, key=lambda row: (-row["alive"], row["id"]))
@@ -491,7 +493,9 @@ def _species_header(sort: str) -> str:
     arrow = " ▼" if sort == "carn" else ""
     mark = ' aria-sort="descending"' if sort == "carn" else ""
     cells.append(f'<th{mark}><a class="sort-link" href="/?sort=carn">diet{arrow}</a></th>')
-    cells.append("<th>kills</th>")
+    arrow = " ▼" if sort == "kills" else ""
+    mark = ' aria-sort="descending"' if sort == "kills" else ""
+    cells.append(f'<th{mark}><a class="sort-link" href="/?sort=kills">kills{arrow}</a></th>')
     arrow = " ▲" if sort == "born" else ""
     mark = ' aria-sort="ascending"' if sort == "born" else ""
     cells.append(f'<th{mark}><a class="sort-link" href="/?sort=born">born{arrow}</a></th>')

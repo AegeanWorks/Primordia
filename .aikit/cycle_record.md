@@ -2586,3 +2586,42 @@ clicked `+100` to tick 600; the ring and line remained. A cull then changed `dat
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 64 - 2026-11-08 - The species table ranks lineages by kills
+
+**Area**: Combat feel / species-table kills ranking.
+
+**Defect**: Cycle 58 added the `kills` column, but ADR-077 deliberately deferred sorting by it:
+the header stayed a plain `<th>kills</th>`, `SORT_KEYS` had no `kills`, and `_sort_rows` fell
+through to the live-count order. A player could see hunter kills but could not rank the hunter
+lineages.
+
+**Fix**: Add `kills` to `SORT_KEYS`, order it descending with the species id as the tie breaker,
+and turn the header into a `/?sort=kills` link with a descending arrow and `aria-sort`. The
+existing sort is carried into live fragments by `body.dataset.sort`, so a stepped world keeps
+the ranking. No server, payload or save change. ADR-083.
+
+**Evidence (same predator save, seed 7, tick 700, 89 kills, viewport 1440x900, species table)**:
+- `cycle64-kills-sort-before-2026-11-08.png` - plain `KILLS` header, rows 1 (0), 4 (89).
+- `cycle64-kills-sort-after-2026-11-08.png` - `KILLS ▼`, rows 4 (89), 1 (0).
+
+**Played run**: Playwright/Edge loaded the predator save, clicked the KILLS link, then clicked
+`+100` to tick 800; the table stayed sorted by kills with species 4 first at 109 kills. Zero
+console errors. Screenshot: `assets/screenshots/cycle64-kills-sort-played-2026-11-08.png`.
+
+**Tests**: New kills-sort/header test; the existing exact `<th>kills</th>` assertion now pins the
+sortable header while retaining the kills-cell check. Suite 296 -> 297, all pass.
+
+**Gates**: `python -m unittest discover` -> 297 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_species_table_sorts_by_kills -v` -> FAIL on HEAD (`[1,3,2] != [2,3,1]`), OK after
+- `python -m unittest discover` -> one failure in the old `<th>kills</th>` assertion; updated it to the sortable header
+- `python -m unittest discover` -> `Ran 297 tests ... OK`
+- `python capture_kills_sort.py <main> 9300 .../cycle64-kills-sort-before-2026-11-08.png .../cycle58-species-kills.json before` -> plain KILLS, rows 1,4
+- `python capture_kills_sort.py <main> 9301 .../cycle64-kills-sort-after-2026-11-08.png .../cycle58-species-kills.json after` -> KILLS active, rows 4,1
+- `python capture_kills_sort.py <main> 9302 .../cycle64-kills-sort-played-2026-11-08.png .../cycle58-species-kills.json play` -> +100 tick 800, species 4 at 109 first, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

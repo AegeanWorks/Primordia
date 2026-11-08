@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.63 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.64 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -332,7 +332,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-296 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+297 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -358,7 +358,7 @@ capping, map species dots, stack badges, the map legend and hover outlines, each
 map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring and radiation ring, the map hint's keyboard wording, phylogeny node hover and keyboard focus, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
-alive/peak/drift/near/born and carnivore count, the header's seed/founders/size label and the seed in
+alive/peak/drift/near/born, carnivore count and kills, the header's seed/founders/size label and the seed in
 the JSON payload, the New world form's active-world prefill and world presets, the founder count's
 engine/save/dialog round trip, the save filename's
 seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the one-creature cull floor,

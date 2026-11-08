@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-63-radiation-ring",
+    "task_id": "task-primordia-cycle-64-kills-sort",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794124080.7893958,
+    "updated_at": 1794124645.9408898,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794124111.172302
+    "completed_at": 1794124654.6867437
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-57-ice-frost",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 57 done: the map panel carries data-shock from last_shock and ice_age adds a frost-blue ring; before has none and after shows the ice_age shadow, while +100 keeps it and cull clears it; 1 new test, suite 286 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794120652.1004112,
-      "timestamp_str": "2026-11-08 09:50:52",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 58 after the Cycle 57 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle57-ice-frost-before/after/played and played-cleared screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-57-ice-frost",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-57-ice-frost' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794120676.0799534,
-      "timestamp_str": "2026-11-08 09:51:16",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-58-species-kills",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: attribute kills to the hunter lineage. Global kills and the last-kill tile exist, but the species table shows no per-lineage kill count; add Engine.kill_counts, snapshot/save support with old-save empty, payload/table kills column, failing tests, a predator fixture pair, and a played predator +100. Covered-area rotation: combat feel / lineage attribution.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794120781.1214452,
-      "timestamp_str": "2026-11-08 09:53:01",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Global kills and the last-kill ring show that hunting works, but not which lineage succeeded; the species table exposes H/C counts without a kill count.",
-        "benefits": "Operators can see which lineage is actually making kills, alongside its diet split, and the count survives saves.",
-        "risks": "contract: optional kill_counts dict in snapshots, old saves default empty, SAVE_VERSION unchanged; dependency: none; concurrency: count under the engine tick; state: one species-keyed counter map.",
-        "mitigation": "Add failing payload/table/save tests first, validate species keys/counts, capture the same predator save before/after, and play predator +100."
-      },
-      "plan_digest": "3777f29f94943a419e64563a3d62443e00d1ec2bd09bac506c47c435a4faaf1e",
-      "handoff": {
-        "state": "clean HEAD 837ff91",
-        "next": "failing species-kill tests then engine/save/table",
-        "open": "fixture and captures",
-        "evidence": "table has no kill column"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-58-species-kills",
       "phase": "implementation",
@@ -319,6 +268,51 @@
       "status": "completed",
       "timestamp": 1794124111.1723044,
       "timestamp_str": "2026-11-08 10:48:31",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-64-kills-sort",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: rank species by kills. The table shows a kills column but the header is plain, SORT_KEYS lacks kills and _sort_rows falls back to alive, so hunter lineages cannot be ranked; add kills to the sort keys, order descending with id ties, link the KILLS header with aria-sort, test it, capture the same predator save before/after, and play click-plus-100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794124633.3471994,
+      "timestamp_str": "2026-11-08 10:57:13",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Cycle 58 added the kills column but ADR-077 deferred sorting, leaving the hunter ranking visible but not usable.",
+        "benefits": "One click ranks lineages by kills, and the existing body.dataset.sort keeps that order across live steps; no server, payload or save change.",
+        "risks": "contract: sort key, ordering and header markup only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing kills-sort/header test first, capture the same predator save at tick 700, play click-KILLS-plus-100, and run the full gates."
+      },
+      "plan_digest": "3092d290a243164974cb28ace6899b98e9bba679c0286db5102b88e179575080"
+    },
+    {
+      "task_id": "task-primordia-cycle-64-kills-sort",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 64 done: kills joins SORT_KEYS, sorts descending with id ties, and the KILLS header links with aria-sort; the same predator save shows plain rows 1,4 before and KILLS-active rows 4 (89),1 after; a played +100 to tick 800 keeps species 4 at 109 first; 1 new test plus the old header assertion updated, suite 297 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794124645.9408898,
+      "timestamp_str": "2026-11-08 10:57:25",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 65",
+        "open": "commit only",
+        "evidence": "cycle64-kills-sort-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-64-kills-sort",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-64-kills-sort' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794124654.686746,
+      "timestamp_str": "2026-11-08 10:57:34",
       "agent": "opencode:game-improve"
     }
   ]

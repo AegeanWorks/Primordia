@@ -1416,6 +1416,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   ring through `+100` to tick 600 and clears it on the next cull. 1 new test (295 to 296) pins
   the attribute and both stylesheet paths. The save format is unchanged.
 
+### ADR-083: The species table ranks lineages by kills
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Cycle 58 added the `kills` column, but ADR-077 deliberately deferred sorting by
+  it: the header stayed a plain `<th>kills</th>`, `SORT_KEYS` had no `kills`, and `_sort_rows`
+  fell through to the live-count order. A player could see hunter kills but not rank the hunter
+  lineages.
+- **Decision**: Add `kills` to `SORT_KEYS`, order it descending with the species id as the tie
+  breaker, and turn the header into a `/?sort=kills` link with a descending arrow and
+  `aria-sort`. The existing sort is carried into live fragments by `body.dataset.sort`, so a
+  stepped world keeps the ranking. No server, payload or save change.
+- **Consequences**: Version 1.2.64. On the same predator save (seed 7, tick 700, species 4 at
+  89 kills), before shows the plain `KILLS` header and rows 1, 4; after shows `KILLS ▼` and
+  rows 4 (89), 1. A played `+100` to tick 800 keeps the sort and shows species 4 at 109 first.
+  1 new test (296 to 297); the existing `<th>kills</th>` assertion now pins the sortable header
+  while keeping the kills-cell check. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

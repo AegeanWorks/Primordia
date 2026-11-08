@@ -200,6 +200,22 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in _sort_rows(rows, "carn")], [2, 3, 1])
         self.assertEqual(_clean_sort("carn"), "carn")
 
+    def test_the_species_table_sorts_by_kills(self):
+        from primordia.web import _clean_sort, _sort_rows
+        rows = [
+            {"id": 1, "alive": 5, "peak": 5, "drift": 0.1, "near_speciation": 0,
+             "birth_tick": 0, "carnivores": 0, "kills": 0},
+            {"id": 2, "alive": 2, "peak": 3, "drift": 0.3, "near_speciation": 1,
+             "birth_tick": 5, "carnivores": 3, "kills": 12},
+            {"id": 3, "alive": 4, "peak": 4, "drift": 0.2, "near_speciation": 2,
+             "birth_tick": 2, "carnivores": 1, "kills": 4},
+        ]
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "kills")], [2, 3, 1])
+        self.assertEqual(_clean_sort("kills"), "kills")
+        page = render_dashboard(small_engine(), sort="kills")
+        self.assertIn('href="/?sort=kills"', page)
+        self.assertIn('data-sort="kills"', page)
+
     def test_the_species_table_sorts_by_drift(self):
         from primordia.web import _clean_sort, _sort_rows
         rows = [
@@ -297,7 +313,7 @@ class DashboardTests(unittest.TestCase):
         row = next(row for row in state_payload(engine)["species"] if row["id"] == 1)
         self.assertEqual(row["kills"], 3)
         page = render_dashboard(engine)
-        self.assertIn("<th>kills</th>", page)
+        self.assertIn('>kills</a></th>', page)
         self.assertIn('<td class="kills">3</td>', page)
 
     def test_the_map_marks_the_last_kill(self):
