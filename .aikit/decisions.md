@@ -1306,6 +1306,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   load reports the same notice at tick 700. 1 new test (284 to 285) pins the notice. The save
   format is unchanged.
 
+### ADR-076: Ice ages frost the map until the next shock
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Ice age was named in the timestamped last-shock line, but the map itself had no
+  persistent frost cue; only the food shading darkened. The map panel looked the same as after
+  any other non-spatial shock.
+- **Decision**: Add `data-shock` to the map panel from the existing session `last_shock` and a
+  frost-blue ring on the map for `ice_age`. Any next shock updates the attribute, so the ring
+  clears naturally; no payload, engine or save change.
+- **Consequences**: Version 1.2.57. On the same seed-7 ice-age state, before has no
+  `data-shock` or shadow; after has `data-shock="ice_age"` and the blue shadow. A played ice age,
+  `+100` keeps the frost, then cull changes the attribute to `cull` and clears the shadow. 1 new
+  test (285 to 286) pins the data/CSS path. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

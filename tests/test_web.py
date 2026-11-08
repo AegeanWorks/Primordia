@@ -315,6 +315,14 @@ class DashboardTests(unittest.TestCase):
             last_shock={"action": "ice_age", "detail": "share 0.5", "tick": 500})
         self.assertIn("last shock: ice age (share 0.5) at tick 500", page)
 
+    def test_an_ice_age_frosts_the_map(self):
+        page = render_dashboard(
+            small_engine(seed=4, founders=10),
+            last_shock={"action": "ice_age", "detail": "share 0.5", "tick": 500})
+        self.assertIn('data-shock="ice_age"', page)
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn('.map-panel[data-shock="ice_age"]', styles)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,

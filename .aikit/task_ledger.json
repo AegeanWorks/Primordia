@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-56-load-kills",
+    "task_id": "task-primordia-cycle-57-ice-frost",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794120135.1624424,
+    "updated_at": 1794120652.1004112,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794120162.6358466
+    "completed_at": 1794120676.0799515
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-50-save-toast-kills",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 50 done: the save toast now names the current kill count via a stable data-stat selector; same tick-700 89-kill save shows the old toast before and the new toast after, and the played download carries 89 kills; 1 new test, suite 277 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794116940.4463515,
-      "timestamp_str": "2026-11-08 08:49:00",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 51 after the Cycle 50 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle50-save-toast-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-50-save-toast-kills",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-50-save-toast-kills' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794116966.568415,
-      "timestamp_str": "2026-11-08 08:49:26",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-51-legend-hint",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make the map legend hint match keyboard inspection. The map is focusable and arrow-inspectable, but the visible hint still says only 'hover a tile'; change it to 'hover or focus', test the hint, capture the same map before/after, and play Tab then arrows. Covered-area rotation: UI readability / keyboard discoverability.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794117219.2848947,
-      "timestamp_str": "2026-11-08 08:53:39",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The map legend still advertises hover-only inspection even though the map is a tab stop with arrow-key selection; the primary hint is stale.",
-        "benefits": "The hint now tells both pointer and keyboard users how to inspect a tile, matching the existing focus behavior and status line.",
-        "risks": "contract: one legend hint and its test, no payload or save change; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing hint assertion, update the existing legend test, capture the same save/map before/after, and play the Tab-to-map plus arrow path."
-      },
-      "plan_digest": "c79fdbbb2c70e5548a60e509c8f2b9f0d06cf0344a437c720affe73045b0573b",
-      "handoff": {
-        "state": "clean HEAD 5bd7996",
-        "next": "failing hint test then one-line hint",
-        "open": "map capture and Tab play",
-        "evidence": "hint still says hover"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-51-legend-hint",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794120162.63585,
       "timestamp_str": "2026-11-08 09:42:42",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-57-ice-frost",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: show an ice-age frost ring on the map. The last-shock line names the ice age and its tick, but the map has no persistent frost effect; add data-shock to the map panel and a frost-blue ring for ice_age, test the markup/CSS, capture the same ice-age save before/after, and play +100 then cull to see persistence and clear. Covered-area rotation: graphics and effects / shock feedback.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794120283.3436055,
+      "timestamp_str": "2026-11-08 09:44:43",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Ice age is a world-wide intervention but its only persistent map cue is darker food and a text line; the map panel itself does not visibly enter a frost state.",
+        "benefits": "The whole map carries a clear frost-blue ring while the latest shock is an ice age, and the next shock clears it, matching the timestamped last-shock line.",
+        "risks": "contract: map-panel data attribute and CSS only, no payload/save change; dependency: none; concurrency: existing last_shock session value; state: no new state.",
+        "mitigation": "Add a failing data/CSS test, keep the line and tile outlines intact, capture the same ice-age save before/after, and play ice age +100 then cull."
+      },
+      "plan_digest": "e85f4a4007bae26ce432b465046f5a14758d55b0256ce9dee72dd23f7ce59384",
+      "handoff": {
+        "state": "clean HEAD 9097342",
+        "next": "failing frost test then data/CSS",
+        "open": "capture and play",
+        "evidence": "ice-age map has no frost ring"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-57-ice-frost",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 57 done: the map panel carries data-shock from last_shock and ice_age adds a frost-blue ring; before has none and after shows the ice_age shadow, while +100 keeps it and cull clears it; 1 new test, suite 286 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794120652.1004112,
+      "timestamp_str": "2026-11-08 09:50:52",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 58 after the Cycle 57 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle57-ice-frost-before/after/played and played-cleared screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-57-ice-frost",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-57-ice-frost' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794120676.0799534,
+      "timestamp_str": "2026-11-08 09:51:16",
       "agent": "opencode:game-improve"
     }
   ]

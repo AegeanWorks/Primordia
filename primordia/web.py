@@ -65,6 +65,7 @@ a:hover { text-decoration: underline; }
               padding: 6px 10px; border-radius: 6px; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
+.map-panel[data-shock="ice_age"] .map { box-shadow: 0 0 0 1px #63b3ed, 0 0 18px rgba(99, 179, 237, 0.35); }
 .map:focus-visible { outline: 2px solid #63b3ed; outline-offset: 4px;
                      box-shadow: 0 0 0 4px rgba(99, 179, 237, 0.15); }
 .tile { width: 16px; height: 16px; position: relative; }
@@ -468,6 +469,8 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     cx, cy = width // 2, height // 2
     notice_html = f'<p class="notice">{html.escape(notice)}</p>' if notice else ""
     shock_html = _last_shock_line(last_shock)
+    shock_attr = (f' data-shock="{html.escape(str(last_shock["action"]))}"'
+                  if last_shock else "")
     if payload["population"] == 0:
         recovery = ("Start a new world, or introduce near-clones to revive the"
                     " ancestral lineage." if payload["species_total"]
@@ -514,7 +517,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 {_closest_lineage_line(engine, payload)}
 <div class="layout">
 <div class="main-column">
-<section class="map-panel" aria-label="World map">
+<section class="map-panel"{shock_attr} aria-label="World map">
   <div class="map" role="group" tabindex="0" data-width="{width}" data-height="{height}" aria-label="World map; use the arrow keys to inspect tiles" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div>
   <div class="legend">
     <span><i class="swatch land"></i>food</span>

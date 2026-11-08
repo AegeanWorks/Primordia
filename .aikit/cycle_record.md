@@ -2307,3 +2307,42 @@ The page resumed at tick 700, showed `seed 7 · 60 founders · 36x18` and the no
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 57 - 2026-11-08 - Ice ages frost the map until the next shock
+
+**Area**: Graphics and effects / shock feedback.
+
+**Defect**: Ice age was named in the timestamped last-shock line, but the map itself had no
+persistent frost cue; only the food shading darkened, and the map panel looked the same as after
+any other non-spatial shock.
+
+**Fix**: Add `data-shock` to the map panel from the existing session `last_shock` and a
+frost-blue ring/shadow on the map for `ice_age`. Any next shock changes the attribute, so the
+ring clears naturally. No payload, engine or save change. ADR-076.
+
+**Evidence (same seed-7 ice-age state, viewport 1440x900, map panel)**:
+- `cycle57-ice-frost-before-2026-11-08.png` - no `data-shock`, no frost shadow.
+- `cycle57-ice-frost-after-2026-11-08.png` - `data-shock="ice_age"` and the blue frost shadow.
+
+**Played run**: Playwright/Edge fired ice age, stepped `+100`, and the frost remained through
+the step; cull at tick 600 changed the state to `cull` and cleared the shadow (zero errors).
+Screenshots: `assets/screenshots/cycle57-ice-frost-played-2026-11-08.png` and
+`assets/screenshots/cycle57-ice-frost-played-2026-11-08-cleared.png`.
+
+**Tests**: `test_an_ice_age_frosts_the_map` fails on HEAD and passes after. Suite 285 -> 286,
+all pass.
+
+**Gates**: `python -m unittest discover` -> 286 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_an_ice_age_frosts_the_map -v` -> FAIL on HEAD, OK after
+- `python -m unittest discover` -> `Ran 286 tests ... OK`
+- `git worktree add --detach .../primordia-head57 9097342` -> pre-fix worktree
+- `python capture_frost.py <worktree> 9050 .../cycle57-ice-frost-before-2026-11-08.png .../cycle44-world.json capture` -> no data-shock/shadow
+- `python capture_frost.py <main> 9051 .../cycle57-ice-frost-after-2026-11-08.png ... capture` -> ice_age data-shock + frost shadow
+- `python capture_frost.py <main> 9052 .../cycle57-ice-frost-played-2026-11-08.png ... play` -> frost through +100, cleared by cull, zero errors
+- `git worktree remove .../primordia-head57` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
