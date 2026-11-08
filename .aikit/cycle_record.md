@@ -3014,3 +3014,41 @@ server, payload or save change. ADR-093.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 75 - 2026-11-08 - The species table sorts by ancestor
+
+**Area**: UI readability / species table.
+
+**Defect**: The ancestor column was the only displayed species column without a sort link.
+`SORT_KEYS` had no `ancestor`, and `_sort_rows` fell through to the live-count order, so a
+player could not group lineages by parent.
+
+**Fix**: Add `ancestor` to `SORT_KEYS`; sort ascending as `(ancestor or 0, id)` so the founder
+(0/None) comes first and children group by parent; turn the header into a `/?sort=ancestor` link
+with a `▲` arrow and `aria-sort`. No server, payload or save change. ADR-094.
+
+**Evidence (same `cycle45-hunters` save, seed 7, tick 500, 4 living species, viewport
+1440x900, table wrap scrolled to the ancestor column)**:
+- `cycle75-ancestor-sort-before-2026-11-08.png` - plain `ANCESTOR`, alive order 1,4,3,2,
+  ancestor values `-`,3,1,1.
+- `cycle75-ancestor-sort-after-2026-11-08.png` - `ANCESTOR ▲`, ancestor order 1,2,3,4,
+  ancestor values `-`,1,1,3.
+
+**Played run**: Playwright/Edge clicked `ANCESTOR`, stepped `+100` to tick 600; the sort
+persisted, species 2 died and the table read 1,3,4. Zero console errors. Screenshot:
+`assets/screenshots/cycle75-ancestor-sort-played-2026-11-08.png`.
+
+**Tests**: New ancestor sort/header test; suite 311 -> 312, all pass.
+
+**Gates**: `python -m unittest discover` -> 312 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_species_table_sorts_by_ancestor -v` -> FAIL on HEAD (`[1,3,2,4] != [1,2,3,4]`), OK after
+- `python -m unittest discover` -> `Ran 312 tests ... OK`
+- `python capture_ancestor_sort.py <main> 10400/10403 .../cycle75-ancestor-sort-before-2026-11-08.png .../cycle45-hunters.json before` -> plain ANCESTOR, rows 1,4,3,2
+- `python capture_ancestor_sort.py <main> 10404 .../cycle75-ancestor-sort-after-2026-11-08.png .../cycle45-hunters.json after` -> ANCESTOR active, rows 1,2,3,4
+- `python capture_ancestor_sort.py <main> 10405 .../cycle75-ancestor-sort-played-2026-11-08.png .../cycle45-hunters.json play` -> +100 keeps the sort, rows 1,3,4, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

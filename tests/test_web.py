@@ -216,6 +216,20 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('href="/?sort=kills"', page)
         self.assertIn('data-sort="kills"', page)
 
+    def test_the_species_table_sorts_by_ancestor(self):
+        from primordia.web import _clean_sort, _sort_rows
+        rows = [
+            {"id": 1, "alive": 10, "ancestor": 0},
+            {"id": 2, "alive": 5, "ancestor": 1},
+            {"id": 3, "alive": 7, "ancestor": 1},
+            {"id": 4, "alive": 3, "ancestor": 3},
+        ]
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "ancestor")], [1, 2, 3, 4])
+        self.assertEqual(_clean_sort("ancestor"), "ancestor")
+        page = render_dashboard(small_engine(), sort="ancestor")
+        self.assertIn('href="/?sort=ancestor"', page)
+        self.assertIn('data-sort="ancestor"', page)
+
     def test_the_species_table_sorts_by_drift(self):
         from primordia.web import _clean_sort, _sort_rows
         rows = [

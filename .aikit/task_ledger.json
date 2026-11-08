@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-74-shock-cues",
+    "task_id": "task-primordia-cycle-75-ancestor-sort",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794132339.774527,
+    "updated_at": 1794133116.3275526,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794132355.3313026
+    "completed_at": 1794133143.800453
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-68-last-kill-species",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 68 done: an optional last_kill_species records the hunter at the kill, saves and validates it, and the map title says last kill by species N at tick T with the old fallback; the same fixed save shows the old title pre-fix and species 4 fixed; a played +100 shows species 4 at tick 800; 2 new tests, suite 305 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794126948.8437624,
-      "timestamp_str": "2026-11-08 11:35:48",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 69",
-        "open": "commit only",
-        "evidence": "cycle68 last-kill-species before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-68-last-kill-species",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-68-last-kill-species' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794126961.309878,
-      "timestamp_str": "2026-11-08 11:36:01",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-69-water-header",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: show the active water share in the header. The world-id pill names seed/founders/size but not water, so dry and wet worlds look identical in the header even though water is a level parameter and the body carries data-water; add a separate water-id pill, test it, capture the topbar before/after, and play dry/wet headers.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794127893.8269286,
-      "timestamp_str": "2026-11-08 11:51:33",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The active world identity omits the water share, so the header cannot distinguish two levels that differ only by water.",
-        "benefits": "A water P% pill at a glance that updates after New world or Open save; the separate class keeps the save toast's world-id lookup intact; no server or save change.",
-        "risks": "contract: header markup only; dependency: none; concurrency: none; state: no new state, the value derives from the saved config.",
-        "mitigation": "Use a separate water-id pill after the world-id, add a failing header test first, capture the same base topbar before/after, play dry/wet headers, and run the full gates."
-      },
-      "plan_digest": "580d191797933f6e94a435c38fe8a3b3e3f4e04d501198a7409ce5e52fdff9c2"
-    },
     {
       "task_id": "task-primordia-cycle-69-water-header",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794132355.3313053,
       "timestamp_str": "2026-11-08 13:05:55",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-75-ancestor-sort",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: sort species by ancestor. The ancestor column is the only displayed column without a sort link; add ancestor to SORT_KEYS, order ascending with the founder first and id ties, link the header with aria-sort, test it, capture the same multi-species save before/after, and play click-plus-100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794133089.9954684,
+      "timestamp_str": "2026-11-08 13:18:09",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The table shows ancestor ids but cannot group lineages by parent, leaving the last displayed column unsortable.",
+        "benefits": "One click groups children under their parent, with the founder first and the existing live-sort behavior preserved; no server or save change.",
+        "risks": "contract: sort key/ordering/header only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing ancestor sort/header test first, use the cycle45 four-species save, scroll the table wrap to the ancestor column, play click-plus-100, and run the full gates."
+      },
+      "plan_digest": "4f6dc36e55f87c8e9517db2ec53d302896af0130e1100b4b28a6068ee2dc2576"
+    },
+    {
+      "task_id": "task-primordia-cycle-75-ancestor-sort",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 75 done: ancestor joins SORT_KEYS and sorts ascending with the founder first; the same four-species save shows alive order 1,4,3,2 with plain ANCESTOR before and ancestor order 1,2,3,4 with ANCESTOR active after; a played +100 keeps the sort (1,3,4); 1 new test, suite 312 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794133116.3275526,
+      "timestamp_str": "2026-11-08 13:18:36",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 76",
+        "open": "commit only",
+        "evidence": "cycle75 ancestor-sort before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-75-ancestor-sort",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-75-ancestor-sort' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794133143.8004549,
+      "timestamp_str": "2026-11-08 13:19:03",
       "agent": "opencode:game-improve"
     }
   ]

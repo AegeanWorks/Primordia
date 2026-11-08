@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `390`
-- **Total Source Lines**: `6809`
+- **Total Class Methods**: `391`
+- **Total Source Lines**: `6828`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1366` lines (`65791` bytes)
+**Size**: `1371` lines (`66109` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -597,7 +597,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1708` lines (`78456` bytes)
+**Size**: `1722` lines (`79124` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -617,6 +617,7 @@
   - Method `.test_dashboard_species_table_shows_drift_near_and_diet()`
   - Method `.test_the_species_table_sorts_by_carnivores()`
   - Method `.test_the_species_table_sorts_by_kills()`
+  - Method `.test_the_species_table_sorts_by_ancestor()`
   - Method `.test_the_species_table_sorts_by_drift()`
   - Method `.test_the_species_table_headers_offer_sorts()`
   - Method `.test_auto_refresh_is_optional()`

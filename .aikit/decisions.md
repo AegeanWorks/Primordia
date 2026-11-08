@@ -1595,6 +1595,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   audio test now pins the dispatch. The audio signatures are the mechanics proof; the screenshots
   record the sound-on state and the last-shock line.
 
+### ADR-094: The species table sorts by ancestor
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The species table displayed an ancestor column but it was the only displayed
+  column without a sort link. `SORT_KEYS` had no `ancestor`, and `_sort_rows` fell through to
+  the live-count order, so a player could not group lineages by parent.
+- **Decision**: Add `ancestor` to `SORT_KEYS`; sort ascending as `(ancestor or 0, id)` so the
+  founder (0/None) comes first and children group by parent; turn the header into a
+  `/?sort=ancestor` link with a `▲` arrow and `aria-sort`. No server, payload or save change.
+- **Consequences**: Version 1.2.75. The `cycle45-hunters` table (4 living species) shows the
+  alive order 1,4,3,2 with a plain `ANCESTOR` header before, and the ancestor order 1,2,3,4 with
+  `ANCESTOR ▲` after. A played `+100` keeps the ancestor order; species 2 dies and the table
+  reads 1,3,4. 1 new test (311 to 312). The evidence scrolls the table wrap to the ancestor
+  column at the same 1440x900 viewport.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

@@ -454,7 +454,8 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     )
 
 
-SORT_KEYS = frozenset({"id", "alive", "peak", "drift", "near", "born", "carn", "kills"})
+SORT_KEYS = frozenset({"id", "alive", "peak", "drift", "near", "born", "carn", "kills",
+                       "ancestor"})
 
 
 def _clean_sort(value: str) -> str:
@@ -478,6 +479,8 @@ def _sort_rows(rows: List[Dict[str, Any]], sort: str) -> List[Dict[str, Any]]:
         return sorted(rows, key=lambda row: (-row["kills"], row["id"]))
     if sort == "born":
         return sorted(rows, key=lambda row: (row["birth_tick"], row["id"]))
+    if sort == "ancestor":
+        return sorted(rows, key=lambda row: (row["ancestor"] or 0, row["id"]))
     return sorted(rows, key=lambda row: (-row["alive"], row["id"]))
 
 
@@ -501,7 +504,9 @@ def _species_header(sort: str) -> str:
     arrow = " ▲" if sort == "born" else ""
     mark = ' aria-sort="ascending"' if sort == "born" else ""
     cells.append(f'<th{mark}><a class="sort-link" href="/?sort=born">born{arrow}</a></th>')
-    cells.append("<th>ancestor</th>")
+    arrow = " ▲" if sort == "ancestor" else ""
+    mark = ' aria-sort="ascending"' if sort == "ancestor" else ""
+    cells.append(f'<th{mark}><a class="sort-link" href="/?sort=ancestor">ancestor{arrow}</a></th>')
     return "<tr>" + "".join(cells) + "</tr>"
 
 
