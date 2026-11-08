@@ -3,32 +3,15 @@
   "active_task": {
     "task_id": "task-primordia-history-archive",
     "last_phase": "implementation",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1794149103.0421715,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
-    "continuations": []
+    "continuations": [],
+    "completed_at": 1794149138.879294
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-91-placed-founders",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the founders actually placed. A water-only 8x6 new world with 5 requested founders has 0 creatures and 0 lineages, but the header, notice and save name say 5 founders. Set Engine.founders to the placed count after seeding, use that in the /new notice and response, test a 1-tile world and a water-only /new, capture the same new-world action before/after, and play the dead clock.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794143095.2230692,
-      "timestamp_str": "2026-11-08 16:04:55",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The founder identity lies when the world has fewer land tiles than requested, so the header, notice, save filename and CLI world line name creatures that were never placed.",
-        "benefits": "The header, new-world notice, save filename, CLI world line and new-world prefill all name the creatures actually placed; normal worlds are unchanged.",
-        "risks": "contract: the stored founder count becomes the placed count for new worlds, old saves keep their stored value; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Set the count only after _found, use fresh.founders in the /new notice and JSON, test a 1-tile world and a water-only /new, capture the same water-only action before/after, play the clock, and run the full gates."
-      },
-      "plan_digest": "e759e2351077c23ffa286d8f05987a58a220c06f96151b9738d1725d3f020e78"
-    },
     {
       "task_id": "task-primordia-cycle-91-placed-founders",
       "phase": "implementation",
@@ -315,6 +298,16 @@
         "open": "commit only",
         "evidence": ".aikit/archive/primordia-history-audit-2026-11-08.zip and CHECKSUMS.sha256"
       }
+    },
+    {
+      "task_id": "task-primordia-history-archive",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-history-archive' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794149138.8792963,
+      "timestamp_str": "2026-11-08 17:45:38",
+      "agent": "opencode:game-improve"
     }
   ]
 }
