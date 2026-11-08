@@ -1280,6 +1280,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `seed 7 · 100 founders · 60x30` at tick 0. 1 new test (282 to 283) pins the markup and JS.
   The save format is unchanged.
 
+### ADR-074: The last-shock line names its tick
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The persistent last-shock line named the action and detail, but not when it
+  happened. After 100 steps an ice age from tick 500 still looked current.
+- **Decision**: Store the current engine tick in the session `last_shock` and append
+  ` at tick T` in `_last_shock_line` when a tick is present. Direct fixtures without a tick keep
+  the old text; map outlines, payload, save format and toast behavior are unchanged.
+- **Consequences**: Version 1.2.55. On the same seed-7 ice-age state, before shows
+  `last shock: ice age (share 0.5)` and after adds `at tick 500`; a played ice age → `+100` → cull
+  shows tick 500 then `last shock: cull (share 0.25) at tick 600`. 1 new test (283 to 284) pins
+  the timestamp. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

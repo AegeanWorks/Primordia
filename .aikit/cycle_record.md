@@ -2231,3 +2231,41 @@ Suite 282 -> 283, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 55 - 2026-11-08 - The last-shock line names its tick
+
+**Area**: UI readability / intervention timing.
+
+**Defect**: The persistent last-shock line named the action and detail, but not when it happened.
+After 100 steps, an ice age fired at tick 500 still looked current.
+
+**Fix**: Store the current engine tick in the session `last_shock` and append ` at tick T` in
+`_last_shock_line` when a tick is present. Direct fixtures without a tick keep the old text; map
+outlines, payload, save format and toast behavior are unchanged. ADR-074.
+
+**Evidence (same seed-7 ice-age save, viewport 1440x900, map panel)**:
+- `cycle55-shock-tick-before-2026-11-08.png` - `last shock: ice age (share 0.5)`.
+- `cycle55-shock-tick-after-2026-11-08.png` - `... at tick 500`; still 0 shock tiles.
+
+**Played run**: Playwright/Edge fired the ice age, stepped `+100` to tick 600, then culled. The
+line stayed `last shock: ice age (share 0.5) at tick 500` through the step and changed to
+`last shock: cull (share 0.25) at tick 600`; zero console errors. Screenshot:
+`assets/screenshots/cycle55-shock-tick-played-2026-11-08.png`.
+
+**Tests**: `test_the_last_shock_line_names_the_tick` and the server ice-age assertion fail on
+HEAD and pass after. Suite 283 -> 284, all pass.
+
+**Gates**: `python -m unittest discover` -> 284 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <tick-line/ice-age tests> -v` -> failures on HEAD, OK after
+- `python -m unittest discover` -> `Ran 284 tests ... OK`
+- `git worktree add --detach .../primordia-head55 7e6ddfc` -> pre-fix worktree
+- `python capture_shock_status.py <worktree> 9030 .../cycle55-shock-tick-before-2026-11-08.png .../cycle44-world.json capture` -> line without tick
+- `python capture_shock_status.py <main> 9031 .../cycle55-shock-tick-after-2026-11-08.png ... capture` -> line at tick 500
+- `python capture_shock_status.py <main> 9032 .../cycle55-shock-tick-played-2026-11-08.png ... play` -> tick 500 then cull tick 600, zero errors
+- `git worktree remove .../primordia-head55` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

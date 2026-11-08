@@ -239,6 +239,9 @@ def _last_shock_line(last_shock: Optional[Dict[str, Any]]) -> str:
     action = str(last_shock["action"]).replace("_", " ")
     detail = str(last_shock.get("detail", ""))
     suffix = f" ({html.escape(detail)})" if detail else ""
+    tick = last_shock.get("tick")
+    if tick is not None:
+        suffix += f" at tick {int(tick)}"
     return (f'<p class="shock-status" id="shock-status">last shock: '
             f'{html.escape(action)}{suffix}</p>')
 
@@ -965,6 +968,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 session["last_shock"] = {
                     "action": report.action,
                     "detail": report.detail,
+                    "tick": session["engine"].tick,
                 }
                 if report.action in ("meteor", "bloom"):
                     session["last_shock"].update({

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `362`
-- **Total Source Lines**: `6423`
+- **Total Class Methods**: `363`
+- **Total Source Lines**: `6433`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1277` lines (`60973` bytes)
+**Size**: `1281` lines (`61126` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -592,7 +592,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1462` lines (`66197` bytes)
+**Size**: `1468` lines (`66500` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -624,6 +624,7 @@
   - Method `.test_the_meter_reports_hunt_kills()`
   - Method `.test_the_map_marks_the_last_kill()`
   - Method `.test_the_last_shock_is_named_on_the_map()`
+  - Method `.test_the_last_shock_line_names_the_tick()`
   - Method `.test_the_charts_keep_their_reading_width_on_narrow_screens()`
   - Method `.test_the_bloom_form_exposes_its_share()`
   - Method `.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens()`
