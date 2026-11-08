@@ -498,7 +498,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
   <div class="stat"><span class="value">{payload['species_total']}</span><span class="label">lineages ever</span></div>
   <div class="stat"><span class="value">{payload['speciations']}</span><span class="label">speciations</span></div>
   <div class="stat"><span class="value">{payload['extinctions']}</span><span class="label">extinctions</span></div>
-  <div class="stat"><span class="value">{payload['kills']}</span><span class="label">kills</span></div>
+  <div class="stat" data-stat="kills"><span class="value">{payload['kills']}</span><span class="label">kills</span></div>
   <div class="stat tick"><span class="value">{payload['tick']}</span><span class="label">tick</span></div>
 </div>
 <p class="traits">mean traits: {traits}</p>

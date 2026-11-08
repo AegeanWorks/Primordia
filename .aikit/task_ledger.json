@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-49-axis-labels",
+    "task_id": "task-primordia-cycle-50-save-toast-kills",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794116424.089153,
+    "updated_at": 1794116940.4463515,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794116461.970315
+    "completed_at": 1794116966.5684128
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-43-tree-focus",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 43 done: phylogeny nodes are tab stops with the shared cyan focus-visible halo; Tab from the born sort link goes BODY before and Species 1 cyan 2.5px/white after; played two Tabs reach Species 1 and 2; 1 new test, suite 264 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794111256.3941045,
-      "timestamp_str": "2026-11-08 07:14:16",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 44 after the Cycle 43 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle43-tree-focus-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-43-tree-focus",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-43-tree-focus' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794111273.7903972,
-      "timestamp_str": "2026-11-08 07:14:33",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-44-map-keys",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make the map keyboard-inspectable. The map is pointer-only; add a focusable map with data dimensions, arrow-key tile selection, a cyan selected ring and an aria-live status line, reapply the selection after /live fragments, test the markup/JS, capture the seed-7 tick-500 map pair, and play arrows plus a +100 refocus. Covered-area rotation: UI readability / keyboard accessibility.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794111422.1295743,
-      "timestamp_str": "2026-11-08 07:17:02",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The map is the primary visualization, but its tiles are divs with hover titles only; a keyboard user cannot inspect food or species, while the smaller phylogeny tree is now keyboard-focusable.",
-        "benefits": "One tab stop on the map, arrow-key movement across the grid, a visible cyan selected tile and an aria-live status line make every tile's stock and species mix reachable; the selection reapplies after live fragments.",
-        "risks": "contract: map markup, app.js selection and CSS only, payload and save format unchanged; dependency: none; concurrency: none, DOM state only; state: the selected index lives in app.js memory and resets on page reload.",
-        "mitigation": "Add a failing map markup/JS test, keep the pointer hover ring, reapply the selection after each fragment, capture the same seed-7 tick-500 map from a HEAD worktree and main, and play arrows plus a +100 refocus."
-      },
-      "plan_digest": "9fa297c33b1c1055cbaf201f72cd95bca11ef6d9c7a103aed430752471c1dff2",
-      "handoff": {
-        "state": "clean HEAD de30be0",
-        "next": "failing map keyboard test then markup/status/selection",
-        "open": "before capture",
-        "evidence": "map has hover-only tiles"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-44-map-keys",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794116461.9703186,
       "timestamp_str": "2026-11-08 08:41:01",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-50-save-toast-kills",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the kill count in the web save toast. The saved JSON now carries kills, but the toast says only seed/founders/size/tick; add a stable kills selector, append N kills to the toast, test the markup/JS, capture the same 89-kill save toast before/after, and play a save click. Covered-area rotation: progression and saves / save identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794116591.2124662,
+      "timestamp_str": "2026-11-08 08:43:11",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The save toast confirms the world identity but omits the kill count that the save file now carries, so a combat run downloads without confirming its combat record.",
+        "benefits": "The download confirmation names the kills a player is preserving, using the same identity style as seed, founders, size and tick.",
+        "risks": "contract: meter data attribute and toast text only, save filename/schema unchanged; dependency: none; concurrency: none, reads live DOM; state: no state change.",
+        "mitigation": "Add a failing markup/JS test, keep the existing save toast tokens, capture the same tick-700 89-kill save before/after, and play a save click with the downloaded JSON inspected."
+      },
+      "plan_digest": "fd66a3ff8f74804159d5b5fd75dd4e258dc0543129a10bf1850c7c4113fe19ee",
+      "handoff": {
+        "state": "clean HEAD 7580bb3",
+        "next": "failing toast test then selector/text",
+        "open": "toast capture and save click",
+        "evidence": "save carries kills but toast omits them"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-50-save-toast-kills",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 50 done: the save toast now names the current kill count via a stable data-stat selector; same tick-700 89-kill save shows the old toast before and the new toast after, and the played download carries 89 kills; 1 new test, suite 277 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794116940.4463515,
+      "timestamp_str": "2026-11-08 08:49:00",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 51 after the Cycle 50 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle50-save-toast-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-50-save-toast-kills",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-50-save-toast-kills' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794116966.568415,
+      "timestamp_str": "2026-11-08 08:49:26",
       "agent": "opencode:game-improve"
     }
   ]

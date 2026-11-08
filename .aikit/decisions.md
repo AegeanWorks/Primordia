@@ -1201,8 +1201,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   population SVG, coloured to match the series and tagged with the `axis-label` class. The trait
   chart, payload, save format and layout width are unchanged.
 - **Consequences**: Version 1.2.49. On the same pre-rolled seed-7 tick-500 chart, before has no
-  axis labels while after shows both beneath the 0–500 tick labels; a played `+100` to tick 600
+  axis labels while after shows both beneath the 0—500 tick labels; a played `+100` to tick 600
   keeps them. 1 new test (275 to 276) pins both labels. The save format is unchanged.
+
+### ADR-069: The save toast names the kill count
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Web saves now carry `kills`, but the `/save` toast still named only the seed,
+  founders, size and tick. The meter had no stable selector for the value either, so a player
+  downloading a combat run got no confirmation that its kill record was included.
+- **Decision**: Tag the kills meter stat with `data-stat="kills"`, have the save click handler
+  read that value, and append ` · N kills` to the existing toast. The save filename, JSON schema
+  and request contract are unchanged.
+- **Consequences**: Version 1.2.50. On the same seed-7 tick-700 save, before the toast ends at
+  `tick 700`; after it ends at `tick 700 · 89 kills`. A played save click reports the same toast
+  and the downloaded JSON carries `kills: 89`. 1 new test (276 to 277) pins the selector and JS.
+  The save format is unchanged.
 
 ## Licensing migration (v1.0.6-agpl)
 

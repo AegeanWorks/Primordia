@@ -412,6 +412,13 @@ class SaveFeedbackTests(unittest.TestCase):
         self.assertIn("at tick", source)
         self.assertIn("world.textContent", source)
 
+    def test_the_save_toast_names_the_kill_count(self):
+        page = render_dashboard(small_engine())
+        self.assertIn('data-stat="kills"', page)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn('[data-stat="kills"]', source)
+        self.assertIn("kills.textContent", source)
+
 
 class NewWorldNoticeTests(unittest.TestCase):
     def test_the_new_world_action_keeps_its_notice(self):

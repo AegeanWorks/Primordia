@@ -385,8 +385,10 @@
     if (target.matches('a[href="/save"]')) {
       const world = document.querySelector(".world-id");
       const tick = document.querySelector(".stat.tick .value");
+      const kills = document.querySelector('[data-stat="kills"] .value');
       showToast(`save: ${world ? world.textContent.trim() : "world"}`
-                + ` at tick ${tick ? tick.textContent.trim() : "?"}`);
+                + ` at tick ${tick ? tick.textContent.trim() : "?"}`
+                + (kills ? ` · ${kills.textContent.trim()} kills` : ""));
       return;
     }
     if (target.id === "new-world-button") {

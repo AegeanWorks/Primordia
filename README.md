@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.49 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.50 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -35,8 +35,7 @@ keeps the story of what happened.
 > founds new species, the header names the active world's seed, founder count and grid size, the New world
 > form opens on that same seed, founder count and size, which a save also round-trips, a new
 > world keeps its confirmation notice, the save
-> file and its toast name the active seed, founder count, size
-> and tick, a cull always removes at least the weakest creature, a fresh fossil record explains
+> file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
 > active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys,
@@ -282,7 +281,7 @@ five single-point markers across a small band so close values stay visible. `/st
 the same facts as data, `/history.json`
 serves the recorded time-series trend history, `/save` downloads the save file (with the web
 session's sampled history) as `primordia-seedN-fF-WxH-tickT.json` and confirms the seed,
-founders, size and tick in a toast, and
+founders, size, tick and kill count in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice through the
 reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
@@ -295,7 +294,8 @@ Below the map, the observatory renders two rich vector views:
    `thermophily`) across recent simulation ticks. The population chart labels its two y-axes
    directly (`population` left, `species` right), so the two units do not rely on colour alone.
    On a narrow screen the charts keep their 680px reading width and pan horizontally inside
-   their scroll container, so labels stay legible instead of shrinking with the viewport.
+   their scroll container, so labels stay legible instead of shrinking with the viewport. The save toast also names the current kill count,
+so a downloaded combat run confirms the record it preserves.
 2. **Interactive Phylogenetic Cladogram**: an SVG cladogram rendering the complete branching
    tree of all lineages ever founded, color-coded by lineage hue, with visual distinctions
    between living and extinct species, birth ticks, and rich tooltip metadata. On a narrow
@@ -327,7 +327,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-276 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+277 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

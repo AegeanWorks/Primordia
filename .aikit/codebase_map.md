@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `355`
-- **Total Source Lines**: `6329`
+- **Total Class Methods**: `356`
+- **Total Source Lines**: `6336`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1257` lines (`59579` bytes)
+**Size**: `1257` lines (`59597` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -590,7 +590,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1416` lines (`63918` bytes)
+**Size**: `1423` lines (`64245` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -640,6 +640,7 @@
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`
 - `class SaveFeedbackTests`
   - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
+  - Method `.test_the_save_toast_names_the_kill_count()`
 - `class NewWorldNoticeTests`
   - Method `.test_the_new_world_action_keeps_its_notice()`
 - `class StepQueueTests`

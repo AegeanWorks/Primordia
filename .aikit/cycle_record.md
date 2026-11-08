@@ -2028,3 +2028,43 @@ after; suite 275 -> 276, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 50 - 2026-11-08 - The save toast names the kill count
+
+**Area**: Progression and saves / save identity.
+
+**Defect**: The save JSON carried kills, but the `/save` toast named only seed, founders, size and
+tick. The meter had no stable selector for the value, so a player downloading a combat run got
+no confirmation that its kill record was included.
+
+**Fix**: Tag the kills meter stat with `data-stat="kills"` and have the save click handler read
+it and append ` · N kills` to the existing toast. The save filename, JSON schema and request
+contract are unchanged. ADR-069.
+
+**Evidence (same seed-7 tick-700 save with 89 kills, viewport 1440x900, toast)**:
+- `cycle50-save-toast-before-2026-11-08.png` - `save: seed 7 · 60 founders · 36x18 at tick 700`.
+- `cycle50-save-toast-after-2026-11-08.png` - the same toast ending `· 89 kills`.
+
+**Played run**: Playwright/Edge clicked the save link, captured the toast and downloaded the
+file. The toast named 89 kills and the downloaded JSON carried `kills: 89` at tick 700; zero
+console errors. Screenshot:
+`assets/screenshots/cycle50-save-toast-played-2026-11-08.png`.
+
+**Tests**: `test_the_save_toast_names_the_kill_count` fails on HEAD because the page has no
+`data-stat="kills"` and the JS has no selector; it passes after. Suite 276 -> 277, all pass.
+
+**Gates**: `python -m unittest discover` -> 277 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.SaveFeedbackTests.test_the_save_toast_names_the_kill_count -v` -> missing data-stat on HEAD worktree, OK after
+- `python -m unittest discover` -> `Ran 277 tests ... OK`
+- `Copy-Item .../test_web.py <worktree>/tests/test_web.py` -> enabled the pre-fix failing-test check
+- `git worktree add --detach .../primordia-head50 7580bb3` -> pre-fix worktree
+- `python capture_save_toast.py <worktree> 8980 .../cycle50-save-toast-before-2026-11-08.png .../cycle48-kills.json capture` -> toast without kills
+- `python capture_save_toast.py <main> 8981 .../cycle50-save-toast-after-2026-11-08.png ...` -> toast with 89 kills
+- `python capture_save_toast.py <main> 8982 .../cycle50-save-toast-played-2026-11-08.png ... play` -> toast + JSON `kills: 89`, zero errors
+- `git worktree remove .../primordia-head50` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
