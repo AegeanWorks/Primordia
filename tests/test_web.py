@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from unittest import mock
 
 from primordia import shocks
-from primordia.engine import Engine
+from primordia.engine import Engine, HUNT_AGGRESSION_MIN, HUNT_DIET_MIN
 from primordia.genome import GENES, Genome, genetic_distance
 from primordia.save import SAVE_VERSION, SaveError, dump_text
 from primordia.species import SPECIATION_DISTANCE
@@ -530,9 +530,24 @@ class PredatorTests(unittest.TestCase):
         self.assertEqual(report.creatures, 4)
         self.assertEqual(len(engine.creatures), before + 4)
         for creature in engine.creatures[before:]:
-            self.assertGreater(creature.genome.trait("diet"), 0.55)
-            self.assertGreater(creature.genome.trait("aggression"), 0.35)
-            self.assertGreater(creature.genome.trait("size"), 0.5)
+            self.assertGreater(creature.genome.trait("diet"), HUNT_DIET_MIN)
+            self.assertGreater(creature.genome.trait("aggression"), HUNT_AGGRESSION_MIN)
+            self.assertGreater(creature.genome.trait("size"), 0.4)
+
+    def test_the_predator_shock_does_not_collapse_the_prey_base(self):
+        engine = Engine(seed=7, founders=60)
+        for _ in range(500):
+            engine.step()
+        shocks.predators(engine, 10)
+        for _ in range(500):
+            engine.step()
+        self.assertGreater(len(engine.creatures), 40)
+        hunters = [
+            creature for creature in engine.creatures
+            if creature.genome.trait("diet") > HUNT_DIET_MIN
+            and creature.genome.trait("aggression") > HUNT_AGGRESSION_MIN
+        ]
+        self.assertGreaterEqual(len(hunters), 1)
 
     def test_a_released_predator_kills_a_smaller_neighbour(self):
         engine = small_engine(seed=4, founders=5, water_ratio=0.0,

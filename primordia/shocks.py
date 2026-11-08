@@ -16,15 +16,17 @@ from primordia.world import LAND
 
 MAX_RADIUS = 12
 MAX_INTRODUCTION = 60
+# A mesopredator morph: still a hunter, but moderate size/sense and low fecundity keep the
+# injection from wiping out the prey base (ADR-042).
 HUNTER_TRAITS = {
-    "size": 0.85,
-    "speed": 0.50,
-    "metabolism": 0.70,
-    "diet": 0.85,
-    "sense": 0.85,
+    "size": 0.65,
+    "speed": 0.30,
+    "metabolism": 0.60,
+    "diet": 0.70,
+    "sense": 0.55,
     "aggression": 0.85,
     "social": 0.40,
-    "fecundity": 0.30,
+    "fecundity": 0.12,
     "lifespan": 0.60,
     "curiosity": 0.50,
 }

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `72`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `314`
-- **Total Source Lines**: `5778`
+- **Total Class Methods**: `315`
+- **Total Source Lines**: `5795`
 
 ---
 
@@ -190,7 +190,7 @@
 ### [`primordia/shocks.py`](primordia/shocks.py)
 > *God-mode interventions: meteors, blooms, culls, introductions, ice ages and radiation bursts.*
 
-**Size**: `214` lines (`9102` bytes)
+**Size**: `216` lines (`9246` bytes)
 
 **Classes:**
 - `class ShockReport` - *What one intervention did, for the operator and the tests.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1111` lines (`49386` bytes)
+**Size**: `1126` lines (`50032` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -644,6 +644,7 @@
   - Method `.test_introduce_releases_near_clones_of_the_founder_lineage()`
 - `class PredatorTests`
   - Method `.test_predators_release_hunter_morphs()`
+  - Method `.test_the_predator_shock_does_not_collapse_the_prey_base()`
   - Method `.test_a_released_predator_kills_a_smaller_neighbour()`
   - Method `.test_predators_refuse_bad_counts()`
   - Method `.test_predators_need_an_ancestral_lineage()`

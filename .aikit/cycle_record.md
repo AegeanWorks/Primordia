@@ -854,3 +854,42 @@ after. Suite: 232 -> 235.
 - `python capture_trophic.py <9e0fc59-worktree/main> 8844/8845 ...` -> same-seed pair and played
   run above.
 - Balance/stability probes: `balance_probe.py`, `balance_grid.py`, `stability_probe.py`.
+
+## Cycle 23 - 2026-11-08 - The predator shock leaves a prey base standing
+
+**Area**: Simulation mechanics / god-mode predator injection.
+
+**Defect**: Under the per-strike hunt economy (ADR-041), the shock's apex template (size 0.85,
+sense 0.85, diet 0.85, fecundity 0.30) overhunted. Seed 7 at tick 500 with 10 injected predators
+reached tick 1000 with population 3, one species and 3 carnivores; injections of 3, 5, 8 and 10
+all went extinct by tick 1000. The shock was a world-ending button.
+
+**Fix**: Rebuilt `HUNTER_TRAITS` as a mesopredator: size 0.65, speed 0.30, metabolism 0.60,
+diet 0.70, sense 0.55, aggression 0.85, social 0.40, fecundity 0.12, lifespan 0.60, curiosity
+0.50. The shock function, count bounds, form and default count are unchanged; normal evolution
+is untouched. ADR-042.
+
+**Evidence (same seed 7, start tick 500, 10 predators, 500 steps, viewport 1440x1600)**:
+- `cycle23-shock-before-2026-11-08.png` — tick 1000, population 3, 1 species, all carnivores;
+  the map is nearly empty and the fossil record shows the collapse.
+- `cycle23-shock-after-2026-11-08.png` — tick 1000, population 83, 3 species, 10 carnivores;
+  species 1/4/5 alive, with the predator 0H/10C lineage in the table.
+
+**Played run**: Playwright/Edge fired 10 predators, stepped 500 ticks, then played 1.2 s.
+After the steps: tick 1000, population 83, 3 species, 10 carnivores. After play: tick 1008,
+population 83, 3 species, 10 carnivores; zero console errors. Screenshot:
+`assets/screenshots/cycle23-shock-after-played-2026-11-08.png`.
+
+**Tests**: `test_the_predator_shock_does_not_collapse_the_prey_base` (population >40 and at
+least one hunter after 500 post-shock ticks); the morph-gene assertions now use the live hunt
+thresholds. Suite: 235 -> 236, all pass.
+
+**Gates**: `python -m unittest discover` -> 236 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest discover` -> `Ran 236 tests ... OK`
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python play_cycle23.py <a189af6-worktree/main> 8846/8847 ...` -> shock pair and played run
+  above.
+- Template probes: `shock_balance_probe.py`, `shock_template_probe.py`, `shock_template_probe2.py`.

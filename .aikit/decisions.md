@@ -765,6 +765,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   unchanged; fixed-seed histories diverge by design. The predator shock can still overshoot a
   small prey base, but the normal evolutionary niche now persists.
 
+### ADR-042: The predator shock releases a mesopredator, not a world-ending apex morph
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: ADR-041 made normal hunter lineages viable, but the shock's apex template (size
+  0.85, sense 0.85, diet 0.85, fecundity 0.30) overhunted: seed 7 at tick 500, ten injected
+  predators left 3 creatures and one species by tick 1000; injections of 3, 5, 8 and 10 all
+  ended in extinction by tick 1000. The shock was a world-ending button rather than a viable
+  predator introduction.
+- **Decision**: Rebuild `HUNTER_TRAITS` as a mesopredator: size 0.65, speed 0.30, metabolism
+  0.60, diet 0.70, sense 0.55, aggression 0.85, social 0.40, fecundity 0.12, lifespan 0.60,
+  curiosity 0.50. The shock's function, count bounds, form and default count (10) are unchanged;
+  normal evolution and the hunt economy are untouched.
+- **Consequences**: Version 1.2.23. The same seed-7 tick-500 injection with 10 predators now
+  reaches tick 1000 with population 83, 3 species and 10 carnivores, versus 3/1/3 before; a
+  played run at tick 1008 kept all 83 and 10 carnivores. A 20-predator injection also stays
+  viable. 1 new test (235 to 236) asserts the prey base stays above 40 with at least one hunter;
+  save format and normal-run dynamics are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
