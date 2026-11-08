@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-75-ancestor-sort",
+    "task_id": "task-primordia-cycle-76-chart-shock",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794133116.3275526,
+    "updated_at": 1794133745.8905041,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794133143.800453
+    "completed_at": 1794133762.9468122
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-69-water-header",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 69 done: the header adds a separate water-id pill next to the world-id, showing water P% and updating after New world/Open save; the same base topbar shows no water before and water 12% after; a played dry world shows 0% and wet 60%; 1 new test, suite 306 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794127906.2179189,
-      "timestamp_str": "2026-11-08 11:51:46",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 70",
-        "open": "commit only",
-        "evidence": "cycle69 water-header before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-69-water-header",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-69-water-header' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794127931.2417014,
-      "timestamp_str": "2026-11-08 11:52:11",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-70-preset-water",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: let presets choose the water share. The preset buttons fill founders/width/height but not water, so small pond still creates a 12% world and the titles omit the share; add data-water values (pond 0.35, standard 0.12, frontier 0.08), set the water field in JS, test it, capture the dialog before/after, and play all three presets.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794128419.9246798,
-      "timestamp_str": "2026-11-08 12:00:19",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The presets are level choices, but they leave the water share untouched after the level control was added, so small pond is not a pond.",
-        "benefits": "One click sets the scale and water share together, with the active preset still clearing on manual edits; no server or save change.",
-        "risks": "contract: preset markup and JS only; dependency: none; concurrency: none; state: no new state, the values are preset attributes.",
-        "mitigation": "Add a failing preset-water test first, use documented pond/standard/frontier values, capture the same dialog before/after, play all three presets, and run the full gates."
-      },
-      "plan_digest": "526b08d5f3d453cf93a72c7c088b6857f4e35ebf4604d59a72f1eebecb153991"
-    },
     {
       "task_id": "task-primordia-cycle-70-preset-water",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794133143.8004549,
       "timestamp_str": "2026-11-08 13:19:03",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-76-chart-shock",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: mark the last shock on the trend charts. The charts show population/species/traits but take only history, so a saved ice age at tick 500 cannot be related to the trend; add an optional shock dict to both builders, draw a dashed line and action label inside the history span, pass last_shock, test both charts, capture the same save before/after, and play +100.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794133728.135278,
+      "timestamp_str": "2026-11-08 13:28:48",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The intervention is named in the last-shock line but invisible in the charts that show its effect.",
+        "benefits": "A dashed action marker ties the shock tick to the trend, only when it falls inside the chart span; no server or save change.",
+        "risks": "contract: chart SVG only; dependency: none; concurrency: none; state: no new state, last_shock is already session/save metadata.",
+        "mitigation": "Add a failing marker test first, use the 500-point cycle46 history plus an ice age, anchor the right-edge label, capture the same save before/after, play +100, and run the full gates."
+      },
+      "plan_digest": "5628eb63c09d1a5aaebc484489fb12d89a4cac9e286a0ec1c31c9a962c6ba5d9"
+    },
+    {
+      "task_id": "task-primordia-cycle-76-chart-shock",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 76 done: both trend charts draw a dashed action marker at the last-shock tick when it falls inside the history span; the same 500-point save shows no marker before and two ice age labels/lines after; a played +100 keeps them at tick 500; 1 new test, suite 313 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794133745.8905041,
+      "timestamp_str": "2026-11-08 13:29:05",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 77",
+        "open": "commit only",
+        "evidence": "cycle76 chart-shock before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-76-chart-shock",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-76-chart-shock' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794133762.9468157,
+      "timestamp_str": "2026-11-08 13:29:22",
       "agent": "opencode:game-improve"
     }
   ]

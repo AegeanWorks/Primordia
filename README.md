@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.75 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.76 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -299,6 +299,7 @@ Below the map, the observatory renders two rich vector views:
    species counts, and five key trait trajectories (`diet`, `size`, `speed`, `metabolism`,
    `thermophily`) across recent simulation ticks. The population chart labels its two y-axes
    directly (`population` left, `species` right), so the two units do not rely on colour alone.
+   The last shock is marked with a dashed line and its action label at its tick.
    On a narrow screen the charts keep their 680px reading width and pan horizontally inside
    their scroll container, so labels stay legible instead of shrinking with the viewport. The save toast also names the current kill count,
 so a downloaded combat run confirms the record it preserves.
@@ -333,7 +334,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-312 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+313 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -350,7 +351,7 @@ and the interactive shell for the command line; payload, dashboard rendering, di
 geometry for god-mode shocks, request body
 validation, bind failures, predator-morph genes, kill counting and its save round trip, per-lineage kill counts, the last-kill lineage-hue ring, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
-and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
+and time-series trend SVG charts for the observatory, the last-shock chart marker, the predator shock route, pre-roll history
 sampling, loaded-history chart copy and web-save history round trips, empty, populated and truncated fossil-record states, the
 dead-world notice and revival, single-point chart
 note separation, trait marker fanning, population-chart axis labels

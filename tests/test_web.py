@@ -826,6 +826,20 @@ class PhylogenyTests(unittest.TestCase):
 
 
 class TimeSeriesTests(unittest.TestCase):
+    def test_the_trend_charts_mark_the_last_shock(self):
+        history = [
+            {"tick": 0, "population": 10, "species_alive": 1,
+             "traits": {name: 0.5 for name in GENES}},
+            {"tick": 100, "population": 12, "species_alive": 2,
+             "traits": {name: 0.6 for name in GENES}},
+        ]
+        shock = {"action": "ice_age", "tick": 50}
+        for svg in (build_population_svg(history, shock),
+                    build_traits_svg(history, shock)):
+            self.assertIn("shock-marker", svg)
+            self.assertIn("ice age", svg)
+        self.assertNotIn("shock-marker", build_population_svg(history, None))
+
     def test_the_population_chart_labels_both_axes(self):
         history = [
             {"tick": 0, "population": 10, "species_alive": 1,

@@ -297,7 +297,29 @@ def _history_note(history: List[Dict[str, Any]], fresh: str, loaded: str) -> str
     return fresh
 
 
-def build_population_svg(history: List[Dict[str, Any]]) -> str:
+def _shock_marker(shock: Optional[Dict[str, Any]], min_tick: int, max_tick: int,
+                  x0: float, y0: float, pw: float, ph: float,
+                  x_pos: Callable[[int], float]) -> str:
+    """A dashed line and action label for the last shock inside the history span."""
+    if not shock:
+        return ""
+    tick = shock.get("tick")
+    if (isinstance(tick, bool) or not isinstance(tick, int)
+            or not min_tick <= tick <= max_tick):
+        return ""
+    sx = x_pos(tick)
+    action = str(shock.get("action", "shock")).replace("_", " ")
+    anchor = "end" if sx > x0 + pw - 80 else "start"
+    tx = sx - 4 if anchor == "end" else sx + 4
+    return (f'<line class="shock-marker" x1="{sx:.1f}" y1="{y0}" x2="{sx:.1f}" '
+            f'y2="{y0 + ph}" stroke="#f6ad55" stroke-width="1.5" stroke-dasharray="4 3"/>'
+            f'<text x="{tx:.1f}" y="{y0 + 10:.1f}" fill="#f6ad55" '
+            f'text-anchor="{anchor}" font-family="ui-monospace, monospace" '
+            f'font-size="10">{html.escape(action)}</text>')
+
+
+def build_population_svg(history: List[Dict[str, Any]],
+                         shock: Optional[Dict[str, Any]] = None) -> str:
     """Render population and living species count over time as an SVG chart."""
     if not history:
         return ('<svg width="680" height="200" class="chart-svg">'
@@ -322,6 +344,8 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
 
     def y_sp(val: float) -> float:
         return y0 + ph - (val / (max_sp * 1.25)) * ph
+
+    marker = _shock_marker(shock, min_tick, max_tick, x0, y0, pw, ph, x_pos)
 
     grid_lines = []
     for frac in (0.25, 0.5, 0.75, 1.0):
@@ -372,13 +396,14 @@ def build_population_svg(history: List[Dict[str, Any]]) -> str:
     return (
         f'<svg width="{int(width)}" height="{int(height)}" viewBox="0 0 {int(width)} {int(height)}" '
         f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block;">'
-        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{axis_labels}'
+        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{axis_labels}{marker}'
         f'{"".join(elements)}{legend}'
         f'</svg>'
     )
 
 
-def build_traits_svg(history: List[Dict[str, Any]]) -> str:
+def build_traits_svg(history: List[Dict[str, Any]],
+                     shock: Optional[Dict[str, Any]] = None) -> str:
     """Render average trait trajectories over time as an SVG chart."""
     if not history:
         return ('<svg width="680" height="200" class="chart-svg">'
@@ -397,6 +422,8 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
 
     def y_pos(val: float) -> float:
         return y0 + ph - min(1.0, max(0.0, val)) * ph
+
+    marker = _shock_marker(shock, min_tick, max_tick, x0, y0, pw, ph, x_pos)
 
     grid_lines = []
     for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
@@ -449,7 +476,7 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     return (
         f'<svg width="{int(width)}" height="{int(height)}" viewBox="0 0 {int(width)} {int(height)}" '
         f'class="chart-svg" style="background:#0b0f14; border-radius:6px; border:1px solid #1a2430; display:block;">'
-        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{"".join(elements)}{"".join(legend_items)}'
+        f'{axis_box}{"".join(grid_lines)}{"".join(x_labels)}{marker}{"".join(elements)}{"".join(legend_items)}'
         f'</svg>'
     )
 
@@ -589,8 +616,8 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 <section class="panel trends-panel">
 <h2>Ecology trends &amp; population history</h2>
 <div class="charts">
-  <div class="chart-scroll">{build_population_svg(history)}</div>
-  <div class="chart-scroll">{build_traits_svg(history)}</div>
+  <div class="chart-scroll">{build_population_svg(history, last_shock)}</div>
+  <div class="chart-scroll">{build_traits_svg(history, last_shock)}</div>
 </div>
 </section>
 </div>

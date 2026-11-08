@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
-- **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `391`
-- **Total Source Lines**: `6828`
+- **Total Top-Level Functions**: `110`
+- **Total Class Methods**: `392`
+- **Total Source Lines**: `6869`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1371` lines (`66109` bytes)
+**Size**: `1398` lines (`67474` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -242,8 +242,9 @@
 - `def _last_shock_from_save(raw, engine)` - *Validate the optional web-only last shock before rendering it again.*
 - `def _last_shock_line(last_shock)` - *Name the latest intervention, including shocks that have no map radius.*
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
-- `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
-- `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
+- `def _shock_marker(shock, min_tick, max_tick, x0, y0, pw, ph, x_pos)` - *A dashed line and action label for the last shock inside the history span.*
+- `def build_population_svg(history, shock)` - *Render population and living species count over time as an SVG chart.*
+- `def build_traits_svg(history, shock)` - *Render average trait trajectories over time as an SVG chart.*
 - `def _clean_sort(value)` - *The species-table sort key, falling back to the live-count order.*
 - `def _sort_rows(rows, sort)` - *Order species rows by the selected analysis column, id breaking ties.*
 - `def _species_header(sort)` - *The species header row: sortable columns link to their order.*
@@ -597,7 +598,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1722` lines (`79124` bytes)
+**Size**: `1736` lines (`79778` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -705,6 +706,7 @@
   - Method `.test_empty_lineage_renders_fallback_svg()`
   - Method `.test_populated_lineage_renders_cladogram_nodes_and_branches()`
 - `class TimeSeriesTests`
+  - Method `.test_the_trend_charts_mark_the_last_shock()`
   - Method `.test_the_population_chart_labels_both_axes()`
   - Method `.test_a_loaded_single_point_names_the_tick()`
   - Method `.test_a_single_point_note_does_not_share_the_dot_column()`

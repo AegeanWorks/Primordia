@@ -3052,3 +3052,42 @@ persisted, species 2 died and the table read 1,3,4. Zero console errors. Screens
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 76 - 2026-11-08 - The trend charts mark the last shock
+
+**Area**: Graphics and effects / ecology trends.
+
+**Defect**: The last-shock line named the intervention and tick, and the ecology charts showed
+population, species and trait trends, but neither chart marked when the shock landed.
+`build_population_svg` and `build_traits_svg` took only history, so a saved ice age could not be
+related to the trend at tick 500.
+
+**Fix**: Add an optional `shock` dict to both chart builders. When its tick falls inside the
+history span, draw a dashed `#f6ad55` vertical line at the tick and label it with the action
+(underscores to spaces), anchored end at the right edge. `_dashboard_fragment` passes
+`last_shock`; no server, payload or save change. ADR-095.
+
+**Evidence (same `cycle46-history` save with an ice age at tick 500, 500 history points, seed 7,
+tick 500, viewport 1440x900, `.charts`)**:
+- `cycle76-chart-shock-before-2026-11-08.png` - no marker.
+- `cycle76-chart-shock-after-2026-11-08.png` - two `ice age` labels and dashed lines at tick 500.
+
+**Played run**: Playwright/Edge loaded the save, stepped `+100` to tick 600; both charts keep the
+`ice age` marker at tick 500 (now mid-chart), with zero console errors. Screenshot:
+`assets/screenshots/cycle76-chart-shock-played-2026-11-08.png`.
+
+**Tests**: New chart-marker test covering both charts and the no-shock case; suite 312 -> 313.
+
+**Gates**: `python -m unittest discover` -> 313 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.TimeSeriesTests.test_the_trend_charts_mark_the_last_shock -v` -> ERROR on HEAD (builder takes one argument), OK after
+- `python -m unittest discover` -> `Ran 313 tests ... OK`
+- `python capture_chart_shock.py <main> 10413 ... generate` -> history 500, last_shock ice age at tick 500
+- `python capture_chart_shock.py <main> 10414 .../cycle76-chart-shock-before-2026-11-08.png ... before` -> marker count 0
+- `python capture_chart_shock.py <main> 10415 .../cycle76-chart-shock-after-2026-11-08.png ... after` -> marker count 2, `ice age`
+- `python capture_chart_shock.py <main> 10416 .../cycle76-chart-shock-played-2026-11-08.png ... play` -> marker count 2 after +100, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

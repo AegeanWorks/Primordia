@@ -1610,6 +1610,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   reads 1,3,4. 1 new test (311 to 312). The evidence scrolls the table wrap to the ancestor
   column at the same 1440x900 viewport.
 
+### ADR-095: The trend charts mark the last shock
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The last-shock line named the intervention and its tick, and the ecology charts
+  showed population, species and trait trends, but neither chart marked when the shock landed.
+  `build_population_svg` and `build_traits_svg` took only the history, so a player could not
+  relate a saved ice age to the trend at tick 500.
+- **Decision**: Add an optional `shock` dict to both chart builders. When its tick falls inside
+  the history span, draw a dashed vertical line in `#f6ad55` at the tick and label it with the
+  action (underscores to spaces), anchored end at the right edge. `_dashboard_fragment` passes
+  `last_shock`; no server, payload or save change.
+- **Consequences**: Version 1.2.76. The same `cycle46-history` save with an ice age at tick 500
+  (500 history points) shows no marker before and two `ice age` labels/dashed lines after; a
+  played `+100` to tick 600 keeps both markers at 500. 1 new test (312 to 313) pins the marker
+  class and label in both charts. The marker is absent when the shock tick is outside the range.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
