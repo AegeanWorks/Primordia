@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `82`
 - **Total Top-Level Functions**: `112`
-- **Total Class Methods**: `412`
-- **Total Source Lines**: `7080`
+- **Total Class Methods**: `413`
+- **Total Source Lines**: `7085`
 
 ---
 
@@ -234,7 +234,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1398` lines (`67527` bytes)
+**Size**: `1398` lines (`67557` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -602,7 +602,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1907` lines (`88726` bytes)
+**Size**: `1912` lines (`89006` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -639,7 +639,8 @@
   - Method `.test_live_steps_keep_god_form_values()`
   - Method `.test_the_page_notice_survives_early_live_steps()`
   - Method `.test_the_inspected_map_tile_scrolls_into_view()`
-  - Method `.test_the_map_legend_and_status_stay_put_when_scrolled()`
+  - Method `.test_the_map_legend_and_status_stay_outside_the_scroll_area()`
+  - Method `.test_a_tall_map_scrolls_inside_its_panel()`
   - Method `.test_the_phylogeny_keeps_node_focus_across_live_steps()`
   - Method `.test_the_map_marks_hunters_with_a_ring()`
   - Method `.test_the_meter_reports_hunt_kills()`

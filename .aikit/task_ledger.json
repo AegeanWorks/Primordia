@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-91-placed-founders",
+    "task_id": "task-primordia-cycle-92-tall-map",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794143437.368118,
+    "updated_at": 1794144054.0219717,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794143445.0653172
+    "completed_at": 1794144066.8117535
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-85-map-scroll",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 85 done: applyMapSelection scrolls only the map panel by the tile overflow plus a 2px margin, and the legend/status/last-shock line are pinned at left:0; the same 390x844 run moves tile 30 from 536-552 outside the 366px panel (scroll 0) to 360-376 inside it (scroll 176), and a played pulse to tick 508 keeps the tile visible; 2 new tests, suite 325 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794140197.7333398,
-      "timestamp_str": "2026-11-08 15:16:37",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 86",
-        "open": "commit only",
-        "evidence": "cycle85 map-scroll before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-85-map-scroll",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-85-map-scroll' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794140215.0250068,
-      "timestamp_str": "2026-11-08 15:16:55",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-86-phylogeny-focus",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep phylogeny node focus through live steps. Tab to species 1 in the tree, press Space to play: by tick 508 the active element is BODY, so the cyan node halo and keyboard position are gone. Add data-species to each node, remember the focused species before the live swap, refocus the matching node after it, test the data key and restore, capture the same save before/after, and play a pulse with the halo held.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794140338.6059515,
-      "timestamp_str": "2026-11-08 15:18:58",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The phylogeny nodes are tab stops, but the first live fragment replacement drops focus to the body, so a keyboard user cannot keep inspecting the tree while the world advances.",
-        "benefits": "The focused species node and its cyan halo survive play and steps, matching the map's focus behavior.",
-        "risks": "contract: adds a data-species attribute to the SVG nodes and JS focus management; payload and saves unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing data-species/focus test first, key the restore by species id, focus with preventScroll, capture the same seed-7 save before/after, play a pulse, and run the full gates."
-      },
-      "plan_digest": "2404b1334ff848369d1d26cf3f9564e703d938239c4286d83933173470c67ce0"
-    },
     {
       "task_id": "task-primordia-cycle-86-phylogeny-focus",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794143445.0653195,
       "timestamp_str": "2026-11-08 16:10:45",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-92-tall-map",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: bound a tall map panel. The 36x80 save's map is 1360px tall; the panel pushes the trends far below the fold and puts the horizontal scrollbar at the bottom of the map. Wrap the map in a .map-scroll with max-height min(55vh,460px) and overflow auto, move the legend/status/last-shock outside it, update the scroll/focus targets and the pinned-legend test, capture the same tall save before/after, and play a scrolled map.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794143650.2484732,
+      "timestamp_str": "2026-11-08 16:14:10",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A tall world makes the map panel taller than the viewport, hides the trends and puts its horizontal scrollbar far below the map, so panning and reading the charts are awkward.",
+        "benefits": "The map gets its own bounded scroll area while the legend and status stay fixed; the trends remain near the fold for frontier and tall worlds, and small maps are unchanged.",
+        "risks": "contract: map markup/CSS and the JS scroll-container selector, payload and saves unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing bounded-map wrapper test first, keep only the map in the scroll wrapper, move the scroll capture/focus target to .map-scroll, update the pinned-legend and scroll tests, capture the same tall save before/after, play a scrolled map, and run the full gates."
+      },
+      "plan_digest": "598220eecb79cb374be13647d5e55885ecf4d56c7b4c8b553b28b2e2df460445"
+    },
+    {
+      "task_id": "task-primordia-cycle-92-tall-map",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 92 done: the map sits in a .map-scroll with max-height min(55vh,460px) and overflow auto, the legend/status/last-shock stay outside it, and live scroll/focus follow the new container; the 36x80 save moves from a 1435px panel with trends at 1687 (hidden) to 534px, 460px scroll, trends at 786 (visible), and a scrolled played map keeps the trends at tick 108; 1 net new test, suite 333 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794144054.0219717,
+      "timestamp_str": "2026-11-08 16:20:54",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 93",
+        "open": "commit only",
+        "evidence": "cycle92 tall-map before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-92-tall-map",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-92-tall-map' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794144066.811755,
+      "timestamp_str": "2026-11-08 16:21:06",
       "agent": "opencode:game-improve"
     }
   ]

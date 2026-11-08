@@ -323,7 +323,7 @@ class DashboardTests(unittest.TestCase):
 
     def test_live_steps_keep_panel_scroll_positions(self):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
-        for selector in (".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"):
+        for selector in (".map-scroll", ".table-wrap", ".chart-scroll", ".tree-container"):
             self.assertIn(selector, source)
         block = source[source.index("async function load"):source.index("async function pulse")]
         self.assertIn("captureScroll()", block)
@@ -354,15 +354,20 @@ class DashboardTests(unittest.TestCase):
         source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
         block = source[source.index("function applyMapSelection"):
                         source.index("function moveMapSelection")]
-        for token in ('closest(".map-panel")', "getBoundingClientRect",
+        for token in ('closest(".map-scroll")', "getBoundingClientRect",
                       "scrollLeft", "scrollTop"):
             self.assertIn(token, block)
 
-    def test_the_map_legend_and_status_stay_put_when_scrolled(self):
+    def test_the_map_legend_and_status_stay_outside_the_scroll_area(self):
+        page = render_dashboard(small_engine(seed=7))
+        self.assertIn('<div class="map-scroll"><div class="map"', page)
+        self.assertLess(page.index('class="map-scroll"'), page.index('class="legend"'))
+
+    def test_a_tall_map_scrolls_inside_its_panel(self):
         styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
-        block = styles[styles.index(".legend,\n.map-status,\n.shock-status"):]
-        self.assertIn("position: sticky", block)
-        self.assertIn("left: 0", block)
+        block = styles[styles.index(".map-scroll"):styles.index(".legend {")]
+        self.assertIn("max-height:", block)
+        self.assertIn("overflow: auto", block)
 
     def test_the_phylogeny_keeps_node_focus_across_live_steps(self):
         page = render_dashboard(small_engine(seed=4))

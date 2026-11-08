@@ -288,11 +288,18 @@ main {
 
 .map-panel {
   max-width: 100%;
-  overflow: auto;
   padding: 12px;
   background: #0e141b;
   border: 1px solid #1a2430;
   border-radius: 10px;
+}
+
+.map-scroll {
+  max-width: 100%;
+  max-height: min(55vh, 460px);
+  overflow: auto;
+  padding: 8px;
+  border-radius: 8px;
 }
 
 .map {
@@ -365,13 +372,6 @@ main {
   margin: 4px 0 0;
   color: #9fd0a8;
   font-size: 11px;
-}
-
-.legend,
-.map-status,
-.shock-status {
-  position: sticky;
-  left: 0;
 }
 
 .tile.shock-meteor {

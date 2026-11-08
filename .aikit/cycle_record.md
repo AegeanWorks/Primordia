@@ -3677,3 +3677,45 @@ notice, zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 92 - 2026-11-08 - A tall map scrolls inside a bounded map area
+
+**Area**: Layout / tall-world map and trends.
+
+**Defect**: The 36x80 save's map is 1360px tall; the map panel measured 1435px, its bottom was
+1673px, the trends began at 1687px and its horizontal scrollbar sat at the bottom of the whole
+grid. The trends were far below a 900px viewport, and panning a tall map meant scrolling the
+page to the panel's bottom.
+
+**Fix**: Wrap only the map in `.map-scroll` with
+`max-height: min(55vh, 460px); overflow: auto; padding: 8px`; remove the panel's own overflow;
+keep the legend, tile status and last-shock line outside the wrapper; drop the now-unnecessary
+sticky rule. `SCROLL_AREAS` and `applyMapSelection` target `.map-scroll`, so live scroll
+preservation and keyboard inspection follow the new scroll container. Payload and saves are
+unchanged. ADR-111.
+
+**Evidence (same `cycle92-tall` save, seed 7, 36x80, tick 100, 1440x900 viewport)**:
+- `cycle92-tall-map-before-2026-11-08.png` - panel 1435px, trends top 1687px, not visible;
+  the map fills the viewport.
+- `cycle92-tall-map-after-2026-11-08.png` - panel 534px, scroll area 460px, trends top 786px,
+  visible with the legend and status below the bounded map.
+
+**Played run**: Fifty ArrowDown presses scrolled the map to 417px; Play advanced the save from
+tick 100 to 108 with the trends still visible and zero console errors. Screenshot:
+`assets/screenshots/cycle92-tall-map-played-2026-11-08.png`.
+
+**Tests**: The new bounded-map and outside-legend tests replaced the sticky-legend test; suite
+332 -> 333.
+
+**Gates**: `python -m unittest discover` -> 333 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- pre-fix worktree at HEAD `0472433` with the updated tests -> `test_a_tall_map_scrolls_inside_its_panel` ERROR (`.map-scroll` missing), `test_the_map_legend_and_status_stay_outside_the_scroll_area` FAIL; worktree restored and removed
+- `python audit_tall_map.py <main> 10650 .../cycle92-tall-map-before-2026-11-08.png .../cycle92-tall.json before` -> panel 1435, trends top 1687, visible false
+- `python audit_tall_map.py <main> 10651 .../cycle92-tall-map-after-2026-11-08.png .../cycle92-tall.json after` -> panel 534, scroll 460, trends top 786, visible true
+- `python audit_tall_map.py <main> 10652 .../cycle92-tall-map-played-2026-11-08.png .../cycle92-tall.json play` -> scrollTop 417, tick 108, trends visible, zero errors
+- `python -m unittest discover` -> `Ran 333 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

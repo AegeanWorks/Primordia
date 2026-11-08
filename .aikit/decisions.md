@@ -1853,6 +1853,25 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   water-only 8x6 world requested with 5 reports 0 in the header and notice. Normal worlds are
   unchanged. 2 new tests (330 to 332) cover the engine count and the `/new` response.
 
+### ADR-111: A tall map scrolls inside a bounded map area
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The 36x80 save's map is 1360px tall; the map panel measured 1435px, its bottom
+  was 1673px, the trends began at 1687px and its horizontal scrollbar sat at the bottom of the
+  whole grid. The trends were far below a 900px viewport, and panning a tall map meant
+  scrolling the page to the panel's bottom.
+- **Decision**: Wrap only the map in `.map-scroll` with
+  `max-height: min(55vh, 460px); overflow: auto; padding: 8px`; remove the panel's own
+  `overflow: auto`; keep the legend, tile status and last-shock line outside the wrapper; drop
+  the now-unnecessary sticky rule. `SCROLL_AREAS` and `applyMapSelection` target
+  `.map-scroll`, so live scroll preservation and keyboard inspection follow the new scroll
+  container. Payload and saves are unchanged.
+- **Consequences**: Version 1.2.92. On the tall save the panel is 534px, the scroll area 460px,
+  and the trends begin at 786px, visible in a 900px viewport (before: 1435/1687, hidden).
+  Fifty ArrowDown presses scroll the map to 417px and a played pulse to tick 108 keeps the
+  trends visible. Standard maps below 460px are unchanged. 1 net new test (333 total) plus the
+  updated scroll target assertions.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

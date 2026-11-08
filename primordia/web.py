@@ -600,7 +600,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 <div class="layout">
 <div class="main-column">
 <section class="map-panel"{shock_attr} aria-label="World map">
-  <div class="map" role="group" tabindex="0" data-width="{width}" data-height="{height}" aria-label="World map; use the arrow keys to inspect tiles" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div>
+  <div class="map-scroll"><div class="map" role="group" tabindex="0" data-width="{width}" data-height="{height}" aria-label="World map; use the arrow keys to inspect tiles" style="grid-template-columns: repeat({width}, 16px)">{_map_html(engine, payload, last_shock=last_shock)}</div></div>
   <div class="legend">
     <span><i class="swatch land"></i>food</span>
     <span><i class="swatch water"></i>water</span>

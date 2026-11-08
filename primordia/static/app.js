@@ -18,7 +18,7 @@
   const sort = document.body.dataset.sort || "alive";
   const SOUND_KEY = "primordia-sound";
   const SPEED_KEY = "primordia-speed";
-  const SCROLL_AREAS = [".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"];
+  const SCROLL_AREAS = [".map-scroll", ".table-wrap", ".chart-scroll", ".tree-container"];
   const NOTICE_HOLD_MS = 4500;
   const pageNotice = live ? live.querySelector(".notice") : null;
   let noticeUntil = pageNotice ? Date.now() + NOTICE_HOLD_MS : 0;
@@ -200,7 +200,7 @@
     const tile = tiles[mapIndex];
     if (tile) {
       describeMapTile(`inspecting tile ${tile.getAttribute("title") || mapIndex}`);
-      const panel = map.closest(".map-panel");
+      const panel = map.closest(".map-scroll");
       if (panel) {
         const tileBox = tile.getBoundingClientRect();
         const panelBox = panel.getBoundingClientRect();
