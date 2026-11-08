@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-34-mobile-chart",
+    "task_id": "task-primordia-cycle-35-bloom-share",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794103884.3595054,
+    "updated_at": 1794104534.4950407,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794103896.1082242
+    "completed_at": 1794104549.4403217
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-28-save-identity",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 28 done: save downloads named primordia-seed99-24x12-tick12.json with a matching save toast; tick-22 download reopened and restored 81 creatures, then played to 34; 2 new tests, suite 244 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794100564.8261971,
-      "timestamp_str": "2026-11-08 04:16:04",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 29 after the Cycle 28 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle28-save-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-28-save-identity",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-28-save-identity' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794100573.802464,
-      "timestamp_str": "2026-11-08 04:16:13",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-29-cull-floor",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make a small cull remove at least one. The cull form allows share 0.05, but with 10 creatures int(10 * 0.05) is 0, so the button reports 0 creatures and changes nothing; floor a positive share at the single weakest creature, test it, capture the 10-creature pair, and play two culls. Covered-area rotation: god-mode mechanics.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794100719.6294963,
-      "timestamp_str": "2026-11-08 04:18:39",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "At the form's minimum share of 0.05, a 10-creature world culls int(0.5) = 0 creatures; the toast reports '(0 creatures)' and the population does not change, so the button looks broken.",
-        "benefits": "Every positive cull share removes at least the weakest living creature, so the intervention is meaningful on small populations while larger shares keep their rounded-down counts.",
-        "risks": "contract: cull count and report only, the share bounds, order and save format stay unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing 10-creature/0.05 test, keep the existing 4-creature/0.5 deterministic test unchanged, and prove the before/after on a fixed save plus two played culls."
-      },
-      "plan_digest": "06d7cf8dc8af76a4e80d714db648ae61dca9ef4bb9ae44d716a35d10d8b2dd6c",
-      "handoff": {
-        "state": "clean HEAD 943ef4f",
-        "next": "failing small-cull test then max(1, int(n*share))",
-        "open": "before capture",
-        "evidence": "10 creatures -> 0 killed at 0.05"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-29-cull-floor",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794103896.1082265,
       "timestamp_str": "2026-11-08 05:11:36",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-35-bloom-share",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: expose bloom's share. The /god/bloom form sends x, y and radius only, while shocks.bloom and _apply_god already accept share (default 1.0) and the other share shocks expose it; add a share field with the current default 1, test the form block, capture the form pair, and play a 0.2 bloom with the expected food delta. Covered-area rotation: god-mode controls.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794104017.7306154,
+      "timestamp_str": "2026-11-08 05:13:37",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The bloom form exposes only x, y and radius, but the shock and request path already support a share with a default of 1.0; a partial bloom is possible through the API but invisible in the UI, unlike cull, ice age and radiation, which all show their share field.",
+        "benefits": "The bloom form matches its API and the other share-based shocks, so the operator can feed a disc partially with the current full-bloom default preserved.",
+        "risks": "contract: dashboard form markup only, the bloom shock, payload and save format unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing bloom-form share test, keep the default share at 1, capture the same seed-7 tick-500 form pair, and play a 0.2 bloom while comparing the food delta and toast."
+      },
+      "plan_digest": "2f33a34b35fa6f1df5c6caf1d6fb789900cb9e26b8c4d7f0fbcc91fca463040d",
+      "handoff": {
+        "state": "clean HEAD e05bb17",
+        "next": "failing bloom share test then form field",
+        "open": "before capture",
+        "evidence": "bloom form lacks share while the API accepts it"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-35-bloom-share",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 35 done: bloom form exposes share with default 1; a 0.2 bloom adds 10.0 food across 5 tiles (2.0/tile = 20% of cap), toast matches, plays to tick 512; 1 new test + 2 inventory guards, suite 253 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794104534.4950407,
+      "timestamp_str": "2026-11-08 05:22:14",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 36 after the Cycle 35 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle35-bloom-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-35-bloom-share",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-35-bloom-share' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794104549.4403243,
+      "timestamp_str": "2026-11-08 05:22:29",
       "agent": "opencode:game-improve"
     }
   ]

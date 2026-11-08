@@ -682,7 +682,7 @@ def _god_forms(cx: int, cy: int, width: int, height: int) -> str:
     radius_max = shocks.MAX_RADIUS
     return f"""<h2>God mode</h2>
 <form method="post" action="/god/meteor">{spot}{_number_field("radius", 2, 1, radius_max)}<button>meteor</button></form>
-<form method="post" action="/god/bloom">{spot}{_number_field("radius", 1, 1, radius_max)}<button>bloom</button></form>
+<form method="post" action="/god/bloom">{spot}{_number_field("radius", 1, 1, radius_max)}{_number_field("share", "1", "0.05", 1, "0.05")}<button>bloom</button></form>
 <form method="post" action="/god/cull">{_number_field("share", "0.25", "0.05", 1, "0.05")}<button>cull the weakest</button></form>
 <form method="post" action="/god/introduce">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce near-clones</button></form>
 <form method="post" action="/god/predators">{_number_field("count", 10, 1, shocks.MAX_INTRODUCTION)}<button>introduce predators</button></form>

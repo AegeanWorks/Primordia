@@ -1366,3 +1366,43 @@ the inline `max-width:100%` is present); suite 251 -> 252, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 35 - 2026-11-08 - The bloom form exposes its share
+
+**Area**: God-mode controls / bloom.
+
+**Defect**: The `/god/bloom` form sent only `x`, `y` and `radius`, while `shocks.bloom` and
+`_apply_god` already accepted a `share` with a default of 1.0. The cull, ice-age and radiation
+forms all exposed their share, so a partial bloom was possible through the API but invisible in
+the primary UI.
+
+**Fix**: Add `_number_field("share", "1", "0.05", 1, "0.05")` to the bloom form. The default
+of 1 preserves the previous full-bloom behavior; the shock, payload and save format are
+unchanged. The god-mode inventory guards now expect 12 inputs and 4 share fields. ADR-054.
+
+**Evidence (same seed 7, tick 500, viewport 1440x900, bloom form)**:
+- `cycle35-bloom-before-2026-11-08.png` - the form has `x`, `y` and `radius` only.
+- `cycle35-bloom-after-2026-11-08.png` - the same form adds `share` with the full-bloom default 1.
+
+**Played run**: Playwright/Edge set bloom share to 0.2 at (18, 9), radius 1, and fired it. Food
+rose from 1004.68 to 1014.68 across 5 tiles: +10.0 total, exactly 2.0 per tile (20% of the
+10.0 cap). The toast read `bloom: share 0.2 radius 1 at (18, 9) (5 tiles, 0 creatures)`. The
+world then played to tick 512 at population 118 with zero console errors. Screenshot:
+`assets/screenshots/cycle35-bloom-share-played-2026-11-08.png`.
+
+**Tests**: `test_the_bloom_form_exposes_its_share` (fails on HEAD because the bloom block has no
+`name="share"`); the two god-mode inventory guards now expect 12 inputs and 4 share fields;
+suite 252 -> 253, all pass.
+
+**Gates**: `python -m unittest discover` -> 253 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_bloom_form_exposes_its_share -v` -> FAIL on HEAD, OK after the fix
+- `python -m unittest discover` -> first run FAILED on the 11-input/3-share inventory guards, then 253 tests OK after updating their expected counts
+- `python capture_bloom_share.py <main> 8882 .../cycle35-bloom-before-2026-11-08.png form` -> inputs x, y, radius
+- `python capture_bloom_share.py <main> 8883 .../cycle35-bloom-after-2026-11-08.png form` -> inputs x, y, radius, share=1
+- `python capture_bloom_share.py <main> 8884 .../cycle35-bloom-share-played-2026-11-08.png play` -> 5 tiles, +10.0 food, 2.0/tile, tick 512, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

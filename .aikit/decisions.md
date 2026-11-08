@@ -961,6 +961,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   container to 346. 1 new test (251 to 252) pins the inline/CSS width contract. The payload and
   save format are unchanged.
 
+### ADR-054: The bloom form exposes its share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The `/god/bloom` form sent only `x`, `y` and `radius`, while `shocks.bloom`
+  and `_apply_god` already accepted a `share` with a default of 1.0. The cull, ice-age and
+  radiation forms all exposed their share, so a partial bloom was possible through the API but
+  invisible in the primary UI.
+- **Decision**: Add `_number_field("share", "1", "0.05", 1, "0.05")` to the bloom form. The
+  default of 1 preserves the previous full-bloom behavior; the shock, payload and save format
+  are unchanged. The god-mode inventory guards now expect 12 inputs and 4 share fields.
+- **Consequences**: Version 1.2.35. A 20% bloom at the default radius adds 10.0 food across
+  5 tiles (2.0 per tile, exactly 20% of the 10.0 cap), and its toast reads
+  `bloom: share 0.2 radius 1 at (18, 9) (5 tiles, 0 creatures)`; the world then plays to tick
+  512. 1 new test (252 to 253) pins the bloom-form share, with the two inventory guards updated
+  for the new field. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

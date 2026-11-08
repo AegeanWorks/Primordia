@@ -219,6 +219,13 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(".chart-svg", narrow)
         self.assertIn("max-width: none", narrow)
 
+    def test_the_bloom_form_exposes_its_share(self):
+        page = render_dashboard(small_engine())
+        start = page.index('action="/god/bloom"')
+        block = page[start:page.index("</form>", start)]
+        self.assertIn('name="share"', block)
+        self.assertIn('name="radius"', block)
+
     def test_the_map_and_trends_share_the_main_column(self):
         page = render_dashboard(small_engine())
         start = page.index('<div class="main-column">')
@@ -333,7 +340,7 @@ class GodModeBoundTests(unittest.TestCase):
         mins = re.findall(
             r'<label>share <input name="share" type="number" value="[^"]+" min="([^"]+)"',
             page)
-        self.assertEqual(len(mins), 3)
+        self.assertEqual(len(mins), 4)
         for minimum in mins:
             self.assertGreater(float(minimum), 0.0)
 
@@ -346,11 +353,11 @@ class GodModeLabelTests(unittest.TestCase):
     def test_every_god_input_has_a_visible_label(self):
         parser = _FormLabelParser()
         parser.feed(_god_forms(9, 4, 36, 18))
-        self.assertEqual(len(parser.inputs), 11)
+        self.assertEqual(len(parser.inputs), 12)
         for name, label in parser.inputs:
             self.assertEqual(label, name)
         self.assertEqual([name for name, _ in parser.inputs],
-                         ["x", "y", "radius", "x", "y", "radius",
+                         ["x", "y", "radius", "x", "y", "radius", "share",
                           "share", "count", "count", "share", "share"])
 
 
