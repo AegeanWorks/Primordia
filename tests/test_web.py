@@ -1336,6 +1336,14 @@ class OpenSaveTests(ObservatoryServerCase):
             notice = json.loads(response.read().decode("utf-8"))
         self.assertIn("12 founders", notice["notice"])
 
+    def test_the_load_notice_names_the_kills(self):
+        source = Engine(config=WorldConfig(width=20, height=12, day_length=60),
+                        seed=9, founders=12)
+        source.kills = 89
+        with self._post(json.loads(dump_text(source))) as response:
+            notice = json.loads(response.read().decode("utf-8"))
+        self.assertIn("89 kills", notice["notice"])
+
     def test_a_bad_upload_is_refused_and_leaves_the_world(self):
         before = self.engine.snapshot_hash()
         request = urllib.request.Request(

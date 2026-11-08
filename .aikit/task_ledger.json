@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-55-shock-tick",
+    "task_id": "task-primordia-cycle-56-load-kills",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794119666.1814382,
+    "updated_at": 1794120135.1624424,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794119691.5875726
+    "completed_at": 1794120162.6358466
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-49-axis-labels",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 49 done: the population chart now labels its two y-axes (population/species) at the bottom, with the trait chart and data unchanged; same pre-rolled chart shows no labels before and both after, and +100 keeps them; 1 new test, suite 276 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794116424.089153,
-      "timestamp_str": "2026-11-08 08:40:24",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 50 after the Cycle 49 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle49-axis-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-49-axis-labels",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-49-axis-labels' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794116461.9703186,
-      "timestamp_str": "2026-11-08 08:41:01",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-50-save-toast-kills",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the kill count in the web save toast. The saved JSON now carries kills, but the toast says only seed/founders/size/tick; add a stable kills selector, append N kills to the toast, test the markup/JS, capture the same 89-kill save toast before/after, and play a save click. Covered-area rotation: progression and saves / save identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794116591.2124662,
-      "timestamp_str": "2026-11-08 08:43:11",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The save toast confirms the world identity but omits the kill count that the save file now carries, so a combat run downloads without confirming its combat record.",
-        "benefits": "The download confirmation names the kills a player is preserving, using the same identity style as seed, founders, size and tick.",
-        "risks": "contract: meter data attribute and toast text only, save filename/schema unchanged; dependency: none; concurrency: none, reads live DOM; state: no state change.",
-        "mitigation": "Add a failing markup/JS test, keep the existing save toast tokens, capture the same tick-700 89-kill save before/after, and play a save click with the downloaded JSON inspected."
-      },
-      "plan_digest": "fd66a3ff8f74804159d5b5fd75dd4e258dc0543129a10bf1850c7c4113fe19ee",
-      "handoff": {
-        "state": "clean HEAD 7580bb3",
-        "next": "failing toast test then selector/text",
-        "open": "toast capture and save click",
-        "evidence": "save carries kills but toast omits them"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-50-save-toast-kills",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794119691.5875747,
       "timestamp_str": "2026-11-08 09:34:51",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-56-load-kills",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name kills in the Open save notice. The save toast and JSON carry kills, but the load notice still omits them; add the count to the notice, test it, capture the same 89-kill load before/after, and play an actual upload. Covered-area rotation: progression and saves / load identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794119787.4597955,
+      "timestamp_str": "2026-11-08 09:36:27",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The save/load identity is inconsistent: downloads name kills in the toast, while reopening the same save does not name them in the load notice.",
+        "benefits": "The load notice confirms the kill record a player just opened, matching the save toast and making combat saves self-describing.",
+        "risks": "contract: notice text only, save schema/validation/filename unchanged; dependency: none; concurrency: notice built under the existing session lock; state: no new state.",
+        "mitigation": "Add a failing notice test, keep existing substrings, capture the same 89-kill upload before/after, and play the file-input load."
+      },
+      "plan_digest": "42244e5c87bb9fec3f43122cb9bd9280f12746f11f7ec581225e1bc414f7ace1",
+      "handoff": {
+        "state": "clean HEAD ee76e2f",
+        "next": "failing load-kills notice test then string",
+        "open": "capture and upload play",
+        "evidence": "notice omits kills"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-56-load-kills",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 56 done: the Open save notice now names the saved kill count between tick and creatures; same 89-kill save shows the old notice before and 89 kills after, and a real file-input load resumes tick 700 with zero errors; 1 new test, suite 285 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794120135.1624424,
+      "timestamp_str": "2026-11-08 09:42:15",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 57 after the Cycle 56 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle56-load-kills-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-56-load-kills",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-56-load-kills' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794120162.63585,
+      "timestamp_str": "2026-11-08 09:42:42",
       "agent": "opencode:game-improve"
     }
   ]

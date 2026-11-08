@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.55 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.56 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -25,7 +25,7 @@ keeps the story of what happened.
 > the trends open above the fold, a map legend explains food, water and lineage dots, a last-shock
 > line names every intervention, a closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
 > marked red and blocked before a request, the open-save notice names the loaded seed, founder
-> count and dimensions, web saves carry the sampled trend history, older saves name the tick where
+> count, dimensions and kill count, web saves carry the sampled trend history, older saves name the tick where
 > history starts, single-point chart notes sit clear of the data markers, single-point trait markers fan apart so close values stay
 > visible, the ecology charts and phylogeny keep their reading width and pan on a phone, the
 > bloom form exposes its share, extinction events name their ancestor lineage, the latest meteor or bloom stays
@@ -288,7 +288,7 @@ founders, size, tick and kill count in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice through the
 reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
-CLI, resumes that exact tick in place and names the loaded seed, founder count and dimensions in its notice
+CLI, resumes that exact tick in place and names the loaded seed, founder count, dimensions and kill count in its notice
 (the 8 MiB cap and every refusal leave the current world untouched).
 
 Below the map, the observatory renders two rich vector views:
@@ -330,7 +330,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-284 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+285 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -338,7 +338,7 @@ monotone ids for the species registry; censuses, extinction and the bounded even
 fossil record, including extinction ancestor resolution; population statistics and lineage drift metrics (mean and worst distance to the
 founder, near-threshold counts with zero-threshold silence, diet split, mean age); exact save round trips, atomic writes, backup recovery,
 version-drift refusal, crash-window recovery, folder/quarantine edges, snapshot-shape
-verification, save-text loads, uploaded-save round trips, load-notice world identity,
+verification, save-text loads, uploaded-save round trips, load-notice world and kill identity,
 malformed fossil/tick shapes and bad/oversized load refusals for persistence; empty-world and
 dead-world resilience for the engine; run,
 resume, stats, the version flag, session persistence including in-place new-world swaps, reports under a zero speciation

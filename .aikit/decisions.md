@@ -1293,6 +1293,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   shows tick 500 then `last shock: cull (share 0.25) at tick 600`. 1 new test (283 to 284) pins
   the timestamp. The save format is unchanged.
 
+### ADR-075: The Open save notice names the loaded kills
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The save toast and saved JSON named kills, but the Open save notice named only
+  seed, founders, size, tick, creatures and lineages. Reopening a combat save lost that identity
+  confirmation.
+- **Decision**: Insert `{fresh.kills} kills` into the `save opened:` notice between tick and
+  creatures. Save validation, schema, filename and the old notice fragments stay unchanged.
+- **Consequences**: Version 1.2.56. The same seed-7 tick-700 save with 89 kills shows
+  `tick 700, 60 creatures, 4 lineages` before and inserts `89 kills` after; the played file-input
+  load reports the same notice at tick 700. 1 new test (284 to 285) pins the notice. The save
+  format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

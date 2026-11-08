@@ -2269,3 +2269,41 @@ HEAD and pass after. Suite 283 -> 284, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 56 - 2026-11-08 - The Open save notice names the loaded kills
+
+**Area**: Progression and saves / load identity.
+
+**Defect**: The save toast and saved JSON named kills, but the Open save notice named only
+seed, founders, size, tick, creatures and lineages. Reopening a combat save lost that identity
+confirmation.
+
+**Fix**: Insert `{fresh.kills} kills` into the `save opened:` notice between tick and creatures.
+Save validation, schema, filename and existing notice fragments are unchanged. ADR-075.
+
+**Evidence (same seed-7 tick-700 save with 89 kills, viewport 1440x900, load notice)**:
+- `cycle56-load-kills-before-2026-11-08.png` - `save opened: seed 7, 60 founders, 36x18, tick 700, 60 creatures, 4 lineages`.
+- `cycle56-load-kills-after-2026-11-08.png` - same notice with `89 kills` before creatures.
+
+**Played run**: Playwright/Edge opened the saved file through the real **Open save** file input.
+The page resumed at tick 700, showed `seed 7 · 60 founders · 36x18` and the notice with
+`89 kills`; zero console errors. Screenshot:
+`assets/screenshots/cycle56-load-kills-played-2026-11-08.png`.
+
+**Tests**: `test_the_load_notice_names_the_kills` fails on HEAD and passes after. Suite
+284 -> 285, all pass.
+
+**Gates**: `python -m unittest discover` -> 285 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.OpenSaveTests.test_the_load_notice_names_the_kills -v` -> FAIL on HEAD, OK after
+- `python -m unittest discover` -> `Ran 285 tests ... OK`
+- `git worktree add --detach .../primordia-head56 ee76e2f` -> pre-fix worktree
+- `python capture_load_notice.py <worktree> 9040 .../cycle56-load-kills-before-2026-11-08.png .../cycle44-world.json .../cycle48-kills.json capture` -> notice without kills
+- `python capture_load_notice.py <main> 9041 .../cycle56-load-kills-after-2026-11-08.png ... capture` -> notice with 89 kills
+- `python capture_load_notice.py <main> 9042 .../cycle56-load-kills-played-2026-11-08.png ... play` -> real upload, tick 700, 89 kills, zero errors
+- `git worktree remove .../primordia-head56` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
