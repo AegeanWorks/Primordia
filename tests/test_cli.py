@@ -45,6 +45,18 @@ class CliTests(unittest.TestCase):
         for token in ("tick", "population", "species", "speciations"):
             self.assertIn(token, out)
 
+    def test_stats_names_the_world_identity_and_kills(self):
+        engine = Engine(config=WorldConfig(width=20, height=12, water_ratio=0.35),
+                        seed=7, founders=30)
+        for _ in range(5):
+            engine.step()
+        engine.kills = 7
+        save_to(engine, self.path)
+        code, out, err = self.run_cli(["stats", self.path])
+        self.assertEqual(code, 0, err)
+        for token in ("world: seed 7", "30 founders", "20x12", "water 35%", "7 kills"):
+            self.assertIn(token, out)
+
     def test_stats_names_the_lineage_closest_to_speciation(self):
         self.run_cli(["run", "--seed", "4", "--ticks", "80", "--save", self.path])
         code, out, err = self.run_cli(["stats", self.path])

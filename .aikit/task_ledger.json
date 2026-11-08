@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-88-table-edge",
+    "task_id": "task-primordia-cycle-89-world-line",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794141986.697185,
+    "updated_at": 1794142496.8719878,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794142000.4702077
+    "completed_at": 1794142517.2635925
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-82-scroll-restore",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 82 done: captureScroll records the map panel, species table, both chart pans and phylogeny pan before the live swap, and restoreScroll reapplies them after it before the map refocus; the same seed-7 table at the ancestor end keeps the ancestor visible after +100 (scroll 84 to new max 77) and at tick 508 during play (84), where before it reset to 0; 1 new test, suite 321 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794138508.7901154,
-      "timestamp_str": "2026-11-08 14:48:28",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 83",
-        "open": "commit only",
-        "evidence": "cycle82 table-scroll before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-82-scroll-restore",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-82-scroll-restore' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794138518.689295,
-      "timestamp_str": "2026-11-08 14:48:38",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-83-form-persistence",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep god-mode form values through live steps. The meteor x/y/radius typed as 3/4/5 reset to 18/9/2 after +100 because the whole side panel is replaced; cull, bloom and the other forms have the same loss. Capture each /god form's fields by action and name before the swap, restore them after, test the order, capture the same save before/after +100, and play a pulse with custom meteor values held.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794138628.1232023,
-      "timestamp_str": "2026-11-08 14:50:28",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A player who types a custom meteor spot or cull share loses it on the next step or pulse, so the intervention forms cannot be prepared while the world is inspected.",
-        "benefits": "Custom shock fields survive steps and play, matching the new-world dialog's persistent fields; no server or payload change.",
-        "risks": "contract: JS form-value management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing form-preservation test first, key values by form action and input name so repeated x/y/share names do not collide, capture before the swap and restore after, capture the same save before/after +100, play a pulse, and run the full gates."
-      },
-      "plan_digest": "b0c6f6030c8fd641416c1749f1f1124ca83a8838402a67e06774ed0f02f83927"
-    },
     {
       "task_id": "task-primordia-cycle-83-form-persistence",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794142000.4702103,
       "timestamp_str": "2026-11-08 15:46:40",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-89-world-line",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the world in every CLI report. stats on the seed-7 save prints tick/population/species/counters/lineage/traits/closest but not seed, founders, size, water or kills, so two worlds with similar counters read the same. Add a world line to _report, test it with a staged 20x12/35% water/7-kill save, capture the before/after stats transcripts, and resume the save to show the line after a played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794142090.779584,
+      "timestamp_str": "2026-11-08 15:48:10",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The CLI is the headless report surface, but stats cannot identify which save it is reading or whether the run has kills, while the web header and save name already carry that identity.",
+        "benefits": "Every run/resume/stats/repl report names seed, founders, dimensions, water share and kills; no save or payload change.",
+        "risks": "contract: one added report line, existing summary lines unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing CLI world-line test first, format the line with the same water share as the web header, capture before/after stats output on a staged save, resume it for the played run, and run the full gates."
+      },
+      "plan_digest": "8067e49f9bedacec90751c289c07590903308ef06262b6e74ee1c2ac2eaf1ed0"
+    },
+    {
+      "task_id": "task-primordia-cycle-89-world-line",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 89 done: _report prints a world line with seed, founders, dimensions, water share and kills before the summary for run, resume, stats and the repl; the staged 20x12/35%%-water/7-kill save shows the line in stats and in resume after 20 ticks (tick 25), where before stats had no identity; 1 new test, suite 329 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794142496.8719878,
+      "timestamp_str": "2026-11-08 15:54:56",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 90",
+        "open": "commit only",
+        "evidence": "cycle89 CLI world-line before/after/played transcript screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-89-world-line",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-89-world-line' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794142517.2635944,
+      "timestamp_str": "2026-11-08 15:55:17",
       "agent": "opencode:game-improve"
     }
   ]

@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.88 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.89 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -42,7 +42,7 @@ keeps the story of what happened.
 > and keeps focus through live steps, the inspected tile scrolls into view while the legend and
 > status stay pinned, phylogeny nodes glow under the cursor and take keyboard focus, keep that focus through live steps, malformed saves are refused
 > with a readable reason, the observatory stops its status pulse and transitions when the
-> operating system asks for reduced motion, the chosen speed persists across reloads, opt-in audio
+> operating system asks for reduced motion, the chosen speed persists across reloads, CLI reports name the world's seed, founders, size, water and kills, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -208,6 +208,10 @@ python -m primordia stats world.json                  # report without stepping,
 python -m primordia repl world.json                   # interactive shell
 ```
 
+Every report (`run`, `resume`, `stats` and the REPL) starts with a `world:` line naming the
+save's seed, founders, dimensions, water share and kill count, so `stats` identifies the file
+it is reading.
+
 A save is one versioned JSON snapshot: the world's layers, every creature, the species
 registry, the fossil record and the raw state of the engine's `random.Random`. Resuming replays
 the same future the uninterrupted run would have had, and the suite proves it by comparing
@@ -352,7 +356,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-328 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+329 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -363,7 +367,7 @@ version-drift refusal, crash-window recovery, folder/quarantine edges, snapshot-
 verification, save-text loads, uploaded-save round trips, load-notice world and kill identity,
 malformed fossil/tick shapes and bad/oversized load refusals for persistence; empty-world and
 dead-world resilience for the engine; run,
-resume, stats, the version flag, session persistence including in-place new-world swaps, reports under a zero speciation
+resume, stats, the CLI world identity line, the version flag, session persistence including in-place new-world swaps, reports under a zero speciation
 threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, repl save-error survival,
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body

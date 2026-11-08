@@ -1811,6 +1811,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   strip with a visible right edge, and a played pulse to tick 508 keeps `scrollLeft` 84 and the
   strip. 1 new test (327 to 328) pins the background and the edge.
 
+### ADR-108: CLI reports name the world's identity and kills
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `stats` reported tick, population, species, fossil counters, top lineage,
+  mean traits and closest-to-speciation, but not the save's seed, founders, dimensions, water
+  share or kill count. Two different worlds with similar counters read identically, even
+  though the observatory header and save filename already carry that identity.
+- **Decision**: Add `cli._world_line` and print it first in `_report`, so `run`, `resume`,
+  `stats` and the REPL all start with
+  `world: seed N, F founders, WxH, water P%, K kills`. The save format and payload are
+  unchanged.
+- **Consequences**: Version 1.2.89. On a staged 20x12, 35%-water, 7-kill save, `stats` now
+  starts with the world line before the same tick-5 summary; `resume --ticks 20` reports the
+  line and tick 25 and saves the file. 1 new test (328 to 329).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

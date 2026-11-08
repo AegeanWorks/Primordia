@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `81`
-- **Total Top-Level Functions**: `111`
-- **Total Class Methods**: `407`
-- **Total Source Lines**: `7030`
+- **Total Top-Level Functions**: `112`
+- **Total Class Methods**: `408`
+- **Total Source Lines**: `7051`
 
 ---
 
@@ -48,7 +48,7 @@
 ### [`primordia/cli.py`](primordia/cli.py)
 > *The command line: run a biosphere, resume one, report on it, or step it interactively.*
 
-**Size**: `327` lines (`13655` bytes)
+**Size**: `336` lines (`14037` bytes)
 
 **Functions:**
 - `def main(argv, out, err, stdin)` - *Run one command; returns the exit code: 0 success, 1 failure, 2 usage.*
@@ -62,6 +62,7 @@
 - `def _advance(engine, ticks)`
 - `def _pre_roll(engine, ticks)` - *Step an observatory pre-roll while sampling the trend history its charts draw.*
 - `def _report(engine, out)`
+- `def _world_line(engine)` - *The save's identity and kill count, matching the observatory header.*
 - `def _summary_line(engine)`
 - `def _lineage_line(engine)`
 - `def _traits_line(engine)`
@@ -349,7 +350,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for the command line: run, resume, stats and the interactive shell.*
 
-**Size**: `226` lines (`10559` bytes)
+**Size**: `238` lines (`11087` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -358,6 +359,7 @@
   - Method `.test_run_reports_a_summary_and_writes_a_save()`
   - Method `.test_resume_continues_the_saved_history()`
   - Method `.test_stats_prints_population_species_and_fossil_counters()`
+  - Method `.test_stats_names_the_world_identity_and_kills()`
   - Method `.test_stats_names_the_lineage_closest_to_speciation()`
   - Method `.test_repl_species_rows_carry_drift_and_the_diet_split()`
   - Method `.test_reports_survive_a_zero_speciation_threshold()`

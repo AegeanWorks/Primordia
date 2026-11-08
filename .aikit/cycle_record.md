@@ -3567,3 +3567,40 @@ Screenshot: `assets/screenshots/cycle88-table-edge-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 89 - 2026-11-08 - CLI reports name the world's identity and kills
+
+**Area**: CLI reporting / world identity.
+
+**Defect**: `stats` reported tick, population, species, fossil counters, top lineage, mean
+traits and closest-to-speciation, but not the save's seed, founders, dimensions, water share or
+kill count. Two different worlds with similar counters read identically, even though the
+observatory header and save filename already carry that identity.
+
+**Fix**: Add `cli._world_line` and print it first in `_report`, so `run`, `resume`, `stats` and
+the REPL all start with `world: seed N, F founders, WxH, water P%, K kills`. The save format
+and payload are unchanged. ADR-108.
+
+**Evidence (staged seed-7, 30-founders, 20x12, 35%-water save with 7 kills; the transcript
+screenshots render the exact captured stdout in Edge)**:
+- `cycle89-cli-world-before-2026-11-08.png` - `stats` starts at the tick-5 summary with no
+  world identity.
+- `cycle89-cli-world-after-2026-11-08.png` - the same `stats` starts with the world line.
+- `cycle89-cli-world-played-2026-11-08.png` - `resume --ticks 20` reports the world line and
+  tick 25, then saves the file.
+
+**Tests**: New CLI world-line test; suite 328 -> 329.
+
+**Gates**: `python -m unittest discover` -> 329 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_cli.CliTests.test_stats_names_the_world_identity_and_kills -v` -> FAIL on HEAD (`world: seed 7` missing), OK after
+- staged save -> `stats` before: tick-5 summary with no world line
+- staged save -> `stats` after: `world: seed 7, 30 founders, 20x12, water 35%, 7 kills` then the same summary
+- `python -m primordia resume cycle89-play.json --ticks 20` -> world line + tick 25, `saved ...`
+- `python render_cli_transcript.py` -> three transcript screenshots
+- `python -m unittest discover` -> `Ran 329 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

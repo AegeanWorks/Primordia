@@ -228,10 +228,19 @@ def _pre_roll(engine: Engine, ticks: int) -> List[Dict[str, Any]]:
 
 
 def _report(engine: Engine, out: TextIO) -> None:
+    print(_world_line(engine), file=out)
     print(_summary_line(engine), file=out)
     print(_lineage_line(engine), file=out)
     print(_traits_line(engine), file=out)
     print(_drift_line(engine), file=out)
+
+
+def _world_line(engine: Engine) -> str:
+    """The save's identity and kill count, matching the observatory header."""
+    config = engine.config
+    return (f"world: seed {engine.seed}, {engine.founders} founders,"
+            f" {config.width}x{config.height}, water {config.water_ratio * 100:g}%,"
+            f" {engine.kills} kills")
 
 
 def _summary_line(engine: Engine) -> str:
