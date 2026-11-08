@@ -219,6 +219,7 @@ def _engine_to_data(engine: Engine) -> Dict[str, Any]:
     return {
         "version": SAVE_VERSION,
         "seed": engine.seed,
+        "founders": engine.founders,
         "tick": engine.tick,
         "next_cid": engine.next_cid,
         "config": asdict(engine.config),
@@ -289,7 +290,12 @@ def _engine_from_data(data: Dict[str, Any]) -> Engine:
             why="the save was written by a different (probably newer) primordia",
             fix="open it with the primordia that wrote it, or start a new run",
         )
+    founders = data.get("founders", 60)
+    if isinstance(founders, bool) or not isinstance(founders, int) or founders < 0:
+        raise ValueError(
+            f"the founder count must be a non-negative whole number, got {founders!r}")
     engine = Engine(config=WorldConfig(**data["config"]), seed=int(data["seed"]), founders=0)
+    engine.founders = founders
     layers = data["world"]
     engine.world.terrain = [int(tile) for tile in layers["terrain"]]
     engine.world.phase = [float(offset) for offset in layers["phase"]]
@@ -330,6 +336,9 @@ def _verify_engine(engine: Engine) -> None:
         raise ValueError("the temperature layer holds a value outside [0, 1]")
     if not 0 <= engine.tick or engine.next_cid < 1:
         raise ValueError("the snapshot has a negative tick or a non-positive next cid")
+    if (isinstance(engine.founders, bool) or not isinstance(engine.founders, int)
+            or engine.founders < 0):
+        raise ValueError("the founder count must be a non-negative whole number")
     if not math.isfinite(engine.registry.distance) or engine.registry.distance < 0.0:
         raise ValueError("the species distance must be a non-negative finite number")
     seen = set()

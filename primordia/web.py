@@ -458,7 +458,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
     <p class="hint">Same seed, same history. The current world is discarded unless you save it first.</p>
     <div class="fields">
       <label>seed <input name="seed" type="number" value="{engine.seed}" step="1"></label>
-      <label>founders <input name="founders" type="number" value="60" min="1" max="{MAX_FOUNDERS}"></label>
+      <label>founders <input name="founders" type="number" value="{max(1, min(engine.founders, MAX_FOUNDERS))}" min="1" max="{MAX_FOUNDERS}"></label>
       <label>width <input name="width" type="number" value="{engine.config.width}" min="{MIN_WORLD_WIDTH}" max="{MAX_WORLD_WIDTH}"></label>
       <label>height <input name="height" type="number" value="{engine.config.height}" min="{MIN_WORLD_HEIGHT}" max="{MAX_WORLD_HEIGHT}"></label>
     </div>

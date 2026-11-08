@@ -992,6 +992,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   (253 to 254) pins the narrow-tree CSS contract. The before/after pair was recaptured from a
   detached HEAD worktree with identical 390x844 framing. The save format is unchanged.
 
+### ADR-056: The founder count joins the world identity
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `Engine.__init__` accepted `founders` but kept no record; the save payload
+  had no founders key, and the New world dialog hardcoded 60. A world created with 10 founders
+  could not be replayed by submitting the prefilled dialog, so "same seed, same history" was
+  incomplete.
+- **Decision**: Store `self.founders` on the engine; add an additive `"founders"` key to the
+  save payload; have the loader default missing keys to 60 and reject anything that is not a
+  non-negative whole number; prefill the dialog with
+  `max(1, min(engine.founders, MAX_FOUNDERS))` so the form stays inside its browser bounds.
+  `SAVE_VERSION` stays 1 and the simulation state hash is unchanged.
+- **Consequences**: Version 1.2.37. The same 10-founder save opens the dialog at founders 60
+  on the pre-fix build and 10 after; submitting it unchanged yields
+  `new world: seed 7, 10 founders, 36x18`, then plays to tick 16 at population 11. 4 new tests
+  (254 to 258) cover the engine field, the save round trip, the 60 default for old saves and
+  the dialog prefill. Old saves remain readable; new saves carry one extra integer.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

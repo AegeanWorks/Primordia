@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.36 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.37 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -33,7 +33,8 @@ keeps the story of what happened.
 > the hunt threshold matches the carnivore split, the predator shock releases a mesopredator that
 > leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
 > founds new species, the header names the active world's seed and grid size, the New world
-> form opens on that same seed and size, a new world keeps its confirmation notice, the save
+> form opens on that same seed, founder count and size, which a save also round-trips, a new
+> world keeps its confirmation notice, the save
 > file and its toast name the active seed, size
 > and tick, a cull always removes at least the weakest creature, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
@@ -248,7 +249,7 @@ its drift share of the threshold and how many of its creatures are near. The map
 ecology charts share
 the left column, so the trends sit above the fold beside the god-mode, species and fossil
 panels. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
-world** (seed, founders, width and height; seed and size are pre-filled from the active world),
+world** (seed, founders, width and height; seed, founders and size are pre-filled from the active world),
 a save link, and a `seed N · WxH` pill that names
 the active world and updates after **New world** or **Open save**. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
@@ -312,7 +313,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-254 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+258 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -337,7 +338,8 @@ and history-ring
 capping, map species dots, stack badges, the map legend and hover outlines, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, the header's world seed/size label and the seed in
-the JSON payload, the New world form's active-world prefill, the save filename's
+the JSON payload, the New world form's active-world prefill, the founder count's
+engine/save/dialog round trip, the save filename's
 seed/size/tick identity and the save toast, the New world notice persistence, the one-creature cull floor,
 the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,

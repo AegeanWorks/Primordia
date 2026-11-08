@@ -76,6 +76,11 @@ class DeterminismTests(unittest.TestCase):
                 self.assertNotEqual(baseline.snapshot_hash(), changed.snapshot_hash())
 
 
+class FounderCountTests(unittest.TestCase):
+    def test_the_engine_remembers_its_founder_count(self):
+        self.assertEqual(Engine(seed=1, founders=10).founders, 10)
+
+
 class InvariantTests(unittest.TestCase):
     def test_creatures_stay_alive_on_land_within_bounds(self):
         engine = small_engine(11)

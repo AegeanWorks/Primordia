@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `74`
+- **Total Classes**: `75`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `333`
-- **Total Source Lines**: `5954`
+- **Total Class Methods**: `337`
+- **Total Source Lines**: `5986`
 
 ---
 
@@ -87,7 +87,7 @@
 ### [`primordia/engine.py`](primordia/engine.py)
 > *The deterministic tick loop: metabolism, sensing, action, birth and death.*
 
-**Size**: `462` lines (`22527` bytes)
+**Size**: `463` lines (`22560` bytes)
 
 **Classes:**
 - `class Engine` - *The simulation: a world plus its creatures, advanced one deterministic tick at a time.*
@@ -162,7 +162,7 @@
 ### [`primordia/save.py`](primordia/save.py)
 > *Persistence: one versioned JSON snapshot carries a whole run across processes.*
 
-**Size**: `432` lines (`19320` bytes)
+**Size**: `441` lines (`19827` bytes)
 
 **Classes:**
 - `class SaveError` - *A save could not be read or written; the message carries Why and Fix lines.*
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1097` lines (`51776` bytes)
+**Size**: `1097` lines (`51818` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -377,13 +377,15 @@
 ### [`tests/test_engine.py`](tests/test_engine.py)
 > *Unit tests for the engine: determinism, invariants and the behavioural mechanics.*
 
-**Size**: `372` lines (`17006` bytes)
+**Size**: `377` lines (`17178` bytes)
 
 **Classes:**
 - `class DeterminismTests`
   - Method `.test_same_seed_replays_the_same_history()`
   - Method `.test_different_seeds_diverge()`
   - Method `.test_the_hash_sees_rng_temperature_registry_and_fossil_changes()`
+- `class FounderCountTests`
+  - Method `.test_the_engine_remembers_its_founder_count()`
 - `class InvariantTests`
   - Method `.test_creatures_stay_alive_on_land_within_bounds()`
   - Method `.test_world_layers_stay_in_their_ranges()`
@@ -499,7 +501,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `399` lines (`17441` bytes)
+**Size**: `411` lines (`17954` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -514,6 +516,8 @@
   - Method `.test_a_json_file_without_a_version_is_not_taken_for_a_save()`
   - Method `.test_a_shocked_world_round_trips_exactly()`
   - Method `.test_save_text_round_trips_through_loads()`
+  - Method `.test_the_founder_count_survives_the_round_trip()`
+  - Method `.test_an_old_save_without_a_founder_count_uses_60()`
   - Method `.test_loads_refuses_bad_json_with_why_and_fix()`
   - Method `.test_loads_refuses_a_json_object_that_is_not_a_save()`
   - Method `.test_loads_refuses_a_malformed_fossil_with_why_and_fix()`
@@ -578,7 +582,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1250` lines (`55937` bytes)
+**Size**: `1255` lines (`56203` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -606,6 +610,7 @@
   - Method `.test_the_map_and_trends_share_the_main_column()`
   - Method `.test_the_header_names_the_world_seed_and_size()`
   - Method `.test_the_new_world_form_prefills_the_active_seed_and_size()`
+  - Method `.test_the_new_world_form_prefills_the_founder_count()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
   - Method `.test_the_fossil_record_explains_an_empty_history()`
   - Method `.test_the_fossil_record_shows_events_instead_of_the_empty_note()`

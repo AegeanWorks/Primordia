@@ -252,6 +252,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('name="width" type="number" value="24"', page)
         self.assertIn('name="height" type="number" value="12"', page)
 
+    def test_the_new_world_form_prefills_the_founder_count(self):
+        engine = Engine(config=WorldConfig(width=24, height=12), seed=99, founders=10)
+        page = render_dashboard(engine)
+        self.assertIn('name="founders" type="number" value="10"', page)
+
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()
         page = render_dashboard(engine)

@@ -1449,3 +1449,50 @@ Screenshot: `assets/screenshots/cycle36-phylogeny-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 37 - 2026-11-08 - The founder count joins the world identity
+
+**Area**: Progression and saves / world identity.
+
+**Defect**: `Engine.__init__` accepted `founders` but kept no record; the save payload had no
+founders key, and the New world dialog hardcoded 60. A world created with 10 founders could not
+be replayed by submitting the prefilled dialog, so "same seed, same history" was incomplete.
+
+**Fix**: Store `self.founders` on the engine; add an additive `"founders"` key to the save
+payload; have the loader default missing keys to 60 and reject anything that is not a
+non-negative whole number; prefill the dialog with
+`max(1, min(engine.founders, MAX_FOUNDERS))` so the form stays inside its browser bounds.
+`SAVE_VERSION` stays 1 and the simulation state hash is unchanged. ADR-056.
+
+**Evidence (same 10-founder seed-7 save, viewport 1440x900, dialog open)**:
+- `cycle37-founders-before-2026-11-08.png` - captured from a detached HEAD worktree: seed 7,
+  founders 60, width 36, height 18.
+- `cycle37-founders-after-2026-11-08.png` - main tree: the same save shows founders 10.
+
+**Played run**: Playwright/Edge loaded the 10-founder save, opened the dialog at founders 10,
+and submitted it unchanged. The notice read `new world: seed 7, 10 founders, 36x18`; the header
+stayed `seed 7 · 36x18`, the restarted world held 10 creatures, and playing 1.5 s reached tick
+16 at population 11. Zero console errors. Screenshot:
+`assets/screenshots/cycle37-founders-played-2026-11-08.png`.
+
+**Tests**: `test_the_engine_remembers_its_founder_count`,
+`test_the_founder_count_survives_the_round_trip`,
+`test_an_old_save_without_a_founder_count_uses_60` and
+`test_the_new_world_form_prefills_the_founder_count` (all fail on HEAD); suite 254 -> 258, all
+pass.
+
+**Gates**: `python -m unittest discover` -> 258 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_engine.FounderCountTests tests.test_save.RoundTripTests.test_the_founder_count_survives_the_round_trip tests.test_save.RoundTripTests.test_an_old_save_without_a_founder_count_uses_60 tests.test_web.DashboardTests.test_the_new_world_form_prefills_the_founder_count -v` -> 3 errors / 1 failure on HEAD, 4 OK after
+- `python -m unittest discover` -> `Ran 258 tests ... OK`
+- `python make_founders_fixture.py <main> .../cycle37-founders10.json` -> founders 10, 10 creatures
+- `git worktree add --detach .../primordia-head37 HEAD` -> pre-fix d2d3404
+- `python capture_founders_prefill.py <worktree> 8892 .../cycle37-founders-before-2026-11-08.png .../cycle37-founders10.json capture` -> founders 60
+- `python capture_founders_prefill.py <main> 8893 .../cycle37-founders-after-2026-11-08.png .../cycle37-founders10.json capture` -> founders 10
+- `python capture_founders_prefill.py <main> 8894 .../cycle37-founders-played-2026-11-08.png .../cycle37-founders10.json play` -> notice 10 founders, tick 16, zero console errors
+- `git worktree remove .../primordia-head37` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

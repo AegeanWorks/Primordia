@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-36-phylogeny-mobile",
+    "task_id": "task-primordia-cycle-37-founders",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794105135.04737,
+    "updated_at": 1794105858.3165529,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794105147.7902102
+    "completed_at": 1794105870.0009882
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-30-fossil-count",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 30 done: seed 1 tick 500 shows latest 20 of 26 events; stepping to 600 updates to 27, playing to 612 updates to 28, list stays 20; 2 new tests, suite 247 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794101637.3713102,
-      "timestamp_str": "2026-11-08 04:33:57",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 31 after the Cycle 30 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle30-fossil-count-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-30-fossil-count",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-30-fossil-count' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794101647.006735,
-      "timestamp_str": "2026-11-08 04:34:07",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-31-dead-world",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: explain and recover a dead world. Culling the last creature leaves population 0 and a blank species table with no explanation; add a dead-world notice naming New world and introduce-near-clones, test the dead and alive branches, capture the 1-creature cull pair, and play a cull-to-death then introduce revival. Covered-area rotation: UI readability / world state.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794101768.4447854,
-      "timestamp_str": "2026-11-08 04:36:08",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "After the last creature dies the dashboard shows population 0 and a species table with no rows, but no message; the operator cannot tell whether the world is extinct by design or the observatory failed, and there is no visible recovery path.",
-        "benefits": "The dashboard explains the extinction and names both recovery paths; the notice disappears as soon as introduce-near-clones restores a living creature.",
-        "risks": "contract: dashboard fragment markup and CSS only, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state, the existing registry drives the recovery wording.",
-        "mitigation": "Add a failing dead-world notice test plus a living-world guard, keep cull and introduce behavior unchanged, use the same 1-creature fixture for the pair, and play cull-to-death then introduce-to-revival."
-      },
-      "plan_digest": "f7fd19eec949afd87a6a466a0e2c9b56edf4b2b88498385e5916ddc3977b3221",
-      "handoff": {
-        "state": "clean HEAD cf05a72",
-        "next": "failing dead-world test then notice and CSS",
-        "open": "before capture",
-        "evidence": "0 population leaves a blank species table with no message"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-31-dead-world",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794105147.7902126,
       "timestamp_str": "2026-11-08 05:32:27",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-37-founders",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: remember the founder count. Engine discards founders, the save lacks it, and the dialog hardcodes 60; store it on the engine, add an additive save key with a 60 default for old saves, prefill the dialog, test engine/save/dialog, and prove a 10-founder save pair plus a played replay. Covered-area rotation: progression and saves / world identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794105313.977295,
+      "timestamp_str": "2026-11-08 05:35:13",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Engine.__init__ accepts founders but keeps no record; the save payload has no founders key, and the New world dialog hardcodes 60. A world created with 10 founders cannot be replayed by submitting the prefilled dialog, so the 'same seed, same history' promise is incomplete.",
+        "benefits": "The founder count joins seed and size as part of the world identity: saves carry it, old saves default to 60, and the New world form can replay the exact world.",
+        "risks": "contract: one additive save key and one dialog value, the /new endpoint, simulation and state hashes unchanged; dependency: none; concurrency: none; state: one metadata field on Engine and in the save JSON.",
+        "mitigation": "Add failing engine, save-round-trip, old-save-default and dialog tests first, validate a non-negative integer, keep SAVE_VERSION 1 and the state hash untouched, and use a 10-founder save for both halves of the pair and the played replay."
+      },
+      "plan_digest": "a03cc00e5c461c72f5447ac460a7da0fd281b9fde65244001847bea0dc4741ed",
+      "handoff": {
+        "state": "clean HEAD d2d3404",
+        "next": "failing founder tests then engine/save/dialog",
+        "open": "before capture",
+        "evidence": "dialog hardcodes 60"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-37-founders",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 37 done: the engine stores founders, saves carry an additive founders key with a 60 default, and New world prefills it; same 10-founder save shows 60 before / 10 after, replays as 'seed 7, 10 founders, 36x18' and plays to tick 16; 4 new tests, suite 258 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794105858.3165529,
+      "timestamp_str": "2026-11-08 05:44:18",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 38 after the Cycle 37 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle37-founders-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-37-founders",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-37-founders' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794105870.0009906,
+      "timestamp_str": "2026-11-08 05:44:30",
       "agent": "opencode:game-improve"
     }
   ]

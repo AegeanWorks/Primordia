@@ -91,6 +91,7 @@ class Engine:
                  founders: int = 60) -> None:
         self.config = config
         self.seed = seed
+        self.founders = founders
         self.rng = random.Random(seed)
         self.world = World(config, self.rng)
         self.registry = SpeciesRegistry()
