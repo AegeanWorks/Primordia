@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `104`
-- **Total Class Methods**: `344`
-- **Total Source Lines**: `6104`
+- **Total Class Methods**: `345`
+- **Total Source Lines**: `6140`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1152` lines (`54723` bytes)
+**Size**: `1173` lines (`55919` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -247,8 +247,8 @@
 - `def render_dashboard(engine, auto, notice, history, autoplay, last_shock, sort)` - *The whole dashboard as one HTML page.*
 - `def lineage_hue(species_id)` - *The stable hue shared by the species table, the map and the phylogeny.*
 - `def build_phylogeny_svg(payload)` - *Render a phylogenetic tree as an SVG cladogram from lineage data.*
-- `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
-- `def _stack_title(species_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
+- `def _creature_dots(species_counts, hunter_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
+- `def _stack_title(species_counts, hunter_counts)` - *The hover breakdown behind a tile's stack, empty for an empty tile.*
 - `def _map_html(engine, payload, last_shock)` - *The tile grid: food shaded green, water blue, creatures dotted by lineage colour.*
 - `def _number_field(name, value, low, high, step)` - *One labelled number input: the visible name also names the request field.*
 - `def _closest_lineage_line(engine, payload)` - *The living lineage nearest its speciation threshold, matching the CLI report.*
@@ -585,7 +585,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1318` lines (`59427` bytes)
+**Size**: `1333` lines (`60165` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -610,6 +610,7 @@
   - Method `.test_the_legend_explains_the_shock_outline()`
   - Method `.test_the_map_tiles_highlight_on_hover()`
   - Method `.test_the_map_is_keyboard_inspectable()`
+  - Method `.test_the_map_marks_hunters_with_a_ring()`
   - Method `.test_the_charts_keep_their_reading_width_on_narrow_screens()`
   - Method `.test_the_bloom_form_exposes_its_share()`
   - Method `.test_the_phylogeny_keeps_its_reading_width_on_narrow_screens()`

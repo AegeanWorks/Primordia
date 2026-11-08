@@ -1122,6 +1122,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   with tile (2, 1) selected. 1 new test (264 to 265) pins the markup, JS tokens and CSS. The
   save format is unchanged.
 
+### ADR-064: Active hunters are ringed on the map
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: After ADR-063 the map was inspectable, but the predator mechanic was only
+  legible in the species table's H/C column. `state_payload` sent only `[x, y, species]` per
+  creature, so `_map_html` could not mark a hunter; the legend explained food, water, lineage
+  dots and shock outlines only. A released predator lineage looked like any other new lineage.
+- **Decision**: Add a `hunters` list to `state_payload`, filtered with the engine's existing
+  `HUNT_DIET_MIN` and `HUNT_AGGRESSION_MIN` thresholds, without adding engine state. Mark the
+  matching dots with `data-hunter="1"` and an orange CSS ring, including fanned mini-dots, add
+  the `hunter ring` legend key, and append the hunter count to the map tile title. The save
+  format, simulation and request contracts are unchanged.
+- **Consequences**: Version 1.2.45. On the same seed-7 tick-500 save with ten introduced
+  predators, the map before shows no hunter key or rings while the after shows ten ringed dots
+  and `hunter ring`; a played predator shock and `+100` reaches tick 600 with 13 ringed hunter
+  dots and an extinction event. 1 new test (265 to 266) pins the payload, marker and CSS, while
+  the existing class-count test stays exact. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

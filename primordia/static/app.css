@@ -367,6 +367,11 @@ main {
   box-shadow: none;
 }
 
+.dot[data-hunter] {
+  outline: 1px solid #f6ad55;
+  outline-offset: 1px;
+}
+
 .swatch {
   display: inline-block;
   width: 9px;
@@ -406,6 +411,12 @@ main {
 .legend .swatch.creature {
   border-radius: 50%;
   background: hsl(137, 80%, 60%);
+}
+
+.legend .swatch.hunter {
+  border-radius: 50%;
+  background: hsl(137, 80%, 60%);
+  box-shadow: 0 0 0 1px #f6ad55;
 }
 
 .legend .swatch.shock {

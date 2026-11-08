@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-44-map-keys",
+    "task_id": "task-primordia-cycle-45-hunters",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794112507.7695296,
+    "updated_at": 1794113752.5910177,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794112522.3920987
+    "completed_at": 1794113772.3346813
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-38-save-founders",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 38 done: save downloads and the toast carry founders; same 10-founder save at tick 12 shows primordia-seed7-36x18-tick12.json/no founders before and primordia-seed7-f10-36x18-tick12.json/10 founders after; reopening the download still prefills founders 10; 1 new test plus guards, suite 259 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794106553.1409297,
-      "timestamp_str": "2026-11-08 05:55:53",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 39 after the Cycle 38 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle38-save-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-38-save-founders",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-38-save-founders' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794106569.6995325,
-      "timestamp_str": "2026-11-08 05:56:09",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-39-load-notice",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the founders in the load notice. The /load notice says save opened: seed 9, 20x12, tick 15... but omits the now-identity founder count; add fresh.founders to the notice, test it, capture the same 12-founder upload on HEAD vs main, and play open/dialog. Covered-area rotation: progression and saves / load identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794106754.6531723,
-      "timestamp_str": "2026-11-08 05:59:14",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The save filename, toast, save link and New world dialog all carry the founder count after Cycles 37-38, but the save-opened notice still says only seed, size, tick, creatures and lineages; the last identity confirmation omits the founders.",
-        "benefits": "The load notice matches the other identity surfaces, so reopening a save confirms seed, founder count, size and tick in one line.",
-        "risks": "contract: the /load notice text only, the save body and session replacement unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing load-notice founder test, keep the existing seed/size/tick assertions, capture the same 12-founder save upload from a HEAD worktree and main, and play open then dialog."
-      },
-      "plan_digest": "0a471b4e5c9b2313c105461ce7831595f8f99d136fdd283d77c704c8a25a7585",
-      "handoff": {
-        "state": "clean HEAD b7bbe17",
-        "next": "failing load-notice test then fresh.founders",
-        "open": "before capture",
-        "evidence": "notice omits founders"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-39-load-notice",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794112522.3921006,
       "timestamp_str": "2026-11-08 07:35:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-45-hunters",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make active hunters visible on the map. The species table exposes H/C but the map dots only encode lineage, so introduced predators look like any new species; add a hunters payload list, orange rings on hunter dots (including mini-dots), a hunter-ring legend key and hunter counts in tile titles, test payload/markup/CSS, capture the same seed-7 tick-500 predator save before/after, and play a predator step with map inspection. Covered-area rotation: combat feel / predator visibility.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794113086.6633308,
+      "timestamp_str": "2026-11-08 07:44:46",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The predator mechanic is legible in the species table but not on the map: state_payload drops diet and aggression, _map_html groups dots only by species, the legend has no hunter key, and hunters are visually indistinguishable from any other lineage.",
+        "benefits": "Operators can see where active hunters are, confirm that introduce predators founded a hunting lineage, and use the map title/status to read hunter counts while the world runs; the simulation and save format stay untouched.",
+        "risks": "contract: state_payload gains a hunters list and map markup gains hunter classes, payload and save format otherwise unchanged; dependency: none; concurrency: none, rendering only; state: no new engine state, no save change.",
+        "mitigation": "Add a failing payload/markup/CSS test, use the engine's existing hunt threshold constants, capture the same predator save from a HEAD worktree and main, and play a predator step plus map inspection."
+      },
+      "plan_digest": "2b60bf12d0b7009f69d6bd22bb8ae5331cd0dba16d287e91114d7a3fe813f4df",
+      "handoff": {
+        "state": "clean HEAD 5cfdfd5",
+        "next": "failing hunter test then payload/rings",
+        "open": "before capture and test",
+        "evidence": "predator dots indistinguishable and no legend key"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-45-hunters",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 45 done: active hunters carry an orange map ring and the legend/tile titles name them; same predator save shows 0 unmarked vs 10 ringed dots, and a played predator shock plus +100 reaches tick 600 with 13 rings; 1 new test, suite 266 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794113752.5910177,
+      "timestamp_str": "2026-11-08 07:55:52",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 46 after the Cycle 45 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle45-hunters-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-45-hunters",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-45-hunters' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794113772.3346837,
+      "timestamp_str": "2026-11-08 07:56:12",
       "agent": "opencode:game-improve"
     }
   ]

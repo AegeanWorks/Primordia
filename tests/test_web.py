@@ -243,6 +243,21 @@ class DashboardTests(unittest.TestCase):
         for token in (".map:focus-visible", ".tile.selected", ".map-status"):
             self.assertIn(token, styles)
 
+    def test_the_map_marks_hunters_with_a_ring(self):
+        engine = small_engine(seed=4, founders=10, water_ratio=0.0)
+        shocks.predators(engine, 1)
+        hunter = engine.creatures[-1]
+        engine.spawn(flat_genome(), hunter.x, hunter.y, energy=20.0)
+        payload = state_payload(engine)
+        self.assertEqual(payload["hunters"], [[hunter.x, hunter.y, hunter.species]])
+        page = render_dashboard(engine)
+        self.assertIn('data-hunter="1"', page)
+        self.assertIn("1 hunter", page)
+        self.assertIn("hunter ring", page)
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".dot[data-hunter]", styles)
+        self.assertIn(".legend .swatch.hunter", styles)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,

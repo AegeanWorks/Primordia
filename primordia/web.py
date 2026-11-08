@@ -22,7 +22,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from primordia import shocks
 from primordia.analytics import species_counts, species_metrics, trait_means
-from primordia.engine import Engine
+from primordia.engine import Engine, HUNT_AGGRESSION_MIN, HUNT_DIET_MIN
 from primordia.save import SaveError, dump_text, loads
 from primordia.world import LAND, WorldConfig
 
@@ -77,6 +77,7 @@ a:hover { text-decoration: underline; }
 .tile.shock-bloom { box-shadow: inset 0 0 0 2px #68d391; }
 .dot { position: absolute; left: 3px; top: 3px; width: 10px; height: 10px; border-radius: 50%;
        box-shadow: 0 0 4px rgba(255, 255, 255, 0.35); }
+.dot[data-hunter] { outline: 1px solid #f6ad55; outline-offset: 1px; }
 .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%;
           box-shadow: 0 0 4px rgba(255, 255, 255, 0.25); vertical-align: middle; }
 aside { min-width: 360px; }
@@ -145,6 +146,12 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
         "terrain": list(engine.world.terrain),
         "food": [round(stock, 2) for stock in engine.world.food],
         "creatures": [[creature.x, creature.y, creature.species] for creature in engine.creatures],
+        "hunters": [
+            [creature.x, creature.y, creature.species]
+            for creature in engine.creatures
+            if (creature.genome.trait("diet") > HUNT_DIET_MIN
+                and creature.genome.trait("aggression") > HUNT_AGGRESSION_MIN)
+        ],
         "species": rows,
         "lineage": lineage,
         "events": [
@@ -427,6 +434,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch land"></i>food</span>
     <span><i class="swatch water"></i>water</span>
     <span><i class="swatch creature"></i>lineage dot</span>
+    <span><i class="swatch hunter"></i>hunter ring</span>
     <span><i class="swatch shock"></i>last meteor / bloom</span>
     <span class="legend-hint">hover a tile for its stock and species mix</span>
   </div>
@@ -642,24 +650,29 @@ def build_phylogeny_svg(payload: Dict[str, Any]) -> str:
 _DOT_QUADRANTS = ((2, 2), (8, 2), (2, 8), (8, 8))
 
 
-def _creature_dots(species_counts: Dict[int, int]) -> str:
+def _creature_dots(species_counts: Dict[int, int],
+                   hunter_counts: Optional[Dict[int, int]] = None) -> str:
     """One dot per species: the plain dot for a lone species, fanned quadrants for a mix."""
     ordered = sorted(species_counts)
     if not ordered:
         return ""
+    hunter_counts = hunter_counts or {}
     if len(ordered) == 1:
         species_id = ordered[0]
-        return (f'<span class="dot" style="background:hsl({lineage_hue(species_id)}, 80%, 60%)">'
+        mark = ' data-hunter="1"' if hunter_counts.get(species_id) else ""
+        return (f'<span class="dot"{mark} style="background:hsl({lineage_hue(species_id)}, 80%, 60%)">'
                 f"</span>")
     dots = []
     for species_id, (left, top) in zip(ordered[:4], _DOT_QUADRANTS):
+        mark = ' data-hunter="1"' if hunter_counts.get(species_id) else ""
         dots.append(
-            f'<span class="dot mini" style="background:hsl({lineage_hue(species_id)}, 80%, 60%);'
+            f'<span class="dot mini"{mark} style="background:hsl({lineage_hue(species_id)}, 80%, 60%);'
             f'left:{left}px;top:{top}px"></span>')
     return "".join(dots)
 
 
-def _stack_title(species_counts: Dict[int, int]) -> str:
+def _stack_title(species_counts: Dict[int, int],
+                 hunter_counts: Optional[Dict[int, int]] = None) -> str:
     """The hover breakdown behind a tile's stack, empty for an empty tile."""
     total = sum(species_counts.values())
     if not total:
@@ -667,6 +680,9 @@ def _stack_title(species_counts: Dict[int, int]) -> str:
     label = "creature" if total == 1 else "creatures"
     mix = ", ".join(f"{count} of species {species_id}"
                     for species_id, count in sorted(species_counts.items()))
+    hunters = sum((hunter_counts or {}).values())
+    if hunters:
+        mix += f" · {hunters} {'hunter' if hunters == 1 else 'hunters'}"
     return f" · {total} {label}: {mix}"
 
 
@@ -677,6 +693,10 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
     occupied: Dict[int, Dict[int, int]] = {}
     for x, y, species_id in payload["creatures"]:
         mix = occupied.setdefault(y * payload["width"] + x, {})
+        mix[species_id] = mix.get(species_id, 0) + 1
+    hunter_mix: Dict[int, Dict[int, int]] = {}
+    for x, y, species_id in payload.get("hunters", []):
+        mix = hunter_mix.setdefault(y * payload["width"] + x, {})
         mix[species_id] = mix.get(species_id, 0) + 1
     tiles = []
     for index, terrain in enumerate(payload["terrain"]):
@@ -689,10 +709,11 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
             background = "rgb(16,32,54)"
             title = f"({x}, {y}) water"
         mix = occupied.get(index, {})
+        hunters = hunter_mix.get(index, {})
         total = sum(mix.values())
-        dots = _creature_dots(mix)
+        dots = _creature_dots(mix, hunters)
         stack = f'<span class="stack">{total}</span>' if total > 1 else ""
-        title += _stack_title(mix)
+        title += _stack_title(mix, hunters)
         shock_class = ""
         if last_shock is not None and terrain == LAND:
             dx = x - int(last_shock["x"])

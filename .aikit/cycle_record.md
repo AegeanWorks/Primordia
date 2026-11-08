@@ -1805,3 +1805,50 @@ selected/focus/status CSS) fails on HEAD and passes after the fix. Suite 264 -> 
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 45 - 2026-11-08 - Active hunters are ringed on the map
+
+**Area**: Combat feel / predator visibility.
+
+**Defect**: The species table exposed each lineage's herbivore/carnivore split, but the map
+only encoded lineage hue. `state_payload` sent `[x, y, species]` per creature, `_map_html` could
+not know which dots were hunters, and the legend had no hunter key. After **introduce
+predators**, the new lineage looked like any other new lineage.
+
+**Fix**: Add a `hunters` list to `state_payload`, using the engine's existing
+`HUNT_DIET_MIN`/`HUNT_AGGRESSION_MIN` thresholds and adding no engine state. Hunter dots carry
+`data-hunter="1"` and an orange outline, including fanned mini-dots; the legend gains a
+`hunter ring` key and tile titles append `N hunter(s)` to the species mix. The simulation,
+request contract and save format are unchanged. ADR-064.
+
+**Evidence (same seed-7 tick-500 save with ten introduced predators, viewport 1440x900, map panel)**:
+- `cycle45-hunters-before-2026-11-08.png` - 10 lineage dots, no hunter ring and no `hunter ring`
+  legend key; 0 marked dots.
+- `cycle45-hunters-after-2026-11-08.png` - the same 10 dots are ringed, the `hunter ring` key is
+  present, and the computed outline is `rgb(246, 173, 85)`; 648 tiles, zero console errors.
+
+**Played run**: Playwright/Edge loaded the base seed-7 tick-500 world, clicked **introduce
+predators** with count 10, saw the rings appear, then clicked `+100` and focused the map from
+the save link. At tick 600 the map held 13 ringed hunter dots, population was 107, species 2
+had gone extinct, and the selected tile status still worked; zero console errors. Screenshot:
+`assets/screenshots/cycle45-hunters-played-2026-11-08.png`.
+
+**Tests**: `test_the_map_marks_hunters_with_a_ring` fails on HEAD with `KeyError: 'hunters'`
+and passes after the fix; the existing mixed-tile exact class-count test stays green by keeping
+`class="dot mini"` and adding only the data marker. Suite 265 -> 266, all pass.
+
+**Gates**: `python -m unittest discover` -> 266 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_marks_hunters_with_a_ring -v` -> KeyError on HEAD, OK after
+- `python -m unittest discover` -> `Ran 266 tests ... OK`
+- `python - (predator fixture script)` -> loaded `cycle44-world.json`, `shocks.predators(engine, 10)`, saved `cycle45-hunters.json`; tick 500, 118 creatures, 4 species, 10 hunters
+- `git worktree add --detach .../primordia-head45 5cfdfd5` -> pre-fix worktree
+- `python capture_hunters.py <worktree> 8930 .../cycle45-hunters-before-2026-11-08.png .../cycle45-hunters.json capture` -> 0 hunter dots, no hunter key
+- `python capture_hunters.py <main> 8931 .../cycle45-hunters-after-2026-11-08.png .../cycle45-hunters.json capture` -> 10 hunter dots, `rgb(246, 173, 85)` outline, zero errors
+- `python capture_hunters.py <main> 8932 .../cycle45-hunters-played-2026-11-08.png .../cycle44-world.json play` -> predators -> +100 -> tick 600, 13 hunter dots, zero errors
+- `git worktree remove .../primordia-head45` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
