@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-50-save-toast-kills",
+    "task_id": "task-primordia-cycle-51-legend-hint",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794116940.4463515,
+    "updated_at": 1794117451.7027767,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794116966.5684128
+    "completed_at": 1794117472.1623728
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-44-map-keys",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 44 done: the map is one tab stop with arrow-key tile inspection, a cyan selected ring and an aria-live status; Tab from the save link lands on the map, arrows reach (1,1), and +100 to tick 600 preserves the selection and moves to (2,1); 1 new test, suite 265 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794112507.7695296,
-      "timestamp_str": "2026-11-08 07:35:07",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 45 after the Cycle 44 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle44-map-keys-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-44-map-keys",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-44-map-keys' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794112522.3921006,
-      "timestamp_str": "2026-11-08 07:35:22",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-45-hunters",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: make active hunters visible on the map. The species table exposes H/C but the map dots only encode lineage, so introduced predators look like any new species; add a hunters payload list, orange rings on hunter dots (including mini-dots), a hunter-ring legend key and hunter counts in tile titles, test payload/markup/CSS, capture the same seed-7 tick-500 predator save before/after, and play a predator step with map inspection. Covered-area rotation: combat feel / predator visibility.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794113086.6633308,
-      "timestamp_str": "2026-11-08 07:44:46",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The predator mechanic is legible in the species table but not on the map: state_payload drops diet and aggression, _map_html groups dots only by species, the legend has no hunter key, and hunters are visually indistinguishable from any other lineage.",
-        "benefits": "Operators can see where active hunters are, confirm that introduce predators founded a hunting lineage, and use the map title/status to read hunter counts while the world runs; the simulation and save format stay untouched.",
-        "risks": "contract: state_payload gains a hunters list and map markup gains hunter classes, payload and save format otherwise unchanged; dependency: none; concurrency: none, rendering only; state: no new engine state, no save change.",
-        "mitigation": "Add a failing payload/markup/CSS test, use the engine's existing hunt threshold constants, capture the same predator save from a HEAD worktree and main, and play a predator step plus map inspection."
-      },
-      "plan_digest": "2b60bf12d0b7009f69d6bd22bb8ae5331cd0dba16d287e91114d7a3fe813f4df",
-      "handoff": {
-        "state": "clean HEAD 5cfdfd5",
-        "next": "failing hunter test then payload/rings",
-        "open": "before capture and test",
-        "evidence": "predator dots indistinguishable and no legend key"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-45-hunters",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794116966.568415,
       "timestamp_str": "2026-11-08 08:49:26",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-51-legend-hint",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make the map legend hint match keyboard inspection. The map is focusable and arrow-inspectable, but the visible hint still says only 'hover a tile'; change it to 'hover or focus', test the hint, capture the same map before/after, and play Tab then arrows. Covered-area rotation: UI readability / keyboard discoverability.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794117219.2848947,
+      "timestamp_str": "2026-11-08 08:53:39",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The map legend still advertises hover-only inspection even though the map is a tab stop with arrow-key selection; the primary hint is stale.",
+        "benefits": "The hint now tells both pointer and keyboard users how to inspect a tile, matching the existing focus behavior and status line.",
+        "risks": "contract: one legend hint and its test, no payload or save change; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing hint assertion, update the existing legend test, capture the same save/map before/after, and play the Tab-to-map plus arrow path."
+      },
+      "plan_digest": "c79fdbbb2c70e5548a60e509c8f2b9f0d06cf0344a437c720affe73045b0573b",
+      "handoff": {
+        "state": "clean HEAD 5bd7996",
+        "next": "failing hint test then one-line hint",
+        "open": "map capture and Tab play",
+        "evidence": "hint still says hover"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-51-legend-hint",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 51 done: the map legend hint now says hover or focus; same seed-7 map shows the old hint before and new after, and a Tab/arrow/+100 play lands (2,1) at tick 600; 1 new test, suite 278 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794117451.7027767,
+      "timestamp_str": "2026-11-08 08:57:31",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 52 after the Cycle 51 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle51-legend-hint-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-51-legend-hint",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-51-legend-hint' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794117472.1623745,
+      "timestamp_str": "2026-11-08 08:57:52",
       "agent": "opencode:game-improve"
     }
   ]

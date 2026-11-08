@@ -513,7 +513,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch creature"></i>lineage dot</span>
     <span><i class="swatch hunter"></i>hunter ring</span>
     <span><i class="swatch shock"></i>last meteor / bloom</span>
-    <span class="legend-hint">hover a tile for its stock and species mix</span>
+    <span class="legend-hint">hover or focus a tile for its stock and species mix</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">focus the map and use the arrow keys to inspect tiles</p>
   {shock_html}

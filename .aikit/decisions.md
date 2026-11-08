@@ -1218,6 +1218,19 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   and the downloaded JSON carries `kills: 89`. 1 new test (276 to 277) pins the selector and JS.
   The save format is unchanged.
 
+### ADR-070: The map legend hint names keyboard focus
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map became a focusable, arrow-inspectable grid in ADR-063, but its visible
+  legend hint still said only `hover a tile for its stock and species mix`, contradicting the
+  primary affordance.
+- **Decision**: Change the hint to `hover or focus a tile for its stock and species mix`. Keep
+  the map status line, ARIA label, focus ring, tile selection and pointer hover unchanged.
+- **Consequences**: Version 1.2.51. The same seed-7 tick-500 map shows the hover-only hint before
+  and the hover-or-focus hint after; a played Tab-to-map, arrow and `+100` run reaches (2,1) at
+  tick 600 with the new hint. 1 new test (277 to 278) pins the wording. The payload and save
+  format are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

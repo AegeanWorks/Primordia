@@ -2068,3 +2068,43 @@ console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 51 - 2026-11-08 - The map legend hint names keyboard focus
+
+**Area**: UI readability / keyboard discoverability.
+
+**Defect**: The map is a focusable, arrow-inspectable grid, but its visible legend hint still
+said only `hover a tile for its stock and species mix`. The hint contradicted the primary
+affordance even though the status line named the keyboard path.
+
+**Fix**: Change the hint to `hover or focus a tile for its stock and species mix`. The map
+status line, ARIA label, focus ring, selection, pointer hover and payload are unchanged.
+ADR-070.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, map panel)**:
+- `cycle51-legend-hint-before-2026-11-08.png` - map focused, tile (0,0) selected, hint says
+  `hover a tile...`.
+- `cycle51-legend-hint-after-2026-11-08.png` - same map state, hint says `hover or focus...`.
+
+**Played run**: Playwright/Edge focused the save link, pressed Tab onto the map, used Right and
+Down to reach tile (1,1), stepped `+100` to tick 600, then returned to the map and moved Right
+to tile (2,1). The hint stayed visible in every state; zero console errors. Screenshot:
+`assets/screenshots/cycle51-legend-hint-played-2026-11-08.png`.
+
+**Tests**: `test_the_map_legend_mentions_keyboard_focus` fails on HEAD and passes after; the
+existing legend test now expects the new wording. Suite 277 -> 278, all pass.
+
+**Gates**: `python -m unittest discover` -> 278 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_legend_mentions_keyboard_focus -v` -> FAIL on HEAD, OK after
+- `python -m unittest discover` -> `Ran 278 tests ... OK`
+- `git worktree add --detach .../primordia-head51 5bd7996` -> pre-fix worktree
+- `python capture_map_keys.py <worktree> 8990 .../cycle51-legend-hint-before-2026-11-08.png .../cycle44-world.json capture` -> old hint
+- `python capture_map_keys.py <main> 8991 .../cycle51-legend-hint-after-2026-11-08.png ... capture` -> new hint
+- `python capture_map_keys.py <main> 8992 .../cycle51-legend-hint-played-2026-11-08.png ... play` -> (0,0) -> (1,1) -> +100 -> (2,1), zero errors
+- `git worktree remove .../primordia-head51` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

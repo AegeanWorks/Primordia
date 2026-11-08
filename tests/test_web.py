@@ -223,8 +223,12 @@ class DashboardTests(unittest.TestCase):
     def test_the_map_carries_a_legend(self):
         page = render_dashboard(small_engine())
         for token in ('class="legend"', "food", "water", "lineage dot",
-                      "hover a tile for its stock and species mix"):
+                      "hover or focus a tile for its stock and species mix"):
             self.assertIn(token, page)
+
+    def test_the_map_legend_mentions_keyboard_focus(self):
+        page = render_dashboard(small_engine())
+        self.assertIn("hover or focus a tile for its stock and species mix", page)
 
     def test_the_legend_explains_the_shock_outline(self):
         page = render_dashboard(small_engine())

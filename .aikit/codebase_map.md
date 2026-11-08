@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `107`
-- **Total Class Methods**: `356`
-- **Total Source Lines**: `6336`
+- **Total Class Methods**: `357`
+- **Total Source Lines**: `6340`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1257` lines (`59597` bytes)
+**Size**: `1257` lines (`59606` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -590,7 +590,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1423` lines (`64245` bytes)
+**Size**: `1427` lines (`64445` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -613,6 +613,7 @@
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_the_map_carries_a_legend()`
+  - Method `.test_the_map_legend_mentions_keyboard_focus()`
   - Method `.test_the_legend_explains_the_shock_outline()`
   - Method `.test_the_map_tiles_highlight_on_hover()`
   - Method `.test_the_map_is_keyboard_inspectable()`
