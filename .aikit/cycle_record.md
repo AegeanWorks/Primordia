@@ -3130,3 +3130,42 @@ verified 390=390. The played run scrolls the control row, turns sound on, plays 
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 78 - 2026-11-08 - The species id column stays visible
+
+**Area**: UI readability / species table.
+
+**Defect**: The species table is wider than its panel and scrolls sideways inside `.table-wrap`.
+At the ancestor end the id column scrolled out of view, so a row could not be matched to its
+lineage dots or to the other columns without scrolling back.
+
+**Fix**: Pin the first `th` and `td` at `left: 0` with `position: sticky`, the panel background
+`#0e141b` and `z-index: 1`; give the pinned cell the same `#121b25` background on row hover. No
+server, payload, sort-key or save change. ADR-097.
+
+**Evidence (same `cycle45-hunters` save, seed 7, tick 500, 1440x900 viewport, `.table-wrap`
+scrolled to its right edge)**:
+- `cycle78-sticky-id-before-2026-11-08.png` - no id column at the ancestor end.
+- `cycle78-sticky-id-after-2026-11-08.png` - the id column stays pinned while the ancestor
+  column is visible.
+
+**Played run**: Playwright/Edge clicked the ancestor sort and `+100`; at tick 600 the pinned
+column stays over rows 1, 3 and 4 (species 2 died), the ancestor order is active, and the run
+reports zero console errors. Screenshot:
+`assets/screenshots/cycle78-sticky-id-played-2026-11-08.png`.
+
+**Tests**: New sticky-ID test pins the first-child selectors, `position: sticky` and `left: 0`;
+suite 314 -> 315.
+
+**Gates**: `python -m unittest discover` -> 315 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_species_id_column_stays_visible_when_scrolled -v` -> FAIL on HEAD (no `.table-wrap th:first-child`), OK after
+- `python capture_ancestor_sort.py <main> <port> .../cycle78-sticky-id-before-2026-11-08.png .../cycle45-hunters.json before` -> table scrolled to the ancestor end, no id visible
+- `python capture_ancestor_sort.py <main> <port> .../cycle78-sticky-id-after-2026-11-08.png .../cycle45-hunters.json after` -> ancestor sort, id pinned, rows 1,4,3,2
+- `python capture_ancestor_sort.py <main> <port> .../cycle78-sticky-id-played-2026-11-08.png .../cycle45-hunters.json play` -> tick 600, rows 1,3,4, zero console errors
+- `python -m unittest discover` -> `Ran 315 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

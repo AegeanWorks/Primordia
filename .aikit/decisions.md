@@ -1641,6 +1641,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   fixes it. A played run scrolls the control row, turns sound on, plays and steps, with zero
   console errors. 1 new test (313 to 314) pins every compact rule.
 
+### ADR-097: The species table pins its id column
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The species table has more sortable columns than fit a narrow viewport, so its
+  `.table-wrap` scrolls sideways. At the ancestor end the id column scrolled out of view, and
+  the rows could no longer be identified against the map's lineage dots without scrolling back.
+- **Decision**: Make the first header and body cell sticky at `left: 0` with the panel
+  background `#0e141b`, `z-index: 1`, and a matching `#121b25` background on row hover. The
+  table markup, payload, sort keys and save format are unchanged.
+- **Consequences**: Version 1.2.78. With the table scrolled to the ancestor column, the before
+  capture shows no id while the after capture keeps the id visible; a played ancestor sort and
+  `+100` to tick 600 keep the pinned column over rows 1, 3 and 4. 1 new test (314 to 315) pins
+  the sticky rules and the hover background.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

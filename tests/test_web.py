@@ -230,6 +230,12 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('href="/?sort=ancestor"', page)
         self.assertIn('data-sort="ancestor"', page)
 
+    def test_the_species_id_column_stays_visible_when_scrolled(self):
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        for token in (".table-wrap th:first-child", ".table-wrap td:first-child",
+                      "position: sticky", "left: 0"):
+            self.assertIn(token, styles)
+
     def test_the_species_table_sorts_by_drift(self):
         from primordia.web import _clean_sort, _sort_rows
         rows = [

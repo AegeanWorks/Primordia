@@ -542,6 +542,18 @@ input:invalid {
   overflow-x: auto;
 }
 
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  position: sticky;
+  left: 0;
+  background: #0e141b;
+  z-index: 1;
+}
+
+.table-wrap tr:hover td:first-child {
+  background: #121b25;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
