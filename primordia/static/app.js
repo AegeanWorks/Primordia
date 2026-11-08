@@ -17,6 +17,7 @@
   const startForm = document.getElementById("new-world-form");
   const sort = document.body.dataset.sort || "alive";
   const SOUND_KEY = "primordia-sound";
+  const SCROLL_AREAS = [".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"];
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
@@ -197,6 +198,28 @@
     applyMapSelection();
   }
 
+  function captureScroll() {
+    return SCROLL_AREAS.map((selector) =>
+      Array.from(live ? live.querySelectorAll(selector) : [],
+                 (node) => [node.scrollLeft, node.scrollTop]));
+  }
+
+  function restoreScroll(saved) {
+    if (!live) {
+      return;
+    }
+    SCROLL_AREAS.forEach((selector, area) => {
+      const nodes = live.querySelectorAll(selector);
+      saved[area].forEach(([left, top], index) => {
+        const node = nodes[index];
+        if (node) {
+          node.scrollLeft = left;
+          node.scrollTop = top;
+        }
+      });
+    });
+  }
+
   function schedule() {
     window.clearInterval(timer);
     timer = null;
@@ -248,7 +271,9 @@
       }
       const before = eventCounters();
       const mapWasFocused = live.querySelector(".map") === document.activeElement;
+      const scroll = captureScroll();
       live.innerHTML = await response.text();
+      restoreScroll(scroll);
       applyMapSelection();
       if (mapWasFocused) {
         const map = live.querySelector(".map");

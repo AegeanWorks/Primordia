@@ -1703,6 +1703,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   512. The played screenshot at tick 508 keeps the focus ring while the world advances. 1 new
   test (319 to 320) pins the capture-before-swap and refocus-after-swap order.
 
+### ADR-101: Live steps keep panel scroll positions
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: Live updates rebuilt every scroll container inside `#live`, so the species table
+  snapped back to its left edge after a step. On the seed-7 save, scrolling the table to the
+  ancestor end (`scrollLeft` 84 of 84) and pressing `+100` reset it to 0 and hid the ancestor
+  column. The same swap reset the map panel, both chart pans and the phylogeny pan, which
+  matters on narrow screens where those panes are the documented reading mode.
+- **Decision**: Add `SCROLL_AREAS = [".map-panel", ".table-wrap", ".chart-scroll",
+  ".tree-container"]` to `app.js`. `captureScroll()` records `scrollLeft` and `scrollTop` for
+  every node per selector before the fragment swap; `restoreScroll()` reapplies them after it,
+  before the map refocus. Markup, payload and saves are unchanged.
+- **Consequences**: Version 1.2.82. After `+100` the table stays at its new maximum of 77 and
+  the ancestor column remains visible; the played run to tick 508 keeps the full 84. When the
+  table shrinks because a species dies, the browser clamps to the new maximum, which is the
+  intended stop. 1 new test (320 to 321) pins the selectors and the capture/swap/restore order.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

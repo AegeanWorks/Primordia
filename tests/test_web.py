@@ -314,6 +314,16 @@ class DashboardTests(unittest.TestCase):
         self.assertLess(block.index("live.innerHTML"),
                         block.index("map.focus({ preventScroll: true })"))
 
+    def test_live_steps_keep_panel_scroll_positions(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for selector in (".map-panel", ".table-wrap", ".chart-scroll", ".tree-container"):
+            self.assertIn(selector, source)
+        block = source[source.index("async function load"):source.index("async function pulse")]
+        self.assertIn("captureScroll()", block)
+        self.assertIn("restoreScroll(", block)
+        self.assertLess(block.index("captureScroll()"), block.index("live.innerHTML"))
+        self.assertLess(block.index("live.innerHTML"), block.index("restoreScroll("))
+
     def test_the_map_marks_hunters_with_a_ring(self):
         engine = small_engine(seed=4, founders=10, water_ratio=0.0)
         shocks.predators(engine, 1)

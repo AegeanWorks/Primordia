@@ -3295,3 +3295,44 @@ stays and the inspection line updates with the creatures, with zero console erro
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 82 - 2026-11-08 - Live steps keep panel scroll positions
+
+**Area**: UI state / live fragment scroll preservation.
+
+**Defect**: Every live update rebuilt the scroll containers inside `#live`, so a panned view
+snapped back to its start. The species table scrolled to the ancestor end (`scrollLeft` 84 of
+84) reset to 0 after `+100` and hid the ancestor column; the map panel, both chart pans and the
+phylogeny pan had the same reset, which breaks the documented narrow-screen reading mode.
+
+**Fix**: Add `SCROLL_AREAS` for `.map-panel`, `.table-wrap`, `.chart-scroll` and
+`.tree-container`; `captureScroll()` records each node's `scrollLeft`/`scrollTop` before the
+fragment swap and `restoreScroll()` reapplies them after it, before the map refocus. Markup,
+payload and saves are unchanged. ADR-101.
+
+**Evidence (same `cycle82-base` copy of the seed-7 save, 1440x900 viewport, table scrolled to
+`scrollWidth`, then `+100`)**:
+- `cycle82-table-scroll-before-2026-11-08.png` - tick 600, `scrollLeft` 0 of 77, ancestor
+  column hidden.
+- `cycle82-table-scroll-after-2026-11-08.png` - tick 600, `scrollLeft` 77 of 77, ancestor
+  column visible; the browser clamps the old 84 to the shorter table's new maximum.
+
+**Played run**: With the table at the ancestor end, Play advanced the save from tick 500 to
+508 while `scrollLeft` stayed at 84 of 84 and the ancestor column stayed visible, with zero
+console errors. Screenshot:
+`assets/screenshots/cycle82-table-scroll-played-2026-11-08.png`.
+
+**Tests**: New scroll-preservation test; suite 320 -> 321.
+
+**Gates**: `python -m unittest discover` -> 321 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_live_steps_keep_panel_scroll_positions -v` -> FAIL on HEAD (no `.map-panel` in `app.js`), OK after
+- `python audit_scroll_restore.py <main> 10570 .../cycle82-table-scroll-before-2026-11-08.png .../cycle82-base.json before` -> scrolled 84; after +100 scroll 0, ancestor hidden
+- `python audit_scroll_restore.py <main> 10571 .../cycle82-table-scroll-after-2026-11-08.png .../cycle82-base.json after` -> scrolled 84; after +100 scroll 77, ancestor visible
+- `python audit_scroll_restore.py <main> 10572 .../cycle82-table-scroll-played-2026-11-08.png .../cycle82-base.json play` -> tick 508, scroll 84, ancestor visible, zero errors
+- `python -m unittest discover` -> `Ran 321 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

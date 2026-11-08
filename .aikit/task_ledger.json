@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-81-map-focus",
+    "task_id": "task-primordia-cycle-82-scroll-restore",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794138071.435144,
+    "updated_at": 1794138508.7901154,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794138086.1313975
+    "completed_at": 1794138518.6892931
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-75-ancestor-sort",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 75 done: ancestor joins SORT_KEYS and sorts ascending with the founder first; the same four-species save shows alive order 1,4,3,2 with plain ANCESTOR before and ancestor order 1,2,3,4 with ANCESTOR active after; a played +100 keeps the sort (1,3,4); 1 new test, suite 312 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794133116.3275526,
-      "timestamp_str": "2026-11-08 13:18:36",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 76",
-        "open": "commit only",
-        "evidence": "cycle75 ancestor-sort before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-75-ancestor-sort",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-75-ancestor-sort' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794133143.8004549,
-      "timestamp_str": "2026-11-08 13:19:03",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-76-chart-shock",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: mark the last shock on the trend charts. The charts show population/species/traits but take only history, so a saved ice age at tick 500 cannot be related to the trend; add an optional shock dict to both builders, draw a dashed line and action label inside the history span, pass last_shock, test both charts, capture the same save before/after, and play +100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794133728.135278,
-      "timestamp_str": "2026-11-08 13:28:48",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The intervention is named in the last-shock line but invisible in the charts that show its effect.",
-        "benefits": "A dashed action marker ties the shock tick to the trend, only when it falls inside the chart span; no server or save change.",
-        "risks": "contract: chart SVG only; dependency: none; concurrency: none; state: no new state, last_shock is already session/save metadata.",
-        "mitigation": "Add a failing marker test first, use the 500-point cycle46 history plus an ice age, anchor the right-edge label, capture the same save before/after, play +100, and run the full gates."
-      },
-      "plan_digest": "5628eb63c09d1a5aaebc484489fb12d89a4cac9e286a0ec1c31c9a962c6ba5d9"
-    },
     {
       "task_id": "task-primordia-cycle-76-chart-shock",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794138086.1313996,
       "timestamp_str": "2026-11-08 14:41:26",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-82-scroll-restore",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep panel scroll positions through live steps. The species table scrolled to the ancestor end jumps back to the left after +100 (scrollLeft 84 to 0, the ancestor header disappears); the same fragment swap resets the map, chart and phylogeny scroll containers, so phone pans are lost too. Capture every container's scroll before the swap, restore it after, test the order and selectors, capture the same save scrolled to the ancestor end before/after +100, and play a pulse with the table held at the ancestor end.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138219.1365294,
+      "timestamp_str": "2026-11-08 14:43:39",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Live updates replace the fragment and rebuild every scroll container at scrollLeft 0, so a player reading the ancestor column or panning a wide chart loses their place on the next step.",
+        "benefits": "The table, map, charts and phylogeny keep their horizontal and vertical pan through live steps, matching the sticky id column and narrow-screen pan promises.",
+        "risks": "contract: JS scroll management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing scroll-preservation test first, capture and restore by stable selector arrays, restore before refocusing the map, capture the same save at the ancestor end before/after +100, play a pulse, and run the full gates."
+      },
+      "plan_digest": "0e2cb5784899f8a031a6054800d6b6ec960d266e1d6d2ba2a1f4c9cf0ac171f7"
+    },
+    {
+      "task_id": "task-primordia-cycle-82-scroll-restore",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 82 done: captureScroll records the map panel, species table, both chart pans and phylogeny pan before the live swap, and restoreScroll reapplies them after it before the map refocus; the same seed-7 table at the ancestor end keeps the ancestor visible after +100 (scroll 84 to new max 77) and at tick 508 during play (84), where before it reset to 0; 1 new test, suite 321 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138508.7901154,
+      "timestamp_str": "2026-11-08 14:48:28",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 83",
+        "open": "commit only",
+        "evidence": "cycle82 table-scroll before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-82-scroll-restore",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-82-scroll-restore' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794138518.689295,
+      "timestamp_str": "2026-11-08 14:48:38",
       "agent": "opencode:game-improve"
     }
   ]
