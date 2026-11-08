@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `338`
-- **Total Source Lines**: `5992`
+- **Total Class Methods**: `339`
+- **Total Source Lines**: `6001`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1097` lines (`51875` bytes)
+**Size**: `1097` lines (`51902` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -582,7 +582,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1261` lines (`56487` bytes)
+**Size**: `1270` lines (`56910` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -724,6 +724,7 @@
   - Method `._post(payload)`
   - Method `.test_an_uploaded_save_replaces_the_session()`
   - Method `.test_the_load_notice_names_the_world_shape_and_seed()`
+  - Method `.test_the_load_notice_names_the_founders()`
   - Method `.test_a_bad_upload_is_refused_and_leaves_the_world()`
   - Method `.test_an_oversized_upload_is_refused_before_reading()`
   - Method `.test_a_malformed_snapshot_is_refused_as_json()`

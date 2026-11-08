@@ -1544,3 +1544,47 @@ Screenshot: `assets/screenshots/cycle38-save-founders-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 39 - 2026-11-08 - The save-opened notice names the founders
+
+**Area**: Progression and saves / load identity.
+
+**Defect**: After Cycles 37-38 the founder count identifies a world on the header, dialog, save
+filename and save toast, but the `/load` notice still said only
+`save opened: seed 9, 20x12, tick 15, ...`. The last identity confirmation omitted the founders.
+
+**Fix**: Insert `{fresh.founders} founders` after the seed in the save-opened notice. The upload
+body, snapshot verification, session replacement and save format are unchanged. ADR-058.
+
+**Evidence (same 12-founder seed-9 tick-15 save, viewport 1440x900)**:
+- `cycle39-load-notice-before-2026-11-08.png` - notice
+  `save opened: seed 9, 20x12, tick 15, 16 creatures, 1 lineages`.
+- `cycle39-load-notice-after-2026-11-08.png` - notice
+  `save opened: seed 9, 12 founders, 20x12, tick 15, 16 creatures, 1 lineages`.
+- The pair was captured from a detached HEAD worktree and the main tree with the same upload
+  and viewport.
+
+**Played run**: Playwright/Edge uploaded the save, confirmed the notice, then opened the New
+world dialog: seed 9, founders 12, width 20, height 12, with header `seed 9 · 20x12` and 16
+creatures at tick 15. Zero console errors. Screenshot:
+`assets/screenshots/cycle39-load-notice-played-2026-11-08.png`.
+
+**Tests**: `test_the_load_notice_names_the_founders` (fails on HEAD because the notice lacks
+`12 founders`); the existing seed/size/tick notice test still passes; suite 259 -> 260.
+
+**Gates**: `python -m unittest discover` -> 260 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.OpenSaveTests.test_the_load_notice_names_the_founders -v` -> FAIL on HEAD (`12 founders` absent), OK after the fix
+- `python -m unittest tests.test_web.OpenSaveTests.test_the_load_notice_names_the_founders tests.test_web.OpenSaveTests.test_the_load_notice_names_the_world_shape_and_seed -v` -> 2 tests, OK
+- `python -m unittest discover` -> `Ran 260 tests ... OK`
+- `python make_load_fixture.py <main> .../cycle39-load12.json` -> seed 9, founders 12, 20x12, tick 15, 16 creatures
+- `git worktree add --detach .../primordia-head39 HEAD` -> pre-fix b7bbe17
+- `python capture_load_notice.py <worktree> 8898 .../cycle39-load-notice-before-2026-11-08.png .../cycle39-load12.json capture` -> notice without founders
+- `python capture_load_notice.py <main> 8899 .../cycle39-load-notice-after-2026-11-08.png .../cycle39-load12.json capture` -> notice with 12 founders
+- `python capture_load_notice.py <main> 8900 .../cycle39-load-notice-played-2026-11-08.png .../cycle39-load12.json play` -> dialog founders 12, zero console errors
+- `git worktree remove .../primordia-head39` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-38-save-founders",
+    "task_id": "task-primordia-cycle-39-load-notice",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794106553.1409297,
+    "updated_at": 1794107343.151844,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794106569.69953
+    "completed_at": 1794107380.0419958
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-32-tile-hover",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 32 done: map tiles get a 1px inset hover outline and brighter dot; tile (14,0) outline none -> solid 1px; three-tile sweep keeps one hovered tile each; 1 new test, suite 250 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794102761.3662617,
-      "timestamp_str": "2026-11-08 04:52:41",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 33 after the Cycle 32 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle32-map-hover-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-32-tile-hover",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-32-tile-hover' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794102781.900055,
-      "timestamp_str": "2026-11-08 04:53:01",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-33-new-world-notice",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the New world confirmation. createWorld shows a toast and immediately navigates to /?play=1, destroying it; the non-JS /new path and openSave preserve their notices; route the JS path to /?play=1&notice=..., test the createWorld block, capture the post-New-world pair, and play the restart. Covered-area rotation: feedback persistence.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794102898.0737786,
-      "timestamp_str": "2026-11-08 04:54:58",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The JS New world path shows a toast and then immediately navigates to /?play=1, so the confirmation is destroyed by the reload; the non-JS /new redirect and openSave both preserve their notices, leaving the primary UI path inconsistent.",
-        "benefits": "A new world keeps a visible confirmation notice after the reload, matching Open save and the no-JS path, with the seed, founders and size still in the header.",
-        "risks": "contract: app.js navigation URL only, the /new endpoint, payload and save format unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing createWorld block test, keep the immediate toast, use the same seed-99/24x12 flow for the pair, and confirm the notice persists through a played restart."
-      },
-      "plan_digest": "f52d43d40148a946bb9bf71b5367c001dfa232a75af7563a679faed33edde23c",
-      "handoff": {
-        "state": "clean HEAD 9ae2bd6",
-        "next": "failing createWorld notice test then redirect",
-        "open": "before capture",
-        "evidence": "JS path drops the notice after reload"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-33-new-world-notice",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794106569.6995325,
       "timestamp_str": "2026-11-08 05:56:09",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-39-load-notice",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the founders in the load notice. The /load notice says save opened: seed 9, 20x12, tick 15... but omits the now-identity founder count; add fresh.founders to the notice, test it, capture the same 12-founder upload on HEAD vs main, and play open/dialog. Covered-area rotation: progression and saves / load identity.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794106754.6531723,
+      "timestamp_str": "2026-11-08 05:59:14",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The save filename, toast, save link and New world dialog all carry the founder count after Cycles 37-38, but the save-opened notice still says only seed, size, tick, creatures and lineages; the last identity confirmation omits the founders.",
+        "benefits": "The load notice matches the other identity surfaces, so reopening a save confirms seed, founder count, size and tick in one line.",
+        "risks": "contract: the /load notice text only, the save body and session replacement unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing load-notice founder test, keep the existing seed/size/tick assertions, capture the same 12-founder save upload from a HEAD worktree and main, and play open then dialog."
+      },
+      "plan_digest": "0a471b4e5c9b2313c105461ce7831595f8f99d136fdd283d77c704c8a25a7585",
+      "handoff": {
+        "state": "clean HEAD b7bbe17",
+        "next": "failing load-notice test then fresh.founders",
+        "open": "before capture",
+        "evidence": "notice omits founders"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-39-load-notice",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 39 done: the save-opened notice names founders; same 12-founder save shows seed 9, 20x12, tick 15 before and seed 9, 12 founders, 20x12, tick 15 after; the dialog still prefills founders 12; 1 new test, suite 260 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794107343.151844,
+      "timestamp_str": "2026-11-08 06:09:03",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 40 after the Cycle 39 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle39-load-notice-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-39-load-notice",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-39-load-notice' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794107380.0419984,
+      "timestamp_str": "2026-11-08 06:09:40",
       "agent": "opencode:game-improve"
     }
   ]

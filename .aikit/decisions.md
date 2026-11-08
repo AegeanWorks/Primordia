@@ -1027,6 +1027,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   founders 10. 1 new test plus the filename and toast guards (258 to 259) pin the identity.
   The save format is unchanged.
 
+### ADR-058: The save-opened notice names the founders
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: After ADR-056 and ADR-057 the founder count identifies a world on the header,
+  dialog, save filename and save toast, but the `/load` notice still said only
+  `save opened: seed 9, 20x12, tick 15, ...`. The last identity confirmation omitted the
+  founders.
+- **Decision**: Insert `{fresh.founders} founders` after the seed in the save-opened notice.
+  The upload body, snapshot verification, session replacement and save format are unchanged.
+- **Consequences**: Version 1.2.39. The same 12-founder save now reads
+  `save opened: seed 9, 12 founders, 20x12, tick 15, 16 creatures, 1 lineages`; the New world
+  dialog after loading still prefills founders 12. 1 new test (259 to 260) pins the notice.
+  The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
