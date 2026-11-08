@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
-- **Total Top-Level Functions**: `104`
-- **Total Class Methods**: `345`
-- **Total Source Lines**: `6140`
+- **Total Top-Level Functions**: `106`
+- **Total Class Methods**: `348`
+- **Total Source Lines**: `6240`
 
 ---
 
@@ -232,11 +232,13 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1173` lines (`55919` bytes)
+**Size**: `1232` lines (`58329` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
 - `def record_history_point(engine)` - *Capture one snapshot of population and trait trends for time-series charts.*
+- `def _save_text_with_history(engine, history)` - *The standard save text plus the web session's sampled trend history.*
+- `def _history_from_save(raw, engine)` - *Validate an optional web-save history and keep it only for this exact tick.*
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
@@ -585,7 +587,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1333` lines (`60165` bytes)
+**Size**: `1374` lines (`62098` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -720,6 +722,7 @@
   - Method `.test_static_assets_are_served_and_unknown_ones_are_not()`
 - `class HistoryTests`
   - Method `.test_a_supplied_history_is_served_and_capped_to_the_ring()`
+  - Method `.test_a_web_save_carries_the_served_history()`
 - `class NewWorldTests`
   - Method `.setUp()`
   - Method `._post(fields, as_ui)`
@@ -732,6 +735,8 @@
   - Method `.setUp()`
   - Method `._post(payload)`
   - Method `.test_an_uploaded_save_replaces_the_session()`
+  - Method `.test_an_uploaded_web_save_restores_its_history()`
+  - Method `.test_a_stale_saved_history_is_ignored()`
   - Method `.test_the_load_notice_names_the_world_shape_and_seed()`
   - Method `.test_the_load_notice_names_the_founders()`
   - Method `.test_a_bad_upload_is_refused_and_leaves_the_world()`

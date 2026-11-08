@@ -1852,3 +1852,49 @@ and passes after the fix; the existing mixed-tile exact class-count test stays g
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 46 - 2026-11-08 - Web saves carry their trend history
+
+**Area**: Progression and saves / saved trend history.
+
+**Defect**: `/save` returned only the engine snapshot, and `/load` replaced the session history
+with one point at the loaded tick. A player who downloaded a tick-500 world and reopened it lost
+the ecology charts and saw the `history starts at tick 500` note instead of the run's lines.
+
+**Fix**: Add an optional `history` field to saves served by the web observatory. `/load`
+validates its shape and finite trait values, rejects stale or non-monotonic points, and restores
+it only when the final point matches the loaded engine's tick, population and living-species
+count. Old, CLI and malformed saves fall back to the existing one-point chart. `SAVE_VERSION`,
+the engine and the CLI save format are unchanged. ADR-065.
+
+**Evidence (same seed-7 tick-500 fixture with a 500-point history, viewport 1440x900, trends panel)**:
+- `cycle46-history-before-2026-11-08.png` - one point at tick 500, 7 circles, the two
+  `history starts at tick 500` notes, 1 history point.
+- `cycle46-history-after-2026-11-08.png` - 7 polylines, ticks 1 to 500, 500 history points,
+  zero console errors.
+
+**Played run**: Playwright/Edge opened the history fixture, clicked `+100` to tick 600,
+downloaded `/save`, then reopened that download through **Open save**. The reopened chart kept
+500 points from tick 35 to 600, 7 polylines and the same selected state; zero console errors.
+Screenshot: `assets/screenshots/cycle46-history-played-2026-11-08.png`.
+
+**Tests**: `test_a_web_save_carries_the_served_history` failed with `KeyError: 'history'`;
+`test_an_uploaded_web_save_restores_its_history` failed with `[15]` instead of `[0, 15]`;
+`test_a_stale_saved_history_is_ignored` was already green. After the fix all three pass. Suite
+266 -> 269, all pass.
+
+**Gates**: `python -m unittest discover` -> 269 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <history save/load tests> -v` -> KeyError + load mismatch on HEAD, OK after
+- `python -m unittest discover` -> `Ran 269 tests ... OK`
+- `python - (fixture script)` -> replayed seed 7 for 500 ticks, asserted the same snapshot hash as `cycle44-world.json`, wrote `cycle46-history.json` with 500 points, ticks 1-500
+- `git worktree add --detach .../primordia-head46 06aa7ad` -> pre-fix worktree
+- `python capture_history.py <worktree> 8941 .../cycle46-history-before-2026-11-08.png .../cycle44-world.json .../cycle46-history.json capture` -> 1 point, 0 polylines, history-start notes
+- `python capture_history.py <main> 8942 .../cycle46-history-after-2026-11-08.png ...` -> 500 points, 7 polylines, zero errors
+- `python capture_history.py <main> 8943 .../cycle46-history-played-2026-11-08.png ... play` -> +100 to tick 600, download/reopen keeps 500 points, zero errors
+- `git worktree remove .../primordia-head46` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

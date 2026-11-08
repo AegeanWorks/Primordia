@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.45 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.46 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -25,8 +25,8 @@ keeps the story of what happened.
 > the trends open above the fold, a map legend explains food, water and lineage dots, a
 > closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
 > marked red and blocked before a request, the open-save notice names the loaded seed, founder
-> count and dimensions, charts opened from a save name the tick where history starts, single-point chart
-> notes sit clear of the data markers, single-point trait markers fan apart so close values stay
+> count and dimensions, web saves carry the sampled trend history, older saves name the tick where
+> history starts, single-point chart notes sit clear of the data markers, single-point trait markers fan apart so close values stay
 > visible, the ecology charts and phylogeny keep their reading width and pan on a phone, the
 > bloom form exposes its share, extinction events name their ancestor lineage, the latest meteor or bloom stays
 > outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
@@ -271,14 +271,16 @@ quick burst of `+100` never loses a press.
 The page works without JavaScript through the fallback links, `?step=N` still advances the
 clock before rendering, and `?step=N&auto=S` adds a meta refresh so a tab can watch a world
 live. A `--ticks` pre-roll samples the trend history from tick 0, so the charts open with the
-whole run instead of one point. A save opened at a later tick starts a fresh history there, and
-the single-point charts say so (`history starts at tick N; step the world to record ...`) rather
+whole run instead of one point. A web save carries that sampled history too: reopening it
+restores the charts, while a CLI save or an older file without the field starts a fresh history
+there and the single-point charts say so (`history starts at tick N; step the world to record ...`) rather
 than prompting as if the world were new. A single-point chart left-aligns that note and keeps
 its markers at the right edge, so the caption never sits under a dot; the trait chart fans its
 five single-point markers across a small band so close values stay visible. `/state.json` serves
 the same facts as data, `/history.json`
-serves the recorded time-series trend history, `/save` downloads the standard save file as
-`primordia-seedN-fF-WxH-tickT.json` and confirms the seed, founders, size and tick in a toast, and
+serves the recorded time-series trend history, `/save` downloads the save file (with the web
+session's sampled history) as `primordia-seedN-fF-WxH-tickT.json` and confirms the seed,
+founders, size and tick in a toast, and
 `/new` resets the session from the start form and keeps its confirmation notice through the
 reload. **Open save** reads a downloaded save file and
 posts its JSON to `/load`, which verifies it with the same version and snapshot checks as the
@@ -322,7 +324,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-266 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+269 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -340,7 +342,7 @@ geometry for god-mode shocks, request body
 validation, bind failures, predator-morph genes and a staged predator kill, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
-sampling, loaded-history chart copy, empty, populated and truncated fossil-record states, the
+sampling, loaded-history chart copy and web-save history round trips, empty, populated and truncated fossil-record states, the
 dead-world notice and revival, single-point chart
 note separation, trait marker fanning
 and history-ring

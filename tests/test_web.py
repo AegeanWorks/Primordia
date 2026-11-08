@@ -25,6 +25,7 @@ from primordia.web import (
     build_population_svg,
     build_traits_svg,
     make_server,
+    record_history_point,
     render_dashboard,
     serve,
     state_payload,
@@ -1080,6 +1081,16 @@ class HistoryTests(ObservatoryServerCase):
         self.assertEqual(payload[0]["tick"], 100)
         self.assertEqual(payload[-1]["tick"], MAX_HISTORY + 99)
 
+    def test_a_web_save_carries_the_served_history(self):
+        engine = small_engine(founders=5)
+        points = [record_history_point(engine)]
+        engine.step()
+        points.append(record_history_point(engine))
+        base = self.start_observatory(engine, history=points)
+        with urllib.request.urlopen(base + "/save", timeout=5) as response:
+            saved = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(saved["history"], points)
+
 
 class NewWorldTests(ObservatoryServerCase):
     def setUp(self):
@@ -1181,6 +1192,36 @@ class OpenSaveTests(ObservatoryServerCase):
             state = json.loads(response.read().decode("utf-8"))
         self.assertEqual((state["tick"], state["width"], state["height"]), (15, 20, 12))
         self.assertEqual(state["population"], len(source.creatures))
+        with urllib.request.urlopen(self.base + "/history.json", timeout=5) as response:
+            history = json.loads(response.read().decode("utf-8"))
+        self.assertEqual([point["tick"] for point in history], [15])
+
+    def test_an_uploaded_web_save_restores_its_history(self):
+        source = Engine(config=WorldConfig(width=20, height=12, day_length=60),
+                        seed=9, founders=12)
+        points = [record_history_point(source)]
+        for _ in range(15):
+            source.step()
+        points.append(record_history_point(source))
+        payload = json.loads(dump_text(source))
+        payload["history"] = points
+        with self._post(payload) as response:
+            self.assertEqual(response.status, 200)
+        with urllib.request.urlopen(self.base + "/history.json", timeout=5) as response:
+            history = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(history, points)
+
+    def test_a_stale_saved_history_is_ignored(self):
+        source = Engine(config=WorldConfig(width=20, height=12, day_length=60),
+                        seed=9, founders=12)
+        for _ in range(15):
+            source.step()
+        stale = record_history_point(source)
+        stale["tick"] -= 1
+        payload = json.loads(dump_text(source))
+        payload["history"] = [stale]
+        with self._post(payload) as response:
+            self.assertEqual(response.status, 200)
         with urllib.request.urlopen(self.base + "/history.json", timeout=5) as response:
             history = json.loads(response.read().decode("utf-8"))
         self.assertEqual([point["tick"] for point in history], [15])

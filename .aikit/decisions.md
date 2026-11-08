@@ -1140,6 +1140,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   dots and an extinction event. 1 new test (265 to 266) pins the payload, marker and CSS, while
   the existing class-count test stays exact. The save format is unchanged.
 
+### ADR-065: Web saves carry their sampled trend history
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `/save` wrote only `dump_text(engine)`, and `/load` replaced the session history
+  with one point at the loaded tick. Reopening a tick-500 download therefore lost the ecology
+  charts, even though the live session had the points in memory. CLI saves and older files must
+  keep loading unchanged.
+- **Decision**: Add an optional `history` field to saves served by the web observatory. On
+  `/load`, validate the field's shape and finite trait values, reject stale or non-monotonic
+  points, and restore it only when the final point matches the loaded engine's tick, population
+  and living-species count. Old, CLI or malformed saves fall back to the existing one-point
+  chart. The engine state, `SAVE_VERSION`, CLI save format and request contract are unchanged.
+- **Consequences**: Version 1.2.46. The same seed-7 tick-500 fixture shows one point and
+  `history starts at tick 500` before, and 500 points with 7 polylines after; a played
+  predator-free load, `+100` to tick 600, download and reopen keeps 500 points from tick 35 to
+  600. 3 new tests (266 to 269) cover save export, load restore and stale-history fallback. The
+  engine save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

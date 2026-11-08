@@ -14,6 +14,7 @@ from __future__ import annotations
 import html
 import http.server
 import json
+import math
 import threading
 import urllib.parse
 import webbrowser
@@ -171,6 +172,60 @@ def record_history_point(engine: Engine) -> Dict[str, Any]:
         "species_alive": len(species_counts(engine.creatures)),
         "traits": {name: round(value, 3) for name, value in trait_means(engine.creatures).items()},
     }
+
+
+def _save_text_with_history(engine: Engine, history: List[Dict[str, Any]]) -> str:
+    """The standard save text plus the web session's sampled trend history."""
+    data = json.loads(dump_text(engine))
+    data["history"] = history[-MAX_HISTORY:]
+    return json.dumps(data, separators=(",", ":"), allow_nan=False)
+
+
+def _history_from_save(raw: object, engine: Engine) -> List[Dict[str, Any]]:
+    """Validate an optional web-save history and keep it only for this exact tick."""
+    if not isinstance(raw, list):
+        return []
+    points: List[Dict[str, Any]] = []
+    previous_tick = -1
+    for row in raw[-MAX_HISTORY:]:
+        if not isinstance(row, dict):
+            return []
+        tick = row.get("tick")
+        population = row.get("population")
+        species_alive = row.get("species_alive")
+        traits = row.get("traits")
+        if (isinstance(tick, bool) or not isinstance(tick, int) or tick < 0
+                or isinstance(population, bool) or not isinstance(population, int)
+                or population < 0
+                or isinstance(species_alive, bool) or not isinstance(species_alive, int)
+                or species_alive < 0
+                or not isinstance(traits, dict)
+                or tick < previous_tick):
+            return []
+        clean_traits: Dict[str, float] = {}
+        for name, value in traits.items():
+            if (not isinstance(name, str)
+                    or isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or not math.isfinite(value)
+                    or not 0.0 <= value <= 1.0):
+                return []
+            clean_traits[name] = float(value)
+        points.append({
+            "tick": tick,
+            "population": population,
+            "species_alive": species_alive,
+            "traits": clean_traits,
+        })
+        previous_tick = tick
+    if not points:
+        return []
+    last = points[-1]
+    if (last["tick"] != engine.tick
+            or last["population"] != len(engine.creatures)
+            or last["species_alive"] != len(species_counts(engine.creatures))):
+        return []
+    return points
 
 
 def _history_note(history: List[Dict[str, Any]], fresh: str, loaded: str) -> str:
@@ -828,7 +883,8 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
             elif parsed.path == "/save":
                 with lock:
                     engine_now = session["engine"]
-                    body = dump_text(engine_now).encode("utf-8")
+                    body = _save_text_with_history(
+                        engine_now, session["history"]).encode("utf-8")
                     filename = (f"primordia-seed{engine_now.seed}-f{engine_now.founders}-"
                                 f"{engine_now.config.width}x{engine_now.config.height}-"
                                 f"tick{engine_now.tick}.json")
@@ -894,6 +950,7 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     raise ValueError("the save upload is empty")
                 text = self.rfile.read(length).decode("utf-8")
                 fresh = loads(text)
+                raw = json.loads(text)
             except UnicodeDecodeError as error:
                 self._send_json(400, {
                     "error": "the save must be UTF-8 JSON",
@@ -917,7 +974,9 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                 current = session["engine"]
                 current.__dict__.clear()
                 current.__dict__.update(fresh.__dict__)
-                session["history"][:] = [record_history_point(current)]
+                saved_history = _history_from_save(raw.get("history"), fresh)
+                session["history"][:] = (saved_history
+                                         or [record_history_point(current)])
                 session["last_shock"] = None
             notice = (f"save opened: seed {fresh.seed}, {fresh.founders} founders,"
                       f" {fresh.config.width}x{fresh.config.height}, tick {fresh.tick},"

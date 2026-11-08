@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-45-hunters",
+    "task_id": "task-primordia-cycle-46-save-history",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794113752.5910177,
+    "updated_at": 1794114730.3818784,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794113772.3346813
+    "completed_at": 1794114749.5445256
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-39-load-notice",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 39 done: the save-opened notice names founders; same 12-founder save shows seed 9, 20x12, tick 15 before and seed 9, 12 founders, 20x12, tick 15 after; the dialog still prefills founders 12; 1 new test, suite 260 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794107343.151844,
-      "timestamp_str": "2026-11-08 06:09:03",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 40 after the Cycle 39 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle39-load-notice-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-39-load-notice",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-39-load-notice' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794107380.0419984,
-      "timestamp_str": "2026-11-08 06:09:40",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-40-header-founders",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the founders in the header. The world-id pill still shows only seed and size; adding founders would duplicate the save toast, which reads the pill and separately appends data-founders; make the pill the single identity text (seed \u00b7 N founders \u00b7 WxH), drop the data-founders append/attribute, test the header, capture the same 12-founder save header pair, and play open/save. Covered-area rotation: UI readability / world identity.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794107541.141344,
-      "timestamp_str": "2026-11-08 06:12:21",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The header pill still shows only seed and size after founders became part of the world identity in Cycles 37-39; adding founders naively would duplicate them in the save toast, which reads the whole pill and appends data-founders separately.",
-        "benefits": "The header names the full identity at a glance, and the save toast reads that one source instead of carrying a second founder append.",
-        "risks": "contract: header text, save-link attribute and toast source only; the save filename, save JSON and /load notice stay unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing header-founder test, replace the save-link data-founders test with the header test, keep the filename's fN, capture the same 12-founder save at tick 15 from a HEAD worktree and main, and check the toast once in a played save."
-      },
-      "plan_digest": "26d245a79bd3cd157c838ee2c779e85f2cc0c2a9a2beeab15af6ce69fdf57503",
-      "handoff": {
-        "state": "clean HEAD bf5ab8d",
-        "next": "failing header test then pill and toast consolidation",
-        "open": "before capture",
-        "evidence": "header lacks founders and toast would duplicate"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-40-header-founders",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794113772.3346837,
       "timestamp_str": "2026-11-08 07:56:12",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-46-save-history",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: carry the observatory's trend history through web saves. /save writes engine state only and /load resets history to one point, so a reopened tick-500 world loses its charts; add an optional validated history field to web saves, restore it only when its final point matches the loaded engine, fall back for old/CLI/malformed saves, test save and load, capture the same seed-7 tick-500 fixture before/after, and play a download then reopen. Covered-area rotation: progression and saves.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794114126.7505946,
+      "timestamp_str": "2026-11-08 08:02:06",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "Saving a live web world drops the sampled trend history: /save returns dump_text(engine), and /load resets session history to a single point at the loaded tick, so the charts lose the run.",
+        "benefits": "A downloaded web save reopens with its full ecology trends, while CLI saves and older files still load with the existing single-point note; the engine and save version stay unchanged.",
+        "risks": "contract: optional history field in web saves only, loader validates and ignores stale or malformed history; dependency: none; concurrency: history is read under the existing session lock; state: no engine state change and no save-version bump.",
+        "mitigation": "Add failing save/load history tests first, validate shape and final tick/population/species count against the loaded engine, fall back to one point, capture the same fixture from a HEAD worktree and main, and play a download then open-save round trip."
+      },
+      "plan_digest": "56aded0667baaa00c7bc300be26dbdb7bca2b270fa673f58cf7b6c44217d74d0",
+      "handoff": {
+        "state": "clean HEAD 06aa7ad",
+        "next": "failing history save/load tests then optional field",
+        "open": "history fixture and before capture",
+        "evidence": "/save omits history and /load resets it"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-46-save-history",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 46 done: web saves carry a validated 500-point trend history and /load restores it only when the final point matches the loaded tick/population/species count; before one point vs after 7 polylines, and a +100 download/reopen keeps 500 points; 3 new tests, suite 269 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794114730.3818784,
+      "timestamp_str": "2026-11-08 08:12:10",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 47 after the Cycle 46 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle46-history-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-46-save-history",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-46-save-history' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794114749.5445273,
+      "timestamp_str": "2026-11-08 08:12:29",
       "agent": "opencode:game-improve"
     }
   ]
