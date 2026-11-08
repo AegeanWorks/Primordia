@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.82 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.83 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -24,7 +24,7 @@ keeps the story of what happened.
 > table carries the map's lineage colours, sorts by its analysis columns and keeps its id column pinned while scrolling sideways, live steps keep the table, map, chart and phylogeny scroll positions, the map and ecology charts share the left column so
 > the trends open above the fold, a map legend explains food, water and lineage dots, a last-shock
 > line names every intervention, a closest-to-speciation line names the lineage nearest a split, out-of-range god-mode fields are
-> marked red and blocked before a request, the open-save notice names the loaded seed, founder
+> marked red and blocked before a request, typed god-mode fields keep their values through live steps, the open-save notice names the loaded seed, founder
 > count, dimensions and kill count, web saves carry the sampled trend history, older saves name the tick where
 > history starts, single-point chart notes sit clear of the data markers, single-point trait markers fan apart so close values stay
 > visible, the ecology charts and phylogeny keep their reading width and pan on a phone, the
@@ -329,7 +329,8 @@ across the grid and imposes thermophily stress), and
 `radiation_burst` (a storm of mutations on a share of living creatures, usually founding new
 species).
 Each one mutates only state the engine already carries, so a shocked world still saves, loads and
-resumes exactly. When given a save file, the observatory writes the operator-driven changes -
+resumes exactly. Typed shock fields keep their values through live steps, keyed by form, so a
+prepared meteor or cull survives a step or pulse. When given a save file, the observatory writes the operator-driven changes -
 a `--ticks` pre-roll, session steps and shocks - back to it when the server exits, and leaves an
 untouched save alone. A malformed, negative or oversized `Content-Length` is answered with the
 400 refusal page instead of a crashed or hung request, a port the OS refuses becomes a readable
@@ -344,7 +345,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-321 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+322 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -376,7 +377,7 @@ engine/save/dialog round trip, the save filename's
 seed/founders/size/tick identity and the save toast, the load-notice founder count, the New world notice persistence, the one-creature cull floor,
 the immediate shock extinctions, the bloom share field,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
-share bounds and invalid-field styling, and urlencoded browser form
+the god-mode form persistence, share bounds and invalid-field styling, and urlencoded browser form
 posts, opt-in per-shock WebAudio cue synthesis and the sound toggle, its persisted preference across reloads, the rapid-step queue, live fragments,
 session resets, JSON
 shock responses and static assets for the interactive page, and the one-click start/run launchers with

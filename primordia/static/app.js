@@ -220,6 +220,35 @@
     });
   }
 
+  function captureFormValues() {
+    const values = {};
+    if (!live) {
+      return values;
+    }
+    live.querySelectorAll('form[action^="/god/"]').forEach((form) => {
+      const action = form.getAttribute("action");
+      form.querySelectorAll("input[name]").forEach((input) => {
+        values[action + "::" + input.name] = input.value;
+      });
+    });
+    return values;
+  }
+
+  function restoreFormValues(values) {
+    if (!live) {
+      return;
+    }
+    live.querySelectorAll('form[action^="/god/"]').forEach((form) => {
+      const action = form.getAttribute("action");
+      form.querySelectorAll("input[name]").forEach((input) => {
+        const key = action + "::" + input.name;
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          input.value = values[key];
+        }
+      });
+    });
+  }
+
   function schedule() {
     window.clearInterval(timer);
     timer = null;
@@ -272,8 +301,10 @@
       const before = eventCounters();
       const mapWasFocused = live.querySelector(".map") === document.activeElement;
       const scroll = captureScroll();
+      const formValues = captureFormValues();
       live.innerHTML = await response.text();
       restoreScroll(scroll);
+      restoreFormValues(formValues);
       applyMapSelection();
       if (mapWasFocused) {
         const map = live.querySelector(".map");

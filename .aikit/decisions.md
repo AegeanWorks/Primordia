@@ -1720,6 +1720,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   table shrinks because a species dies, the browser clamps to the new maximum, which is the
   intended stop. 1 new test (320 to 321) pins the selectors and the capture/swap/restore order.
 
+### ADR-102: God-mode form values survive live steps
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The god-mode forms live inside the live fragment, so every step or pulse rebuilt
+  them with their server defaults. A meteor prepared at x 3, y 4, radius 5 reset to 18, 9, 2
+  after `+100`; cull, bloom and the other forms lost custom shares and counts the same way.
+  Several forms repeat the field names `x`, `y`, `share` and `count`, so a flat name map would
+  copy values between forms.
+- **Decision**: In `app.js`, `captureFormValues()` keys each `/god/` input by
+  `form.action + "::" + input.name` before the fragment swap, and `restoreFormValues()`
+  reapplies those values after it. Only the god forms are touched; markup, payload and saves
+  are unchanged.
+- **Consequences**: Version 1.2.83. After `+100`, the meteor fields stay at 3/4/5 while the
+  bloom fields stay at their own 18/9 defaults, proving the keys do not collide; a played pulse
+  to tick 508 keeps the typed values. 1 new test (321 to 322).
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

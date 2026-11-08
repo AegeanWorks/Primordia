@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-82-scroll-restore",
+    "task_id": "task-primordia-cycle-83-form-persistence",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794138508.7901154,
+    "updated_at": 1794138842.9466531,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794138518.6892931
+    "completed_at": 1794138855.8106709
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-76-chart-shock",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 76 done: both trend charts draw a dashed action marker at the last-shock tick when it falls inside the history span; the same 500-point save shows no marker before and two ice age labels/lines after; a played +100 keeps them at tick 500; 1 new test, suite 313 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794133745.8905041,
-      "timestamp_str": "2026-11-08 13:29:05",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 77",
-        "open": "commit only",
-        "evidence": "cycle76 chart-shock before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-76-chart-shock",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-76-chart-shock' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794133762.9468157,
-      "timestamp_str": "2026-11-08 13:29:22",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-77-compact-topbar",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the phone topbar compact. At 390x844 the sticky topbar is 208px with the brand subtitle and world pill wrapping and the controls on three rows; hide the subtitle, wrap the brand pills as whole chips, and make the controls one horizontally scrollable row, test the CSS, audit before/after, and play the scrolled controls.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794134389.1397166,
-      "timestamp_str": "2026-11-08 13:39:49",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "A quarter of a phone viewport is lost to a sticky header whose controls wrap to three rows.",
-        "benefits": "The topbar drops to 130px with no horizontal page overflow, the map starts far higher, and every control remains reachable by swiping one row; no server or save change.",
-        "risks": "contract: narrow-screen CSS only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing compact CSS test first, audit the topbar/document width before/after, wrap the brand after the first attempt overflowed to 416px, play the scrolled controls, and run the full gates."
-      },
-      "plan_digest": "04a3415b4e0e7c0839848bf35344f19e2605135306c685f527da5341dcaf54ea"
-    },
     {
       "task_id": "task-primordia-cycle-77-compact-topbar",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794138518.689295,
       "timestamp_str": "2026-11-08 14:48:38",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-83-form-persistence",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep god-mode form values through live steps. The meteor x/y/radius typed as 3/4/5 reset to 18/9/2 after +100 because the whole side panel is replaced; cull, bloom and the other forms have the same loss. Capture each /god form's fields by action and name before the swap, restore them after, test the order, capture the same save before/after +100, and play a pulse with custom meteor values held.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138628.1232023,
+      "timestamp_str": "2026-11-08 14:50:28",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A player who types a custom meteor spot or cull share loses it on the next step or pulse, so the intervention forms cannot be prepared while the world is inspected.",
+        "benefits": "Custom shock fields survive steps and play, matching the new-world dialog's persistent fields; no server or payload change.",
+        "risks": "contract: JS form-value management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing form-preservation test first, key values by form action and input name so repeated x/y/share names do not collide, capture before the swap and restore after, capture the same save before/after +100, play a pulse, and run the full gates."
+      },
+      "plan_digest": "b0c6f6030c8fd641416c1749f1f1124ca83a8838402a67e06774ed0f02f83927"
+    },
+    {
+      "task_id": "task-primordia-cycle-83-form-persistence",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 83 done: captureFormValues keys every /god input by form action and name before the swap, restoreFormValues reapplies it after, so the meteor fields typed as 3/4/5 survive +100 while bloom keeps its own 18/9 defaults; the played pulse to tick 508 keeps 3/4/5; 1 new test, suite 322 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138842.9466531,
+      "timestamp_str": "2026-11-08 14:54:02",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 84",
+        "open": "commit only",
+        "evidence": "cycle83 god-form before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-83-form-persistence",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-83-form-persistence' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794138855.810674,
+      "timestamp_str": "2026-11-08 14:54:15",
       "agent": "opencode:game-improve"
     }
   ]

@@ -3336,3 +3336,42 @@ console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 83 - 2026-11-08 - God-mode form values survive live steps
+
+**Area**: UI state / god-mode intervention forms.
+
+**Defect**: The god-mode forms live inside the live fragment, so every step or pulse rebuilt
+them with their server defaults. A meteor prepared at x 3, y 4, radius 5 reset to 18, 9, 2
+after `+100`; the cull, bloom and other forms lost custom shares and counts the same way.
+Several forms repeat the names `x`, `y`, `share` and `count`, so a flat value map would copy
+one form's values into another.
+
+**Fix**: `captureFormValues()` keys each `/god/` input by `form.action + "::" + input.name`
+before the fragment swap; `restoreFormValues()` reapplies those values after it. Only the god
+forms are touched; markup, payload and saves are unchanged. ADR-102.
+
+**Evidence (same `cycle83-base` copy of the seed-7 save, 1440x900 viewport, meteor x 3, y 4,
+radius 5, then `+100`)**:
+- `cycle83-god-form-before-2026-11-08.png` - meteor back at 18/9/2 after the step.
+- `cycle83-god-form-after-2026-11-08.png` - meteor still 3/4/5, while the bloom form keeps its
+  own 18/9 defaults; the per-form keys do not collide.
+
+**Played run**: With the same custom meteor fields, Play advanced the save to tick 508 while
+the fields stayed at 3/4/5, with zero console errors. Screenshot:
+`assets/screenshots/cycle83-god-form-played-2026-11-08.png`.
+
+**Tests**: New god-form persistence test; suite 321 -> 322.
+
+**Gates**: `python -m unittest discover` -> 322 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_live_steps_keep_god_form_values -v` -> FAIL on HEAD (no `form[action^="/god/"]` in `app.js`), OK after
+- `python audit_form_persistence.py <main> 10580 .../cycle83-god-form-before-2026-11-08.png .../cycle83-base.json before` -> typed 3/4/5; after +100 back to 18/9/2
+- `python audit_form_persistence.py <main> 10581 .../cycle83-god-form-after-2026-11-08.png .../cycle83-base.json after` -> typed 3/4/5; after +100 still 3/4/5
+- `python audit_form_persistence.py <main> 10582 .../cycle83-god-form-played-2026-11-08.png .../cycle83-base.json play` -> tick 508, values 3/4/5, zero errors
+- `python -m unittest discover` -> `Ran 322 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

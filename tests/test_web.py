@@ -324,6 +324,16 @@ class DashboardTests(unittest.TestCase):
         self.assertLess(block.index("captureScroll()"), block.index("live.innerHTML"))
         self.assertLess(block.index("live.innerHTML"), block.index("restoreScroll("))
 
+    def test_live_steps_keep_god_form_values(self):
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn('form[action^="/god/"]', source)
+        self.assertIn("input[name]", source)
+        block = source[source.index("async function load"):source.index("async function pulse")]
+        self.assertIn("captureFormValues()", block)
+        self.assertIn("restoreFormValues(", block)
+        self.assertLess(block.index("captureFormValues()"), block.index("live.innerHTML"))
+        self.assertLess(block.index("live.innerHTML"), block.index("restoreFormValues("))
+
     def test_the_map_marks_hunters_with_a_ring(self):
         engine = small_engine(seed=4, founders=10, water_ratio=0.0)
         shocks.predators(engine, 1)
