@@ -17,6 +17,7 @@ from typing import List, Tuple
 LAND = 0
 WATER = 1
 TWO_PI = 2.0 * math.pi
+MAX_WORLD_TILES = 1_000_000
 
 
 def _require_int(name: str, value: object, minimum: int) -> None:
@@ -53,6 +54,10 @@ class WorldConfig:
         _require_int("width", self.width, 1)
         _require_int("height", self.height, 1)
         _require_int("day_length", self.day_length, 1)
+        if self.width * self.height > MAX_WORLD_TILES:
+            raise ValueError(
+                f"the world has {self.width * self.height} tiles; the limit is "
+                f"{MAX_WORLD_TILES}")
         for name in ("food_cap", "food_regrowth", "initial_food_share", "water_ratio",
                      "temperature_swing", "season_amplitude"):
             _require_finite(name, getattr(self, name))

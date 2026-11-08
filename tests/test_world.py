@@ -135,6 +135,11 @@ class ConfigValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     WorldConfig(**overrides)
 
+    def test_a_world_larger_than_the_tile_limit_is_refused(self):
+        self.assertEqual(WorldConfig(width=1000, height=1000).width, 1000)
+        with self.assertRaises(ValueError):
+            WorldConfig(width=1001, height=1000)
+
     def test_non_finite_and_wrong_typed_numbers_are_refused(self):
         cases = (
             {"food_cap": float("nan")},

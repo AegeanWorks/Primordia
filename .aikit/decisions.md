@@ -1901,6 +1901,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `saved C:\...\repl space\world.json` and creates that file while the wrong `repl` file stays
   absent; the quoted form is covered too. 1 new test (334 to 335).
 
+### ADR-114: WorldConfig refuses more than one million tiles
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: `WorldConfig` validated positive widths and heights but not their product, so a
+  CLI `--width 100000 --height 100000` or a save with those dimensions could reach `Engine`
+  and allocate a huge world instead of failing readably. The web `/new` form has its own small
+  bounds, but `/load` goes through the same unbounded config.
+- **Decision**: Add `MAX_WORLD_TILES = 1_000_000` and refuse any `width * height` above it in
+  `WorldConfig.__post_init__`. The web form's 120x80 bound stays tighter; normal saves and
+  worlds up to 1000x1000 load and run.
+- **Consequences**: Version 1.2.95. A 1001x1000 world is refused before allocation with
+  `the world has 1001000 tiles; the limit is 1000000`; the CLI exits 2 and `loads` raises
+  `SaveError`. 3 new tests (335 to 338) cover the config boundary, the CLI refusal and the save
+  refusal.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

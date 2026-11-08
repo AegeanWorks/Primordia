@@ -3790,3 +3790,36 @@ other REPL commands keep their word parsing and the save format is unchanged. AD
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 95 - 2026-11-08 - A world is capped at one million tiles
+
+**Area**: Configuration / allocation robustness. A gap found while auditing the early
+world/config/save commits: `WorldConfig` checked positive dimensions but not their product.
+
+**Defect**: A CLI `--width 100000 --height 100000` or a save with those dimensions could reach
+`Engine` and allocate a huge world instead of failing readably. The web `/new` form has smaller
+bounds, but `/load` uses the same unbounded config.
+
+**Fix**: Add `MAX_WORLD_TILES = 1_000_000` and refuse `width * height` above it in
+`WorldConfig.__post_init__`. A 1000x1000 world still works; a 1001x1000 world is refused before
+allocation. The web form's 120x80 bound stays tighter. ADR-114.
+
+**Evidence**:
+- Boundary test: `WorldConfig(1000, 1000)` accepted; `WorldConfig(1001, 1000)` raises.
+- CLI: `python -m primordia run --width 1001 --height 1000 --ticks 0` ->
+  `error: the world has 1001000 tiles; the limit is 1000000` and `Fix: ...`, exit 2.
+- Save: mutating a valid save's config to 1001x1000 makes `loads` raise `SaveError` containing
+  the cap message instead of allocating.
+
+**Tests**: New config, CLI and save-load cap tests; suite 335 -> 338.
+
+**Gates**: `python -m unittest discover` -> 338 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_world.ConfigValidationTests.test_a_world_larger_than_the_tile_limit_is_refused -v` -> FAIL on HEAD (`ValueError not raised`), OK after
+- `python -m primordia run --width 1001 --height 1000 --ticks 0` -> cap error, exit 2
+- `python -m unittest tests.test_cli.CliTests.test_run_refuses_a_world_over_the_tile_limit tests.test_save.RoundTripTests.test_loads_refuses_a_save_over_the_tile_limit -v` -> OK after
+- `python -m unittest discover` -> `Ran 338 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated, checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

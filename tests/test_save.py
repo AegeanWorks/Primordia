@@ -239,6 +239,18 @@ class RoundTripTests(unittest.TestCase):
             loads(json.dumps(data, allow_nan=True))
         self.assertIn("Why:", str(caught.exception))
 
+    def test_loads_refuses_a_save_over_the_tile_limit(self):
+        engine = Engine(config=small_config(), seed=5, founders=5)
+        data = json.loads(dump_text(engine))
+        data["config"]["width"] = 1001
+        data["config"]["height"] = 1000
+        with self.assertRaises(SaveError) as caught:
+            loads(json.dumps(data))
+        message = str(caught.exception).replace(",", "")
+        self.assertIn("Why:", message)
+        self.assertIn("1001000", message)
+        self.assertIn("1000000", message)
+
 
 class SnapshotValidationTests(unittest.TestCase):
     def setUp(self):

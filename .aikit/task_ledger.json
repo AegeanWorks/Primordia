@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-94-repl-space-path",
+    "task_id": "task-primordia-cycle-95-world-tile-cap",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794145853.093005,
+    "updated_at": 1794146743.1496396,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794145865.2839057
+    "completed_at": 1794146753.266729
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-88-table-edge",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 88 done: the pinned species cells use the page background plus a 1px right edge and a soft shadow, so the frozen ID strip reads as a pane while the rest of the table scrolls; the same scrolled save shows the darker strip and edge (the first 1px-only attempt was too subtle), and a played pulse to tick 508 keeps scroll 84 and the strip; 1 new test, suite 328 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794141986.697185,
-      "timestamp_str": "2026-11-08 15:46:26",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 89",
-        "open": "commit only",
-        "evidence": "cycle88 table-edge before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-88-table-edge",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-88-table-edge' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794142000.4702103,
-      "timestamp_str": "2026-11-08 15:46:40",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-89-world-line",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the world in every CLI report. stats on the seed-7 save prints tick/population/species/counters/lineage/traits/closest but not seed, founders, size, water or kills, so two worlds with similar counters read the same. Add a world line to _report, test it with a staged 20x12/35% water/7-kill save, capture the before/after stats transcripts, and resume the save to show the line after a played run.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794142090.779584,
-      "timestamp_str": "2026-11-08 15:48:10",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The CLI is the headless report surface, but stats cannot identify which save it is reading or whether the run has kills, while the web header and save name already carry that identity.",
-        "benefits": "Every run/resume/stats/repl report names seed, founders, dimensions, water share and kills; no save or payload change.",
-        "risks": "contract: one added report line, existing summary lines unchanged; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing CLI world-line test first, format the line with the same water share as the web header, capture before/after stats output on a staged save, resume it for the played run, and run the full gates."
-      },
-      "plan_digest": "8067e49f9bedacec90751c289c07590903308ef06262b6e74ee1c2ac2eaf1ed0"
-    },
     {
       "task_id": "task-primordia-cycle-89-world-line",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794145865.2839088,
       "timestamp_str": "2026-11-08 16:51:05",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-95-world-tile-cap",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: cap the world at one million tiles. WorldConfig validates positive widths/heights but not their product, so a CLI run or an uploaded save with 100000x100000 can allocate a huge world and OOM; the web /new has smaller bounds but /load does not. Add a 1,000,000-tile cap in WorldConfig, test the boundary and the CLI/save paths, capture the refusal output, and run the gates.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794146138.11735,
+      "timestamp_str": "2026-11-08 16:55:38",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A small config with enormous dimensions reaches Engine and allocates millions of tiles, so a mistyped CLI flag or an uploaded save can exhaust memory instead of returning a readable refusal.",
+        "benefits": "Every caller - run/resume, web /new, /load and save loading - gets one checked upper bound; normal and 1M-tile worlds still work, and the web keeps its smaller form bounds.",
+        "risks": "contract: new upper bound on WorldConfig; saves above 1M tiles are refused as corrupt; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing boundary test at construction first, cap the product before Engine allocation, add CLI and save-load refusal tests, show the readable errors, and run the full gates."
+      },
+      "plan_digest": "ebb311023cc07e6680f3004677948b4146567d054ce9f86401956832b4249e44"
+    },
+    {
+      "task_id": "task-primordia-cycle-95-world-tile-cap",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 95 done: WorldConfig caps a world at 1,000,000 tiles, so 1000x1000 is accepted and 1001x1000 is refused before Engine; the CLI exits 2 with the cap message and save loads raise SaveError instead of allocating; 3 new tests, suite 338 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794146743.1496396,
+      "timestamp_str": "2026-11-08 17:05:43",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then continue the checkpoint audit",
+        "open": "commit only",
+        "evidence": "tile-cap boundary/CLI/save command results"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-95-world-tile-cap",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-95-world-tile-cap' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794146753.2667317,
+      "timestamp_str": "2026-11-08 17:05:53",
       "agent": "opencode:game-improve"
     }
   ]

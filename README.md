@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.94 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.95 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -145,7 +145,7 @@ injected `random.Random`, so `same seed => same history` is a contract the tests
 
 ## 🌍 The World & The Engine
 
-The world is a tile grid of land and water. Every land tile carries a food layer that starts as
+The world is a tile grid of land and water. Worlds are capped at 1,000,000 tiles. Every land tile carries a food layer that starts as
 standing biomass, then regrows with the season (each tile on its own phase, so booms and famines
 travel across the map), under a temperature field that drifts between a north-south gradient and
 the seasonal sine.
@@ -361,7 +361,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-335 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+338 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and

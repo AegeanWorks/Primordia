@@ -103,6 +103,14 @@ class CliTests(unittest.TestCase):
             self.assertEqual(code, 2, argv)
             self.assertIn("Fix:", err)
 
+    def test_run_refuses_a_world_over_the_tile_limit(self):
+        code, out, err = self.run_cli(["run", "--width", "1001", "--height", "1000",
+                                       "--ticks", "0"])
+        self.assertEqual(code, 2)
+        self.assertIn("1001000", err.replace(",", ""))
+        self.assertIn("1000000", err.replace(",", ""))
+        self.assertIn("Fix:", err)
+
     def test_resume_and_web_refuse_negative_ticks(self):
         self.run_cli(["run", "--seed", "5", "--ticks", "5", "--save", self.path])
         code, out, err = self.run_cli(["resume", self.path, "--ticks", "-5"])

@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `82`
 - **Total Top-Level Functions**: `113`
-- **Total Class Methods**: `415`
-- **Total Source Lines**: `7116`
+- **Total Class Methods**: `418`
+- **Total Source Lines**: `7146`
 
 ---
 
@@ -278,7 +278,7 @@
 ### [`primordia/world.py`](primordia/world.py)
 > *Primordia's world: the tile grid, its food layer and its drifting temperature field.*
 
-**Size**: `134` lines (`5936` bytes)
+**Size**: `139` lines (`6168` bytes)
 
 **Classes:**
 - `class WorldConfig` - *The world's shape and pace: fixed at creation and carried by every save.*
@@ -351,7 +351,7 @@
 ### [`tests/test_cli.py`](tests/test_cli.py)
 > *Unit tests for the command line: run, resume, stats and the interactive shell.*
 
-**Size**: `252` lines (`11773` bytes)
+**Size**: `260` lines (`12154` bytes)
 
 **Classes:**
 - `class CliTests`
@@ -367,6 +367,7 @@
   - Method `.test_missing_save_exits_one_with_why_and_fix()`
   - Method `.test_usage_errors_exit_two()`
   - Method `.test_run_refuses_negative_ticks_and_founders()`
+  - Method `.test_run_refuses_a_world_over_the_tile_limit()`
   - Method `.test_resume_and_web_refuse_negative_ticks()`
   - Method `.test_web_refuses_ports_outside_the_valid_range()`
   - Method `.test_require_non_negative_refuses_bools_and_non_ints()`
@@ -516,7 +517,7 @@
 ### [`tests/test_save.py`](tests/test_save.py)
 > *Unit tests for persistence: exact round trips, atomic writes, backup fallback and quarantine.*
 
-**Size**: `463` lines (`20269` bytes)
+**Size**: `475` lines (`20791` bytes)
 
 **Classes:**
 - `class RoundTripTests`
@@ -544,6 +545,7 @@
   - Method `.test_loads_refuses_a_json_object_that_is_not_a_save()`
   - Method `.test_loads_refuses_a_malformed_fossil_with_why_and_fix()`
   - Method `.test_loads_refuses_a_non_finite_tick()`
+  - Method `.test_loads_refuses_a_save_over_the_tile_limit()`
 - `class SnapshotValidationTests`
   - Method `.setUp()`
   - Method `.saved_data()`
@@ -848,7 +850,7 @@
 ### [`tests/test_world.py`](tests/test_world.py)
 > *Unit tests for the world: terrain, the food layer and the temperature field.*
 
-**Size**: `154` lines (`5863` bytes)
+**Size**: `159` lines (`6098` bytes)
 
 **Classes:**
 - `class TerrainTests`
@@ -869,6 +871,7 @@
   - Method `.test_the_default_config_is_valid()`
   - Method `.test_impossible_configs_are_refused_at_construction()`
   - Method `.test_non_integer_shapes_and_paces_are_refused()`
+  - Method `.test_a_world_larger_than_the_tile_limit_is_refused()`
   - Method `.test_non_finite_and_wrong_typed_numbers_are_refused()`
 
 **Functions:**
