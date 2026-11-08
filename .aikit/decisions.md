@@ -1626,6 +1626,21 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   played `+100` to tick 600 keeps both markers at 500. 1 new test (312 to 313) pins the marker
   class and label in both charts. The marker is absent when the shock tick is outside the range.
 
+### ADR-096: The phone topbar stays compact
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: At 390x844 the sticky topbar was 208px tall, a quarter of the viewport: the brand
+  subtitle wrapped, the world pill broke over three lines, and the controls occupied three rows.
+  The charts and phylogeny already had phone behavior, but the header did not.
+- **Decision**: In the `max-width: 620px` media block, hide the brand subtitle, let the brand
+  wrap its pills as whole chips, keep the world/water pills on one line, and put the controls on
+  one horizontally scrollable row with non-shrinking children. The world pill stays and the
+  secondary controls remain reachable by swipe. No server, payload or save change.
+- **Consequences**: Version 1.2.77. The topbar drops from 208px to 130px with no horizontal
+  document overflow; the first compact attempt measured 416px wide and the brand `flex-wrap`
+  fixes it. A played run scrolls the control row, turns sound on, plays and steps, with zero
+  console errors. 1 new test (313 to 314) pins every compact rule.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

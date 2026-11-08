@@ -3091,3 +3091,42 @@ tick 500, viewport 1440x900, `.charts`)**:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 77 - 2026-11-08 - The phone topbar stays compact
+
+**Area**: UI readability / narrow-screen topbar.
+
+**Defect**: At 390x844 the sticky topbar was 208px tall, a quarter of the viewport: the brand
+subtitle wrapped, the world pill broke over three lines, and the controls occupied three rows.
+The charts and phylogeny already had phone behavior, but the header did not.
+
+**Fix**: In the `max-width: 620px` media block, hide `.brand .sub`, let the brand wrap its pills
+as whole chips, keep the world/water pills on one line, and put the controls on one horizontally
+scrollable row with non-shrinking children. No server, payload or save change. ADR-096.
+
+**Evidence (same seed-7 base save, viewport 390x844)**:
+- `cycle77-narrow-before-2026-11-08.png` - topbar 208px, controls on three rows.
+- `cycle77-narrow-after-2026-11-08.png` - topbar 130px, controls on one 32px scrollable row,
+  document width 390=390.
+
+**LOOK catch**: the first compact attempt measured a 101px topbar but a 416px document width;
+the brand `flex-wrap: wrap` fixed the overflow and raised the topbar to 130px. Re-captured and
+verified 390=390. The played run scrolls the control row, turns sound on, plays and steps
+(tick 505), with zero console errors. Screenshot:
+`assets/screenshots/cycle77-narrow-played-2026-11-08.png`.
+
+**Tests**: New compact-topbar CSS test; suite 313 -> 314, all pass.
+
+**Gates**: `python -m unittest discover` -> 314 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_topbar_stays_compact_on_a_phone -v` -> FAIL on HEAD (no `.brand .sub` in the media block), OK after
+- `python audit_narrow.py <main> 10500 .../cycle77-narrow-before-2026-11-08.png ... audit` -> topbar 208, controls 3 rows, 390 wide
+- `python audit_narrow.py <main> 10501 .../cycle77-narrow-after-2026-11-08.png ... audit` -> topbar 101, document 416 wide (overflow); added brand wrap
+- `python audit_narrow.py <main> 10503 .../cycle77-narrow-after-2026-11-08.png ... audit` -> topbar 130, document 390 wide
+- `python audit_narrow.py <main> 10504 .../cycle77-narrow-played-2026-11-08.png ... play` -> sound on, play/step, zero errors
+- `python -m unittest discover` -> `Ran 314 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

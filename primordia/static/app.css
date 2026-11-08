@@ -781,6 +781,29 @@ dialog h2 {
     padding: 12px;
   }
 
+  .brand .sub {
+    display: none;
+  }
+
+  .brand {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .brand .world-id {
+    white-space: nowrap;
+  }
+
+  .controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .controls > * {
+    flex: 0 0 auto;
+  }
+
   .fields {
     grid-template-columns: 1fr;
   }

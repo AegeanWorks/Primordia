@@ -404,6 +404,13 @@ class DashboardTests(unittest.TestCase):
         styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
         self.assertIn('.map-panel[data-shock="radiation_burst"]', styles)
 
+    def test_the_topbar_stays_compact_on_a_phone(self):
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        block = styles[styles.index("@media (max-width: 620px)"):]
+        for token in (".brand .sub", "white-space: nowrap", "flex-wrap: wrap",
+                      "flex-wrap: nowrap", "overflow-x: auto"):
+            self.assertIn(token, block)
+
     def test_the_charts_keep_their_reading_width_on_narrow_screens(self):
         history = [{"tick": 0, "population": 10, "species_alive": 1,
                     "traits": {"diet": 0.2, "size": 0.3, "speed": 0.4,

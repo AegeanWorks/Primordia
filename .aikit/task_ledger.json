@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-76-chart-shock",
+    "task_id": "task-primordia-cycle-77-compact-topbar",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794133745.8905041,
+    "updated_at": 1794134399.4803534,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794133762.9468122
+    "completed_at": 1794134416.4260392
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-70-preset-water",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 70 done: presets add data-water (pond 0.35, standard 0.12, frontier 0.08), name the share in their titles, and set the water field in JS; the same dialog after small pond shows water 0.12 before and 0.35 after; the played sequence gives 0.35/0.12/0.08 with one pressed each; 1 new test, suite 307 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794128468.1374228,
-      "timestamp_str": "2026-11-08 12:01:08",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 71",
-        "open": "commit only",
-        "evidence": "cycle70 preset-water before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-70-preset-water",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-70-preset-water' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794128488.710471,
-      "timestamp_str": "2026-11-08 12:01:28",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-71-new-world-water",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the water share in the New world notice. The /new notice and JSON omit water, so creating a dry or wet level gives the same confirmation even though the header and save names carry the share; append water to the notice, add water to the JSON, test it, capture the dry notice before/after, and play dry/wet notices.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794129033.3320127,
-      "timestamp_str": "2026-11-08 12:10:33",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The creation confirmation cannot distinguish a dry from a wet level, so the action's own feedback omits the level parameter.",
-        "benefits": "The notice and JSON name the water share, matching the header and save names; old requests and the save schema are unchanged.",
-        "risks": "contract: notice text and an optional JSON field only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing notice/JSON water test first, capture the same dry-world notice before/after, play dry/wet notices, and run the full gates."
-      },
-      "plan_digest": "b6a47cfe5818cfdd37e8200616986f9c16d124ec12a85dafb0d65a519b3b31b7"
-    },
     {
       "task_id": "task-primordia-cycle-71-new-world-water",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794133762.9468157,
       "timestamp_str": "2026-11-08 13:29:22",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-77-compact-topbar",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the phone topbar compact. At 390x844 the sticky topbar is 208px with the brand subtitle and world pill wrapping and the controls on three rows; hide the subtitle, wrap the brand pills as whole chips, and make the controls one horizontally scrollable row, test the CSS, audit before/after, and play the scrolled controls.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794134389.1397166,
+      "timestamp_str": "2026-11-08 13:39:49",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A quarter of a phone viewport is lost to a sticky header whose controls wrap to three rows.",
+        "benefits": "The topbar drops to 130px with no horizontal page overflow, the map starts far higher, and every control remains reachable by swiping one row; no server or save change.",
+        "risks": "contract: narrow-screen CSS only; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing compact CSS test first, audit the topbar/document width before/after, wrap the brand after the first attempt overflowed to 416px, play the scrolled controls, and run the full gates."
+      },
+      "plan_digest": "04a3415b4e0e7c0839848bf35344f19e2605135306c685f527da5341dcaf54ea"
+    },
+    {
+      "task_id": "task-primordia-cycle-77-compact-topbar",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 77 done: the 620px media hides the brand subtitle, wraps the brand pills as whole chips, and puts the controls on one horizontally scrollable row; the topbar drops from 208 to 130 with document width 390=390 after the brand wrap fixed the first 416px attempt; a played run scrolls, turns sound on, plays and steps, zero errors; 1 new test, suite 314 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794134399.4803534,
+      "timestamp_str": "2026-11-08 13:39:59",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 78",
+        "open": "commit only",
+        "evidence": "cycle77 narrow before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-77-compact-topbar",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-77-compact-topbar' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794134416.4260411,
+      "timestamp_str": "2026-11-08 13:40:16",
       "agent": "opencode:game-improve"
     }
   ]
