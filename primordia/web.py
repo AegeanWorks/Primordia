@@ -50,6 +50,7 @@ body { margin: 0; padding: 24px; background: #0b0f14; color: #d7e0ea;
        font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 h1 { margin: 0 0 4px; font-size: 22px; }
 h1 .sub { color: #6f8296; font-size: 14px; }
+.world-id { color: #63b3ed; font-size: 12px; font-weight: 400; letter-spacing: 0.2px; }
 h2 { margin: 18px 0 6px; font-size: 15px; color: #9fd0a8; }
 a { color: #7fc7ff; text-decoration: none; margin-right: 12px; }
 a:hover { text-decoration: underline; }
@@ -117,6 +118,7 @@ def state_payload(engine: Engine) -> Dict[str, Any]:
             "extinct_tick": trace.extinct_tick if trace else None,
         })
     return {
+        "seed": engine.seed,
         "tick": engine.tick,
         "population": len(engine.creatures),
         "species_total": len(engine.registry),
@@ -405,7 +407,8 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 <body data-autoplay="{play_flag}">
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">&#9673;</span> Primordia
-    <span class="sub">evolution observatory</span></div>
+    <span class="sub">evolution observatory</span>
+    <span class="world-id" title="active world seed and grid size">seed {engine.seed} &middot; {engine.config.width}x{engine.config.height}</span></div>
   <div class="controls" role="toolbar" aria-label="World controls">
     <button type="button" id="new-world-button" class="ghost">New world</button>
     <button type="button" id="play-toggle" class="primary" aria-pressed="false">Play</button>

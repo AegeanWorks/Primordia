@@ -893,3 +893,44 @@ thresholds. Suite: 235 -> 236, all pass.
 - `python play_cycle23.py <a189af6-worktree/main> 8846/8847 ...` -> shock pair and played run
   above.
 - Template probes: `shock_balance_probe.py`, `shock_template_probe.py`, `shock_template_probe2.py`.
+
+## Cycle 24 - 2026-11-08 - The header names the active world's seed and size
+
+**Area**: Observatory header / world identity.
+
+**Defect**: The save file and the `/new` and `/load` notices all name the seed and grid size,
+but the rendered dashboard showed neither. After starting or opening a world, an operator could
+not confirm which world was on screen without reading the JSON payload or the save file.
+
+**Fix**: `state_payload` now carries `seed` as an additive key, and the server-rendered brand
+shows a `seed N · WxH` pill. Both `/new` and `/load` reload the page, so the server-rendered
+label stays authoritative with no new session state. ADR-043.
+
+**Evidence (same seed 7, tick 500, viewport 1440x900, topbar crop)**:
+- `cycle24-world-before-2026-11-08.png` - the brand reads only "Primordia evolution observatory".
+- `cycle24-world-after-2026-11-08.png` - the same bar adds the blue `seed 7 · 36x18` pill; the
+  controls are unchanged.
+
+**Played run**: Playwright/Edge opened the seed-7 tick-500 world, used **New world** with seed
+99, width 24, height 12 (60 founders), and confirmed the header changed from `seed 7 · 36x18`
+to `seed 99 · 24x12`. The run stepped to tick 200, played 1.5 s to tick 212, and ended with
+population 107 and 1 species; `/state.json` reported the same seed 99 and 24x12 size, and the
+console log was empty. Screenshot:
+`assets/screenshots/cycle24-world-played-2026-11-08.png`.
+
+**Tests**: `test_state_payload_reports_the_seed` and
+`test_the_header_names_the_world_seed_and_size`; suite 236 -> 238, all pass.
+
+**Gates**: `python -m unittest discover` -> 238 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.PayloadTests.test_state_payload_reports_the_seed tests.test_web.DashboardTests.test_the_header_names_the_world_seed_and_size -v` -> 2 tests, OK
+- `python -m unittest discover` -> `Ran 238 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+- `python capture_topbar.py 8849 .../cycle24-world-after-2026-11-08.png` -> tick 500, seed-7
+  topbar pair
+- `python play_cycle24.py <main> 8850 .../cycle24-world-played-2026-11-08.png` -> header
+  7/36x18 -> 99/24x12, played tick 200 -> 212, zero console errors.

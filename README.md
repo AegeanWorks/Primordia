@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.23 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.24 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -30,7 +30,8 @@ keeps the story of what happened.
 > visible, extinction events name their ancestor lineage, the latest meteor or bloom stays
 > outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
 > the hunt threshold matches the carnivore split, the predator shock releases a mesopredator that
-> leaves the prey base standing, malformed saves are refused with a readable reason, opt-in audio
+> leaves the prey base standing, the header names the active world's seed and grid size, malformed
+> saves are refused with a readable reason, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -235,7 +236,8 @@ its drift share of the threshold and how many of its creatures are near. The map
 ecology charts share
 the left column, so the trends sit above the fold beside the god-mode, species and fossil
 panels. The top bar is live: **Play/Pause**, `+1`/`+10`/`+100` steps, a speed slider, **New
-world** (seed, founders, width and height), and a save link. Play pulls a fresh fragment from
+world** (seed, founders, width and height), a save link, and a `seed N · WxH` pill that names
+the active world and updates after **New world** or **Open save**. Play pulls a fresh fragment from
 `/live` every half second, so the map, tables, counters and charts update in place without a
 page reload; the god-mode forms carry visible `x`, `y`, `radius`, `share` and `count` labels,
 post urlencoded pairs over the same channel, and report their result as a toast. The three
@@ -290,7 +292,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-236 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+238 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -311,7 +313,8 @@ and time-series trend SVG charts for the observatory, the predator shock route, 
 sampling, loaded-history chart copy, single-point chart note separation, trait marker fanning
 and history-ring
 capping, map species dots, stack badges and the map legend, last meteor/bloom map highlights and
-their legend key, the closest-lineage line,
+their legend key, the closest-lineage line, the header's world seed/size label and the seed in
+the JSON payload,
 table-to-map lineage hue consistency, the main-column map/chart layout, labelled god-mode inputs,
 share bounds and invalid-field styling, and urlencoded browser form
 posts, opt-in WebAudio cue synthesis and the sound toggle, the rapid-step queue, live fragments,

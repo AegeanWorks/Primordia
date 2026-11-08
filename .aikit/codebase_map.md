@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `72`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `315`
-- **Total Source Lines**: `5795`
+- **Total Class Methods**: `317`
+- **Total Source Lines**: `5807`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1068` lines (`49945` bytes)
+**Size**: `1071` lines (`50209` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1126` lines (`50032` bytes)
+**Size**: `1135` lines (`50372` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -588,6 +588,7 @@
   - Method `.handle_endtag(tag)`
 - `class PayloadTests`
   - Method `.test_state_payload_reports_the_living_world()`
+  - Method `.test_state_payload_reports_the_seed()`
   - Method `.test_state_payload_is_json_ready()`
   - Method `.test_state_payload_reports_lineage_drift_and_diet_split()`
   - Method `.test_state_payload_includes_full_lineage()`
@@ -599,6 +600,7 @@
   - Method `.test_the_map_carries_a_legend()`
   - Method `.test_the_legend_explains_the_shock_outline()`
   - Method `.test_the_map_and_trends_share_the_main_column()`
+  - Method `.test_the_header_names_the_world_seed_and_size()`
   - Method `.test_dashboard_carries_the_live_controls_and_start_form()`
 - `class AudioCueTests`
   - Method `.test_the_ui_has_an_opt_in_audio_cue_layer()`

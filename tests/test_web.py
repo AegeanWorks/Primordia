@@ -114,6 +114,10 @@ class PayloadTests(unittest.TestCase):
         self.assertGreaterEqual(payload["species_alive"], 1)
         self.assertIn("size", payload["traits"])
 
+    def test_state_payload_reports_the_seed(self):
+        engine = small_engine(seed=7)
+        self.assertEqual(state_payload(engine)["seed"], 7)
+
     def test_state_payload_is_json_ready(self):
         engine = small_engine()
         engine.step()
@@ -205,6 +209,11 @@ class DashboardTests(unittest.TestCase):
         block = page[start:end]
         self.assertIn('class="map-panel"', block)
         self.assertIn('class="panel trends-panel"', block)
+
+    def test_the_header_names_the_world_seed_and_size(self):
+        page = render_dashboard(small_engine(seed=7))
+        self.assertIn("seed 7", page)
+        self.assertIn("16x10", page)
 
     def test_dashboard_carries_the_live_controls_and_start_form(self):
         engine = small_engine()

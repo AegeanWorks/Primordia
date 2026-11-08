@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-23-shock-balance",
+    "task_id": "task-primordia-cycle-24-world-id",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794097326.5769515,
+    "updated_at": 1794098004.00152,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "impact_assessment": {
-      "why": "The predator shock was intended to introduce a playable hunter niche, but it wipes out the prey base and then the predators themselves, ending the world.",
-      "benefits": "The shock now establishes a visible predator lineage while prey and other species survive; normal evolution and the hunt economy are unchanged.",
-      "risks": "contract: only shocks.HUNTER_TRAITS changes, with save format and normal runs untouched; dependency: none; concurrency: none; state: no new fields.",
-      "mitigation": "Probe counts 3/5/8/10 and several templates, keep the count/form API unchanged, add a population-floor plus hunter-presence test, and check a 20-predator injection too."
-    },
-    "completed_at": 1794097326.9771628
+    "completed_at": 1794098011.1729724
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-18-trait-markers",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 18 done: trait-panel pair confirms Cycle 17 note separation; five single-point trait markers fanned to distinct cx 555.6-611.6; 1 new test, suite 226 OK; played open tick 500/108/36x18, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794091296.2509048,
-      "timestamp_str": "2026-11-08 01:41:36",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-18-trait-markers",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-18-trait-markers' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794091296.8015065,
-      "timestamp_str": "2026-11-08 01:41:36",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-19-extinction-ancestor",
-      "phase": "in_progress",
-      "phase_num": 2,
-      "description": "[1/4] Plan: extinction ancestry in the fossil record. At seed-7 tick-3000 extinction events carry ancestor 0 while the registry knows sp 2->1, sp 21->7, sp 31->25; resolve the event species through the lineage payload in the dashboard, test a staged extinction, capture the fossil-panel pair and play the pre-rolled world.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794091546.4786623,
-      "timestamp_str": "2026-11-08 01:45:46",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The fossil record is the story of extinct lineages, but every extinction row says 'ancestor -' even when the lineage tree knows the ancestor; the species table and cladogram carry that information, the event log loses it.",
-        "benefits": "Extinction events name their ancestor lineage, so the event log is traceable and consistent with the cladogram and species registry.",
-        "risks": "contract: event payloads and the save format unchanged; dependency: none; concurrency: rendering only; state: display-only lookup.",
-        "mitigation": "Keep the stored event ancestor when present, fall back to the lineage payload's ancestor for extinction rows, test a staged species-2 extinction, and verify the same seed-7 tick-3000 fossil panel."
-      },
-      "plan_digest": "a3dd2dc777fe607d2d6586f0a25144e35f81af6d01dd08738b4fe6da704450c2"
-    },
     {
       "task_id": "task-primordia-cycle-19-extinction-ancestor",
       "phase": "in_progress",
@@ -262,6 +217,51 @@
       "status": "completed",
       "timestamp": 1794097326.9771647,
       "timestamp_str": "2026-11-08 03:22:06",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-24-world-id",
+      "phase": "in_progress",
+      "phase_num": 2,
+      "description": "[1/4] Plan: world identity in the header. The dashboard never shows the active seed or grid size; add seed to state_payload and a 'seed N \u00b7 WxH' label in the brand, test the payload/header, capture the same-state topbar pair, and play a New world 99/24x12 to prove it updates.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794097494.5320973,
+      "timestamp_str": "2026-11-08 03:24:54",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The seed and dimensions identify a Primordia run and are already carried by the save and load notice, but the main view hides them; an operator cannot verify which world they are watching.",
+        "benefits": "The active seed and size are always visible, the JSON payload carries the same identity, and a new world updates the label immediately.",
+        "risks": "contract: additive payload key and header markup only; dependency: none; concurrency: rendering only; state: no new state.",
+        "mitigation": "Render the seed/size from the server-rendered top bar (both /new and /load reload the page), keep the existing brand text, test payload and header, and play a new-world change."
+      },
+      "plan_digest": "21b2ed7176c955513bf70fb977d58f5b0b03fd6e99357962b9a00a274ac1b371"
+    },
+    {
+      "task_id": "task-primordia-cycle-24-world-id",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 24 done: header names seed 7/36x18 and updates to seed 99/24x12 on New world; 2 new tests, suite 238 OK; played tick 200-212 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794098004.00152,
+      "timestamp_str": "2026-11-08 03:33:24",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "Cycle 24 implemented, gated and recorded",
+        "next": "Cycle 25 after the Cycle 24 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle24-world-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-24-world-id",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-24-world-id' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794098011.1729746,
+      "timestamp_str": "2026-11-08 03:33:31",
       "agent": "opencode:game-improve"
     }
   ]

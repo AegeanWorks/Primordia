@@ -783,6 +783,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   viable. 1 new test (235 to 236) asserts the prey base stays above 40 with at least one hunter;
   save format and normal-run dynamics are unchanged.
 
+### ADR-043: The header names the active world's seed and grid size
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: A Primordia run is identified by its seed and grid size; the save file, the
+  `/new` notice and the `/load` notice all carry them, but the main view showed neither. After
+  **New world** or **Open save**, an operator could not verify which world the observatory was
+  actually rendering without opening the JSON payload or the save file.
+- **Decision**: Add `seed` to `state_payload` as an additive key and render a
+  `seed N · WxH` pill in the server-rendered top bar beside the brand. Both `/new` and `/load`
+  reload the page, so the server-rendered label is always the authoritative identity; no new
+  session state or polling is introduced.
+- **Consequences**: Version 1.2.24. The header and `/state.json` agree on the active identity;
+  the pill updates from seed 7/36x18 to seed 99/24x12 after a New world in a played run. 2 new
+  tests (236 to 238) cover the payload key and the header label. The save format and simulation
+  are unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
