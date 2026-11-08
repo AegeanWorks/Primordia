@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-66-hunters",
+    "task_id": "task-primordia-cycle-67-save-water",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794125649.9408658,
+    "updated_at": 1794126248.081264,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794125661.7220857
+    "completed_at": 1794126270.289106
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-60-sound-persist",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 60 done: the opt-in sound preference persists in localStorage under primordia-sound, restores on startup, writes on every toggle and falls back to off when storage is blocked; before/after topbar pair after a reload and a played cue with 2 oscillators; 1 new test, suite 291 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794122491.1555202,
-      "timestamp_str": "2026-11-08 10:21:31",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 61",
-        "open": "commit only",
-        "evidence": "cycle60-sound-persist-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-60-sound-persist",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-60-sound-persist' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794122499.5641708,
-      "timestamp_str": "2026-11-08 10:21:39",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-61-tile-temperature",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the temperature when a tile is inspected. The map title reports food/water, stack, kill and shock but never world.temperature, the field behind the thermophily mismatch upkeep; append temp to every land and water title, name it in the legend hint, test both branches, capture the same tile before/after, and re-inspect after a played +100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794122968.9850736,
-      "timestamp_str": "2026-11-08 10:29:28",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Tile inspection hides the temperature that drives the thermophily mismatch cost, so the environmental pressure on a lineage is invisible.",
-        "benefits": "Any hovered or keyboard-focused tile shows its food/water and temperature, and the legend names the value; no payload or save change.",
-        "risks": "contract: server-rendered tile title string and legend copy only; dependency: none; concurrency: none; state: no new persistent state.",
-        "mitigation": "Add a failing land/water title test first, keep the existing status-line path, capture the same save/tile/viewport, and re-inspect after +100."
-      },
-      "plan_digest": "b391f67762a797d411bd8ff3b8b7154f12a68d3cb8e036ee2d5c5378fe1bc71d"
-    },
     {
       "task_id": "task-primordia-cycle-61-tile-temperature",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794125661.7220876,
       "timestamp_str": "2026-11-08 11:14:21",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-67-save-water",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: name the water share in saves. Dry and wet worlds at the same seed/founders/size/tick download under the same filename and the toast omits water even though the save content has water_ratio; add a w-percent segment, body data-water and a toast share, test both, capture the toast before/after and play dry/wet downloads.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794126234.354177,
+      "timestamp_str": "2026-11-08 11:23:54",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The water share is the new level parameter, but the save name and confirmation cannot distinguish two levels that differ only by water.",
+        "benefits": "Distinct save filenames and a water-share toast confirmation; old files keep their names and the save schema is unchanged.",
+        "risks": "contract: filename and toast text only; dependency: none; concurrency: none; state: no new persistent state, data-water is derived from the config.",
+        "mitigation": "Add failing filename/toast tests first, keep the percent formatting filesystem-safe, capture the same base toast before/after, play dry/wet downloads, and run the full gates."
+      },
+      "plan_digest": "7496e016c0731e505b58ad88837af5873a88aa4b36e5a19f3ccb241d3c3423ea"
+    },
+    {
+      "task_id": "task-primordia-cycle-67-save-water",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 67 done: save filenames add a w-percent segment, body exposes data-water, and the save toast appends water N%; the same base save toast names water 12%; dry/wet downloads are -w0-/-w60- with 0%/60% toasts; 2 new tests plus the old filename assertion updated, suite 303 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794126248.081264,
+      "timestamp_str": "2026-11-08 11:24:08",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 68",
+        "open": "commit only",
+        "evidence": "cycle67 save-toast before/after and dry/wet download reports"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-67-save-water",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-67-save-water' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794126270.2891092,
+      "timestamp_str": "2026-11-08 11:24:30",
       "agent": "opencode:game-improve"
     }
   ]

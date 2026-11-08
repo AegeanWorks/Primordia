@@ -515,6 +515,15 @@ class SaveFeedbackTests(unittest.TestCase):
         self.assertIn("kills.textContent", source)
 
 
+class SaveWaterTests(unittest.TestCase):
+    def test_the_save_toast_names_the_water_share(self):
+        page = render_dashboard(small_engine())
+        self.assertIn('data-water="0.12"', page)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn("dataset.water", source)
+        self.assertIn("water ${", source)
+
+
 class SavedShockTests(unittest.TestCase):
     def test_a_web_save_round_trips_the_last_shock(self):
         engine = small_engine(seed=3, founders=0)
@@ -1112,7 +1121,7 @@ class HttpSmokeTests(unittest.TestCase):
             tick = json.loads(response.read().decode("utf-8"))["tick"]
         with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
             disposition = response.headers.get("Content-Disposition", "")
-        self.assertIn(f'primordia-seed4-f30-16x10-tick{tick}.json', disposition)
+        self.assertIn(f'primordia-seed4-f30-16x10-w12-tick{tick}.json', disposition)
 
     def test_favicon_is_answered_quietly(self):
         with urllib.request.urlopen(self.base + "/favicon.ico", timeout=5) as response:
@@ -1345,6 +1354,20 @@ class NewWorldTests(ObservatoryServerCase):
             json.loads(response.read().decode("utf-8"))
         state = self._state()
         self.assertTrue(all(tile == LAND for tile in state["terrain"]))
+
+    def test_the_save_filename_names_the_water_share(self):
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            self.assertIn("-w12-", response.headers["Content-Disposition"])
+        with self._post({"seed": "8", "founders": "5", "width": "16",
+                         "height": "10", "water": "0"}) as response:
+            json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            self.assertIn("-w0-", response.headers["Content-Disposition"])
+        with self._post({"seed": "8", "founders": "5", "width": "16",
+                         "height": "10", "water": "0.6"}) as response:
+            json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(self.base + "/save", timeout=5) as response:
+            self.assertIn("-w60-", response.headers["Content-Disposition"])
 
     def test_new_world_refuses_out_of_bounds_water(self):
         for water in ("1.5", "nan"):

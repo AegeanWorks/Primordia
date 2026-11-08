@@ -2705,3 +2705,44 @@ JavaScript `eventCounters` indexes 3/4. No server, payload or save change. ADR-0
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 67 - 2026-11-08 - Saves name the water share
+
+**Area**: Progression and saves.
+
+**Defect**: After the water-share level control, two worlds could differ only by water, but
+`/save` named `primordia-seed7-f60-36x18-tick500.json` and the toast named only world/tick/kills.
+Dry and wet 16x10 worlds at the same seed/founders/size/tick both downloaded as
+`primordia-seed7-f20-16x10-tick0.json` with the same toast. The save content already carried
+`water_ratio`, so this was a naming/confirmation defect, not data loss.
+
+**Fix**: Add `w{water_percent:g}` to the save filename, expose `data-water` on `<body>`, and
+append ` · water N%` to the save toast. The save content and `SAVE_VERSION` are unchanged. The
+existing exact filename test now pins the water segment. ADR-086.
+
+**Evidence (same seed-7 tick-500 base save, viewport 1440x900, save toast)**:
+- `cycle67-save-toast-before-2026-11-08.png` - `save: ... at tick 500 · 0 kills`.
+- `cycle67-save-toast-after-2026-11-08.png` - `... · water 12%`.
+
+**Played run**: Playwright/Edge created a dry 16x10 world (`water 0`) and a wet one (`water 0.6`)
+and downloaded each save: before both were `primordia-seed7-f20-16x10-tick0.json`; after they are
+`primordia-seed7-f20-16x10-w0-tick0.json` and `primordia-seed7-f20-16x10-w60-tick0.json`, with
+toasts ending `water 0%` and `water 60%`. Zero console errors.
+
+**Tests**: New toast/body and filename tests; the existing exact filename assertion now includes
+the `w12` segment. Suite 301 -> 303, all pass.
+
+**Gates**: `python -m unittest discover` -> 303 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.SaveWaterTests tests.test_web.NewWorldTests.test_the_save_filename_names_the_water_share -v` -> 2 failures on HEAD, 2 OK after
+- `python -m unittest discover` -> one old filename assertion failure; updated it to `w12`
+- `python -m unittest discover` -> `Ran 303 tests ... OK`
+- `python capture_save_water.py <main> 9600 .../cycle67-save-toast-before-2026-11-08.png .../cycle44-world.json toast` -> no water in toast
+- `python capture_save_water.py <main> 9601 ... downloads` -> both names `primordia-seed7-f20-16x10-tick0.json`
+- `python capture_save_water.py <main> 9602 .../cycle67-save-toast-after-2026-11-08.png .../cycle44-world.json toast` -> `water 12%`
+- `python capture_save_water.py <main> 9603 ... downloads` -> `-w0-` and `-w60-`, toasts 0%/60%
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

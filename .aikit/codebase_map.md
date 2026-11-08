@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `78`
+- **Total Classes**: `79`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `380`
-- **Total Source Lines**: `6683`
+- **Total Class Methods**: `382`
+- **Total Source Lines**: `6707`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1349` lines (`64699` bytes)
+**Size**: `1350` lines (`64822` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -596,7 +596,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1620` lines (`74032` bytes)
+**Size**: `1643` lines (`75314` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -657,6 +657,8 @@
 - `class SaveFeedbackTests`
   - Method `.test_the_save_link_confirms_the_world_in_a_toast()`
   - Method `.test_the_save_toast_names_the_kill_count()`
+- `class SaveWaterTests`
+  - Method `.test_the_save_toast_names_the_water_share()`
 - `class SavedShockTests`
   - Method `.test_a_web_save_round_trips_the_last_shock()`
   - Method `.test_a_web_save_without_a_shock_stays_clean()`
@@ -763,6 +765,7 @@
   - Method `._state()`
   - Method `.test_new_world_resets_the_session_and_its_history()`
   - Method `.test_new_world_sets_the_water_ratio()`
+  - Method `.test_the_save_filename_names_the_water_share()`
   - Method `.test_new_world_refuses_out_of_bounds_water()`
   - Method `.test_new_world_refuses_out_of_bounds_fields_as_json()`
   - Method `.test_a_plain_form_new_world_redirects_to_the_playing_page()`

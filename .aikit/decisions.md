@@ -1467,6 +1467,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   zero console errors. 1 new test (300 to 301) pins the card and value. The save format is
   unchanged.
 
+### ADR-086: Saves name the water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: After Cycle 65, two levels could differ only by water share, but `/save` named
+  `primordia-seed7-f60-36x18-tick500.json` and the toast named only world/tick/kills. Dry and
+  wet worlds at the same seed/founders/size/tick downloaded under the same filename and showed
+  the same confirmation. The save content already carries `water_ratio`, so this was a
+  naming/confirmation defect, not data loss.
+- **Decision**: Add `w{water_percent:g}` to the `/save` filename, expose
+  `data-water="{water_ratio:g}"` on `<body>`, and append ` · water N%` to the save toast. The
+  save content and `SAVE_VERSION` are unchanged; older downloaded files keep their names.
+- **Consequences**: Version 1.2.67. The base save becomes
+  `primordia-seed7-f60-36x18-w12-tick500.json` and the toast ends `water 12%`; dry and wet
+  16x10 worlds become `...-w0-...` and `...-w60-...` with `water 0%` and `water 60%`, where
+  both previously collided on `primordia-seed7-f20-16x10-tick0.json`. 2 new tests (301 to 303);
+  the existing exact filename test now pins the water segment. Zero console errors.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

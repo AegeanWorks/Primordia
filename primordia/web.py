@@ -627,7 +627,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 <style>{_STYLE}</style>
 <link rel="stylesheet" href="/static/app.css">
 </head>
-<body data-autoplay="{play_flag}" data-sort="{sort}">
+<body data-autoplay="{play_flag}" data-sort="{sort}" data-water="{engine.config.water_ratio:g}">
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">&#9673;</span> Primordia
     <span class="sub">evolution observatory</span>
@@ -987,9 +987,10 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     body = _save_text_with_history(
                         engine_now, session["history"],
                         session["last_shock"]).encode("utf-8")
+                    water = f"{engine_now.config.water_ratio * 100:g}"
                     filename = (f"primordia-seed{engine_now.seed}-f{engine_now.founders}-"
                                 f"{engine_now.config.width}x{engine_now.config.height}-"
-                                f"tick{engine_now.tick}.json")
+                                f"w{water}-tick{engine_now.tick}.json")
                 self._send(200, body, "application/json; charset=utf-8",
                            extra={"Content-Disposition":
                                   f'attachment; filename="{filename}"'})

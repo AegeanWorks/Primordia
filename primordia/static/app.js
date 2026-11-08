@@ -405,9 +405,11 @@
       const world = document.querySelector(".world-id");
       const tick = document.querySelector(".stat.tick .value");
       const kills = document.querySelector('[data-stat="kills"] .value');
+      const water = document.body.dataset.water;
       showToast(`save: ${world ? world.textContent.trim() : "world"}`
                 + ` at tick ${tick ? tick.textContent.trim() : "?"}`
-                + (kills ? ` · ${kills.textContent.trim()} kills` : ""));
+                + (kills ? ` · ${kills.textContent.trim()} kills` : "")
+                + (water ? ` · water ${Number((Number(water) * 100).toFixed(1))}%` : ""));
       return;
     }
     if (target.id === "new-world-button") {
