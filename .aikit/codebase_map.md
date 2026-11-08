@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `388`
-- **Total Source Lines**: `6784`
+- **Total Class Methods**: `389`
+- **Total Source Lines**: `6801`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1359` lines (`65475` bytes)
+**Size**: `1366` lines (`65791` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -597,7 +597,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1690` lines (`77564` bytes)
+**Size**: `1700` lines (`78005` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -632,6 +632,7 @@
   - Method `.test_the_species_table_reports_lineage_kills()`
   - Method `.test_the_map_marks_the_last_kill()`
   - Method `.test_the_last_kill_falls_back_without_a_species()`
+  - Method `.test_the_last_kill_ring_carries_the_hunter_hue()`
   - Method `.test_the_last_shock_is_named_on_the_map()`
   - Method `.test_the_last_shock_line_names_the_tick()`
   - Method `.test_an_ice_age_frosts_the_map()`

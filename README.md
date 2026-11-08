@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.72 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.73 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -238,7 +238,8 @@ a count badge, with the exact mix in the hover title) and a legend for food, wat
 active hunters and the last meteor/bloom outline. Hovering or focusing a tile outlines it and brightens its
 lineage dot, so the stock/temperature/mix tooltip has a visible target. Active hunters carry an orange ring
 around their dot, and the tile title adds the hunter count to the species mix. The last successful
-kill leaves a red ring on its tile, keyed as `last kill` and titled with the killer lineage and kill tick. A
+kill leaves a ring on its tile in the killer lineage's hue (red when the lineage is unknown), keyed as
+`last kill (lineage hue)` and titled with the killer lineage and kill tick. A
 last-shock line below the legend names the latest intervention and its tick, including non-spatial
 culls and ice ages, while meteor and bloom also keep their tile outlines. An ice age rings
 the map in frost blue and a radiation burst rings it in purple, both until the next shock. The map is also one tab stop: the arrow keys move
@@ -332,7 +333,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-309 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+310 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -347,7 +348,7 @@ resume, stats, the version flag, session persistence including in-place new-worl
 threshold, refused negative ticks and founders, refused out-of-range ports and non-whole counts, repl save-error survival,
 and the interactive shell for the command line; payload, dashboard rendering, disc
 geometry for god-mode shocks, request body
-validation, bind failures, predator-morph genes, kill counting and its save round trip, per-lineage kill counts, the last-kill map ring, real-socket smoke,
+validation, bind failures, predator-morph genes, kill counting and its save round trip, per-lineage kill counts, the last-kill lineage-hue ring, real-socket smoke,
 full lineage payloads, phylogenetic cladograms,
 and time-series trend SVG charts for the observatory, the predator shock route, pre-roll history
 sampling, loaded-history chart copy and web-save history round trips, empty, populated and truncated fossil-record states, the

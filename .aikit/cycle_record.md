@@ -2937,3 +2937,43 @@ inputs so the previous `notice=` URL cannot be mistaken for the new one. Screens
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 73 - 2026-11-08 - The last-kill ring carries the hunter lineage hue
+
+**Area**: Graphics and effects / last-kill ring.
+
+**Defect/opportunity**: The last-kill ring was red and its title named the killer species, but
+the ring itself did not use the `lineage_hue` that colours the map dots and species-table swatch.
+A player had to read the title or table to connect the kill to a lineage.
+
+**Fix**: When `last_kill_species` is known, add `kill-hue` and
+`--kill-hue:{lineage_hue(species)}` to the kill tile and set its outline colour to that hue; the
+red outline remains for saves without a species. The legend swatch becomes a multi-hue gradient
+and reads `last kill (lineage hue)`. No server, payload or save change. ADR-092.
+
+**LOOK iterations**: a 2px inner ring, a 3px inset plus glow, and a 6px corner badge were all
+invisible at 16px tiles; the full outline hue plus the legend is the clear cue. The final
+before/after pair is the same save (seed 7, tick 800, species 4, hue 188, viewport 1440x900).
+
+**Evidence**:
+- `cycle73-kill-hue-before-2026-11-08.png` - red ring, red `last kill` swatch.
+- `cycle73-kill-hue-after-2026-11-08.png` - cyan hue ring, multi-hue `last kill (lineage hue)` swatch.
+
+**Played run**: Playwright/Edge stepped `+100` to tick 800, focused the kill tile and read
+`last kill by species 4 at tick 798`; the ring is cyan and there are zero console errors.
+Screenshot: `assets/screenshots/cycle73-kill-hue-played-2026-11-08.png`.
+
+**Tests**: 1 new test (309 -> 310); the old exact class assertion now accepts the hue class.
+
+**Gates**: `python -m unittest discover` -> 310 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_last_kill_ring_carries_the_hunter_hue -v` -> FAIL on HEAD (no `kill-hue`), OK after
+- `python -m unittest discover` -> one old class assertion failure; updated it, then `Ran 310 tests ... OK`
+- `python capture_kill_hue.py <main> 10200/10203 ... load` -> pre-fix red ring
+- `python capture_kill_hue.py <main> 10210 .../cycle73-kill-hue-after-2026-11-08.png ... load` -> cyan hue ring
+- `python capture_kill_hue.py <main> 10211 .../cycle73-kill-hue-played-2026-11-08.png ... play` -> cyan ring, species 4, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -1561,6 +1561,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   `notice=` URL cannot be mistaken for the new one. 1 new test (308 to 309) pins the notice.
   The header, save name and save toast already carry the same value.
 
+### ADR-092: The last-kill ring carries the hunter lineage hue
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The last-kill ring was red and its title named the killer species, but the ring
+  itself did not use the `lineage_hue` that colours the map dots and species-table swatch. A
+  player had to read the title or table to connect the kill to a lineage.
+- **Decision**: When `last_kill_species` is known, add `kill-hue` and
+  `--kill-hue:{lineage_hue(species)}` to the kill tile and set its outline colour to that hue;
+  the red outline remains for saves without a species. The legend swatch becomes a multi-hue
+  gradient and the label reads `last kill (lineage hue)`. No server, payload or save change.
+- **Consequences**: Version 1.2.73. On the same save (species 4, hue 188) the ring is red before
+  and cyan after; a played `+100` shows the same cyan ring. 1 new test (309 to 310); the old
+  exact class assertion now accepts the hue class. LOOK rejected a 2px inner ring, a 3px glow
+  and a 6px corner badge as invisible at 16px tiles; the full outline hue plus the legend is
+  the clear cue.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

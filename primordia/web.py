@@ -76,6 +76,7 @@ a:hover { text-decoration: underline; }
 .tile:hover { outline: 1px solid #d7e0ea; outline-offset: -1px; z-index: 1; }
 .tile:hover .dot { box-shadow: 0 0 8px rgba(255, 255, 255, 0.85); }
 .tile.last-kill { outline: 2px solid #fc8181; outline-offset: -2px; z-index: 2; }
+.tile.last-kill.kill-hue { outline-color: hsl(var(--kill-hue), 80%, 60%); }
 .tile.selected { outline: 2px solid #63b3ed; outline-offset: -2px; z-index: 2;
                  box-shadow: 0 0 10px rgba(99, 179, 237, 0.75); }
 .tile.selected .dot { box-shadow: 0 0 8px rgba(99, 179, 237, 0.95); }
@@ -573,7 +574,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
     <span><i class="swatch water"></i>water</span>
     <span><i class="swatch creature"></i>lineage dot</span>
     <span><i class="swatch hunter"></i>hunter ring</span>
-    <span><i class="swatch kill"></i>last kill</span>
+    <span><i class="swatch kill"></i>last kill (lineage hue)</span>
     <span><i class="swatch shock"></i>last meteor / bloom</span>
     <span class="legend-hint">hover or focus a tile for its stock, temperature and species mix</span>
   </div>
@@ -868,10 +869,13 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
         stack = f'<span class="stack">{total}</span>' if total > 1 else ""
         title += _stack_title(mix, hunters)
         tile_class = "tile"
+        kill_hue = None
         if index == kill_index:
             tile_class += " last-kill"
             last_species = payload.get("last_kill_species")
             if last_species is not None:
+                tile_class += " kill-hue"
+                kill_hue = lineage_hue(last_species)
                 title += (f" · last kill by species {last_species}"
                           f" at tick {last_kill[2]}")
             else:
@@ -884,7 +888,10 @@ def _map_html(engine: Engine, payload: Dict[str, Any],
             if dx * dx + dy * dy <= int(last_shock["radius"]) ** 2:
                 shock_class = f' shock-{last_shock["action"]}'
                 title += f' · last {last_shock["action"]}'
-        tiles.append(f'<div class="{tile_class}{shock_class}" style="background:{background}"'
+        style = f"background:{background}"
+        if kill_hue is not None:
+            style += f";--kill-hue:{kill_hue}"
+        tiles.append(f'<div class="{tile_class}{shock_class}" style="{style}"'
                      f' title="{title}">{dots}{stack}</div>')
     return "".join(tiles)
 

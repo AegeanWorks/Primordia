@@ -340,6 +340,10 @@ main {
   z-index: 2;
 }
 
+.tile.last-kill.kill-hue {
+  outline-color: hsl(var(--kill-hue), 80%, 60%);
+}
+
 .tile.selected {
   outline: 2px solid #63b3ed;
   outline-offset: -2px;
@@ -441,8 +445,8 @@ main {
 
 .legend .swatch.kill {
   border-radius: 2px;
-  background: #121a23;
-  box-shadow: inset 0 0 0 1px #fc8181;
+  background: linear-gradient(135deg, hsl(0, 80%, 60%), hsl(120, 80%, 60%), hsl(240, 80%, 60%));
+  box-shadow: inset 0 0 0 1px #0b0f14;
 }
 
 .legend .swatch.shock {

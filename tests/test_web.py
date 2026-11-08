@@ -334,7 +334,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(payload["last_kill"], [2, 3, 7])
         self.assertEqual(payload["last_kill_species"], 4)
         page = render_dashboard(engine)
-        self.assertIn('class="tile last-kill"', page)
+        self.assertIn('class="tile last-kill', page)
         self.assertIn("last kill by species 4 at tick 7", page)
         self.assertIn("last kill", page)
 
@@ -345,6 +345,16 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertIn("last kill at tick 7", page)
         self.assertNotIn("last kill by species", page)
+
+    def test_the_last_kill_ring_carries_the_hunter_hue(self):
+        engine = small_engine(seed=4, founders=10)
+        engine.last_kill = (2, 3, 7)
+        engine.last_kill_species = 4
+        page = render_dashboard(engine)
+        self.assertIn("kill-hue", page)
+        self.assertIn("--kill-hue:188", page)
+        styles = (STATIC_DIR / "app.css").read_text(encoding="utf-8")
+        self.assertIn(".tile.last-kill.kill-hue", styles)
 
     def test_the_last_shock_is_named_on_the_map(self):
         engine = small_engine(seed=4, founders=10)
