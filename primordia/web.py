@@ -602,6 +602,12 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
   <form method="post" action="/new" id="new-world-form">
     <h2 id="new-world-title">Start a new world</h2>
     <p class="hint">Same seed, same history. The current world is discarded unless you save it first.</p>
+    <div class="presets" role="group" aria-label="World presets">
+      <span class="preset-label">presets</span>
+      <button type="button" data-preset data-founders="20" data-width="16" data-height="10" title="20 founders, 16x10">small pond</button>
+      <button type="button" data-preset data-founders="60" data-width="36" data-height="18" title="60 founders, 36x18">standard</button>
+      <button type="button" data-preset data-founders="100" data-width="60" data-height="30" title="100 founders, 60x30">frontier</button>
+    </div>
     <div class="fields">
       <label>seed <input name="seed" type="number" value="{engine.seed}" step="1"></label>
       <label>founders <input name="founders" type="number" value="{max(1, min(engine.founders, MAX_FOUNDERS))}" min="1" max="{MAX_FOUNDERS}"></label>

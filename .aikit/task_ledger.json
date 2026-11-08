@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-53-carn-sort",
+    "task_id": "task-primordia-cycle-54-world-presets",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794118541.1267993,
+    "updated_at": 1794119225.1640458,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794118564.4026802
+    "completed_at": 1794119258.699688
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-47-shock-status",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 47 done: every successful shock now stores an action/detail and the map shows a persistent last-shock line; spatial meteor/bloom keep tile outlines, non-spatial ice age/cull do not; before had no line, after ice age shows the line, and ice age +100 then cull updates it; 2 new tests, suite 271 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794115400.7988026,
-      "timestamp_str": "2026-11-08 08:23:20",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 48 after the Cycle 47 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle47-shock-status-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-47-shock-status",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-47-shock-status' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794115418.2860224,
-      "timestamp_str": "2026-11-08 08:23:38",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-48-kills",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: count successful hunts. Predators and hunter rings are visible but kills only change population; add Engine.kills, a kills payload/meter stat, save round-trip with old-save default 0, failing engine/payload/save tests, a predator-run save captured before/after, and a played predator +100 run. Covered-area rotation: mechanics / combat feedback.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794115521.3042617,
-      "timestamp_str": "2026-11-08 08:25:21",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The engine kills prey in Engine._attack, but neither the engine, /state.json, the save file nor the meter records successful kills, so combat has no aggregate feedback beyond population change.",
-        "benefits": "A kills stat makes hunting legible in the meter, survives save/load, and lets the player measure a predator shock; old saves load with zero.",
-        "risks": "contract: optional kills field in engine snapshots, default 0, SAVE_VERSION unchanged; dependency: none; concurrency: count under the existing engine/session lock; state: one new monotone integer.",
-        "mitigation": "Add failing engine/payload/save tests first, keep app.js meter indices stable by inserting kills before tick, capture the same predator save before/after, and play predator +100 with a save/open."
-      },
-      "plan_digest": "ed31f14330cbfe9273515d60b0d0b9f95f008d3835fe4c0eb3d5cb22c5e826e5",
-      "handoff": {
-        "state": "clean HEAD 6d79313",
-        "next": "failing kill-counter tests then engine/save/meter",
-        "open": "predator fixture and captures",
-        "evidence": "kills absent from state/save/meter"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-48-kills",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794118564.402682,
       "timestamp_str": "2026-11-08 09:16:04",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-54-world-presets",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: add world-scale presets to the New world dialog. The dialog exposes only raw seed/founder/width/height, so a new player must know the size trade-offs; add small pond/standard/frontier preset buttons that fill those fields, test the markup/JS, capture the same dialog before/after, and play each preset then start frontier. Covered-area rotation: levels / world starts.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794118744.762999,
+      "timestamp_str": "2026-11-08 09:19:04",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The New world dialog gives raw numeric fields but no named scale presets, so choosing a starter world requires knowing the simulation's size/founder trade-offs.",
+        "benefits": "One click selects a named small pond, standard or frontier world while leaving seed entry and all existing validation intact.",
+        "risks": "contract: dialog markup, one delegated JS click path and CSS only, server/save unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing preset markup/JS test, keep the existing number fields and labels, capture the same dialog before/after, and play each preset then start frontier."
+      },
+      "plan_digest": "d5dac256af04ecb3969e82890bdc2ff902813aed3d3e666bb8d8d5b923731b90",
+      "handoff": {
+        "state": "clean HEAD b6ab409",
+        "next": "failing preset test then dialog/JS/CSS",
+        "open": "dialog capture and preset play",
+        "evidence": "no preset controls in current dialog"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-54-world-presets",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 54 done: the New world dialog now offers small pond/standard/frontier preset buttons that fill founders/width/height and leave seed alone; same dialog before has no presets, after offers all three, and a played sequence starts seed 7 100 founders 60x30 at tick 0; 1 new test, suite 283 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794119225.1640458,
+      "timestamp_str": "2026-11-08 09:27:05",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 55 after the Cycle 54 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle54-presets-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-54-world-presets",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-54-world-presets' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794119258.699691,
+      "timestamp_str": "2026-11-08 09:27:38",
       "agent": "opencode:game-improve"
     }
   ]

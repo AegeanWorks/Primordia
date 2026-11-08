@@ -455,6 +455,16 @@ class NewWorldNoticeTests(unittest.TestCase):
         end = source.index("async function fire", start)
         self.assertIn("&notice=", source[start:end])
 
+    def test_the_new_world_dialog_offers_world_presets(self):
+        page = render_dashboard(small_engine())
+        for token in ("data-preset", "small pond", "standard", "frontier",
+                      'data-founders="20"', 'data-width="16"', 'data-height="10"'):
+            self.assertIn(token, page)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        for token in ("data-preset", "preset.dataset.founders",
+                      "form.elements.width"):
+            self.assertIn(token, source)
+
 
 class StepQueueTests(unittest.TestCase):
     def test_the_ui_queues_steps_requested_during_a_load(self):

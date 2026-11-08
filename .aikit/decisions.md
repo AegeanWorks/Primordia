@@ -1266,6 +1266,20 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   carnivores at tick 600. 1 new test (281 to 282) pins the helper and header. The save format is
   unchanged.
 
+### ADR-073: New worlds offer scale presets
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The New world dialog exposed only raw seed, founder, width and height inputs. A
+  player had to know the simulation's scale trade-offs to choose a starter world.
+- **Decision**: Add named `small pond` (20 founders, 16x10), `standard` (60, 36x18) and
+  `frontier` (100, 60x30) buttons carrying data attributes; a delegated click handler fills the
+  existing founder/width/height inputs and leaves the seed untouched. Add compact preset styling.
+  The server, request contract and save format are unchanged.
+- **Consequences**: Version 1.2.54. The dialog before has no presets; after offers all three.
+  A played sequence fills 20/16/10, 60/36/18 and 100/60/30, then starts
+  `seed 7 · 100 founders · 60x30` at tick 0. 1 new test (282 to 283) pins the markup and JS.
+  The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

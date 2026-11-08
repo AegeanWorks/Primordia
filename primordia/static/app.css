@@ -654,6 +654,28 @@ dialog h2 {
   font-size: 12px;
 }
 
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.presets .preset-label {
+  color: #6f8296;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.presets button {
+  min-height: 26px;
+  padding: 3px 8px;
+  color: #9fd0a8;
+  font-size: 12px;
+}
+
 .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;

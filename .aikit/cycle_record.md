@@ -2190,3 +2190,44 @@ fail on HEAD and pass after. Suite 281 -> 282, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 54 - 2026-11-08 - New worlds offer scale presets
+
+**Area**: Levels / world starts.
+
+**Defect**: The New world dialog exposed only raw seed, founder, width and height inputs. A
+player had to know the simulation's scale trade-offs to choose a pond-sized versus standard or
+frontier world.
+
+**Fix**: Add named `small pond` (20 founders, 16x10), `standard` (60, 36x18) and `frontier`
+(100, 60x30) buttons with data attributes; a delegated click handler fills the existing
+founder/width/height inputs and leaves the seed untouched. Add compact preset styling. The
+server, request contract and save format are unchanged. ADR-073.
+
+**Evidence (same seed-7 tick-500 save, viewport 1440x900, New world dialog)**:
+- `cycle54-presets-before-2026-11-08.png` - no preset row; fields 60/36/18.
+- `cycle54-presets-after-2026-11-08.png` - `small pond`, `standard` and `frontier` controls;
+  fields still 60/36/18.
+
+**Played run**: Playwright/Edge opened the dialog and selected each preset: small pond filled
+20/16/10, standard 60/36/18, frontier 100/60/30. Starting frontier produced
+`seed 7 · 100 founders · 60x30` at tick 0; zero console errors. Screenshot:
+`assets/screenshots/cycle54-presets-played-2026-11-08.png`.
+
+**Tests**: `test_the_new_world_dialog_offers_world_presets` fails on HEAD and passes after.
+Suite 282 -> 283, all pass.
+
+**Gates**: `python -m unittest discover` -> 283 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.NewWorldNoticeTests.test_the_new_world_dialog_offers_world_presets -v` -> FAIL on HEAD, OK after
+- `python -m unittest discover` -> `Ran 283 tests ... OK`
+- `git worktree add --detach .../primordia-head54 b6ab409` -> pre-fix worktree
+- `python capture_presets.py <worktree> 9020 .../cycle54-presets-before-2026-11-08.png .../cycle44-world.json capture` -> no presets
+- `python capture_presets.py <main> 9021 .../cycle54-presets-after-2026-11-08.png ... capture` -> three presets
+- `python capture_presets.py <main> 9022 .../cycle54-presets-played-2026-11-08.png ... play` -> 20/16/10, 60/36/18, 100/60/30; frontier header, zero errors
+- `git worktree remove .../primordia-head54` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

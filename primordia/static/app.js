@@ -399,6 +399,16 @@
       closeStartDialog();
       return;
     }
+    const preset = target.closest("[data-preset]");
+    if (preset) {
+      const form = document.getElementById("new-world-form");
+      if (form) {
+        form.elements.founders.value = preset.dataset.founders;
+        form.elements.width.value = preset.dataset.width;
+        form.elements.height.value = preset.dataset.height;
+      }
+      return;
+    }
     const step = target.getAttribute("data-step");
     if (step) {
       setPlaying(false);
