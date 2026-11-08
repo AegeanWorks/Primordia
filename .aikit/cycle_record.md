@@ -2150,3 +2150,43 @@ test now checks the coordinate. Suite 278 -> 281, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 53 - 2026-11-08 - The species table sorts by carnivore count
+
+**Area**: Combat feel / species analysis.
+
+**Defect**: The species table exposed each lineage's H/C split, but the diet header was plain
+text. Finding the predator lineage in a hunter world still meant scanning every diet cell, even
+after hunters, kills and the last-kill ring became visible.
+
+**Fix**: Add a `carn` sort key, render the diet header as a sort link, and order rows by
+carnivore count descending with id breaking ties. Reuse the existing body `data-sort`, `/live`
+sort propagation, `aria-sort` and arrow. The payload, save format and simulation are unchanged.
+ADR-072.
+
+**Evidence (same seed-7 tick-500 hunter save, viewport 1440x900, species panel)**:
+- `cycle53-carn-sort-before-2026-11-08.png` - `?sort=carn` falls back to alive; species 1
+  (105H/0C) is first.
+- `cycle53-carn-sort-after-2026-11-08.png` - `diet ▼` is active and species 4 (0H/10C) is first.
+
+**Played run**: Playwright/Edge clicked the diet header, then stepped `+100` to tick 600. The
+same `diet ▼` order stayed active with species 4 first (16C) and 3 rows; zero console errors.
+Screenshot: `assets/screenshots/cycle53-carn-sort-played-2026-11-08.png`.
+
+**Tests**: `test_the_species_table_sorts_by_carnivores` and the updated header/table assertions
+fail on HEAD and pass after. Suite 281 -> 282, all pass.
+
+**Gates**: `python -m unittest discover` -> 282 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest <carn sort/header/table tests> -v` -> failures on HEAD, OK after
+- `python -m unittest discover` -> `Ran 282 tests ... OK`
+- `git worktree add --detach .../primordia-head53 082cd51` -> pre-fix worktree
+- `python capture_carn_sort.py <worktree> 9010 .../cycle53-carn-sort-before-2026-11-08.png .../cycle45-hunters.json capture` -> alive fallback, species 1 first
+- `python capture_carn_sort.py <main> 9011 .../cycle53-carn-sort-after-2026-11-08.png ... capture` -> diet active, species 4 first
+- `python capture_carn_sort.py <main> 9012 .../cycle53-carn-sort-played-2026-11-08.png ... play` -> diet +100 to tick 600, species 4 first, zero errors
+- `git worktree remove .../primordia-head53` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

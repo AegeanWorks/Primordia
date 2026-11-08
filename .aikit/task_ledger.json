@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-52-last-kill",
+    "task_id": "task-primordia-cycle-53-carn-sort",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794118036.3416243,
+    "updated_at": 1794118541.1267993,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794118067.076385
+    "completed_at": 1794118564.4026802
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-46-save-history",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 46 done: web saves carry a validated 500-point trend history and /load restores it only when the final point matches the loaded tick/population/species count; before one point vs after 7 polylines, and a +100 download/reopen keeps 500 points; 3 new tests, suite 269 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794114730.3818784,
-      "timestamp_str": "2026-11-08 08:12:10",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 47 after the Cycle 46 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle46-history-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-46-save-history",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-46-save-history' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794114749.5445273,
-      "timestamp_str": "2026-11-08 08:12:29",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-47-shock-status",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: name the last shock persistently for every intervention. Only meteor/bloom store last_shock; cull, introduce, predators, ice age and radiation clear it, so the map loses the action after the toast; add a shock-status line for all shocks, keep outlines only for spatial ones, test ice age/cull, capture the same ice-age state before/after, and play an ice-age +100 then cull. Covered-area rotation: UI readability / shock feedback.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794115042.4677224,
-      "timestamp_str": "2026-11-08 08:17:22",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The five non-spatial god-mode shocks leave only a transient toast; the session clears last_shock, so the map cannot say which intervention changed food, population or species after the toast fades.",
-        "benefits": "A persistent last-shock line names every intervention and its detail, while meteor/bloom keep their spatial outlines; the player can connect a changed world to the action that caused it.",
-        "risks": "contract: session-only last_shock shape and new map-panel line, save format unchanged; dependency: none; concurrency: last_shock updated under the existing lock; state: no engine or save change.",
-        "mitigation": "Add failing render/server tests for a non-spatial shock, guard _map_html to spatial actions, capture the same ice-age state from a HEAD worktree and main, and play ice age +100 then cull."
-      },
-      "plan_digest": "b4503735cdf722dd23986494c379c2cb1c5d57f813ff37b70d31f8e8585d0256",
-      "handoff": {
-        "state": "clean HEAD f7d89f2",
-        "next": "failing shock-status tests then session/UI line",
-        "open": "ice-age capture and play",
-        "evidence": "non-spatial shocks clear last_shock"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-47-shock-status",
       "phase": "implementation",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794118067.0763874,
       "timestamp_str": "2026-11-08 09:07:47",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-53-carn-sort",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: sort the species table by carnivore count. The diet column shows H/C but cannot drive the order, so finding predator lineages means scanning; add a carn sort key, diet header link/aria-sort, test the sorted rows/header, capture the same hunter save before/after, and play diet sort +100. Covered-area rotation: combat feel / species analysis.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794118185.3864336,
+      "timestamp_str": "2026-11-08 09:09:45",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The table's diet column is plain text even though H/C is the quickest way to find hunter lineages after the new predator/kill feedback.",
+        "benefits": "Operators can bring the most carnivorous lineage to the top in one click, and the order survives live steps like the other analysis sorts.",
+        "risks": "contract: sort key and table header markup only, payload/save unchanged; dependency: none; concurrency: existing /live sort propagation; state: no new state.",
+        "mitigation": "Add a failing helper/header test, reuse the existing sort-link/body data-sort pipeline, capture the same hunter save, and play diet sort +100."
+      },
+      "plan_digest": "32279694a3fe39a41a370c833690accba536b2607908d905ccd9eb82f9e99691",
+      "handoff": {
+        "state": "clean HEAD 082cd51",
+        "next": "failing carn sort test then helper/header",
+        "open": "hunter fixture and captures",
+        "evidence": "diet header is plain text"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-53-carn-sort",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 53 done: the species table now accepts carn sort, marks diet descending and orders by carnivore count before id; same hunter save shows species 1 first before and species 4 (10C) first after, and a played diet sort +100 keeps species 4 at 16C at tick 600; 1 new test, suite 282 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794118541.1267993,
+      "timestamp_str": "2026-11-08 09:15:41",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 54 after the Cycle 53 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle53-carn-sort-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-53-carn-sort",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-53-carn-sort' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794118564.402682,
+      "timestamp_str": "2026-11-08 09:16:04",
       "agent": "opencode:game-improve"
     }
   ]

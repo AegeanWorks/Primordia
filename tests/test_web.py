@@ -182,7 +182,21 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(engine)
         self.assertIn(">drift</a>", page)
         self.assertIn(">near</a>", page)
-        self.assertIn("<th>diet</th>", page)
+        self.assertIn('href="/?sort=carn"', page)
+        self.assertIn(">diet</a>", page)
+
+    def test_the_species_table_sorts_by_carnivores(self):
+        from primordia.web import _clean_sort, _sort_rows
+        rows = [
+            {"id": 1, "alive": 5, "peak": 5, "drift": 0.1, "near_speciation": 0,
+             "birth_tick": 0, "carnivores": 0},
+            {"id": 2, "alive": 2, "peak": 3, "drift": 0.3, "near_speciation": 1,
+             "birth_tick": 5, "carnivores": 3},
+            {"id": 3, "alive": 4, "peak": 4, "drift": 0.2, "near_speciation": 2,
+             "birth_tick": 2, "carnivores": 1},
+        ]
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "carn")], [2, 3, 1])
+        self.assertEqual(_clean_sort("carn"), "carn")
 
     def test_the_species_table_sorts_by_drift(self):
         from primordia.web import _clean_sort, _sort_rows
@@ -204,6 +218,7 @@ class DashboardTests(unittest.TestCase):
         page = render_dashboard(small_engine(), sort="drift")
         self.assertIn('class="sort-link"', page)
         self.assertIn('href="/?sort=drift"', page)
+        self.assertIn('href="/?sort=carn"', page)
         self.assertIn('aria-sort="descending"', page)
         self.assertIn('data-sort="drift"', page)
 

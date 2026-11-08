@@ -1249,6 +1249,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   default; the staged predator test also checks the coordinate. The save format gains only the
   optional field.
 
+### ADR-072: The species table sorts by carnivore count
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The species table showed each lineage's `H/C` diet split, but the diet header
+  was plain text. After hunters, kills and the last-kill ring became visible, finding the
+  predator lineage still meant scanning every diet cell; the available sort keys were id,
+  alive, peak, drift, near and born only.
+- **Decision**: Add a `carn` sort key, render the diet header as a sort link, and order rows by
+  carnivore count descending with id breaking ties. Keep the existing body `data-sort` and
+  `/live` sort propagation, `aria-sort` marking and arrow. The payload, save format and
+  simulation are unchanged.
+- **Consequences**: Version 1.2.53. On the same seed-7 tick-500 hunter save, `?sort=carn`
+  before is ignored (alive first, species 1 at 105H/0C) while after marks `diet ▼` and puts
+  species 4 (0H/10C) first; a played diet sort and `+100` keeps species 4 at the top with 16
+  carnivores at tick 600. 1 new test (281 to 282) pins the helper and header. The save format is
+  unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
