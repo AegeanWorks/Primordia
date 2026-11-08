@@ -506,6 +506,21 @@ td:first-child {
   text-align: left;
 }
 
+th .sort-link {
+  color: inherit;
+  margin: 0;
+  text-decoration: none;
+}
+
+th .sort-link:hover {
+  color: #d7e0ea;
+  text-decoration: underline;
+}
+
+th[aria-sort] .sort-link {
+  color: #9fd0a8;
+}
+
 tbody tr:hover {
   background: #121b25;
 }

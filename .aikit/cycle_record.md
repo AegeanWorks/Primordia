@@ -1672,3 +1672,49 @@ circle` is absent); suite 260 -> 261, all pass.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 42 - 2026-11-08 - The species table sorts by its analysis columns
+
+**Area**: UI readability / table interaction.
+
+**Defect**: The species table always ordered rows by living count then id. Drift,
+near-threshold count, peak and birth tick were visible but could not drive the order, so the
+operator could not inspect the speciation distribution without scanning every row; the
+closest-lineage line named only the single maximum.
+
+**Fix**: Accept a validated `?sort=` key (`id`, `alive`, `peak`, `drift`, `near` or `born`;
+default `alive`, unknown keys fall back to `alive`). Render the sortable headers as links, mark
+the active column with `aria-sort` and an arrow, carry the key in the body's `data-sort`, and
+have `app.js` append it to every `/live` request so live steps and play keep the order. The
+payload and save format are unchanged. ADR-061.
+
+**Evidence (same seed-1 tick-500 save, viewport 1440x900, species panel)**:
+- `cycle42-species-sort-before-2026-11-08.png` - 24 rows in the fixed alive order, species 1
+  (43 alive) first, plain headers.
+- `cycle42-species-sort-after-2026-11-08.png` - 24 rows in drift order, species 16 (drift 0.168)
+  first, `DRIFT ▼` active.
+
+**Played run**: Playwright/Edge clicked the drift header, then the near header, then +100. The
+drift order started with species 16 (0.168); the near order started with species 1 (13 near);
+after the step to tick 600 the near order was still active with species 1 at 11 near and 23
+rows. Zero console errors. Screenshot:
+`assets/screenshots/cycle42-species-sort-played-2026-11-08.png`.
+
+**Tests**: `test_the_species_table_sorts_by_drift` (helper order and fallback) and
+`test_the_species_table_headers_offer_sorts` (links, `aria-sort`, body sort); the existing
+table test now checks the drift/near links. Suite 261 -> 263, all pass.
+
+**Gates**: `python -m unittest discover` -> 263 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_species_table_sorts_by_drift tests.test_web.DashboardTests.test_the_species_table_headers_offer_sorts tests.test_web.DashboardTests.test_dashboard_species_table_shows_drift_near_and_diet -v` -> 1 failure / 2 errors on HEAD, 3 OK after
+- `python -m unittest discover` -> `Ran 263 tests ... OK`
+- `git worktree add --detach .../primordia-head42 HEAD` -> pre-fix 89f6d41
+- `python capture_species_sort.py <worktree> 8907 .../cycle42-species-sort-before-2026-11-08.png .../cycle30-fossil26.json capture-alive` -> 24 rows, species 1 first
+- `python capture_species_sort.py <main> 8908 .../cycle42-species-sort-after-2026-11-08.png .../cycle30-fossil26.json capture-drift` -> 24 rows, species 16 first, drift active
+- `python capture_species_sort.py <main> 8909 .../cycle42-species-sort-played-2026-11-08.png .../cycle30-fossil26.json play` -> drift -> near -> +100, near persists at tick 600, zero console errors
+- `git worktree remove .../primordia-head42` -> clean
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

@@ -77,6 +77,8 @@ aside { min-width: 360px; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: right; padding: 2px 8px; border-bottom: 1px solid #1a2430; }
 th:first-child, td:first-child { text-align: left; }
+th .sort-link { color: inherit; margin: 0; text-decoration: none; }
+th[aria-sort] .sort-link { color: #9fd0a8; }
 form { margin: 4px 0 10px; }
 input, button { background: #121a23; color: #d7e0ea; border: 1px solid #2a3a4a;
                 border-radius: 4px; padding: 3px 6px; font: inherit; }
@@ -315,9 +317,52 @@ def build_traits_svg(history: List[Dict[str, Any]]) -> str:
     )
 
 
+SORT_KEYS = frozenset({"id", "alive", "peak", "drift", "near", "born"})
+
+
+def _clean_sort(value: str) -> str:
+    """The species-table sort key, falling back to the live-count order."""
+    return value if value in SORT_KEYS else "alive"
+
+
+def _sort_rows(rows: List[Dict[str, Any]], sort: str) -> List[Dict[str, Any]]:
+    """Order species rows by the selected analysis column, id breaking ties."""
+    if sort == "id":
+        return sorted(rows, key=lambda row: row["id"])
+    if sort == "peak":
+        return sorted(rows, key=lambda row: (-row["peak"], row["id"]))
+    if sort == "drift":
+        return sorted(rows, key=lambda row: (-row["drift"], row["id"]))
+    if sort == "near":
+        return sorted(rows, key=lambda row: (-row["near_speciation"], row["id"]))
+    if sort == "born":
+        return sorted(rows, key=lambda row: (row["birth_tick"], row["id"]))
+    return sorted(rows, key=lambda row: (-row["alive"], row["id"]))
+
+
+def _species_header(sort: str) -> str:
+    """The species header row: sortable columns link to their order."""
+    cells = []
+    for key, label in (("id", "id"), ("alive", "alive"), ("peak", "peak"),
+                       ("drift", "drift"), ("near", "near")):
+        ascending = key == "id"
+        arrow = (" ▲" if ascending else " ▼") if key == sort else ""
+        mark = (f' aria-sort="{"ascending" if ascending else "descending"}"'
+                if key == sort else "")
+        cells.append(f'<th{mark}><a class="sort-link" href="/?sort={key}">'
+                     f'{label}{arrow}</a></th>')
+    cells.append("<th>diet</th>")
+    arrow = " ▲" if sort == "born" else ""
+    mark = ' aria-sort="ascending"' if sort == "born" else ""
+    cells.append(f'<th{mark}><a class="sort-link" href="/?sort=born">born{arrow}</a></th>')
+    cells.append("<th>ancestor</th>")
+    return "<tr>" + "".join(cells) + "</tr>"
+
+
 def _dashboard_fragment(engine: Engine, notice: str = "",
                         history: Optional[List[Dict[str, Any]]] = None,
-                        last_shock: Optional[Dict[str, Any]] = None) -> str:
+                        last_shock: Optional[Dict[str, Any]] = None,
+                        sort: str = "alive") -> str:
     """The live part of the page: facts, map, tables and charts, rendered as one fragment."""
     if history is None:
         history = [record_history_point(engine)]
@@ -339,7 +384,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
         f'<td>{row["drift"]:.3f}</td><td>{row["near_speciation"]}</td>'
         f'<td>{row["herbivores"]}H/{row["carnivores"]}C</td>'
         f'<td>{row["birth_tick"]}</td><td>{row["ancestor"] or "-"}</td></tr>'
-        for row in sorted(payload["species"], key=lambda row: (-row["alive"], row["id"])))
+        for row in _sort_rows(payload["species"], sort))
     events_html = "".join(
         f"<li>tick {event['tick']}: {html.escape(str(event['kind']))} of species"
         f" {event['species']} (ancestor {event['ancestor'] or '-'})"
@@ -393,7 +438,7 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
   <section class="panel">
     <h2>Species</h2>
     <div class="table-wrap">
-      <table><tr><th>id</th><th>alive</th><th>peak</th><th>drift</th><th>near</th><th>diet</th><th>born</th><th>ancestor</th></tr>{rows_html}</table>
+      <table>{_species_header(sort)}{rows_html}</table>
     </div>
   </section>
   <section class="panel">
@@ -412,7 +457,8 @@ def _dashboard_fragment(engine: Engine, notice: str = "",
 def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
                      history: Optional[List[Dict[str, Any]]] = None,
                      autoplay: bool = False,
-                     last_shock: Optional[Dict[str, Any]] = None) -> str:
+                     last_shock: Optional[Dict[str, Any]] = None,
+                     sort: str = "alive") -> str:
     """The whole dashboard as one HTML page."""
     if history is None:
         history = [record_history_point(engine)]
@@ -427,7 +473,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
 <style>{_STYLE}</style>
 <link rel="stylesheet" href="/static/app.css">
 </head>
-<body data-autoplay="{play_flag}">
+<body data-autoplay="{play_flag}" data-sort="{sort}">
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true">&#9673;</span> Primordia
     <span class="sub">evolution observatory</span>
@@ -468,7 +514,7 @@ def render_dashboard(engine: Engine, auto: int = 0, notice: str = "",
     </div>
   </form>
 </dialog>
-<main id="live">{_dashboard_fragment(engine, notice=notice, history=history, last_shock=last_shock)}</main>
+<main id="live">{_dashboard_fragment(engine, notice=notice, history=history, last_shock=last_shock, sort=sort)}</main>
 <noscript><nav class="fallback"><a href="/?step=1">step 1</a><a href="/?step=25">step 25</a><a href="/?step=100">step 100</a><a href="/?step=400&amp;auto=2">auto-play</a><a href="/">refresh</a><a href="/state.json">state.json</a><a href="/history.json">history.json</a></nav></noscript>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="/static/app.js" defer></script>
@@ -719,11 +765,12 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     self._fail(400, str(error))
                     return
                 notice = query.get("notice", [""])[0]
+                sort = _clean_sort(query.get("sort", ["alive"])[0])
                 with lock:
                     self._advance_locked(step)
                     page = render_dashboard(session["engine"], auto=auto, notice=notice,
                                             history=session["history"], autoplay=bool(play),
-                                            last_shock=session["last_shock"])
+                                            last_shock=session["last_shock"], sort=sort)
                 self._send_page(200, page)
             elif parsed.path == "/live":
                 try:
@@ -732,11 +779,12 @@ def make_handler(engine: Engine, lock: threading.Lock, quiet: bool = False,
                     self._fail(400, str(error))
                     return
                 notice = query.get("notice", [""])[0]
+                sort = _clean_sort(query.get("sort", ["alive"])[0])
                 with lock:
                     self._advance_locked(step)
                     page = _dashboard_fragment(session["engine"], notice=notice,
                                                history=session["history"],
-                                               last_shock=session["last_shock"])
+                                               last_shock=session["last_shock"], sort=sort)
                 self._send_page(200, page)
             elif parsed.path == "/state.json":
                 with lock:

@@ -8,9 +8,9 @@
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
 - **Total Classes**: `75`
-- **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `340`
-- **Total Source Lines**: `6006`
+- **Total Top-Level Functions**: `104`
+- **Total Class Methods**: `342`
+- **Total Source Lines**: `6077`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1097` lines (`51914` bytes)
+**Size**: `1145` lines (`54041` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -240,8 +240,11 @@
 - `def _history_note(history, fresh, loaded)` - *The empty-history chart note: name a loaded tick, keep the fresh prompt at zero.*
 - `def build_population_svg(history)` - *Render population and living species count over time as an SVG chart.*
 - `def build_traits_svg(history)` - *Render average trait trajectories over time as an SVG chart.*
-- `def _dashboard_fragment(engine, notice, history, last_shock)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
-- `def render_dashboard(engine, auto, notice, history, autoplay, last_shock)` - *The whole dashboard as one HTML page.*
+- `def _clean_sort(value)` - *The species-table sort key, falling back to the live-count order.*
+- `def _sort_rows(rows, sort)` - *Order species rows by the selected analysis column, id breaking ties.*
+- `def _species_header(sort)` - *The species header row: sortable columns link to their order.*
+- `def _dashboard_fragment(engine, notice, history, last_shock, sort)` - *The live part of the page: facts, map, tables and charts, rendered as one fragment.*
+- `def render_dashboard(engine, auto, notice, history, autoplay, last_shock, sort)` - *The whole dashboard as one HTML page.*
 - `def lineage_hue(species_id)` - *The stable hue shared by the species table, the map and the phylogeny.*
 - `def build_phylogeny_svg(payload)` - *Render a phylogenetic tree as an SVG cladogram from lineage data.*
 - `def _creature_dots(species_counts)` - *One dot per species: the plain dot for a lone species, fanned quadrants for a mix.*
@@ -582,7 +585,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1275` lines (`57155` bytes)
+**Size**: `1298` lines (`58344` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -599,6 +602,8 @@
 - `class DashboardTests`
   - Method `.test_dashboard_carries_the_map_the_tables_and_the_controls()`
   - Method `.test_dashboard_species_table_shows_drift_near_and_diet()`
+  - Method `.test_the_species_table_sorts_by_drift()`
+  - Method `.test_the_species_table_headers_offer_sorts()`
   - Method `.test_auto_refresh_is_optional()`
   - Method `.test_dashboard_renders_phylogenetic_tree()`
   - Method `.test_the_map_carries_a_legend()`

@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-41-tree-hover",
+    "task_id": "task-primordia-cycle-42-species-sort",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794109493.2032506,
+    "updated_at": 1794110536.47355,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794109578.7354968
+    "completed_at": 1794110554.4855278
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-35-bloom-share",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 35 done: bloom form exposes share with default 1; a 0.2 bloom adds 10.0 food across 5 tiles (2.0/tile = 20% of cap), toast matches, plays to tick 512; 1 new test + 2 inventory guards, suite 253 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794104534.4950407,
-      "timestamp_str": "2026-11-08 05:22:14",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 36 after the Cycle 35 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle35-bloom-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-35-bloom-share",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-35-bloom-share' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794104549.4403243,
-      "timestamp_str": "2026-11-08 05:22:29",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-36-phylogeny-mobile",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: keep the phylogeny readable on a phone. At 390x844 the tree SVG is clamped by the shared max-width:100% rule and shrinks its 12px labels, while .tree-container can pan; add a narrow-screen max-width:none override like the charts, test the CSS, capture the seed-1 tick-500 tree pair, and scroll it in a played run. Covered-area rotation: UI readability / phylogeny.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794104652.434181,
-      "timestamp_str": "2026-11-08 05:24:12",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The shared .chart-svg, .tree-svg rule clamps the phylogeny to 100% at narrow widths, so at 390px the tree's 12px labels shrink with it even though .tree-container already has overflow-x:auto; the interactive cladogram becomes unreadable on a phone.",
-        "benefits": "The phylogeny keeps its intrinsic width on narrow screens and pans horizontally, so node labels and birth/status text stay legible; desktop keeps the current fit-to-column behavior.",
-        "risks": "contract: one CSS media-query rule only, tree markup, payload and save format unchanged; dependency: none; concurrency: none, rendering only; state: no new state.",
-        "mitigation": "Add a failing narrow-tree CSS test, keep the desktop max-width:100% rule, capture the same seed-1 tick-500 phylogeny panel at 390x844, and verify scrollWidth > clientWidth in a played scroll."
-      },
-      "plan_digest": "43c4560cc63a3ab395d5150fe89d7237e5738087e989637d54ccdf471487b558",
-      "handoff": {
-        "state": "clean HEAD 0f79e9c",
-        "next": "failing tree CSS test then narrow override",
-        "open": "before capture",
-        "evidence": "tree labels shrink at 390px"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-36-phylogeny-mobile",
       "phase": "in_progress",
@@ -343,6 +292,57 @@
       "status": "completed",
       "timestamp": 1794109578.735499,
       "timestamp_str": "2026-11-08 06:46:18",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-42-species-sort",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: sort the species table by its analysis columns. The table is fixed to alive-desc, id, so drift/near/peak/born cannot be sorted; add a validated ?sort= with sortable headers, mark the active column, preserve the sort through /live, test the helper/header/fallback, capture the seed-1 tick-500 table pair (alive vs drift), and play click/sort/step. Covered-area rotation: UI readability / table interaction.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794109751.3807576,
+      "timestamp_str": "2026-11-08 06:49:11",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The species table always orders rows by living count then id; the drift, near, peak and born columns are visible but cannot drive the order, so the operator cannot inspect the speciation distribution without scanning every row or reading the single closest-lineage line.",
+        "benefits": "Every analysis column becomes a sort link, the active sort is marked with aria-sort and an arrow, and the chosen order survives live steps and play.",
+        "risks": "contract: a validated sort query, table header links and the live-fragment URL only; the payload and save format stay unchanged; dependency: none; concurrency: rendering only; state: no new state, the sort lives in the URL and body data attribute.",
+        "mitigation": "Add a failing sort-helper test and a header/aria-sort render test, update the existing header assertion, keep the default alive order, fall back on unknown keys, capture the same seed-1 table from a HEAD worktree and main, and play click-drift, click-near and a +100 step."
+      },
+      "plan_digest": "27fa68e49e4b2d789531c4867258b9b8ee1ec577469233f994de2440bd261b89",
+      "handoff": {
+        "state": "clean HEAD 89f6d41",
+        "next": "failing sort tests then helper/headers/live sort",
+        "open": "before capture",
+        "evidence": "fixed alive order and plain th cells"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-42-species-sort",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 42 done: species table sorts by id/alive/peak/drift/near/born via ?sort=, with aria-sort/arrow headers and the sort preserved through /live; seed-1 tick-500 alive starts species 1, drift starts species 16 (0.168); played drift -> near -> +100 keeps near at tick 600, 23 rows; 2 new tests, suite 263 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794110536.47355,
+      "timestamp_str": "2026-11-08 07:02:16",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 43 after the Cycle 42 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle42-species-sort-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-42-species-sort",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-42-species-sort' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794110554.4855301,
+      "timestamp_str": "2026-11-08 07:02:34",
       "agent": "opencode:game-improve"
     }
   ]

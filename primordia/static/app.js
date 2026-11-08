@@ -14,6 +14,7 @@
   const toast = document.getElementById("toast");
   const soundButton = document.getElementById("sound-toggle");
   const openSaveInput = document.getElementById("open-save");
+  const sort = document.body.dataset.sort || "alive";
 
   let playing = false;
   let speed = Number(speedInput ? speedInput.value : 8) || 8;
@@ -155,7 +156,7 @@
     }
     busy = true;
     try {
-      let url = `/live?step=${encodeURIComponent(step)}`;
+      let url = `/live?step=${encodeURIComponent(step)}&sort=${encodeURIComponent(sort)}`;
       if (notice) {
         url += `&notice=${encodeURIComponent(notice)}`;
       }

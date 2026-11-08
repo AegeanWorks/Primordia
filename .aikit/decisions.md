@@ -1071,6 +1071,24 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   over Species 1, 2 and 3 keeps exactly one hovered node. 1 new test (260 to 261) pins the CSS
   tokens. The save format is unchanged.
 
+### ADR-061: The species table sorts by its analysis columns
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The species table always ordered rows by living count then id. Drift,
+  near-threshold count, peak and birth tick were visible but could not drive the order, so the
+  operator could not inspect the speciation distribution without scanning every row; the
+  closest-lineage line named only the single maximum.
+- **Decision**: Accept a validated `?sort=` key (`id`, `alive`, `peak`, `drift`, `near` or
+  `born`; default `alive`, unknown keys fall back to `alive`). Render the sortable headers as
+  links, mark the active column with `aria-sort` and an arrow, carry the key in the body's
+  `data-sort`, and have `app.js` append it to every `/live` request so live steps and play keep
+  the order. The payload and save format are unchanged.
+- **Consequences**: Version 1.2.42. On the seed-1 tick-500 save the default alive order starts
+  with species 1 (43 alive), while `?sort=drift` starts with species 16 at drift 0.168; a played
+  drift → near → +100 sequence reaches tick 600 with `near ▼` still active, the first row at 11
+  near-threshold creatures and 23 rows. 2 new tests (261 to 263) pin the helper and the header
+  markup. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

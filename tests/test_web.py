@@ -174,9 +174,32 @@ class DashboardTests(unittest.TestCase):
         for _ in range(30):
             engine.step()
         page = render_dashboard(engine)
-        self.assertIn("<th>drift</th>", page)
-        self.assertIn("<th>near</th>", page)
+        self.assertIn(">drift</a>", page)
+        self.assertIn(">near</a>", page)
         self.assertIn("<th>diet</th>", page)
+
+    def test_the_species_table_sorts_by_drift(self):
+        from primordia.web import _clean_sort, _sort_rows
+        rows = [
+            {"id": 1, "alive": 5, "peak": 5, "drift": 0.1, "near_speciation": 0,
+             "birth_tick": 0},
+            {"id": 2, "alive": 2, "peak": 3, "drift": 0.3, "near_speciation": 1,
+             "birth_tick": 5},
+            {"id": 3, "alive": 4, "peak": 4, "drift": 0.2, "near_speciation": 2,
+             "birth_tick": 2},
+        ]
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "drift")], [2, 3, 1])
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "near")], [3, 2, 1])
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "born")], [1, 3, 2])
+        self.assertEqual([row["id"] for row in _sort_rows(rows, "alive")], [1, 3, 2])
+        self.assertEqual(_clean_sort("bogus"), "alive")
+
+    def test_the_species_table_headers_offer_sorts(self):
+        page = render_dashboard(small_engine(), sort="drift")
+        self.assertIn('class="sort-link"', page)
+        self.assertIn('href="/?sort=drift"', page)
+        self.assertIn('aria-sort="descending"', page)
+        self.assertIn('data-sort="drift"', page)
 
     def test_auto_refresh_is_optional(self):
         engine = small_engine()
