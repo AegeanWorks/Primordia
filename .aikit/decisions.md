@@ -1686,6 +1686,23 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   count with no duplicates. 3 new tests (316 to 319) cover cull, meteor, ice age and a lineage
   introduced since the last census.
 
+### ADR-100: The map keeps keyboard focus across live steps
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map is a tab stop whose arrow keys move an inspection ring, but every live
+  update replaced `#live`'s inner HTML. After the first pulse the focused map node was gone and
+  focus fell to the body; the next ArrowRight hit the global step shortcut instead of moving
+  the ring, and the player had to tab back to the map. On the seed-7 run, pausing at tick 512
+  and pressing ArrowRight stepped to 513 while the ring stayed on tile 37.
+- **Decision**: In `app.js`, remember whether the map was `document.activeElement` before the
+  fragment swap, then refocus the new map after `applyMapSelection()` with
+  `focus({ preventScroll: true })`. Only the map is restored; other focused elements keep
+  their existing behavior. Markup, payload and saves are unchanged.
+- **Consequences**: Version 1.2.81. The same run keeps `focused: true` through play and pause;
+  after pausing at tick 512, ArrowRight moves the ring from tile 37 to 38 and the tick stays
+  512. The played screenshot at tick 508 keeps the focus ring while the world advances. 1 new
+  test (319 to 320) pins the capture-before-swap and refocus-after-swap order.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

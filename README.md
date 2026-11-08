@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.80 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.81 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -38,8 +38,8 @@ keeps the story of what happened.
 > file and its toast name the active seed, founder count, size, tick and kill count, a cull always removes at least the weakest creature, a lethal shock records its extinctions at the shock tick, a fresh fossil record explains
 > its empty state and says when it is showing only the latest 20 events, a dead world explains
 > the extinction and names its recovery paths, map tiles outline the tile under the cursor,
-> active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys,
-> phylogeny nodes glow under the cursor and take keyboard focus, malformed saves are refused
+> active hunters carry an orange map ring, the map is keyboard-inspectable with arrow keys
+> and keeps focus through live steps, phylogeny nodes glow under the cursor and take keyboard focus, malformed saves are refused
 > with a readable reason, the observatory stops its status pulse and transitions when the
 > operating system asks for reduced motion, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
@@ -249,7 +249,9 @@ culls and ice ages, while meteor and bloom also keep their tile outlines. An ice
 the map in frost blue and a radiation burst rings it in purple, both until the next shock. The map is also one tab stop: the arrow keys move
 a cyan inspection ring across the grid, and an `aria-live` line below the legend names the
 selected tile's food, creatures and species mix. The selection is reapplied after live steps,
-so a keyboard user can inspect the map while the world advances. A meteor or bloom leaves its land tiles outlined in red or
+and the map keeps keyboard focus across the fragment swap, so a keyboard user can inspect the
+map while the world advances and the next arrow keeps moving the ring instead of stepping the
+world. A meteor or bloom leaves its land tiles outlined in red or
 green on the map until the next shock, so the affected disc stays visible while the world plays
 on. The population, fossil, kill and active-hunter
 counters, the species table with each lineage's drift,
@@ -342,7 +344,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-319 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+320 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
@@ -365,7 +367,7 @@ dead-world notice and revival, single-point chart
 note separation, trait marker fanning, population-chart axis labels
 and history-ring
 capping, map species dots, stack badges, the map legend and hover outlines, each tile's temperature in the hover title, hunter rings on the
-map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring and radiation ring, the map hint's keyboard wording, phylogeny node hover and keyboard focus, the compact narrow-screen topbar, the reduced-motion CSS, narrow-screen chart
+map, the timestamped last-shock line for spatial and non-spatial shocks, the ice-age frost ring and radiation ring, the map hint's keyboard wording, the map focus across live steps, phylogeny node hover and keyboard focus, the compact narrow-screen topbar, the reduced-motion CSS, narrow-screen chart
 scrolling and phylogeny scrolling, last meteor/bloom map highlights and
 their legend key, the closest-lineage line, species-table sorting by
 alive/peak/drift/near/born, carnivore count, kills and ancestor, the pinned species-id column, the header's seed/founders/size label and the seed in

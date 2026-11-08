@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-80-shock-extinction",
+    "task_id": "task-primordia-cycle-81-map-focus",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794137342.1906173,
+    "updated_at": 1794138071.435144,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794137349.0981655
+    "completed_at": 1794138086.1313975
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-74-shock-cues",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 74 done: seven shock_<action> cues with distinct two-tone signatures and dispatch by the /god path with the generic fallback; before all shocks start [196,98], after each has its own pair; a played oscillator report with Sound on shows zero errors; 1 new test, suite 311 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794132339.774527,
-      "timestamp_str": "2026-11-08 13:05:39",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 75",
-        "open": "commit only",
-        "evidence": "cycle74 shock-cues before/after screenshots and frequency report"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-74-shock-cues",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-74-shock-cues' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794132355.3313053,
-      "timestamp_str": "2026-11-08 13:05:55",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-75-ancestor-sort",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: sort species by ancestor. The ancestor column is the only displayed column without a sort link; add ancestor to SORT_KEYS, order ascending with the founder first and id ties, link the header with aria-sort, test it, capture the same multi-species save before/after, and play click-plus-100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794133089.9954684,
-      "timestamp_str": "2026-11-08 13:18:09",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "The table shows ancestor ids but cannot group lineages by parent, leaving the last displayed column unsortable.",
-        "benefits": "One click groups children under their parent, with the founder first and the existing live-sort behavior preserved; no server or save change.",
-        "risks": "contract: sort key/ordering/header only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing ancestor sort/header test first, use the cycle45 four-species save, scroll the table wrap to the ancestor column, play click-plus-100, and run the full gates."
-      },
-      "plan_digest": "4f6dc36e55f87c8e9517db2ec53d302896af0130e1100b4b28a6068ee2dc2576"
-    },
     {
       "task_id": "task-primordia-cycle-75-ancestor-sort",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794137349.0981693,
       "timestamp_str": "2026-11-08 14:29:09",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-81-map-focus",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: keep the map keyboard focus through live steps. Focus the seed-7 map, press Space to play, then pause: the live fragment replacement drops focus to the body, so the next ArrowRight steps the world (tick 512 to 513) instead of moving the inspection ring. Capture the focused map before the replacement, restore focus on the new map, test it, prove the same run keeps focus and moves the ring, and play through a live update.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794137856.900112,
+      "timestamp_str": "2026-11-08 14:37:36",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The README promises a keyboard user can inspect the map while the world advances, but the first live step replaces the map node and loses focus, turning the next arrow press into a world step.",
+        "benefits": "Keyboard inspection survives play, pause and manual live steps; the selected tile and the documented arrow behavior keep working without re-tabbing.",
+        "risks": "contract: JS focus management only, markup and payload unchanged; dependency: none; concurrency: none; state: no new state.",
+        "mitigation": "Add a failing focus-preservation test first, restore focus only when the map was the active element, use preventScroll to keep the viewport, play the same save, and run the full gates."
+      },
+      "plan_digest": "cdddc55efe16834c0af9b769356455eb230cd22121063f6ec0df1d285051445a"
+    },
+    {
+      "task_id": "task-primordia-cycle-81-map-focus",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 81 done: the live fragment remembers whether the map was focused and refocuses the new map after applyMapSelection; the same seed-7 run keeps focused true through play and pause, ArrowRight moves the ring from 37 to 38 with tick 512 unchanged (before: focus false, tick 513, ring 37), and the played run keeps the focus ring to tick 508; 1 new test, suite 320 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794138071.435144,
+      "timestamp_str": "2026-11-08 14:41:11",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 82",
+        "open": "commit only",
+        "evidence": "cycle81 map-arrows before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-81-map-focus",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-81-map-focus' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794138086.1313996,
+      "timestamp_str": "2026-11-08 14:41:26",
       "agent": "opencode:game-improve"
     }
   ]

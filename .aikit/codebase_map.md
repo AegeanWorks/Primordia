@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `80`
 - **Total Top-Level Functions**: `111`
-- **Total Class Methods**: `398`
-- **Total Source Lines**: `6949`
+- **Total Class Methods**: `399`
+- **Total Source Lines**: `6957`
 
 ---
 
@@ -599,7 +599,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1804` lines (`83100` bytes)
+**Size**: `1812` lines (`83586` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -630,6 +630,7 @@
   - Method `.test_the_legend_explains_the_shock_outline()`
   - Method `.test_the_map_tiles_highlight_on_hover()`
   - Method `.test_the_map_is_keyboard_inspectable()`
+  - Method `.test_the_map_keeps_focus_across_live_steps()`
   - Method `.test_the_map_marks_hunters_with_a_ring()`
   - Method `.test_the_meter_reports_hunt_kills()`
   - Method `.test_the_meter_reports_active_hunters()`

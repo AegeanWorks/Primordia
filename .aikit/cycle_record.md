@@ -3255,3 +3255,43 @@ last census; suite 316 -> 319.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 81 - 2026-11-08 - The map keeps keyboard focus through live steps
+
+**Area**: Accessibility / keyboard map inspection.
+
+**Defect**: Every live update replaced `#live`'s inner HTML, so the focused map node was
+destroyed and focus fell to the body after the first pulse. After playing and pausing at tick
+512, the next ArrowRight hit the global step shortcut: the tick moved to 513 while the
+inspection ring stayed on tile 37. The map could not be inspected with the arrow keys while
+the world advanced, despite the dashboard's promise.
+
+**Fix**: In `app.js`, capture whether the map was `document.activeElement` before the fragment
+swap, then refocus the new map after `applyMapSelection()` with `focus({ preventScroll: true })`.
+Only the map is restored; markup, payload and saves are unchanged. ADR-100.
+
+**Evidence (same `cycle45-hunters` save, seed 7, 1440x900 viewport, map focused, Space to play,
+Space to pause, then ArrowRight)**:
+- `cycle81-map-arrows-before-2026-11-08.png` - focus lost, paused at tick 512, ArrowRight
+  steps to tick 513 and the ring stays on tile 37; no map focus outline.
+- `cycle81-map-arrows-after-2026-11-08.png` - focus kept, paused at tick 512, ArrowRight moves
+  the ring to tile 38 and the tick stays 512; the map focus outline is visible.
+
+**Played run**: The same save played from tick 500 to 508 with the map focused; the focus ring
+stays and the inspection line updates with the creatures, with zero console errors. Screenshot:
+`assets/screenshots/cycle81-map-arrows-played-2026-11-08.png`.
+
+**Tests**: New focus-preservation test; suite 319 -> 320.
+
+**Gates**: `python -m unittest discover` -> 320 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_the_map_keeps_focus_across_live_steps -v` -> FAIL on HEAD (`mapWasFocused` missing), OK after
+- `python audit_map_arrows.py <main> 10561 .../cycle81-map-arrows-before-2026-11-08.png .../cycle45-hunters.json before` -> played/paused focused false, tick 512; ArrowRight tick 513, selected 37
+- `python audit_map_arrows.py <main> 10562 .../cycle81-map-arrows-after-2026-11-08.png .../cycle45-hunters.json after` -> played/paused focused true, tick 512; ArrowRight selected 38, tick 512
+- `python audit_map_arrows.py <main> 10563 .../cycle81-map-arrows-final.png .../cycle45-hunters.json play .../cycle81-map-arrows-played-2026-11-08.png` -> tick 508, focused true, zero errors
+- `python -m unittest discover` -> `Ran 320 tests ... OK`
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

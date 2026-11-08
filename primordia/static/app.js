@@ -247,8 +247,15 @@
         throw new Error(message);
       }
       const before = eventCounters();
+      const mapWasFocused = live.querySelector(".map") === document.activeElement;
       live.innerHTML = await response.text();
       applyMapSelection();
+      if (mapWasFocused) {
+        const map = live.querySelector(".map");
+        if (map) {
+          map.focus({ preventScroll: true });
+        }
+      }
       const after = eventCounters();
       if (after.speciations > before.speciations) {
         cue("speciation");
