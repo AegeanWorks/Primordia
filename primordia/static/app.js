@@ -430,6 +430,7 @@
         form.elements.founders.value = preset.dataset.founders;
         form.elements.width.value = preset.dataset.width;
         form.elements.height.value = preset.dataset.height;
+        form.elements.water.value = preset.dataset.water;
       }
       return;
     }

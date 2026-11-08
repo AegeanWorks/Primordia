@@ -1,62 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-69-water-header",
+    "task_id": "task-primordia-cycle-70-preset-water",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794127906.2179189,
+    "updated_at": 1794128468.1374228,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794127931.2416997
+    "completed_at": 1794128488.7104685
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-63-radiation-ring",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 63 done: radiation_burst gets a purple map ring in both stylesheets; the same radiation save shows shadow:none before and the purple ring after; a played radiation-save-reopen-plus-100-cull keeps then clears it at tick 600; 1 new test, suite 296 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794124080.7893958,
-      "timestamp_str": "2026-11-08 10:48:00",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "explicit staging and commit, then Cycle 64",
-        "open": "commit only",
-        "evidence": "cycle63-radiation-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-63-radiation-ring",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-63-radiation-ring' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794124111.1723044,
-      "timestamp_str": "2026-11-08 10:48:31",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-64-kills-sort",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: rank species by kills. The table shows a kills column but the header is plain, SORT_KEYS lacks kills and _sort_rows falls back to alive, so hunter lineages cannot be ranked; add kills to the sort keys, order descending with id ties, link the KILLS header with aria-sort, test it, capture the same predator save before/after, and play click-plus-100.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794124633.3471994,
-      "timestamp_str": "2026-11-08 10:57:13",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Cycle 58 added the kills column but ADR-077 deferred sorting, leaving the hunter ranking visible but not usable.",
-        "benefits": "One click ranks lineages by kills, and the existing body.dataset.sort keeps that order across live steps; no server, payload or save change.",
-        "risks": "contract: sort key, ordering and header markup only; dependency: none; concurrency: none; state: no new state.",
-        "mitigation": "Add a failing kills-sort/header test first, capture the same predator save at tick 700, play click-KILLS-plus-100, and run the full gates."
-      },
-      "plan_digest": "3092d290a243164974cb28ace6899b98e9bba679c0286db5102b88e179575080"
-    },
     {
       "task_id": "task-primordia-cycle-64-kills-sort",
       "phase": "implementation",
@@ -307,6 +262,51 @@
       "status": "completed",
       "timestamp": 1794127931.2417014,
       "timestamp_str": "2026-11-08 11:52:11",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-70-preset-water",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: let presets choose the water share. The preset buttons fill founders/width/height but not water, so small pond still creates a 12% world and the titles omit the share; add data-water values (pond 0.35, standard 0.12, frontier 0.08), set the water field in JS, test it, capture the dialog before/after, and play all three presets.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794128419.9246798,
+      "timestamp_str": "2026-11-08 12:00:19",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The presets are level choices, but they leave the water share untouched after the level control was added, so small pond is not a pond.",
+        "benefits": "One click sets the scale and water share together, with the active preset still clearing on manual edits; no server or save change.",
+        "risks": "contract: preset markup and JS only; dependency: none; concurrency: none; state: no new state, the values are preset attributes.",
+        "mitigation": "Add a failing preset-water test first, use documented pond/standard/frontier values, capture the same dialog before/after, play all three presets, and run the full gates."
+      },
+      "plan_digest": "526b08d5f3d453cf93a72c7c088b6857f4e35ebf4604d59a72f1eebecb153991"
+    },
+    {
+      "task_id": "task-primordia-cycle-70-preset-water",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 70 done: presets add data-water (pond 0.35, standard 0.12, frontier 0.08), name the share in their titles, and set the water field in JS; the same dialog after small pond shows water 0.12 before and 0.35 after; the played sequence gives 0.35/0.12/0.08 with one pressed each; 1 new test, suite 307 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794128468.1374228,
+      "timestamp_str": "2026-11-08 12:01:08",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 71",
+        "open": "commit only",
+        "evidence": "cycle70 preset-water before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-70-preset-water",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-70-preset-water' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794128488.710471,
+      "timestamp_str": "2026-11-08 12:01:28",
       "agent": "opencode:game-improve"
     }
   ]

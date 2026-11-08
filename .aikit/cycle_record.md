@@ -2827,3 +2827,40 @@ Screenshot: `assets/screenshots/cycle69-water-header-played-2026-11-08.png`.
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 70 - 2026-11-08 - World presets choose the water share
+
+**Area**: Levels / world presets.
+
+**Defect**: The New world presets filled founders, width and height but not the water share.
+After the water control, clicking "small pond" still left water at the active world's 12%, so
+the preset did not actually make a pond; the titles omitted the share. The preset test covered
+scale and `aria-pressed` only.
+
+**Fix**: Add `data-water` to the presets (small pond 0.35, standard 0.12, frontier 0.08), name
+the share in their titles, and set `form.elements.water.value` from the preset in the click
+handler. Manual edits still clear the pressed state. No server, payload or save change. ADR-089.
+
+**Evidence (same seed-7 base save, viewport 1440x900, New world dialog after clicking small
+pond)**:
+- `cycle70-preset-water-before-2026-11-08.png` - small pond pressed, water still `0,12`.
+- `cycle70-preset-water-after-2026-11-08.png` - small pond pressed, water `0,35`.
+
+**Played run**: Playwright/Edge selected small pond, standard and frontier in turn:
+20/16/10/0.35, 60/36/18/0.12 and 100/60/30/0.08, with exactly one pressed each time and zero
+console errors. Screenshot: `assets/screenshots/cycle70-preset-water-played-2026-11-08.png`.
+
+**Tests**: New preset water test; suite 306 -> 307, all pass.
+
+**Gates**: `python -m unittest discover` -> 307 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.WorldPresetWaterTests -v` -> FAIL on HEAD (`data-water="0.35"` absent), OK after
+- `python -m unittest discover` -> `Ran 307 tests ... OK`
+- `python capture_preset_water.py <main> 9900 .../cycle70-preset-water-before-2026-11-08.png .../cycle44-world.json before` -> small pond water 0.12
+- `python capture_preset_water.py <main> 9901 .../cycle70-preset-water-after-2026-11-08.png .../cycle44-world.json after` -> small pond water 0.35
+- `python capture_preset_water.py <main> 9902 .../cycle70-preset-water-played-2026-11-08.png .../cycle44-world.json play` -> 0.35/0.12/0.08, one pressed each, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

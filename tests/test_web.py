@@ -760,6 +760,17 @@ class WorldWaterFormTests(unittest.TestCase):
         self.assertIn("water share", page)
 
 
+class WorldPresetWaterTests(unittest.TestCase):
+    def test_the_presets_fill_the_water_share(self):
+        page = render_dashboard(small_engine())
+        start = page.index('class="presets"')
+        block = page[start:page.index("</div>", start)]
+        for water in ("0.35", "0.12", "0.08"):
+            self.assertIn(f'data-water="{water}"', block)
+        source = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn("form.elements.water.value = preset.dataset.water", source)
+
+
 class PhylogenyTests(unittest.TestCase):
     def test_empty_lineage_renders_fallback_svg(self):
         svg = build_phylogeny_svg({"lineage": []})

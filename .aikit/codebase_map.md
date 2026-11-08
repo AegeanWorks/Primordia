@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `26`
-- **Total Classes**: `79`
+- **Total Classes**: `80`
 - **Total Top-Level Functions**: `109`
-- **Total Class Methods**: `385`
-- **Total Source Lines**: `6754`
+- **Total Class Methods**: `386`
+- **Total Source Lines**: `6765`
 
 ---
 
@@ -232,7 +232,7 @@
 ### [`primordia/web.py`](primordia/web.py)
 > *The observatory: a local web view of a running world, with god-mode interventions.*
 
-**Size**: `1357` lines (`65242` bytes)
+**Size**: `1357` lines (`65328` bytes)
 
 **Functions:**
 - `def state_payload(engine)` - *The observable facts of one world, as JSON-ready data.*
@@ -597,7 +597,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1662` lines (`76137` bytes)
+**Size**: `1673` lines (`76646` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -696,6 +696,8 @@
   - Method `.test_each_tile_reports_its_temperature()`
 - `class WorldWaterFormTests`
   - Method `.test_the_new_world_form_names_the_water_share()`
+- `class WorldPresetWaterTests`
+  - Method `.test_the_presets_fill_the_water_share()`
 - `class PhylogenyTests`
   - Method `.test_empty_lineage_renders_fallback_svg()`
   - Method `.test_populated_lineage_renders_cladogram_nodes_and_branches()`

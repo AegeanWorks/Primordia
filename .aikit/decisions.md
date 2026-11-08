@@ -1518,6 +1518,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   world shows `water 0%` and a wet world `water 60%`. 1 new test (305 to 306) pins the pill and
   the dry value. The save toast and save filename are unchanged.
 
+### ADR-089: World presets choose the water share
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The New world presets filled founders, width and height but not the water share.
+  After the water control, clicking "small pond" still left water at the active world's 12%, so
+  the preset did not actually make a pond; the preset titles also omitted the share. The preset
+  test covered scale and `aria-pressed` only.
+- **Decision**: Add `data-water` to the three presets (small pond 0.35, standard 0.12, frontier
+  0.08), name the share in their titles, and set `form.elements.water.value` from the preset in
+  the click handler. Manual edits still clear the pressed state, so the active choice remains
+  honest. No server, payload or save change.
+- **Consequences**: Version 1.2.70. After clicking small pond the water field changes from 0.12
+  to 0.35; the played sequence gives 20/16/10/0.35, 60/36/18/0.12 and 100/60/30/0.08 with
+  exactly one pressed each time. 1 new test (306 to 307) pins the preset shares and handler.
+  The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
