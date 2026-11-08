@@ -9,8 +9,8 @@
 - **Total Python Modules**: `26`
 - **Total Classes**: `72`
 - **Total Top-Level Functions**: `101`
-- **Total Class Methods**: `317`
-- **Total Source Lines**: `5807`
+- **Total Class Methods**: `318`
+- **Total Source Lines**: `5822`
 
 ---
 
@@ -190,7 +190,7 @@
 ### [`primordia/shocks.py`](primordia/shocks.py)
 > *God-mode interventions: meteors, blooms, culls, introductions, ice ages and radiation bursts.*
 
-**Size**: `216` lines (`9246` bytes)
+**Size**: `221` lines (`9548` bytes)
 
 **Classes:**
 - `class ShockReport` - *What one intervention did, for the operator and the tests.*
@@ -202,7 +202,7 @@
 - `def introduce(engine, count)` - *Release near-clones of the ancestral lineage onto random land tiles.*
 - `def predators(engine, count)` - *Release near-clones of a hunter morph built from the ancestral lineage.*
 - `def ice_age(engine, share)` - *Climatic chill: land tiles lose a share of food and creatures suffer thermophily stress.*
-- `def radiation_burst(engine, share)` - *Mutagenic pulse: irradiates a share of living creatures, causing mutations and speciation.*
+- `def radiation_burst(engine, share)` - *Mutagenic pulse: a share of living creatures takes a storm of mutations, often speciating.*
 - `def _disc(engine, x, y, radius)` - *Every land tile within `radius` Euclidean steps of `(x, y)`, boundary included.*
 - `def _inside(dx, dy, radius)` - *True when an offset lies inside the closed disc of `radius`.*
 - `def _check_whole(name, value)` - *Refuse floats and booleans before they reach a range() or a tile index.*
@@ -578,7 +578,7 @@
 ### [`tests/test_web.py`](tests/test_web.py)
 > *Unit tests for the observatory: state payload, dashboard, god-mode shocks and the server.*
 
-**Size**: `1135` lines (`50372` bytes)
+**Size**: `1145` lines (`50839` bytes)
 
 **Classes:**
 - `class _FormLabelParser` - *Collect (input name, current label text) pairs from the generated forms.*
@@ -654,6 +654,7 @@
   - Method `.test_ice_age_reduces_food_and_stresses_population()`
 - `class RadiationBurstTests`
   - Method `.test_radiation_burst_mutates_genes_and_triggers_speciation()`
+  - Method `.test_radiation_burst_speciates_at_the_default_share()`
 - `class DiscGeometryTests`
   - Method `.test_meteor_and_bloom_sweep_a_disc_not_a_square()`
 - `class ValidationTests`

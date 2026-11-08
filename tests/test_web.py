@@ -615,6 +615,16 @@ class RadiationBurstTests(unittest.TestCase):
             for val in creature.genome.genes:
                 self.assertTrue(0.0 <= val <= 1.0)
 
+    def test_radiation_burst_speciates_at_the_default_share(self):
+        engine = Engine(config=WorldConfig(width=36, height=18), seed=7, founders=60)
+        for _ in range(500):
+            engine.step()
+        before = len(engine.registry)
+        report = shocks.radiation_burst(engine, 0.3)
+        self.assertGreater(len(engine.registry), before)
+        self.assertIn("speciation", report.detail)
+        self.assertNotIn("(0 speciations)", report.detail)
+
 
 class DiscGeometryTests(unittest.TestCase):
     def test_meteor_and_bloom_sweep_a_disc_not_a_square(self):

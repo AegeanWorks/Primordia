@@ -934,3 +934,51 @@ console log was empty. Screenshot:
   topbar pair
 - `python play_cycle24.py <main> 8850 .../cycle24-world-played-2026-11-08.png` -> header
   7/36x18 -> 99/24x12, played tick 200 -> 212, zero console errors.
+
+## Cycle 25 - 2026-11-08 - Radiation bursts actually speciate
+
+**Area**: God-mode mechanics / radiation burst.
+
+**Defect**: The burst promised "mutations and speciation" but applied exactly one `mutate` per
+selected creature. One round moves a genome about 0.05 RMS versus the 0.18 speciation distance,
+so the shock often did no speciation at all: seed 7 tick 500 at shares 0.3, 0.5 and 0.8, and
+seed 3 at the same shares, all ended with the same registry and a "(0 speciations)" toast. The
+old test only checked that mutated genomes stayed valid, so it never caught the gap.
+
+**Fix**: `RADIATION_MUTATION_ROUNDS = 6`, applied as six `mutate` rounds per selected creature
+before classification. The count, share bounds, report shape and normal reproduction mutation
+are unchanged. A rounds probe showed 4 rounds still gave seed 3 zero speciations at share 0.3,
+while 6 rounds gave three new species on both seed 7 and seed 3. ADR-044.
+
+**Evidence (same seed 7, start tick 500, share 0.3, viewport 1440x900)**:
+- `cycle25-radiation-before-2026-11-08.png` - toast `radiation_burst: share 0.3 (0 speciations)`;
+  3 species / 3 lineages / 2 speciations.
+- `cycle25-radiation-after-2026-11-08.png` - toast `radiation_burst: share 0.3 (3 speciations)`;
+  6 species / 6 lineages / 5 speciations, with species 4, 5 and 6 in the table and three new
+  tick-500 fossil events.
+
+**Played run**: Playwright/Edge fired the burst, stepped 200 ticks to tick 700, then played
+1.5 s to tick 712. After the steps: 103 creatures, 5 species alive; new species 4 and 6 held 2
+and 3 creatures, while species 5 went extinct at tick 668. After play: 96 creatures, still 5
+species alive, species 4 and 6 still present with 2 and 3; zero console errors. Screenshot:
+`assets/screenshots/cycle25-radiation-played-2026-11-08.png`.
+
+**Tests**: `test_radiation_burst_speciates_at_the_default_share` (fails on HEAD with
+`3 not greater than 3`); suite 238 -> 239, all pass.
+
+**Gates**: `python -m unittest discover` -> 239 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.RadiationBurstTests.test_radiation_burst_speciates_at_the_default_share -v` -> FAIL on HEAD (`3 not greater than 3`)
+- `python -m unittest tests.test_web.RadiationBurstTests -v` -> 2 tests, OK after the fix
+- `python -m unittest discover` -> `Ran 239 tests ... OK`
+- `python capture_radiation.py <main> 8851 .../cycle25-radiation-before-2026-11-08.png` ->
+  0 speciations, 3 species
+- `python capture_radiation.py <main> 8852 .../cycle25-radiation-after-2026-11-08.png` ->
+  3 speciations, 6 species
+- `python play_cycle25.py <main> 8853 .../cycle25-radiation-played-2026-11-08.png` -> tick
+  700/712, 5 species alive, zero console errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

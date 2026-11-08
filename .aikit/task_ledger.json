@@ -1,49 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-24-world-id",
+    "task_id": "task-primordia-cycle-25-radiation",
     "last_phase": "in_progress",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794098004.00152,
+    "updated_at": 1794098700.9626238,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794098011.1729724
+    "completed_at": 1794098709.962235
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-19-extinction-ancestor",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 19 done: SpeciesRegistry.ancestor_of + payload/dashboard/CLI extinction resolution; 3 new tests, suite 229 OK; fossil-panel pair at seed-7 tick-3000 (sp31->25, sp20->8, sp7->1); played tick 3000->3008, pop 132->130, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794092545.5026827,
-      "timestamp_str": "2026-11-08 02:02:25",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-19-extinction-ancestor",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-19-extinction-ancestor' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794092546.0324006,
-      "timestamp_str": "2026-11-08 02:02:26",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-20-shock-highlight",
-      "phase": "in_progress",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 20 done: session last_shock + shock-meteor/bloom map outlines cleared by other shocks/new/load; 2 new tests, suite 231 OK; same-state meteor pair 0 -> 11 outlined tiles; played persists through tick 508/pop 120, 0 console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794093331.9540372,
-      "timestamp_str": "2026-11-08 02:15:31",
-      "agent": "opencode:game-improve"
-    },
     {
       "task_id": "task-primordia-cycle-20-shock-highlight",
       "phase": "completed",
@@ -262,6 +230,57 @@
       "status": "completed",
       "timestamp": 1794098011.1729746,
       "timestamp_str": "2026-11-08 03:33:31",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-25-radiation",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: make the radiation burst's speciation real. One mutate round is about 0.05 RMS against the 0.18 species threshold; probe rounds 2/4/6/8, pin default-share speciation with a failing test, keep the API and save format unchanged, and prove the change with a same-state screenshot pair and a 200-tick played run.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794098689.9687743,
+      "timestamp_str": "2026-11-08 03:44:49",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "The radiation burst advertises mutations and speciation, but one mutate round per selected creature stays far below the 0.18 speciation distance; seed 7 tick 500 produced zero new species at shares 0.3, 0.5 and 0.8, and seed 3 did the same.",
+        "benefits": "The burst now reliably founds new species at its default share, so its label, toast and fossil record agree; the new lineages can survive and reproduce.",
+        "risks": "contract: shocks.radiation_burst report and API stay the same, only mutation rounds change; dependency: none; concurrency: none; state: no new save fields.",
+        "mitigation": "Probe 2/4/6/8 rounds across seeds 7/3/1, add a failing default-share test first, leave normal reproduction mutation untouched, and verify survival in a played run."
+      },
+      "plan_digest": "dc8385a5f058c8e4104646de9b4fd412d4933dc43fabf743a33463e3be6a0271",
+      "handoff": {
+        "state": "clean HEAD 1f7d854, before screenshot captured",
+        "next": "failing test then six-round fix",
+        "open": "implementation and after capture",
+        "evidence": "cycle25-radiation-before-2026-11-08.png"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-25-radiation",
+      "phase": "in_progress",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 25 done: radiation burst applies six mutation rounds; seed 7 tick 500 share 0.3 goes 3 -> 6 species with 3 speciations; species 4 and 6 survive 200 ticks; 1 new test, suite 239 OK; played tick 700/712 with zero console errors; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794098700.9626238,
+      "timestamp_str": "2026-11-08 03:45:00",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "Cycle 26 after the Cycle 25 commit",
+        "open": "explicit staging and commit",
+        "evidence": "cycle25-radiation-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-25-radiation",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-25-radiation' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794098709.962237,
+      "timestamp_str": "2026-11-08 03:45:09",
       "agent": "opencode:game-improve"
     }
   ]

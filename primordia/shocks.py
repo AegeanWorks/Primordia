@@ -16,6 +16,9 @@ from primordia.world import LAND
 
 MAX_RADIUS = 12
 MAX_INTRODUCTION = 60
+# One mutation round moves a genome about 0.05 RMS, well under the 0.18 speciation distance;
+# a radiation burst therefore applies a storm of rounds instead of a single child mutation.
+RADIATION_MUTATION_ROUNDS = 6
 # A mesopredator morph: still a hunter, but moderate size/sense and low fecundity keep the
 # injection from wiping out the prey base (ADR-042).
 HUNTER_TRAITS = {
@@ -154,7 +157,7 @@ def ice_age(engine: Engine, share: float = 0.5) -> ShockReport:
 
 
 def radiation_burst(engine: Engine, share: float = 0.3) -> ShockReport:
-    """Mutagenic pulse: irradiates a share of living creatures, causing mutations and speciation."""
+    """Mutagenic pulse: a share of living creatures takes a storm of mutations, often speciating."""
     _check_share(share)
     living = [creature for creature in engine.creatures if creature.alive]
     if not living:
@@ -163,7 +166,9 @@ def radiation_burst(engine: Engine, share: float = 0.3) -> ShockReport:
     chosen = engine.rng.sample(living, count)
     speciations = 0
     for target in chosen:
-        new_genome = mutate(target.genome, engine.rng)
+        new_genome = target.genome
+        for _ in range(RADIATION_MUTATION_ROUNDS):
+            new_genome = mutate(new_genome, engine.rng)
         species_id, is_new = engine.registry.classify(new_genome, engine.tick,
                                                       ancestor=target.species)
         if is_new:

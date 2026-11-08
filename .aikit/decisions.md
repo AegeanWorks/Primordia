@@ -799,6 +799,25 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   tests (236 to 238) cover the payload key and the header label. The save format and simulation
   are unchanged.
 
+### ADR-044: A radiation burst applies a storm of mutations, not one child mutation
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The radiation burst advertised "mutations and speciation", but it called
+  `mutate` exactly once per irradiated creature. One mutation round moves a genome about
+  0.05 RMS, well under the 0.18 speciation distance, so the speciation half of the shock was
+  usually absent: at seed 7 tick 500, shares 0.3, 0.5 and 0.8 all produced zero new species,
+  and seed 3 did the same; the toast read "(0 speciations)". Rounds of 2, 4, 6 and 8 were
+  probed: 4 rounds still gave seed 3 zero at share 0.3, while 6 rounds gave three new species
+  on both seed 7 and seed 3.
+- **Decision**: Add `RADIATION_MUTATION_ROUNDS = 6` and apply six `mutate` rounds to each
+  selected creature before classifying it. The `share` bounds, selected count, report shape,
+  and normal reproduction mutation remain unchanged.
+- **Consequences**: Version 1.2.25. Seed 7 tick 500 at the default 0.3 now raises the registry
+  from 3 to 6 species with three speciation events; after 200 stepped ticks, species 4 and 6
+  still carry 2 and 3 living creatures while species 5 went extinct. Fixed-seed histories
+  diverge by design once a burst fires; the save format is unchanged. 1 new test (238 to 239)
+  pins the default-share speciation, and the old radiation test still passes.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.

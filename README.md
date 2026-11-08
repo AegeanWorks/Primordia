@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Status**: v1.2.24 - all six milestones are in: the genome model, the seasonal world and the
+> **Status**: v1.2.25 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
 > and the web observatory with interactive phylogenetic cladograms, ecology time-series charts,
 > lineage drift readings, and seven god-mode shocks; post-release audits hardened configs, saves,
@@ -30,8 +30,9 @@ keeps the story of what happened.
 > visible, extinction events name their ancestor lineage, the latest meteor or bloom stays
 > outlined on the map and the legend keys that outline, strikes feed hunters as they wound and
 > the hunt threshold matches the carnivore split, the predator shock releases a mesopredator that
-> leaves the prey base standing, the header names the active world's seed and grid size, malformed
-> saves are refused with a readable reason, opt-in audio
+> leaves the prey base standing, a radiation burst applies a storm of mutations that reliably
+> founds new species, the header names the active world's seed and grid size, malformed saves are
+> refused with a readable reason, opt-in audio
 > cues mark the controls and notable events, and `start.bat`, `start.sh` and `start.command` open
 > it in one click.
 
@@ -275,7 +276,8 @@ God mode provides seven interventions - `meteor` (burn a disc of food and everyo
 ancestral lineage), `predators` (release mesopredator near-clones: high diet and aggression but
 moderate size/sense and low fecundity, so the prey base survives), `ice_age` (chills land food
 across the grid and imposes thermophily stress), and
-`radiation_burst` (irradiates a share of living creatures, inducing mutations and speciation).
+`radiation_burst` (a storm of mutations on a share of living creatures, usually founding new
+species).
 Each one mutates only state the engine already carries, so a shocked world still saves, loads and
 resumes exactly. When given a save file, the observatory writes the operator-driven changes -
 a `--ticks` pre-roll, session steps and shocks - back to it when the server exits, and leaves an
@@ -292,7 +294,7 @@ The unit suite runs with:
 python -m unittest discover
 ```
 
-238 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
+239 tests replay fixed seeds: gene bounds and seeded reproducibility for the variation
 operators; terrain, standing biomass, growth and temperature invariants plus config validation,
 including non-finite and non-integer inputs, for the world; classification, ancestry, nearest-lineage
 default ancestry, refused impossible ancestors and
