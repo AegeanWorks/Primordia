@@ -2546,3 +2546,43 @@ zero console errors. Screenshot:
 - `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
   README/hygiene/structure checks OK
 - `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`
+
+## Cycle 63 - 2026-11-08 - A radiation burst rings the map
+
+**Area**: Graphics and effects / shock legibility.
+
+**Defect**: The map panel carried `data-shock="radiation_burst"` and the last-shock line named
+the burst, but only ice age had a map treatment (frost blue) and meteor/bloom had tile outlines.
+A radiation burst left the map visually unchanged, even though the last shock now survives a
+save/reopen.
+
+**Fix**: Add a purple ring on `.map-panel[data-shock="radiation_burst"] .map` in both the inline
+style block and `app.css`, matching the ice-age pattern. The next shock replaces `data-shock`, so
+the ring clears naturally. No JS, server, payload or save change. ADR-082.
+
+**Evidence (same radiation save, seed 7, tick 500, viewport 1440x900, map panel after Open
+save)**:
+- `cycle63-radiation-before-2026-11-08.png` - `shock:radiation_burst`, line present, `shadow:none`.
+- `cycle63-radiation-after-2026-11-08.png` - purple ring and `shadow:rgb(183, 148, 244) ...`.
+
+**Played run**: Playwright/Edge fired a radiation burst, downloaded and reopened the save, then
+clicked `+100` to tick 600; the ring and line remained. A cull then changed `data-shock` to
+`cull` and cleared the ring (`shadow:none`). Zero console errors. Screenshot:
+`assets/screenshots/cycle63-radiation-played-2026-11-08.png`.
+
+**Tests**: New radiation-ring attribute/CSS test; suite 295 -> 296, all pass.
+
+**Gates**: `python -m unittest discover` -> 296 tests, OK; `python aikit.py check primordia` ->
+4/4 (test, hygiene, guidelines, secrets).
+
+**Commands run (results)**:
+- `python -m unittest tests.test_web.DashboardTests.test_a_radiation_burst_rings_the_map -v` -> FAIL on HEAD (no radiation rule), OK after
+- `python -m unittest discover` -> `Ran 296 tests ... OK`
+- `python -m unittest tests.test_web.DashboardTests.test_a_radiation_burst_rings_the_map tests.test_web.DashboardTests.test_an_ice_age_frosts_the_map -v` -> 2 tests OK
+- `python capture_radiation.py <main> 9204 ... generate` -> radiation save with `last_shock`, `shadow:none` before the fix
+- `python capture_radiation.py <main> 9200 .../cycle63-radiation-before-2026-11-08.png ... load` -> `shock:radiation_burst`, `shadow:none`
+- `python capture_radiation.py <main> 9201 .../cycle63-radiation-after-2026-11-08.png ... load` -> same save, purple ring shadow
+- `python capture_radiation.py <main> 9202 .../cycle63-radiation-played-2026-11-08.png .../cycle63-radiation-play-save.json play` -> +100 tick 600 ring intact; cull clears, zero errors
+- `python scripts/update_knowledge_base.py --workspace projects/primordia` -> map updated,
+  README/hygiene/structure checks OK
+- `python aikit.py check primordia` -> `4/4 gates passed for 'primordia'`

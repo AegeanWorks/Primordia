@@ -69,6 +69,7 @@ a:hover { text-decoration: underline; }
 .layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
 .map { display: grid; gap: 1px; background: #1a2430; padding: 1px; border-radius: 6px; }
 .map-panel[data-shock="ice_age"] .map { box-shadow: 0 0 0 1px #63b3ed, 0 0 18px rgba(99, 179, 237, 0.35); }
+.map-panel[data-shock="radiation_burst"] .map { box-shadow: 0 0 0 1px #b794f4, 0 0 18px rgba(183, 148, 244, 0.4); }
 .map:focus-visible { outline: 2px solid #63b3ed; outline-offset: 4px;
                      box-shadow: 0 0 0 4px rgba(99, 179, 237, 0.15); }
 .tile { width: 16px; height: 16px; position: relative; }

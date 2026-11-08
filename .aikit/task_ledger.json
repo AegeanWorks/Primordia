@@ -1,68 +1,17 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "task-primordia-cycle-62-saved-shock",
+    "task_id": "task-primordia-cycle-63-radiation-ring",
     "last_phase": "implementation",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1794123606.8987901,
+    "updated_at": 1794124080.7893958,
     "owner": "opencode:game-improve",
     "started_by": "opencode:game-improve",
     "continuations": [],
-    "completed_at": 1794123619.503526
+    "completed_at": 1794124111.172302
   },
   "checkpoints": [
-    {
-      "task_id": "task-primordia-cycle-56-load-kills",
-      "phase": "implementation",
-      "phase_num": 4,
-      "description": "[4/4] Cycle 56 done: the Open save notice now names the saved kill count between tick and creatures; same 89-kill save shows the old notice before and 89 kills after, and a real file-input load resumes tick 700 with zero errors; 1 new test, suite 285 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794120135.1624424,
-      "timestamp_str": "2026-11-08 09:42:15",
-      "agent": "opencode:game-improve",
-      "handoff": {
-        "state": "implementation, evidence, docs and map complete",
-        "next": "Cycle 57 after the Cycle 56 commit",
-        "open": "explicit staging and commit",
-        "evidence": "cycle56-load-kills-before/after/played screenshots"
-      }
-    },
-    {
-      "task_id": "task-primordia-cycle-56-load-kills",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'task-primordia-cycle-56-load-kills' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794120162.63585,
-      "timestamp_str": "2026-11-08 09:42:42",
-      "agent": "opencode:game-improve"
-    },
-    {
-      "task_id": "task-primordia-cycle-57-ice-frost",
-      "phase": "planning",
-      "phase_num": 2,
-      "description": "[1/4] Plan: show an ice-age frost ring on the map. The last-shock line names the ice age and its tick, but the map has no persistent frost effect; add data-shock to the map panel and a frost-blue ring for ice_age, test the markup/CSS, capture the same ice-age save before/after, and play +100 then cull to see persistence and clear. Covered-area rotation: graphics and effects / shock feedback.",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794120283.3436055,
-      "timestamp_str": "2026-11-08 09:44:43",
-      "agent": "opencode:game-improve",
-      "impact_assessment": {
-        "why": "Ice age is a world-wide intervention but its only persistent map cue is darker food and a text line; the map panel itself does not visibly enter a frost state.",
-        "benefits": "The whole map carries a clear frost-blue ring while the latest shock is an ice age, and the next shock clears it, matching the timestamped last-shock line.",
-        "risks": "contract: map-panel data attribute and CSS only, no payload/save change; dependency: none; concurrency: existing last_shock session value; state: no new state.",
-        "mitigation": "Add a failing data/CSS test, keep the line and tile outlines intact, capture the same ice-age save before/after, and play ice age +100 then cull."
-      },
-      "plan_digest": "e85f4a4007bae26ce432b465046f5a14758d55b0256ce9dee72dd23f7ce59384",
-      "handoff": {
-        "state": "clean HEAD 9097342",
-        "next": "failing frost test then data/CSS",
-        "open": "capture and play",
-        "evidence": "ice-age map has no frost ring"
-      }
-    },
     {
       "task_id": "task-primordia-cycle-57-ice-frost",
       "phase": "implementation",
@@ -325,6 +274,51 @@
       "status": "completed",
       "timestamp": 1794123619.5035279,
       "timestamp_str": "2026-11-08 10:40:19",
+      "agent": "opencode:game-improve"
+    },
+    {
+      "task_id": "task-primordia-cycle-63-radiation-ring",
+      "phase": "planning",
+      "phase_num": 2,
+      "description": "[1/4] Plan: ring the map during a radiation burst. The panel already carries data-shock=radiation_burst and the line, but only ice_age has a map treatment; add a purple ring in both stylesheets, test the attribute/CSS, capture the same radiation save before/after, and play radiation-save-reopen-plus-100-cull.",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794124070.7531638,
+      "timestamp_str": "2026-11-08 10:47:50",
+      "agent": "opencode:game-improve",
+      "impact_assessment": {
+        "why": "A radiation burst leaves the map visually unchanged even though the last-shock line names it and the state survives save/reopen, so the intervention is invisible where the player looks.",
+        "benefits": "The map shows a purple radiation ring at a glance, clearing naturally when the next shock replaces data-shock; no JS, server, payload or save change.",
+        "risks": "contract: CSS only, mirrored in the inline style and app.css; dependency: none; concurrency: none; state: no new state, the existing data-shock attribute drives it.",
+        "mitigation": "Add a failing attribute/CSS test first, load the same radiation save before/after, play radiation-save-reopen-plus-100-cull, and run the full gates."
+      },
+      "plan_digest": "5bc90248c99a5658a62b1c6ae89dfb429329707c4d7648bdf6bc9de760b7ea85"
+    },
+    {
+      "task_id": "task-primordia-cycle-63-radiation-ring",
+      "phase": "implementation",
+      "phase_num": 4,
+      "description": "[4/4] Cycle 63 done: radiation_burst gets a purple map ring in both stylesheets; the same radiation save shows shadow:none before and the purple ring after; a played radiation-save-reopen-plus-100-cull keeps then clears it at tick 600; 1 new test, suite 296 OK; checklists: passed (test, hygiene, guidelines, secrets 4/4)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1794124080.7893958,
+      "timestamp_str": "2026-11-08 10:48:00",
+      "agent": "opencode:game-improve",
+      "handoff": {
+        "state": "implementation, evidence, docs and map complete",
+        "next": "explicit staging and commit, then Cycle 64",
+        "open": "commit only",
+        "evidence": "cycle63-radiation-before/after/played screenshots"
+      }
+    },
+    {
+      "task_id": "task-primordia-cycle-63-radiation-ring",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'task-primordia-cycle-63-radiation-ring' completed successfully.",
+      "status": "completed",
+      "timestamp": 1794124111.1723044,
+      "timestamp_str": "2026-11-08 10:48:31",
       "agent": "opencode:game-improve"
     }
   ]

@@ -1400,6 +1400,22 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   tick 600. 3 new tests (292 to 295) cover the round trip, the clean-save default and malformed
   metadata. The save file gains only the optional web key.
 
+### ADR-082: A radiation burst rings the map
+- **Date**: 2026-11-08
+- **Status**: Accepted
+- **Context**: The map panel already carried `data-shock="radiation_burst"` and the last-shock
+  line named the burst, but only `ice_age` had a map treatment (frost blue). Meteor and bloom
+  keep tile outlines; a radiation burst had no visual cue at all, even though the last shock now
+  survives a save/reopen.
+- **Decision**: Add a purple ring on `.map-panel[data-shock="radiation_burst"] .map` in both
+  the inline style block and `app.css`, matching the ice-age ring pattern. The next shock
+  replaces `data-shock`, so the ring clears naturally. No JS, server, payload or save change.
+- **Consequences**: Version 1.2.63. The same radiation save loaded in the pre-fix build shows
+  `shadow: none`; in the fixed build it shows the purple ring and
+  `last shock: radiation burst (share 0.3 (3 speciations)) at tick 500`. A played run keeps the
+  ring through `+100` to tick 600 and clears it on the next cull. 1 new test (295 to 296) pins
+  the attribute and both stylesheet paths. The save format is unchanged.
+
 ## Licensing migration (v1.0.6-agpl)
 
 - New versions use the Aegean License 1.1 (AL-1.1); versions up to and including `v1.0.6-agpl` remain under GNU AGPL-3.0.
