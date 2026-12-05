@@ -69,5 +69,11 @@
     "source-available",
     "aegean-license",
     "commercial-license"
-  ]
+  ],
+  "archived": true,
+  "archived_at": "2026-11-08",
+  "archive_reason": "Cumulative history audit completed through commit 1; project retired as a reference artifact",
+  "archive_repo": "AegeanWorks/Primordia",
+  "archive_description": "[ARCHIVED] Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its clock, and watch genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record keeps the story of what happened.",
+  "archive_origin": "projects/Primordia"
 }

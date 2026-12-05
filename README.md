@@ -10,7 +10,7 @@ Primordia is a zero-dependency evolution sandbox: seed a biosphere, run its cloc
 genomes vary, compete and speciate. A run replays exactly from its seed, and a fossil record
 keeps the story of what happened.
 
-> **Archived**: Cumulative history audit completed through commit 1; project retired as a reference artifact. (archived 2026-11-08). This project is read-only; its GitHub repository is archived.
+> **Archived**: Cumulative history audit completed through commit 1; project retired as a reference artifact (archived 2026-11-08). This project is read-only; its GitHub repository is archived.
 
 > **Status**: v1.2.95 - all six milestones are in: the genome model, the seasonal world and the
 > deterministic engine, phenetic species with a fossil record, atomic saves and a command line,
